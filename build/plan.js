@@ -32,7 +32,7 @@ function renderPlan() {
   const statusHtml = groups.map(([t, f]) => `<div class="st-group"><p class="st-h">${t}</p><div class="st-heroes">`
     + Object.keys(P.status).filter(f).map(c => `<span class="st-hero" title="${esc(HERO.get(c).name)}">${avImg(c, '', false)}<small>${esc(nickOf(HERO.get(c)))}</small>${lvBadge(c)}</span>`).join('')
     + '</div></div>').join('')
-    + (P.notShown.length ? '' : '<!-- -->') + `<div class="st-group"${P.notShown.length ? '' : ' hidden'}><p class="st-h">你說有、截圖沒拍到</p><div class="st-heroes">${P.notShown.map(c => `<span class="st-hero">${avImg(c, '', false)}<small>${esc(nickOf(HERO.get(c)))}</small></span>`).join('')}</div></div>`;
+    + `<div class="st-group"${P.notShown.length ? '' : ' hidden'}><p class="st-h">你說有、截圖沒拍到</p><div class="st-heroes">${P.notShown.map(c => `<span class="st-hero">${avImg(c, '', false)}<small>${esc(nickOf(HERO.get(c)))}</small></span>`).join('')}</div></div>`;
   sec.appendChild(planEntry('plan-steps', '接下來做什麼', '<span class="en">NEXT UP</span>接下來做什麼',
     `<p class="tier-lead">依你 ${esc(P.statusDate)} 的英雄清單排。等級照截圖，清單上的 +數字照原樣標。</p>`
     + '<ol class="steps">' + P.steps.map(([k, t, s]) => `<li><b>${esc(k)}</b><span>${esc(t)} ${srcLink(s)}</span></li>`).join('') + '</ol>'

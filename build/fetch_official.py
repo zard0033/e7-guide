@@ -4,10 +4,12 @@ import pathlib
 import sys
 import urllib.request
 
-OUT = pathlib.Path(r"C:/Users/Administrator/AppData/Local/Temp/e7data/official")
+OUT = pathlib.Path(__file__).resolve().parent / "data" / "official"
 OUT.mkdir(parents=True, exist_ok=True)
 BASE = "https://api.onstove.com/pub-meta/v1.0/epic7/guide/wearing-status"
-HEROES = ["c6005", "c1176", "c1183", "c6024", "c2128", "c5112", "c2024", "c2007", "c5110"]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from gear_data import GEAR  # noqa: E402
+HEROES = [g["code"] for g in GEAR]
 
 
 def get(url: str) -> dict:

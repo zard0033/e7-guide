@@ -21,4 +21,3 @@ function showChapter(id) {
   for (const c of chapters) c.el.classList.toggle('current', c.id === id);
   setChapter(id);
 }
-updateProgress();

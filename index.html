@@ -2699,7 +2699,7 @@ function renderPlan() {
   const statusHtml = groups.map(([t, f]) => `<div class="st-group"><p class="st-h">${t}</p><div class="st-heroes">`
     + Object.keys(P.status).filter(f).map(c => `<span class="st-hero" title="${esc(HERO.get(c).name)}">${avImg(c, '', false)}<small>${esc(nickOf(HERO.get(c)))}</small>${lvBadge(c)}</span>`).join('')
     + '</div></div>').join('')
-    + (P.notShown.length ? '' : '<!-- -->') + `<div class="st-group"${P.notShown.length ? '' : ' hidden'}><p class="st-h">你說有、截圖沒拍到</p><div class="st-heroes">${P.notShown.map(c => `<span class="st-hero">${avImg(c, '', false)}<small>${esc(nickOf(HERO.get(c)))}</small></span>`).join('')}</div></div>`;
+    + `<div class="st-group"${P.notShown.length ? '' : ' hidden'}><p class="st-h">你說有、截圖沒拍到</p><div class="st-heroes">${P.notShown.map(c => `<span class="st-hero">${avImg(c, '', false)}<small>${esc(nickOf(HERO.get(c)))}</small></span>`).join('')}</div></div>`;
   sec.appendChild(planEntry('plan-steps', '接下來做什麼', '<span class="en">NEXT UP</span>接下來做什麼',
     `<p class="tier-lead">依你 ${esc(P.statusDate)} 的英雄清單排。等級照截圖，清單上的 +數字照原樣標。</p>`
     + '<ol class="steps">' + P.steps.map(([k, t, s]) => `<li><b>${esc(k)}</b><span>${esc(t)} ${srcLink(s)}</span></li>`).join('') + '</ol>'
@@ -2759,7 +2759,7 @@ const ROSTER_KEY = 'e7-guide-roster';
 function ownedSet() {
   try {
     const v = JSON.parse(localStorage.getItem(ROSTER_KEY) || '[]');
-    return new Set(Array.isArray(v) ? v : []);
+    return new Set(Array.isArray(v) ? v.filter(c => HERO.has(c)) : []);
   } catch (e) { console.warn('roster: 讀不到勾選', e); return new Set(); }
 }
 const avSrc = (code, big) => (big && AVATARS.big[code]) || AVATARS.small[code] || '';
@@ -3099,7 +3099,12 @@ index.addAll([
 
 // ---- 勾選進度（沿用舊版的 key 與條目 id） ----
 const STORE_KEY = 'e7-guide-done';
-const done = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+// 勾選進度存檔壞掉或瀏覽器擋 storage 時，從空的開始，不要讓整頁停掉
+let done;
+try {
+  const v = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  done = new Set(Array.isArray(v) ? v : []);
+} catch (e) { console.warn('讀不到勾選進度，從空的開始', e); done = new Set(); }
 for (const box of document.querySelectorAll('input[data-step]')) {
   box.checked = done.has(box.dataset.step);
   box.closest('article').classList.toggle('done', box.checked);
@@ -3153,7 +3158,6 @@ function showChapter(id) {
   for (const c of chapters) c.el.classList.toggle('current', c.id === id);
   setChapter(id);
 }
-updateProgress();
 
 updateProgress();
 
@@ -3352,12 +3356,14 @@ document.getElementById('theme').addEventListener('click', ev => {
 applyTheme(document.documentElement.dataset.theme || 'auto');
 
 // 只改網址 # 的跳轉（同頁）也要展開摺疊並對齊
+// 網址 # 後面亂碼時 decodeURIComponent 會丟錯，整段 script 就停了；解不開就當沒有 #
+const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { console.warn('網址 # 無法解碼', e); return ''; } };
 window.addEventListener('hashchange', () => {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (document.getElementById(id)) go(id);
+  const id = hashId();
+  if (id && document.getElementById(id)) go(id);
 });
 fitHeader();
-if (location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))) go(decodeURIComponent(location.hash.slice(1)));
+if (hashId() && document.getElementById(hashId())) go(hashId());
 else showChapter('ch-teams');
 spy();
 

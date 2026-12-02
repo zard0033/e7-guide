@@ -6,7 +6,7 @@ const ROSTER_KEY = 'e7-guide-roster';
 function ownedSet() {
   try {
     const v = JSON.parse(localStorage.getItem(ROSTER_KEY) || '[]');
-    return new Set(Array.isArray(v) ? v : []);
+    return new Set(Array.isArray(v) ? v.filter(c => HERO.has(c)) : []);
   } catch (e) { console.warn('roster: 讀不到勾選', e); return new Set(); }
 }
 const avSrc = (code, big) => (big && AVATARS.big[code]) || AVATARS.small[code] || '';

@@ -8,6 +8,8 @@ import pathlib
 import re
 import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from gear_data import GEAR, TEAMS  # noqa: E402
 import plan_data  # noqa: E402
@@ -146,13 +148,17 @@ chars |= set("".join(r["alias"] for r in plan_data.PLAN))
 chars |= set("".join(x["mode"] + x["now"] for x in plan_data.PROGRESS))
 chars |= set("接下來做什麼依你的截圖現況已練到還沒練等截圖沒拍到你的進度：下一個節點在哪現在練下一步之後模式對照表：誰在哪裡派得上用場資源給誰裝備去哪刷養成順序第個層章級")
 chars_file = FONTS / "display_chars.txt"
-chars_file.write_text("".join(sorted(chars)), encoding="utf-8")
+new_chars = "".join(sorted(chars))
 tc_out = FONTS / "e7-display-tc.woff2"
 if NOTO_BLACK.exists() and pathlib.Path(PYFTSUBSET).exists():
+    chars_file.write_text(new_chars, encoding="utf-8")
     subprocess.run([PYFTSUBSET, str(NOTO_BLACK), f"--text-file={chars_file}", "--flavor=woff2",
                     f"--output-file={tc_out}", "--layout-features=*", "--no-hinting"], check=True)
 elif tc_out.exists():
-    print(f"WARNING: 找不到 pyftsubset 或 {NOTO_BLACK}，沿用 repo 裡的 {tc_out.name}；新加的標題字可能缺字")
+    have = set(chars_file.read_text(encoding="utf-8")) if chars_file.exists() else set()
+    missing = "".join(sorted(chars - have))
+    print(f"WARNING: 找不到 pyftsubset 或 {NOTO_BLACK}，沿用 repo 裡的 {tc_out.name}"
+          + (f"；這些新標題字會退回系統字型：{missing}" if missing else ""))
 else:
     sys.exit("缺中文標題字型：裝 fonttools（pyftsubset）並設 E7_NOTO_BLACK 指到 NotoSansCJKtc-Black.otf")
 print("display font chars", len(chars), "woff2 bytes", tc_out.stat().st_size)
@@ -221,6 +227,13 @@ mine = {"plan": plan, "gear": GEAR, "teams": TEAMS, "asiaPeriod": period, "g8Dat
 data_script = ("<script>\nconst AVATARS = " + json.dumps({"small": small, "big": big}) + ";\n"
                "const MINE = " + json.dumps(mine, ensure_ascii=False) + ";\n</script>\n<script>\nconst DATA = ")
 sub1("<script>\nconst DATA = ", data_script, label="DATA script")
+sub1("const done = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));",
+     """// 勾選進度存檔壞掉或瀏覽器擋 storage 時，從空的開始，不要讓整頁停掉
+let done;
+try {
+  const v = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+  done = new Set(Array.isArray(v) ? v : []);
+} catch (e) { console.warn('讀不到勾選進度，從空的開始', e); done = new Set(); }""", label="done store")
 sub1("// ---- 章節與條目都直接從頁面讀 ----", (HERE / "plan.js").read_text(encoding="utf-8") + "\n" + (HERE / "render.js").read_text(encoding="utf-8") + "\n// ---- 章節與條目都直接從頁面讀 ----")
 
 sub1("docs[a.id] = { kind: 'entry', chapter: ch.title, title: a.querySelector('h3').textContent,",
@@ -264,12 +277,14 @@ sub1("""  const el = document.getElementById(id);
   el.classList.add('flash');""", label="go")
 
 hc0, hc1 = cut("window.addEventListener('hashchange', () => {", "spy();\n\n// ---- 我的角色", "hash + init")
-s = s[:hc0] + """window.addEventListener('hashchange', () => {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (document.getElementById(id)) go(id);
+s = s[:hc0] + """// 網址 # 後面亂碼時 decodeURIComponent 會丟錯，整段 script 就停了；解不開就當沒有 #
+const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { console.warn('網址 # 無法解碼', e); return ''; } };
+window.addEventListener('hashchange', () => {
+  const id = hashId();
+  if (id && document.getElementById(id)) go(id);
 });
 fitHeader();
-if (location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)))) go(decodeURIComponent(location.hash.slice(1)));
+if (hashId() && document.getElementById(hashId())) go(hashId());
 else showChapter('ch-teams');
 spy();
 
