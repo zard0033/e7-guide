@@ -1,0 +1,14 @@
+[
+  {
+    "selector": "#roster-app",
+    "reason": "我的角色的互動勾選牆：篩選列、392 張勾選卡、「已勾 N 隻」計數、清除／複製按鈕、複製預覽框。全部由 roster.js 從 DATA.heroes 執行時畫出，是操作介面不是正文；它產生的資料另由 copy.*.txt 與 storage.json 比對（build/content/roster.js:21-42）"
+  },
+  {
+    "selector": ".progress",
+    "reason": "章節進度條「已完成 n / 17 步」，數字跟著 e7-guide-done 變，是狀態介面不是正文；勾選行為另由 storage.json 比對（build/content/app.js:111-119）"
+  },
+  {
+    "selector": ".team-alert",
+    "reason": "隊伍卡的「缺 N 隻」提醒，內容跟著 e7-guide-roster 變；空的 localStorage 下本來就是空的，列進來確保有勾選時的狀態文字不會混進文字基準（build/render.js:187-205）"
+  }
+]

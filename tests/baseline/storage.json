@@ -1,0 +1,89 @@
+{
+  "keys": [
+    "e7-guide-theme",
+    "e7-guide-done",
+    "e7-guide-roster"
+  ],
+  "steps": [
+    {
+      "action": "load",
+      "values": {
+        "e7-guide-theme": null,
+        "e7-guide-done": null,
+        "e7-guide-roster": null
+      },
+      "otherKeys": [],
+      "htmlDataTheme": null
+    },
+    {
+      "action": "click theme: dark",
+      "values": {
+        "e7-guide-theme": "dark",
+        "e7-guide-done": null,
+        "e7-guide-roster": null
+      },
+      "otherKeys": [],
+      "htmlDataTheme": "dark"
+    },
+    {
+      "action": "tick step d1-charles",
+      "values": {
+        "e7-guide-theme": "dark",
+        "e7-guide-done": "[\"d1-charles\"]",
+        "e7-guide-roster": null
+      },
+      "otherKeys": [],
+      "htmlDataTheme": "dark"
+    },
+    {
+      "action": "tick step d1-moonlight",
+      "values": {
+        "e7-guide-theme": "dark",
+        "e7-guide-done": "[\"d1-charles\",\"d1-moonlight\"]",
+        "e7-guide-roster": null
+      },
+      "otherKeys": [],
+      "htmlDataTheme": "dark"
+    },
+    {
+      "action": "tick hero c1176",
+      "values": {
+        "e7-guide-theme": "dark",
+        "e7-guide-done": "[\"d1-charles\",\"d1-moonlight\"]",
+        "e7-guide-roster": "[\"c1176\"]"
+      },
+      "otherKeys": [],
+      "htmlDataTheme": "dark"
+    },
+    {
+      "action": "tick hero c1183",
+      "values": {
+        "e7-guide-theme": "dark",
+        "e7-guide-done": "[\"d1-charles\",\"d1-moonlight\"]",
+        "e7-guide-roster": "[\"c1176\",\"c1183\"]"
+      },
+      "otherKeys": [],
+      "htmlDataTheme": "dark"
+    },
+    {
+      "action": "tick hero c2007",
+      "values": {
+        "e7-guide-theme": "dark",
+        "e7-guide-done": "[\"d1-charles\",\"d1-moonlight\"]",
+        "e7-guide-roster": "[\"c1176\",\"c1183\",\"c2007\"]"
+      },
+      "otherKeys": [],
+      "htmlDataTheme": "dark"
+    },
+    {
+      "action": "click theme: auto",
+      "values": {
+        "e7-guide-theme": null,
+        "e7-guide-done": "[\"d1-charles\",\"d1-moonlight\"]",
+        "e7-guide-roster": "[\"c1176\",\"c1183\",\"c2007\"]"
+      },
+      "otherKeys": [],
+      "htmlDataTheme": null
+    }
+  ]
+}

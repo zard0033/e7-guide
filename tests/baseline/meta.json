@@ -1,0 +1,153 @@
+{
+  "sourceCommit": "a4f2fad2be08d627cb0b829ffb84e2a737a87513",
+  "sourceFile": "index.html",
+  "fixedTime": "2026-12-02T12:00:00+08:00",
+  "timezoneId": "Asia/Taipei",
+  "locale": "zh-TW",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "browsers": {
+    "chromium": "149.0.7827.55",
+    "webkit": "26.5"
+  },
+  "rules": {
+    "ids": "取 section.chapter 本身與其底下所有有 id 的元素（文件順序）；落在 chrome-selectors.json 任一選擇器裡的元素不收；收的元素先複製一份、刪掉其中符合 chrome-selectors.json 的子樹，再取 textContent。在空的 localStorage、所有 script 跑完（load 事件）之後取。",
+    "text": "textContent 的 ASCII 空白（空格、\\t、\\n、\\f、\\r）連續一段換成一個空格，再去頭尾空白；全形空白與 NBSP 照原樣保留（瀏覽器排版也不會合併它們）。",
+    "stageQueries": "頁面上所有 .stage 依文件順序排成清單（共 n 個），取第 floor(i×n/10) 個（i = 0…9）。查詢字串由 data-title 轉成：「X 第N層」→「XN」（例：深淵 第92層 → 深淵92）；其他取結尾的關卡編號（例：主線 3-4-9 → 3-4-9）。",
+    "heroQueries": "MINE.teams 的成員與 MINE.gear 的角色代碼取聯集，依代碼字串排序，取前 10 個，查詢字串是 DATA.heroes 裡的英文名；不足 10 個時，依代碼順序從 DATA.heroes 其餘角色補。",
+    "roster": "MINE.teams 的成員與 MINE.gear 的角色代碼取聯集（依代碼排序），再加上四星、三星各自的火屬、水屬中代碼最小的兩隻（共 8 隻）。在載入前寫進 localStorage 的 e7-guide-roster。",
+    "keyboardQuery": "方向鍵、Esc、Enter 用查詢清單中第一個同時有至少 2 筆攻略結果和至少 1 筆原文片段的查詢；「前往收合的關卡」另用第一個第一筆結果是關卡的關卡查詢。",
+    "storage": "依序：按深色主題 → 勾 input[data-step] 文件順序的前兩個 → 勾複製文字角色清單的前三隻 → 按自動主題；每一步後記錄三個 key 的原始字串（沒有就是 null）。"
+  },
+  "selected": {
+    "stageQueries": [
+      {
+        "q": "3-1-10",
+        "stage": "stage-A2-0",
+        "title": "主線 3-1-10"
+      },
+      {
+        "q": "3-7-9",
+        "stage": "stage-A2-8",
+        "title": "主線 3-7-9"
+      },
+      {
+        "q": "4-8-10",
+        "stage": "stage-A2-17",
+        "title": "主線 4-8-10"
+      },
+      {
+        "q": "6-2-3",
+        "stage": "stage-A2-26",
+        "title": "主線 6-2-3"
+      },
+      {
+        "q": "深淵86",
+        "stage": "stage-A3-35",
+        "title": "深淵 第86層"
+      },
+      {
+        "q": "深淵97",
+        "stage": "stage-A3-44",
+        "title": "深淵 第97層"
+      },
+      {
+        "q": "深淵106",
+        "stage": "stage-A4-74",
+        "title": "深淵 第106層"
+      },
+      {
+        "q": "深淵115",
+        "stage": "stage-A4-83",
+        "title": "深淵 第115層"
+      },
+      {
+        "q": "挑戰深淵4",
+        "stage": "stage-A4-51",
+        "title": "挑戰深淵 第4層"
+      },
+      {
+        "q": "挑戰深淵13",
+        "stage": "stage-A4-60",
+        "title": "挑戰深淵 第13層"
+      }
+    ],
+    "heroQueries": [
+      {
+        "q": "Setsuka",
+        "code": "c1176"
+      },
+      {
+        "q": "Estelle",
+        "code": "c1183"
+      },
+      {
+        "q": "Arbiter Vildred",
+        "code": "c2007"
+      },
+      {
+        "q": "Assassin Cartuja",
+        "code": "c2013"
+      },
+      {
+        "q": "Briar Witch Iseria",
+        "code": "c2024"
+      },
+      {
+        "q": "Bystander Hwayoung",
+        "code": "c2128"
+      },
+      {
+        "q": "Afternoon Soak Flan",
+        "code": "c5110"
+      },
+      {
+        "q": "Uncharted Pioneer Politis",
+        "code": "c5112"
+      },
+      {
+        "q": "Lady of the Scales",
+        "code": "c6005"
+      },
+      {
+        "q": "Monarch of the Sword Iseria",
+        "code": "c6024"
+      }
+    ],
+    "roster": [
+      "c1176",
+      "c1183",
+      "c2007",
+      "c2013",
+      "c2024",
+      "c2128",
+      "c5110",
+      "c5112",
+      "c6005",
+      "c6024",
+      "c1005",
+      "c1012",
+      "c1003",
+      "c1010",
+      "c1001",
+      "c3001",
+      "c1018",
+      "c3002"
+    ],
+    "keyboardQuery": "斐妮",
+    "keyboardStageQuery": "3-1-10",
+    "noResultQuery": "qqqzzz"
+  },
+  "counts": {
+    "ids": 205,
+    "queries": 90,
+    "corpus": 984,
+    "copyChromiumChars": 531,
+    "copyWebkitChars": 531,
+    "copyChromiumBytes": 997,
+    "copyWebkitBytes": 997
+  },
+  "copyTextsIdentical": true
+}
