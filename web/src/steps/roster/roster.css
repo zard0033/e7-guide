@@ -12,7 +12,7 @@
 .who-q::placeholder { color: var(--muted); }
 .who-seg { display: flex; gap: 2px; flex: none; }
 .who-attr, .who-grade {
-  height: 38px; border: 0; border-radius: 8px; background: none; cursor: pointer; opacity: 0.6;
+  height: 38px; border: 0; border-radius: 8px; background: none; cursor: pointer; opacity: 0.75;
   transition: background-color 150ms ease, opacity 150ms ease;
 }
 .who-attr { width: 34px; display: grid; place-items: center; }

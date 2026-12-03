@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "design/demos/src/dirB/b.css"
+        ],
+        "createdAt": "2026-12-03T12:27:48.348Z",
+        "reason": "Claude: dirB 是落選的樣張方向 B，只留作比較紀錄、不上線（docs/roadmap.md：樣張選 C，A 與 B 沒選）"
+      }
+    ]
+  }
+}

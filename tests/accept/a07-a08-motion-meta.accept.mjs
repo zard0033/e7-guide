@@ -26,6 +26,38 @@ test.describe('A7 減少動態', () => {
     await page.locator('[data-team-toggle]').first().click();
     expect(await noAnimations(page)).toEqual([]);
   });
+  test('A7 勾角色、隊伍卡重排時沒有 Motion 動畫', async ({ page }) => {
+    expect(await reorderTransforms(page)).toEqual([]);
+  });
+});
+
+// Motion 的 layout 動畫是逐格寫行內 transform，getAnimations() 看不到，所以另外取樣。
+// 對照組（不開減少動態）一定要取樣到，證明這個測法看得到 Motion；不然 A7 的空陣列沒有意義。
+const TEAMS = readContent('mine/teams.json');
+/** 第一隊沒有、後面某隊有的角色：只勾這一隻時，有他的隊缺得比第一隊少，會排到第一隊前面 */
+const PICK = TEAMS.slice(1).flatMap(t => t.members).find(c => !TEAMS[0].members.includes(c));
+
+/** ≥1100px 三欄並排：在左欄勾 PICK，中欄的隊伍卡重排；回傳之後 10 格內 .tcard 出現過的行內 transform */
+async function reorderTransforms(page) {
+  await open(page, '#ch-roster');
+  const before = await page.locator('.tcard').first().getAttribute('id');
+  expect(before).toBe(TEAMS[0].id);
+  await page.locator(`[data-roster-code="${PICK}"]`).click();
+  const seen = await page.evaluate(() => new Promise(r => {
+    const out = new Set();
+    let n = 0;
+    const tick = () => {
+      for (const el of document.querySelectorAll('.tcard')) if (el.style.transform && el.style.transform !== 'none') out.add(`${el.id} ${el.style.transform}`);
+      if (++n < 10) requestAnimationFrame(tick); else r([...out]);
+    };
+    requestAnimationFrame(tick);
+  }));
+  await expect(page.locator('.tcard').first(), '前提：隊伍卡真的重排了').not.toHaveId(before);
+  return seen;
+}
+
+test('A7 對照組：沒開減少動態時重排取樣得到 Motion 的 transform', async ({ page }) => {
+  expect((await reorderTransforms(page)).length).toBeGreaterThan(0);
 });
 
 test('A8 noindex', async ({ page }) => {

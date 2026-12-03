@@ -140,6 +140,8 @@ const AllowedDiff = z.object({
   key: str,
   deviation: z.number().int().min(2).max(7), // 第 2 節刻意不同的編號；第 1 條只管樣式，不能放行差異
   reason: str,
+  dropTerms: z.array(str).min(1).optional(), // 名詞對照：去掉這幾組後要和基準逐字相同（A2）
+  override: z.record(str, z.record(str, z.unknown())).optional(), // 鍵盤：基準某一步（action）的哪些欄位改成什麼（A5）
 }).strict();
 const AllowedDiffs = z.array(AllowedDiff);
 

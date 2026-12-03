@@ -23,8 +23,11 @@
 //       "file": "ids.json" | "search.json" | "copy.chromium.txt" | "copy.webkit.txt" | "storage.json" | "derived.json",
 //       "key": 該檔裡哪一項（ids.json 填 id；search.json 填查詢字串或鍵盤動作；其他填 JSON 路徑）,
 //       "deviation": 2–7 的整數，引用計畫第 2 節「刻意不同」的編號（第 1 條只管樣式，不能拿來放行差異）,
-//       "reason": 差在哪、為什麼可以
+//       "reason": 差在哪、為什麼可以,
+//       "dropTerms": （只限名詞對照）新站多出的那幾組的第一個名字；A2 去掉這幾組後要和基準逐字相同
+//       "override": （只限 search.json 的 keyboard）{ 基準步驟的 action: { 欄位: 新站的值 } }；A5 照基準重播，只有這些欄位改比新值
 //     }
+//   ids.json 的放行一定要附可驗的條件（目前只有 dropTerms），否則 A2 不認。
 //   格式由 tests/baseline.test.mjs 的 zod schema 檢查。
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

@@ -10,6 +10,7 @@
 //   section#<章節 id>                    攻略模式只掛目前這章；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
 //   b.hn[title=官方名][data-hero=代碼]    內文角色名（web/src/ui/hero.tsx 的 NameTag）
 //   .team > [data-hero=代碼]             隊伍晶片（TeamChip），認不得的晶片沒有 data-hero
+//   dl.gloss > dt + dd                   名詞對照的一組（dt 是第一個名字，A2 的 dropTerms 用）
 // 我有誰（第二波，web/src/steps/roster）：
 //   [data-roster-code="<代碼>"]          一隻角色的勾選格（點它切換有／沒有），裡面的 input[type=checkbox] 反映勾選
 //   [data-roster-attr]                   屬性篩選鈕
@@ -21,6 +22,7 @@
 //   [data-search-results][data-search-query="<查詢>"]   這次查詢畫好的結果區
 //   [data-search-result][data-go="<元素 id>"]           攻略、陣容、配裝結果
 //   [data-search-result][data-raw="<raw.json 的 id>"]   原文片段結果
+//   .sp-empty                            查詢沒有結果時的提示（A5 鍵盤）
 //   web/src/search/corpus.ts 的 buildCorpus(siteData) 回傳索引的文件集合（A5 比對 search.json 的 corpus）
 // 頁尾（第三波）：
 //   footer.site-footer                   頁尾原文出處與致謝（site.json footer、sources.json）

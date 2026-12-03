@@ -40,20 +40,19 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–3；階段 3 依樣張 C 修訂（「我的」三頁比資料、第一次開到能配什麼、記住上次分頁）；階段 4 切換部署要另外核准。
 
-目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 完成（`4e9e76a` 起）：新網站在 `web/`（`npm run dev`／`npm run build`），驗收 `npm run accept`（Playwright，A1–A14）537 項全過；攻略 13 章與養成順序的文字和舊頁一字不差，名詞對照多顯示 2 組（刻意不同 7），「我的」三頁比資料，搜尋 90 個基準查詢的結果與順序相同（索引從 `content/` 產生，見計畫 D7）。線上仍是舊頁（`pages.yml`、根目錄 `index.html`、`build/` 都沒動）。
+目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 完成（`4e9e76a` 起）：新網站在 `web/`（`npm run dev`／`npm run build`），驗收 `npm run accept`（Playwright，A1–A14）540 項全過；攻略 13 章與養成順序的文字和舊頁一字不差，名詞對照多顯示 2 組（刻意不同 7），「我的」三頁比資料，搜尋 90 個基準查詢的結果與順序相同（索引從 `content/` 產生，見計畫 D7）。線上仍是舊頁（`pages.yml`、根目錄 `index.html`、`build/` 都沒動）。
 
-**下一步：先補完下面「階段 4 核准前要做」，再請你核准階段 4**（換上線前你在電腦和手機各看一次）。
+**下一步：請你核准階段 4**（換上線前你在電腦和手機各看一次）。5.3「從複製文字還原勾選」照原計畫放階段 5，不提前（你 2026-12-03 決定）；Safari 的 7 天清除已查證屬實（計畫第 8 節）：iPhone Safari 裡連續 7 個有開 Safari 的日子沒點過這個網站，勾的角色會被清掉；加到主畫面的不受影響。
 
-階段 4 核准前要做（2026-12-03 push 前 review 查出，驗收有幾條綠燈但沒真的驗到）：
+2026-12-03 push 前 review 查出、階段 4 前補完的驗收漏洞（現在都有反證：拿掉修正或放行，對應的測試會失敗）：
 
-1. A6「1920＋捲軸」沒加上捲軸：初始化腳本在 `document.documentElement` 還是 null 時就執行而丟錯，headless Chromium 又帶 `--hide-scrollbars`。改成該情境加 `ignoreDefaultArgs: ['--hide-scrollbars']`、DOMContentLoaded 才插樣式，並斷言 `innerWidth - clientWidth === 15`（`tests/accept/a06-layout.accept.mjs:50-54`）。review 手動量過網站本身沒溢出。
-2. A7 沒測到網站唯一的 Motion 動畫（勾角色後隊伍卡重排，`web/src/steps/teams/index.tsx:22,52`）：`getAnimations()` 看不到 Motion 的行內 transform。加一條：減少動態下勾角色，兩個畫格後沒有 `.tcard` 帶行內 transform。
-3. A2 名詞對照的放行太寬：列進 allowed-diffs 後任何文字都會過。改成把 build.py 加的兩組（木飛盾、柯柯）去掉後要和基準相同（`tests/accept/a01-a02-ids.accept.mjs:40-44`）。
-4. A5 鍵盤測試沒讀 `search.json` 的 keyboard 與 allowed-diffs，刪掉那筆放行也不會失敗；`:60` 的註解和基準相反（基準是 9 筆選到第 7 筆）。順便查 cmdk 用受控 `value` 能不能不預選，能的話就照舊頁、拿掉這筆放行；不能的話放行的依據改寫成 D7「cmdk 做不到」。
-5. 計畫第 8 節「Safari 會清掉 7 天沒造訪網站的儲存」還沒查：查 WebKit 官方說明，決定 5.3「從複製文字還原勾選」要不要提前到上線前。
-6. `DESIGN.md` 的「已知弱點」過時：漢字圖示、第一屏提示、40px 偏移已處理；怎麼穿列全部 9 隻、寬螢幕觸控目標 34–38px、屬性篩選 0.6 透明還沒處理，要寫明處置。
+- A6 1920＋捲軸拆成 `tests/accept/a06-scrollbar.accept.mjs`：Chromium 拿掉 `--hide-scrollbars`（launchOptions 只能設在測試檔頂層），並斷言捲軸真的佔 15px。搜尋面板開著時會鎖捲動、拿掉捲軸，所以那條在開面板前量。
+- A7 加測勾角色後隊伍卡重排：減少動態下 10 個畫格內沒有 `.tcard` 帶行內 transform；另有對照組（不減少動態要取樣得到），證明這個測法看得到 Motion。
+- A2 名詞對照的放行改成可驗的 `dropTerms`：去掉木飛盾、柯柯兩組後要和基準逐字相同。
+- A5 鍵盤照 `search.json` 的 14 步重播、比基準值。cmdk 查詢一變就選第一筆、Enter 只對已選取的有效（原始碼查證），做不到不預選，放行依據改成計畫 D7，放行裡寫死 5 步的新值（含連按兩次 ↓ 後 Enter 改前往 `team-answer`）。
+- `DESIGN.md` 的已知弱點改成現況；屬性篩選沒按下的透明度 0.6 → 0.75（淺色主題量到對比不足，數字見 DESIGN.md）。
 
-之後的小問題（不擋上線）：瀏覽器封鎖儲存時步驟勾選不提示（`web/src/shell/progress.ts:15-19`，角色勾選會提示）；每隻有＊的配裝段落重複的＊說明被包在 data-chrome 裡（`web/src/steps/gear/index.tsx:209`）；`ch-wardrobe` 開頭說明不在 A12 檢查範圍；打法展開動畫與重排彈簧屬於 5.1，提前做了，要在 DESIGN.md 記成刻意；`theme.ts:32` 每次 render 重新訂閱；render 中寫 ref（`nav.tsx:125`、`SearchPanel.tsx:139`）；步驟模式沒有 `<main>`；勾選框都叫「標記完成」（舊頁相同）。
+之後的小問題（不擋上線）：A2 `#stage-A4-82` 在 2026-12-03 的完整驗收失敗過一次，失敗訊息沒留下來；單獨重跑 5 次與之後兩次完整驗收都過，原因未明，再出現時先存下訊息；瀏覽器封鎖儲存時步驟勾選不提示（`web/src/shell/progress.ts:15-19`，角色勾選會提示）；每隻有＊的配裝段落重複的＊說明被包在 data-chrome 裡（`web/src/steps/gear/index.tsx:209`）；`ch-wardrobe` 開頭說明不在 A12 檢查範圍；打法展開動畫與重排彈簧屬於 5.1，提前做了，要在 DESIGN.md 記成刻意；`theme.ts:32` 每次 render 重新訂閱；render 中寫 ref（`nav.tsx:125`、`SearchPanel.tsx:139`）；步驟模式沒有 `<main>`；勾選框都叫「標記完成」（舊頁相同）。
 
 - 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
 - `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
@@ -72,7 +71,7 @@ python build/build.py
 
 遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。改了 `build/` 之後：兩步建置重建 `index.html`、`npm run convert`，先 commit，再在 repo 根目錄跑 `npm run baseline` 重錄基準（預設取最後一次改到 `index.html` 的 commit；`index.html` 有沒 commit 的改動會停下，可傳別的 commit），再 commit 基準。漏了重錄，`npm test` 會失敗。Node 版本鎖 26（`.nvmrc`、`package.json` engines），CI 那一處等階段 4 加。
 
-- 新電腦（例如家裡那台）第一次：`npm ci`，再 `npx playwright install chromium webkit`。
+- 新電腦（例如家裡那台）第一次：`npm ci`，再 `npx playwright install chromium webkit`。`.gitattributes` 是 `da1d8d5` 才加的；在那之前就 clone 的工作目錄，`build/source.html`、`build/plan_data.py` 可能還是 CRLF（`git ls-files --eol` 看得到 `w/crlf`），A9 逆向檢查會失敗；轉成 LF 後 `git add` 這兩個檔（blob 不變，不會多出 commit 內容）。
 - `meta.json` 會記 Chromium、WebKit 版本，瀏覽器升級後重錄，只有這兩個欄位變是正常的。
 - Node 26.3.0 的 `localStorage`：node 環境的測試不需要 shim（實測有 setter、直接賦值會生效）；階段 3 加 DOM 測試環境時再驗一次。
 

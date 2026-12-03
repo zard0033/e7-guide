@@ -172,7 +172,7 @@
 
 ## 8. 待驗證的假設
 
-- Safari 會清掉 7 天沒造訪網站的儲存 → 階段 3 查 WebKit 官方說明確認，決定 5.3 還原功能要不要提前。
+- Safari 會清掉 7 天沒造訪網站的儲存 → 已查（2026-12-03）：屬實，而且不限追蹤網站。WebKit 寫「ITP deletes all cookies created in JavaScript and all other script-writeable storage after 7 days of no user interaction with the website」（[Tracking Prevention](https://webkit.org/tracking-prevention/)「7-Day Cap on All Script-Writeable Storage」），天數算的是「seven days of Safari use」，不是日曆天（[Full Third-Party Cookie Blocking and More](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)）。「互動」是點、按、鍵盤輸入，捲動不算。加到主畫面的網頁 App 不受這條限制（同頁「Home Screen Web Application Domain Exempt From ITP」）。所以在 iPhone Safari 裡，連續 7 個有開 Safari 的日子沒點過這個網站，勾的角色會被清掉。5.3「從複製文字還原勾選」照原計畫放階段 5，不提前（你 2026-12-03 決定）。
 - Pages 部署後舊分頁會因舊程式碼塊 404 → 3.1 決定不拆塊，所以目前不必驗；之後要拆再驗。
 - shadcn/ui Command 預設會自己篩選、輸入框字級小於 16px → 3.7 實作時確認。
 - Base UI Drawer 能否滑動關閉 → 5.4 先測。
