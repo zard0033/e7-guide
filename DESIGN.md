@@ -390,16 +390,16 @@ E7 Display TC 是子集字型，標題文字必須全部落在子集內（`data.
 
 ### 分頁記憶
 
-每次換步驟都存（各寬度都存，`DirC.tsx:64-66`）；手機最受用，因為一次只看一步。打開時決定要顯示哪一步，優先序是：
+每次換步驟都存（各寬度都存）；手機最受用，因為一次只看一步。正式站打開時決定要顯示哪一步，優先序以計畫為準（`docs/plan-react-migration.md` 第 2 節第 9 條、3.2）：
 
 ```
-history.state 裡同方向的快照（重新整理或上一頁回來）
-  → 網址的 #gear-<code>（直接進配裝欄並捲到該角色）
-    → localStorage 存的上次分頁（樣張 key：e7demo-c-tab）
-      → 我有誰
+history.state 的快照（重新整理或上一頁回來）
+  → 網址任何合法的 #id（切到它所在的步驟或章節並捲到該處）
+    → localStorage 的 e7-guide-view（上次停的分頁）
+      → 能配什麼
 ```
 
-（`nav.ts:51-63`、`DirC.tsx:21-29`）。正式站的 key 前綴待定，不沿用 `e7demo-`。
+樣張的寫法不同（只認 `#gear-`、key 是 `e7demo-c-tab`、最後退回我有誰，`nav.ts:51-63`、`DirC.tsx:21-29`），正式站不照搬。
 
 ### 動態
 
@@ -464,4 +464,4 @@ history.state 裡同方向的快照（重新整理或上一頁回來）
 | 可點／不可點 | `design/demos/src/shared/ui.tsx:48-66` |
 | 對比 | 本檔數字由 WCAG 公式對 token 值重算；圖片上的灰階頭像沒量測 |
 
-**待定**：手機設計寬度（plan 1.3）、正式站 localStorage key 前綴、spacing 與 z-index 的正式刻度（樣張只有字面值）。
+**待定**：手機設計寬度（plan 1.3）、spacing 與 z-index 的正式刻度（樣張只有字面值）。正式站記住分頁的 key 已定為 `e7-guide-view`（計畫第 2 節第 9 條）。

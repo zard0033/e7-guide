@@ -28,7 +28,21 @@ describe('規則抓得到錯', () => {
     const official = structuredClone(input.official);
     official['eq_c1176.json'].value.guide_list[0].equip_name = '破壞套裝';
     const found = validateContent({ ...input, official }, iconAssets).problems.filter(p => p.rule === 'set-icons');
-    expect(found.map(p => `${p.where}：${p.message}`)).toEqual(['mine/gear.json c1176：這些套裝在 icons.json 沒有圖示：破壞']);
+    expect(found.map(p => `${p.where}：${p.message}`)).toEqual(['official/eq_c1176.json：這些套裝在 icons.json 沒有圖示：破壞']);
+  });
+  test('set-icons：刷裝表的套裝名打錯也會報出來', () => {
+    const input = loadContent();
+    const plan = structuredClone(input.plan);
+    plan.farm[0].sets[0] = '速度速度';
+    const found = validateContent({ ...input, plan }, iconAssets).problems.filter(p => p.rule === 'set-icons');
+    expect(found.map(p => `${p.where}：${p.message}`)).toEqual(['mine/plan.json farm：這些套裝在 icons.json 沒有圖示：速度速度']);
+  });
+  test('set-icons：原型鏈上的名字（toString）不算有圖示', () => {
+    const input = loadContent();
+    const plan = structuredClone(input.plan);
+    plan.farm[0].sets[0] = 'toString';
+    const found = validateContent({ ...input, plan }, iconAssets).problems.filter(p => p.rule === 'set-icons');
+    expect(found.map(p => p.message)).toEqual(['這些套裝在 icons.json 沒有圖示：toString']);
   });
 });
 

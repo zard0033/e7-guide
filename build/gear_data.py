@@ -1,4 +1,4 @@
-"""Per-hero gear data. Game8 values from character pages fetched 2026-12-02 (saved in D:/Temp/e7g8);
+"""Per-hero gear data. Game8 values from character pages fetched 2026-12-02 (local copies, not in the repo; see docs/roadmap.md);
 artifact and set names converted with the official zh-TW/ja lists (api.onstove.com wearing-status)."""
 
 G8 = "https://game8.jp/epic-seven/"
@@ -140,7 +140,7 @@ TEAMS = [
     {"id": "team-arena-a2", "mode": "arena", "members": ["c2013", "c1176", "c6005", "c1183"]},
 ]
 
-# 主屬性：社群來源（2026-12-02 研究 agent 查證，原文與網址存於 D:/Temp/e7mainstat/raw）。
+# 主屬性：社群來源（2026-12-02 研究 agent 查證，原文與網址存於本機，不在 repo；位置見 docs/roadmap.md）。
 # 每列照來源原文翻成中文；None＝該來源沒寫這個部位。
 # 攻擊力、生命力、防禦力照原文標 %（原文寫 HP%、Attack % 之類）或（固定值）；原文沒寫、或原文打不開的標＊，不自己補。
 TOOLS = "epic7tools.dev"

@@ -236,12 +236,16 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
   const noIcon = [...usedArts].filter(n => !artIcons.has(n));
   if (noIcon.length) add('icons', 'arts/', `這些神器沒有圖示：${noIcon.join('、')}`);
 
-  // ---- set-icons：亞服統計的套裝名帶「套裝」，和 build/render.js:26 一樣去掉再查
+  // ---- set-icons：畫套裝圖示的三處（配裝、亞服統計、刷裝表 build/plan.js:79）。亞服統計的名字帶「套裝」，和 build/render.js:26 一樣去掉再查
+  const checkSets = (where: string, names: string[]) => {
+    const noSetIcon = [...new Set(names.map(n => n.replace(/套裝$/, '')))].filter(n => !Object.hasOwn(c.icons.set, n));
+    if (noSetIcon.length) add('set-icons', where, `這些套裝在 icons.json 沒有圖示：${noSetIcon.join('、')}`);
+  };
   for (const g of c.gear.gear) {
-    const names = [...g.builds.flatMap(b => b.sets.flatMap(s => s[1])), ...(asiaOf.get(g.code)?.sets ?? []).map(([n]) => n)];
-    const noSetIcon = [...new Set(names.map(n => n.replace(/套裝$/, '')))].filter(n => !(n in c.icons.set));
-    if (noSetIcon.length) add('set-icons', `mine/gear.json ${g.code}`, `這些套裝在 icons.json 沒有圖示：${noSetIcon.join('、')}`);
+    checkSets(`mine/gear.json ${g.code}`, g.builds.flatMap(b => b.sets.flatMap(s => s[1])));
+    checkSets(`official/eq_${g.code}.json`, (asiaOf.get(g.code)?.sets ?? []).map(([n]) => n));
   }
+  checkSets('mine/plan.json farm', c.plan.farm.flatMap(f => f.sets));
 
   // ---- quotes：原文同網址的段落接起來、去空白；引文去開頭關卡標籤、去空白，要是它的子字串
   const original = new Map<string, string>();
