@@ -1,0 +1,3551 @@
+{
+"source": "STOVE 第七史詩攻略圖鑑 wearing-status/hero-list（world_asia），2026-12-02 抓取",
+"heroes": [
+{
+"code": "c5089",
+"name": "夜宴莉莉亞斯",
+"en": "Midnight Gala Lilias",
+"ja": "夜の宴会 リリアス",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c2069",
+"name": "永劫漂流者魯特比",
+"en": "Eternal Wanderer Ludwig",
+"ja": "永劫の漂流者 ルートヴィヒ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c5190",
+"name": "奧芙",
+"en": "Aube",
+"ja": "オーブ",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c5110",
+"name": "午時戲水芙蘭",
+"en": "Afternoon Soak Flan",
+"ja": "真昼の遊泳 プラン",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1030",
+"name": "尤娜",
+"en": "Yuna",
+"ja": "ユナ",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1016",
+"name": "優芬妮",
+"en": "Yufine",
+"ja": "ユピネ",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c1141",
+"name": "雨脩",
+"en": "Beehoo",
+"ja": "リフ",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1007",
+"name": "維德瑞",
+"en": "Vildred",
+"ja": "ヴィルドレッド",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c1071",
+"name": "維爾蘿娜",
+"en": "Bellona",
+"ja": "ヴェローナ",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c1154",
+"name": "維波里絲",
+"en": "Byblis",
+"ja": "ビブリス",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c5128",
+"name": "銀光海嘯和英",
+"en": "Argent Waves Hwayoung",
+"ja": "銀色の高波 フィナス",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1113",
+"name": "伊莉娜芙",
+"en": "Ilynav",
+"ja": "イリーナブ",
+"grade": 5,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c1182",
+"name": "伊凡娜",
+"en": "Ivana",
+"ja": "イヴァナ",
+"grade": 5,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1024",
+"name": "伊賽麗亞",
+"en": "Iseria",
+"ja": "イセリア",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c2071",
+"name": "一輪孤月維爾蘿娜",
+"en": "Lone Crescent Bellona",
+"ja": "孤月のヴェローナ",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2074",
+"name": "殘影的菲奧雷托",
+"en": "Remnant Violet",
+"ja": "残影のヴィオレタ",
+"grade": 5,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c1073",
+"name": "卡威利",
+"en": "Kawerik",
+"ja": "カーウェリック",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1076",
+"name": "迪埃妮",
+"en": "Diene",
+"ja": "ディエネ",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c2039",
+"name": "赤月的貴族海斯特",
+"en": "Blood Moon Haste",
+"ja": "赤月の貴族 ヘイスト",
+"grade": 5,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c5033",
+"name": "戰術型可麗",
+"en": "Tactical Archetype Coli",
+"ja": "戦術型 コリー",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1055",
+"name": "濟紐亞",
+"en": "Jenua",
+"ja": "ゼニュア",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c2072",
+"name": "操作員賽珂蘭特",
+"en": "Operator Sigret",
+"ja": "オペレーター セクレット",
+"grade": 5,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c2124",
+"name": "組長亞露嘉",
+"en": "Boss Arunka",
+"ja": "団長 アルンカ",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c5154",
+"name": "調香師維波里絲",
+"en": "Perfumer Byblis",
+"ja": "調香師 ビブリス",
+"grade": 5,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1123",
+"name": "朱菜",
+"en": "Shuna",
+"ja": "シュナ",
+"grade": 5,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1133",
+"name": "智武",
+"en": "Zio",
+"ja": "ジオ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2089",
+"name": "支配者莉莉亞斯",
+"en": "Conqueror Lilias",
+"ja": "支配者 リリアス",
+"grade": 5,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c1099",
+"name": "指揮型萊伊卡",
+"en": "Command Model Laika",
+"ja": "指揮型 ライカ",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c5072",
+"name": "疾速賽車手賽珂蘭特",
+"en": "Swift Flagbearer Sigret",
+"ja": "快速の旗手 セクレット",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c2007",
+"name": "執行官維德瑞",
+"en": "Arbiter Vildred",
+"ja": "執行人 ヴィルドレッド",
+"grade": 5,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c1119",
+"name": "札哈克",
+"en": "Zahhak",
+"ja": "ザハーク",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c2113",
+"name": "蒼穹伊莉娜芙",
+"en": "Empyrean Ilynav",
+"ja": "蒼穹のイリーナブ",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c2099",
+"name": "策畫者萊伊卡",
+"en": "Architect Laika",
+"ja": "設計者 ライカ",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c5002",
+"name": "兔女郎女僕賽西莉亞",
+"en": "Bunny Girl Maid Cecilia",
+"ja": "バニーメイド セシリア",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c2187",
+"name": "兔女郎名偵探茉蘿",
+"en": "Bunny Girl Great Detective Moro",
+"ja": "バニー探偵 モロ",
+"grade": 5,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c7016",
+"name": "兔女郎黑手黨優芬妮",
+"en": "Bunny Girl Mafia Yufine",
+"ja": "バニーマフィア ユピネ",
+"grade": 5,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1171",
+"name": "兔菈玫",
+"en": "Tori",
+"ja": "ウサミ",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c6005",
+"name": "天秤之主",
+"en": "Lady of the Scales",
+"ja": "天秤の主",
+"grade": 5,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c1094",
+"name": "蒂姬",
+"en": "Dizzy",
+"ja": "ディズィー",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c2070",
+"name": "最後的騎士克勞烏",
+"en": "Last Rider Krau",
+"ja": "ラストライダー クラウ",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c2082",
+"name": "最強模特兒璐璐卡",
+"en": "Top Model Luluca",
+"ja": "最強モデル ルルカ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2002",
+"name": "墮落的賽西莉亞",
+"en": "Fallen Cecilia",
+"ja": "奈落のセシリア",
+"grade": 5,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c1067",
+"name": "塔瑪林爾",
+"en": "Tamarinne",
+"ja": "ルリ",
+"grade": 5,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1127",
+"name": "太悟",
+"en": "Taeyou",
+"ja": "ティル",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1042",
+"name": "泰溫",
+"en": "Tywin",
+"ja": "タイウィン",
+"grade": 5,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1050",
+"name": "泰妮布里雅",
+"en": "Tenebria",
+"ja": "テネブレア",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c2148",
+"name": "波濤的裂痕艾碧拉",
+"en": "Tidal Rift Elvira",
+"ja": "波の裂け目 エルヴィラ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c1053",
+"name": "巴薩爾",
+"en": "Basar",
+"ja": "バサール",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c1015",
+"name": "巴爾&塞尚",
+"en": "Baal & Sezan",
+"ja": "バアル＆セザン",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1158",
+"name": "佩里斯",
+"en": "Fenris",
+"ja": "フェンリス",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c1125",
+"name": "沛伊拉",
+"en": "Peira",
+"ja": "ペイラ",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1145",
+"name": "布里克",
+"en": "Brieg",
+"ja": "ブリッグ",
+"grade": 5,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1097",
+"name": "暴擊型卡農",
+"en": "Bomb Model Kanna",
+"ja": "爆撃型 カノン",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c2129",
+"name": "風紀委員艾莉雅",
+"en": "Disciplinary Prefect Aria",
+"ja": "風紀委員 アリア",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1009",
+"name": "夏綠蒂",
+"en": "Charlotte",
+"ja": "シャルロッテ",
+"grade": 5,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c1157",
+"name": "夏提雅",
+"en": "Shalltear",
+"ja": "シャルティア",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c2109",
+"name": "海軍上校蘭蒂",
+"en": "Navy Captain Landy",
+"ja": "海軍大佐 ランディ",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c2110",
+"name": "海盜船長芙蘭",
+"en": "Pirate Captain Flan",
+"ja": "海賊船長 プラン",
+"grade": 5,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c5071",
+"name": "海邊的維爾蘿娜",
+"en": "Seaside Bellona",
+"ja": "海辺のヴェローナ",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1039",
+"name": "海斯特",
+"en": "Haste",
+"ja": "ヘイスト",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c2112",
+"name": "海上幽靈佛里蒂絲",
+"en": "Sea Phantom Politis",
+"ja": "海の亡霊 ポリティス",
+"grade": 5,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c5082",
+"name": "海洋香氣璐璐卡",
+"en": "Ocean Breeze Luluca",
+"ja": "海の香り ルルカ",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c1152",
+"name": "該隱",
+"en": "Kane",
+"ja": "ケイン",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1153",
+"name": "赫爾賽蒂",
+"en": "Harsetti",
+"ja": "ハルセティ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c1178",
+"name": "赫卡特",
+"en": "Hecate",
+"ja": "ヘカテ",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c2015",
+"name": "賢者巴爾&塞尚",
+"en": "Sage Baal & Sezan",
+"ja": "賢者 バアル＆セザン",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c2073",
+"name": "協調者卡威利",
+"en": "Mediator Kawerik",
+"ja": "調整者 カーウェリック",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c6050",
+"name": "湖畔魔女泰妮布里雅",
+"en": "Witch of the Mere Tenebria",
+"ja": "湖畔の魔女 テネブレア",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c5070",
+"name": "護衛隊長克勞烏",
+"en": "Guard Captain Krau",
+"ja": "護衛隊長 クラウ",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1146",
+"name": "紅丸",
+"en": "Benimaru",
+"ja": "ベニマル",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1128",
+"name": "和英",
+"en": "Hwayoung",
+"ja": "フィナス",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c5046",
+"name": "花園麗迪卡",
+"en": "Blooming Lidica",
+"ja": "花園のリディカ",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c2050",
+"name": "幻影的泰妮布里雅",
+"en": "Specter Tenebria",
+"ja": "幻影のテネブレア",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2024",
+"name": "灰光森林的伊賽麗亞",
+"en": "Briar Witch Iseria",
+"ja": "灰森のイセリア",
+"grade": 5,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c2076",
+"name": "黑暗牧者迪埃妮",
+"en": "Shepherd of the Dark Diene",
+"ja": "闇の牧者 ディエネ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2012",
+"name": "黑暗的科爾布思",
+"en": "Dark Corvus",
+"ja": "破壊者 コルヴス",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2023",
+"name": "扭曲的亡靈凱隆",
+"en": "Twisted Eidolon Kayron",
+"ja": "歪みし亡霊 カイロン",
+"grade": 5,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c1027",
+"name": "查爾斯",
+"en": "Charles",
+"ja": "チャールズ",
+"grade": 5,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c1082",
+"name": "璐璐卡",
+"en": "Luluca",
+"ja": "ルルカ",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c2102",
+"name": "鎮魂的羅安納",
+"en": "Requiem Roana",
+"ja": "鎮魂のロエンナ",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c1138",
+"name": "ae-GISELLE",
+"en": "ae-GISELLE",
+"ja": "ae-GISELLE",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c1137",
+"name": "ae-KARINA",
+"en": "ae-KARINA",
+"ja": "ae-KARINA",
+"grade": 5,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1140",
+"name": "ae-NINGNING",
+"en": "ae-NINGNING",
+"ja": "ae-NINGNING",
+"grade": 5,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1139",
+"name": "ae-WINTER",
+"en": "ae-WINTER",
+"ja": "ae-WINTER",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c1033",
+"name": "可麗",
+"en": "Coli",
+"ja": "コリー",
+"grade": 4,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1010",
+"name": "杰拉圖",
+"en": "Zerato",
+"ja": "ゼラト",
+"grade": 4,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1012",
+"name": "科爾布思",
+"en": "Corvus",
+"ja": "コルヴス",
+"grade": 4,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c6062",
+"name": "光之天使安潔莉卡",
+"en": "Angel of Light Angelica",
+"ja": "光の天使 アンジェリカ",
+"grade": 4,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c6008",
+"name": "壞壞貓亞敏",
+"en": "Bad Cat Armin",
+"ja": "バッドキャット アーミン",
+"grade": 4,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2018",
+"name": "求道者埃德勒",
+"en": "Guider Aither",
+"ja": "求道者 アイテール",
+"grade": 4,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c1036",
+"name": "克羅澤",
+"en": "Crozet",
+"ja": "クロゼ",
+"grade": 4,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1028",
+"name": "克萊莉莎",
+"en": "Clarissa",
+"ja": "クラリッサ",
+"grade": 4,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1037",
+"name": "多米妮爾",
+"en": "Dominiel",
+"ja": "ドミニエル",
+"grade": 4,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c2035",
+"name": "大將法濟斯",
+"en": "General Purrgis",
+"ja": "勇将 ファジス",
+"grade": 4,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c2086",
+"name": "大族長卡瓦娜",
+"en": "Great Chief Khawana",
+"ja": "大族長 カワナ",
+"grade": 4,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2037",
+"name": "挑戰者多米妮爾",
+"en": "Challenger Dominiel",
+"ja": "挑戦者 ドミニエル",
+"grade": 4,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c1003",
+"name": "蘿季",
+"en": "Rose",
+"ja": "ロゼ",
+"grade": 4,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1043",
+"name": "洛曼",
+"en": "Romann",
+"ja": "ローマン",
+"grade": 4,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1031",
+"name": "拉茲",
+"en": "Lots",
+"ja": "ラッツ",
+"grade": 4,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c2085",
+"name": "烈焰的卡瓦朱",
+"en": "Inferno Khawazu",
+"ja": "狂炎のカワズ",
+"grade": 4,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2021",
+"name": "烈火汀果",
+"en": "Blaze Dingo",
+"ja": "焼尽のディンゴ",
+"grade": 4,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c1054",
+"name": "鈴兒",
+"en": "Rin",
+"ja": "リン",
+"grade": 4,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c1029",
+"name": "雷歐",
+"en": "Leo",
+"ja": "レオ",
+"grade": 4,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c6014",
+"name": "流浪王子席德",
+"en": "Wandering Prince Cidd",
+"ja": "さすらいの王子 シダー",
+"grade": 4,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c2029",
+"name": "流浪勇士雷歐",
+"en": "Roaming Warrior Leo",
+"ja": "放浪勇者 レオ",
+"grade": 4,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c2004",
+"name": "流浪者席可",
+"en": "Wanderer Silk",
+"ja": "流浪者 シルク",
+"grade": 4,
+"attr": "light",
+"job": "ranger"
+},
+{
+"code": "c2017",
+"name": "流星雅卡泰絲",
+"en": "Shooting Star Achates",
+"ja": "流れ星☆アカテス",
+"grade": 4,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c1032",
+"name": "瑪雅",
+"en": "Maya",
+"ja": "マヤ",
+"grade": 4,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c0001",
+"name": "玫勒賽德絲",
+"en": "Mercedes",
+"ja": "メルセデス",
+"grade": 4,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c0002",
+"name": "玫勒賽德絲",
+"en": "Mercedes",
+"ja": "メルセデス",
+"grade": 4,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1005",
+"name": "玫勒賽德絲",
+"en": "Mercedes",
+"ja": "メルセデス",
+"grade": 4,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c2028",
+"name": "貓咪克萊莉莎",
+"en": "Kitty Clarissa",
+"ja": "飼い猫 クラリッサ",
+"grade": 4,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c6017",
+"name": "未知的可能性雅卡泰絲",
+"en": "Infinite Horizon Achates",
+"ja": "未知の可能性 アカテス",
+"grade": 4,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c1107",
+"name": "絆愛",
+"en": "Kizuna AI",
+"ja": "キズナアイ",
+"grade": 4,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1035",
+"name": "法濟斯",
+"en": "Purrgis",
+"ja": "ファジス",
+"grade": 4,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c2031",
+"name": "輔助型拉茲",
+"en": "Auxiliary Lots",
+"ja": "戮力のラッツ",
+"grade": 4,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c6065",
+"name": "封眼蘇琳",
+"en": "Sealed Eye Surin",
+"ja": "封眼のスーリン",
+"grade": 4,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2036",
+"name": "不法之徒克羅澤",
+"en": "Troublemaker Crozet",
+"ja": "無法者 クロゼ",
+"grade": 4,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c6003",
+"name": "悲嘆蘿季",
+"en": "Wretched Rose",
+"ja": "悲嘆のロゼ",
+"grade": 4,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c2033",
+"name": "殺手可麗",
+"en": "Assassin Coli",
+"ja": "静寂のコリー",
+"grade": 4,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c2014",
+"name": "殺手席德",
+"en": "Assassin Cidd",
+"ja": "暗殺者 シダー",
+"grade": 4,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c2013",
+"name": "殺手卡爾圖哈",
+"en": "Assassin Cartuja",
+"ja": "暗幕殺法 カルトゥハ",
+"grade": 4,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1040",
+"name": "塞麗拉",
+"en": "Serila",
+"ja": "セリラ",
+"grade": 4,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c6020",
+"name": "西風處刑者修里",
+"en": "Westwind Executioner Schuri",
+"ja": "西風の処刑人 シュリ",
+"grade": 4,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c1004",
+"name": "席可",
+"en": "Silk",
+"ja": "シルク",
+"grade": 4,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c1014",
+"name": "席德",
+"en": "Cidd",
+"ja": "シダー",
+"grade": 4,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c1065",
+"name": "蘇琳",
+"en": "Surin",
+"ja": "スーリン",
+"grade": 4,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c1020",
+"name": "修里",
+"en": "Schuri",
+"ja": "シュリ",
+"grade": 4,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c2054",
+"name": "新月舞姬鈴兒",
+"en": "Crescent Moon Rin",
+"ja": "三日月の舞姫 リン",
+"grade": 4,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c1008",
+"name": "亞敏",
+"en": "Armin",
+"ja": "アーミン",
+"grade": 4,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c1017",
+"name": "雅卡泰絲",
+"en": "Achates",
+"ja": "アカテス",
+"grade": 4,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1062",
+"name": "安潔莉卡",
+"en": "Angelica",
+"ja": "アンジェリカ",
+"grade": 4,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c2003",
+"name": "暗影蘿季",
+"en": "Shadow Rose",
+"ja": "暗躍のロゼ",
+"grade": 4,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c3026",
+"name": "永恆不變的黛莉亞",
+"en": "Free Spirit Tieria",
+"ja": "旅逸のディエリア",
+"grade": 4,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c2005",
+"name": "外太空的玫勒賽德絲",
+"en": "Celestial Mercedes",
+"ja": "天穹のメルセデス",
+"grade": 4,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c1087",
+"name": "尤貝烏斯",
+"en": "Furious",
+"ja": "フューリオス",
+"grade": 4,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c6037",
+"name": "月兔多米妮爾",
+"en": "Moon Bunny Dominiel",
+"ja": "月うさぎ ドミニエル",
+"grade": 4,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c1166",
+"name": "維多麗卡",
+"en": "Victorika",
+"ja": "ヴィクトリカ",
+"grade": 4,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c2043",
+"name": "仁慈的洛曼",
+"en": "Benevolent Romann",
+"ja": "慈愛のローマン",
+"grade": 4,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c1011",
+"name": "卡琳",
+"en": "Karin",
+"ja": "カリン",
+"grade": 4,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1086",
+"name": "卡瓦娜",
+"en": "Khawana",
+"ja": "カワナ",
+"grade": 4,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c1085",
+"name": "卡瓦朱",
+"en": "Khawazu",
+"ja": "カワズ",
+"grade": 4,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1013",
+"name": "卡爾圖哈",
+"en": "Cartuja",
+"ja": "カルトゥハ",
+"grade": 4,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c2165",
+"name": "轉學生艾庭",
+"en": "New Kid Adin",
+"ja": "転校生 アーディン",
+"grade": 4,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c2032",
+"name": "戰鬥型瑪雅",
+"en": "Fighter Maya",
+"ja": "戦闘人形 マヤ",
+"grade": 4,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c1021",
+"name": "汀果",
+"en": "Dingo",
+"ja": "ディンゴ",
+"grade": 4,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c2010",
+"name": "終結者杰拉圖",
+"en": "Champion Zerato",
+"ja": "不敵のゼラト",
+"grade": 4,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2062",
+"name": "罪戾的安潔莉卡",
+"en": "Sinful Angelica",
+"ja": "罪悪のアンジェリカ",
+"grade": 4,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c2020",
+"name": "注視者修里",
+"en": "Watcher Schuri",
+"ja": "監視者 シュリ",
+"grade": 4,
+"attr": "light",
+"job": "ranger"
+},
+{
+"code": "c6011",
+"name": "最後的碎片卡琳",
+"en": "Last Piece Karin",
+"ja": "ラストピース カリン",
+"grade": 4,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c1150",
+"name": "貝洛妮卡",
+"en": "Veronica",
+"ja": "ヴェロニカ",
+"grade": 4,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c2087",
+"name": "平衡的尤貝烏斯",
+"en": "Peacemaker Furious",
+"ja": "均衡のフューリオス",
+"grade": 4,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c2065",
+"name": "風雲蘇琳",
+"en": "Tempest Surin",
+"ja": "風雲のスーリン",
+"grade": 4,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c2011",
+"name": "血劍卡琳",
+"en": "Blood Blade Karin",
+"ja": "血剣のカリン",
+"grade": 4,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c2008",
+"name": "紅焰亞敏",
+"en": "Crimson Armin",
+"ja": "紅焔のアーミン",
+"grade": 4,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c3003",
+"name": "可露莉",
+"en": "Kluri",
+"ja": "クルリ",
+"grade": 3,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c3053",
+"name": "傑克托",
+"en": "Jecht",
+"ja": "ジェクト",
+"grade": 3,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c3074",
+"name": "格魯美蘭",
+"en": "Gloomyrain",
+"ja": "グルーミー・レイン",
+"grade": 3,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c3103",
+"name": "格倫",
+"en": "Glenn",
+"ja": "グレン",
+"grade": 3,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c3024",
+"name": "坤特",
+"en": "Gunther",
+"ja": "ギュンター",
+"grade": 3,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c4144",
+"name": "救援者艾庭",
+"en": "Savior Adin",
+"ja": "救済者 アーディン",
+"grade": 3,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c3156",
+"name": "克勞蒂亞",
+"en": "Claudia",
+"ja": "クラウディア",
+"grade": 3,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c3123",
+"name": "克莉絲媞",
+"en": "Christy",
+"ja": "クリスティ",
+"grade": 3,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c3084",
+"name": "奇奇拉特V.2",
+"en": "Kikirat v2",
+"ja": "キキラトV.2",
+"grade": 3,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c3063",
+"name": "奇麗絲",
+"en": "Kiris",
+"ja": "キリス",
+"grade": 3,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c4041",
+"name": "吉祥物海茲",
+"en": "Mascot Hazel",
+"ja": "生徒会広報 ヘイゼル",
+"grade": 3,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c3061",
+"name": "尼姆拉斯",
+"en": "Nemunas",
+"ja": "ネムナス",
+"grade": 3,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c3152",
+"name": "達拉士",
+"en": "Talaz",
+"ja": "タラズ",
+"grade": 3,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c3154",
+"name": "達黎兒",
+"en": "Talia",
+"ja": "タリア",
+"grade": 3,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c3021",
+"name": "黛莉亞",
+"en": "Tieria",
+"ja": "ディエリア",
+"grade": 3,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c3001",
+"name": "屠殺部隊員",
+"en": "Butcher Corps Inquisitor",
+"ja": "エクスキューショナー",
+"grade": 3,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c3035",
+"name": "蘿里娜",
+"en": "Lorina",
+"ja": "ロリーナ",
+"grade": 3,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1001",
+"name": "拉斯",
+"en": "Ras",
+"ja": "ラス",
+"grade": 3,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c3164",
+"name": "朗巴特",
+"en": "Ragnvald",
+"ja": "ランヴァルド",
+"grade": 3,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c3062",
+"name": "黎瑪",
+"en": "Rima",
+"ja": "リマ",
+"grade": 3,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c3113",
+"name": "露西",
+"en": "Lucy",
+"ja": "ルシ",
+"grade": 3,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c3013",
+"name": "魯茲德",
+"en": "Roozid",
+"ja": "ルージッド",
+"grade": 3,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c3075",
+"name": "雷奎姆洛",
+"en": "Requiemroar",
+"ja": "レクイエム・ロア",
+"grade": 3,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c3092",
+"name": "雷娜",
+"en": "Lena",
+"ja": "レナ",
+"grade": 3,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c3160",
+"name": "蕾芙娜",
+"en": "Revna",
+"ja": "レヴナ",
+"grade": 3,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c3163",
+"name": "蕾婭",
+"en": "Leah",
+"ja": "レア",
+"grade": 3,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c3153",
+"name": "莉珈",
+"en": "Lilka",
+"ja": "リルカ",
+"grade": 3,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c3034",
+"name": "里科黎司",
+"en": "Rikoris",
+"ja": "リコリス",
+"grade": 3,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c4044",
+"name": "魔法學者朵莉思",
+"en": "Magic Scholar Doris",
+"ja": "魔法学者 ドリス",
+"grade": 3,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c3121",
+"name": "玫拉妮",
+"en": "Melany",
+"ja": "メラニー",
+"grade": 3,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c5001",
+"name": "冒險家拉斯",
+"en": "Adventurer Ras",
+"ja": "冒険者 ラス",
+"grade": 3,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c3033",
+"name": "穆卡察",
+"en": "Mucacha",
+"ja": "ムカチャ",
+"grade": 3,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c3042",
+"name": "蒙茉朗西",
+"en": "Montmorancy",
+"ja": "モンモランシー",
+"grade": 3,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c4062",
+"name": "繆斯黎瑪",
+"en": "Muse Rima",
+"ja": "ミューズ リマ",
+"grade": 3,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c3132",
+"name": "武蔚",
+"en": "Muwi",
+"ja": "ムーム",
+"grade": 3,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c3014",
+"name": "米勒莎",
+"en": "Mirsa",
+"ja": "ミルサ",
+"grade": 3,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c3072",
+"name": "美絲緹彩",
+"en": "Mistychain",
+"ja": "ミスティー・チェイン",
+"grade": 3,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c3125",
+"name": "潘尼羅佩",
+"en": "Penelope",
+"ja": "ペネロペ",
+"grade": 3,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c3165",
+"name": "培妮拉",
+"en": "Pernilla",
+"ja": "ペニーラ",
+"grade": 3,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c3162",
+"name": "伯納德",
+"en": "Bernard",
+"ja": "バーナード",
+"grade": 3,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c3005",
+"name": "費莉絲",
+"en": "Pyllis",
+"ja": "ピィリス",
+"grade": 3,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c3015",
+"name": "史賓",
+"en": "Sven",
+"ja": "スヴェン",
+"grade": 3,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c3155",
+"name": "斯坦",
+"en": "Suthan",
+"ja": "スダン",
+"grade": 3,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c3064",
+"name": "賽雷斯特",
+"en": "Celeste",
+"ja": "セレスト",
+"grade": 3,
+"attr": "light",
+"job": "ranger"
+},
+{
+"code": "c4034",
+"name": "先鋒隊長里科黎司",
+"en": "Captain Rikoris",
+"ja": "先遣部隊長 リコリス",
+"grade": 3,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c4141",
+"name": "聖炎的艾庭",
+"en": "Holy Flame Adin",
+"ja": "聖炎のアーディン",
+"grade": 3,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c3104",
+"name": "蘇尼婭",
+"en": "Sonia",
+"ja": "ソニア",
+"grade": 3,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c3055",
+"name": "修拉杜",
+"en": "Hurado",
+"ja": "ヒュラド",
+"grade": 3,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c3011",
+"name": "茱迪絲",
+"en": "Judith",
+"ja": "ジュディス",
+"grade": 3,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c4042",
+"name": "守護天使蒙茉朗西",
+"en": "Angelic Montmorancy",
+"ja": "守護天使 モンモランシー",
+"grade": 3,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c4143",
+"name": "新綠的艾庭",
+"en": "Verdant Adin",
+"ja": "新緑のアーディン",
+"grade": 3,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c3031",
+"name": "亞潔理亞",
+"en": "Azalea",
+"ja": "アゼリア",
+"grade": 3,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c3004",
+"name": "雅洛薇",
+"en": "Arowell",
+"ja": "アロウェル",
+"grade": 3,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c3012",
+"name": "雅莉莎",
+"en": "Alexa",
+"ja": "アレクサ",
+"grade": 3,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c3158",
+"name": "雅蜜琪",
+"en": "Amiki",
+"ja": "アミキ",
+"grade": 3,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c3043",
+"name": "亞迪賴",
+"en": "Adlay",
+"ja": "アドレー",
+"grade": 3,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c3105",
+"name": "艾諾斯",
+"en": "Ainos",
+"ja": "アイノス",
+"grade": 3,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c4105",
+"name": "艾諾斯2.0",
+"en": "Ainos 2.0",
+"ja": "第2型 アイノス",
+"grade": 3,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c3022",
+"name": "艾諾特",
+"en": "Enott",
+"ja": "エノット",
+"grade": 3,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1018",
+"name": "埃德勒",
+"en": "Aither",
+"ja": "アイテール",
+"grade": 3,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c3054",
+"name": "艾爾森",
+"en": "Elson",
+"ja": "エルソン",
+"grade": 3,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c3093",
+"name": "艾因茲",
+"en": "Ains",
+"ja": "エインズ",
+"grade": 3,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c3157",
+"name": "艾自拉",
+"en": "Ezra",
+"ja": "エズラ",
+"grade": 3,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c1023",
+"name": "凱隆",
+"en": "Kayron",
+"ja": "カイロン",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c1083",
+"name": "傑諾",
+"en": "Zeno",
+"ja": "ゼノ",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1130",
+"name": "潔克‧歐",
+"en": "Jack-O'",
+"ja": "ジャック・オー",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1079",
+"name": "潔若米亞",
+"en": "Cermia",
+"ja": "チェルミア",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c5111",
+"name": "慶典艾妲",
+"en": "Festive Eda",
+"ja": "フェスティバルのエダ",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c2127",
+"name": "繼承人太悟",
+"en": "Successor Taeyou",
+"ja": "後継者 ティル",
+"grade": 5,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c2125",
+"name": "孤狼沛伊拉",
+"en": "Lone Wolf Peira",
+"ja": "一匹狼 ペイラ",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1022",
+"name": "光之瑞兒",
+"en": "Ruele of Light",
+"ja": "神光のルエル",
+"grade": 5,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c1049",
+"name": "克蘿愛",
+"en": "Chloe",
+"ja": "クロエ",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1070",
+"name": "克勞烏",
+"en": "Krau",
+"ja": "クラウ",
+"grade": 5,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c1047",
+"name": "肯恩",
+"en": "Ken",
+"ja": "ケン",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1006",
+"name": "綺世",
+"en": "Kise",
+"ja": "キセ",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c2001",
+"name": "起源拉斯",
+"en": "Genesis Ras",
+"ja": "起源のラス",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c2181",
+"name": "諾托斯",
+"en": "Notos",
+"ja": "ノトス",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c5024",
+"name": "南國的伊賽麗亞",
+"en": "Summertime Iseria",
+"ja": "南国のイセリア",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c2009",
+"name": "年輕的女王夏綠蒂",
+"en": "Little Queen Charlotte",
+"ja": "若き女王 シャルロッテ",
+"grade": 5,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c2022",
+"name": "戴絲蒂娜",
+"en": "Destina",
+"ja": "デスティーナ",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c5016",
+"name": "度假風優芬妮",
+"en": "Holiday Yufine",
+"ja": "バカンスのユピネ",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c2101",
+"name": "都市暗影小泡芙",
+"en": "Urban Shadow Choux",
+"ja": "都市の影 シュー",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c5050",
+"name": "童話泰妮布里雅",
+"en": "Fairytale Tenebria",
+"ja": "メルヘン テネブレア",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1019",
+"name": "蘿菲",
+"en": "Ravi",
+"ja": "ラヴィ",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1102",
+"name": "羅安納",
+"en": "Roana",
+"ja": "ロエンナ",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c1135",
+"name": "羅伊‧馬斯坦古",
+"en": "Roy Mustang",
+"ja": "ロイ・マスタング",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1151",
+"name": "落月",
+"en": "Nahkwol",
+"ja": "ナユル",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1109",
+"name": "蘭蒂",
+"en": "Landy",
+"ja": "ランディ",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c1118",
+"name": "嵐",
+"en": "Ran",
+"ja": "ラン",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1115",
+"name": "拉姆",
+"en": "Ram",
+"ja": "ラム",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c1159",
+"name": "萊婭",
+"en": "Laia",
+"ja": "ライア",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c2186",
+"name": "黎潔特",
+"en": "Lisette",
+"ja": "リゼット",
+"grade": 5,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c5069",
+"name": "黎明的序曲魯特比",
+"en": "Aubade Ludwig",
+"ja": "黎明の序曲 ルートヴィヒ",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1046",
+"name": "麗迪卡",
+"en": "Lidica",
+"ja": "リディカ",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c5149",
+"name": "麗希",
+"en": "Lethe",
+"ja": "レーテー",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c2103",
+"name": "靈眼的瑟琳",
+"en": "Spirit Eye Celine",
+"ja": "霊眼のセリン",
+"grade": 5,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c1066",
+"name": "露娜",
+"en": "Luna",
+"ja": "ルナ",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1169",
+"name": "露彬",
+"en": "Robin",
+"ja": "ロビン",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1126",
+"name": "路雅",
+"en": "Lua",
+"ja": "ルア",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1180",
+"name": "露易莎",
+"en": "Ruiza",
+"ja": "ルイザ",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1069",
+"name": "魯特比",
+"en": "Ludwig",
+"ja": "ルートヴィヒ",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c1193",
+"name": "蕾歐娜",
+"en": "Renoa",
+"ja": "レノア",
+"grade": 5,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c1114",
+"name": "雷姆",
+"en": "Rem",
+"ja": "レム",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1090",
+"name": "雷伊",
+"en": "Ray",
+"ja": "レイ",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c2132",
+"name": "龍王莎倫",
+"en": "Dragon King Sharun",
+"ja": "龍王 シャルン",
+"grade": 5,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c2106",
+"name": "龍之伴侶賽娜",
+"en": "Dragon Bride Senya",
+"ja": "龍の伴侶 シェナ",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c1131",
+"name": "律荷",
+"en": "Yulha",
+"ja": "ユルハ",
+"grade": 5,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c1168",
+"name": "利納柯",
+"en": "Rinak",
+"ja": "リナーク",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c1089",
+"name": "莉莉亞斯",
+"en": "Lilias",
+"ja": "リリアス",
+"grade": 5,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c1095",
+"name": "莉莉貝",
+"en": "Lilibet",
+"ja": "リリベット",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c1121",
+"name": "利姆路",
+"en": "Rimuru",
+"ja": "リムル",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c1136",
+"name": "莉莎‧霍克愛",
+"en": "Riza Hawkeye",
+"ja": "リザ・ホークアイ",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c2185",
+"name": "里安娜路西艾拉",
+"en": "Rhianna and Luciella",
+"ja": "リアンナ&ルシエラ",
+"grade": 5,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c1104",
+"name": "魔勒",
+"en": "Mort",
+"ja": "モルト",
+"grade": 5,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c5004",
+"name": "魔神的暗影",
+"en": "Archdemon's Shadow",
+"ja": "魔神の影",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c2019",
+"name": "末日蘿菲",
+"en": "Apocalypse Ravi",
+"ja": "黙示録のラヴィ",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2027",
+"name": "末日指揮官查爾斯",
+"en": "Closer Charles",
+"ja": "終結者 チャールズ",
+"grade": 5,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c1080",
+"name": "帕貝爾",
+"en": "Pavel",
+"ja": "パヴェル",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c1096",
+"name": "梅麗莎",
+"en": "Melissa",
+"ja": "メリッサ",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1191",
+"name": "梅鈴",
+"en": "Mei Lin",
+"ja": "メイリン",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c1093",
+"name": "梅喧",
+"en": "Baiken",
+"ja": "梅喧",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c2046",
+"name": "無神論者麗迪卡",
+"en": "Faithless Lidica",
+"ja": "不信者 リディカ",
+"grade": 5,
+"attr": "light",
+"job": "ranger"
+},
+{
+"code": "c1044",
+"name": "繆伊",
+"en": "Mui",
+"ja": "ミュイ",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c2047",
+"name": "武鬥家肯恩",
+"en": "Martial Artist Ken",
+"ja": "覇者 ケン",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1088",
+"name": "薇薇安",
+"en": "Vivian",
+"ja": "ヴィヴィアン",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c5112",
+"name": "未知的開拓者佛里蒂絲",
+"en": "Uncharted Pioneer Politis",
+"ja": "未知の開拓者 ポリティス",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1122",
+"name": "蜜莉姆",
+"en": "Milim",
+"ja": "ミリム",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c2128",
+"name": "旁觀者和英",
+"en": "Bystander Hwayoung",
+"ja": "傍観者 フィナス",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1117",
+"name": "伯里安",
+"en": "Belian",
+"ja": "ヴェリアン",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c2048",
+"name": "白銀刀刃的雅拉敏塔",
+"en": "Silver Blade Aramintha",
+"ja": "白銀のアラミンタ",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c1160",
+"name": "碧兒姬達",
+"en": "Birgitta",
+"ja": "ビルギッタ",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c2131",
+"name": "保健室老師律荷",
+"en": "School Nurse Yulha",
+"ja": "養護教諭 ユルハ",
+"grade": 5,
+"attr": "dark",
+"job": "assassin"
+},
+{
+"code": "c6024",
+"name": "寶劍君主伊賽麗亞",
+"en": "Monarch of the Sword Iseria",
+"ja": "宝剣の君主 イセリア",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c2049",
+"name": "僕人克蘿愛",
+"en": "Maid Chloe",
+"ja": "メイド クロエ",
+"grade": 5,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c1110",
+"name": "芙蘭",
+"en": "Flan",
+"ja": "プラン",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1172",
+"name": "芙莉蓮",
+"en": "Frieren",
+"ja": "フリーレン",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c1161",
+"name": "不滅神機悟空",
+"en": "Immortal Wukong",
+"ja": "不死型 ゴクウ",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c1147",
+"name": "芙米爾",
+"en": "Fumyr",
+"ja": "フミル",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1163",
+"name": "弗莉達",
+"en": "Frida",
+"ja": "フリーダ",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c1112",
+"name": "佛里蒂絲",
+"en": "Politis",
+"ja": "ポリティス",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1173",
+"name": "費倫",
+"en": "Fern",
+"ja": "フェルン",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1074",
+"name": "菲奧雷托",
+"en": "Violet",
+"ja": "ヴィオレタ",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c1170",
+"name": "斐妮",
+"en": "Fenne",
+"ja": "フェネ",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c2080",
+"name": "司令官帕貝爾",
+"en": "Commander Pavel",
+"ja": "司令官 パヴェル",
+"grade": 5,
+"attr": "light",
+"job": "ranger"
+},
+{
+"code": "c1132",
+"name": "莎倫",
+"en": "Sharun",
+"ja": "シャルン",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c2053",
+"name": "沙漠寶石巴薩爾",
+"en": "Desert Jewel Basar",
+"ja": "砂漠の宝石 バサール",
+"grade": 5,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c2090",
+"name": "死亡探究者雷伊",
+"en": "Death Dealer Ray",
+"ja": "死の探究者 レイ",
+"grade": 5,
+"attr": "dark",
+"job": "manauser"
+},
+{
+"code": "c1034",
+"name": "史瑞杰思",
+"en": "Straze",
+"ja": "ストラゼス",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2079",
+"name": "獅心王潔若米亞",
+"en": "Lionheart Cermia",
+"ja": "獅子王 チェルミア",
+"grade": 5,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c2184",
+"name": "薩洛美",
+"en": "Salome",
+"ja": "サロメ",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c1177",
+"name": "薩若米亞",
+"en": "Saria",
+"ja": "サルミア",
+"grade": 5,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c2088",
+"name": "森之賢者薇薇安",
+"en": "Sylvan Sage Vivian",
+"ja": "森の賢者 ヴィヴィアン",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c1072",
+"name": "賽珂蘭特",
+"en": "Sigret",
+"ja": "セクレット",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1106",
+"name": "賽娜",
+"en": "Senya",
+"ja": "シェナ",
+"grade": 5,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c1002",
+"name": "賽西莉亞",
+"en": "Cecilia",
+"ja": "セシリア",
+"grade": 5,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c1081",
+"name": "賽瑞絲",
+"en": "Cerise",
+"ja": "セリス",
+"grade": 5,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c1038",
+"name": "賽茲",
+"en": "Sez",
+"ja": "セズ",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1092",
+"name": "索爾",
+"en": "Sol",
+"ja": "ソル",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c5009",
+"name": "暑假夏綠蒂",
+"en": "Summer Break Charlotte",
+"ja": "夏休みのシャルロッテ",
+"grade": 5,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c2095",
+"name": "設計師莉莉貝",
+"en": "Designer Lilibet",
+"ja": "デザイナー リリベット",
+"grade": 5,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c2111",
+"name": "雪國的蘇莉塔妮亞",
+"en": "Solitaria of the Snow",
+"ja": "雪国のソリタリア",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c1176",
+"name": "雪花",
+"en": "Setsuka",
+"ja": "セツカ",
+"grade": 5,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c2091",
+"name": "星辰的神諭艾蕾娜",
+"en": "Astromancer Elena",
+"ja": "神託のエレナ",
+"grade": 5,
+"attr": "light",
+"job": "ranger"
+},
+{
+"code": "c1162",
+"name": "小小賽娜",
+"en": "Young Senya",
+"ja": "幼いシェナ",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c2126",
+"name": "小惡魔路雅",
+"en": "Hellion Lua",
+"ja": "小悪魔 ルア",
+"grade": 5,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c1192",
+"name": "小春",
+"en": "Haru",
+"ja": "ハル",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1101",
+"name": "小泡芙",
+"en": "Choux",
+"ja": "シュー",
+"grade": 5,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c1060",
+"name": "修尼爾",
+"en": "Schniel",
+"ja": "シュネル",
+"grade": 5,
+"attr": "wind",
+"job": "manauser"
+},
+{
+"code": "c1174",
+"name": "修塔爾克",
+"en": "Stark",
+"ja": "シュタルク",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1103",
+"name": "瑟琳",
+"en": "Celine",
+"ja": "セリン",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c2066",
+"name": "新月露娜",
+"en": "New Moon Luna",
+"ja": "新月のルナ",
+"grade": 5,
+"attr": "light",
+"job": "mage"
+},
+{
+"code": "c2038",
+"name": "實驗體賽茲",
+"en": "Specimen Sez",
+"ja": "実験体 セズ",
+"grade": 5,
+"attr": "light",
+"job": "assassin"
+},
+{
+"code": "c2016",
+"name": "深淵優芬妮",
+"en": "Abyssal Yufine",
+"ja": "深淵のユピネ",
+"grade": 5,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c2006",
+"name": "審判者綺世",
+"en": "Judge Kise",
+"ja": "審判者 キセ",
+"grade": 5,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c5147",
+"name": "深海之眼芙米爾",
+"en": "Eye of the Abyss Fumyr",
+"ja": "深海の瞳 フミル",
+"grade": 5,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c1179",
+"name": "亞奇",
+"en": "Aki",
+"ja": "アキ",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c5175",
+"name": "亞瀾",
+"en": "Aram",
+"ja": "アラン",
+"grade": 5,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c1048",
+"name": "雅拉敏塔",
+"en": "Aramintha",
+"ja": "アラミンタ",
+"grade": 5,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c1124",
+"name": "亞露嘉",
+"en": "Arunka",
+"ja": "アルンカ",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c1144",
+"name": "雅碧凱",
+"en": "Abigail",
+"ja": "アビゲイル",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1156",
+"name": "雅兒貝德",
+"en": "Albedo",
+"ja": "アルベド",
+"grade": 5,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c1143",
+"name": "雅咪德",
+"en": "Amid",
+"ja": "アミド",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c1155",
+"name": "安茲‧烏爾‧恭",
+"en": "Ainz Ooal Gown",
+"ja": "アインズ・ウール・ゴウン",
+"grade": 5,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c1111",
+"name": "艾妲",
+"en": "Eda",
+"ja": "エダ",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1134",
+"name": "愛德華‧愛力克",
+"en": "Edward Elric",
+"ja": "エドワード・エルリック",
+"grade": 5,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c1100",
+"name": "艾蓮西雅",
+"en": "Alencia",
+"ja": "アレンシア",
+"grade": 5,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c1091",
+"name": "艾蕾娜",
+"en": "Elena",
+"ja": "エレナ",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c1142",
+"name": "艾利戈斯",
+"en": "Eligos",
+"ja": "エリコス",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1129",
+"name": "艾莉雅",
+"en": "Aria",
+"ja": "アリア",
+"grade": 5,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c1116",
+"name": "愛蜜莉雅",
+"en": "Emilia",
+"ja": "エミリア",
+"grade": 5,
+"attr": "ice",
+"job": "manauser"
+},
+{
+"code": "c1148",
+"name": "艾碧拉",
+"en": "Elvira",
+"ja": "エルヴィラ",
+"grade": 5,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c1183",
+"name": "艾絲黛",
+"en": "Estelle",
+"ja": "エステル",
+"grade": 5,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c1105",
+"name": "愛爾菲特",
+"en": "Elphelt",
+"ja": "エルフェルト",
+"grade": 5,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c1108",
+"name": "艾爾巴倫",
+"en": "Ervalen",
+"ja": "エルバレン",
+"grade": 5,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c2042",
+"name": "野心份子泰溫",
+"en": "Ambitious Tywin",
+"ja": "野心家 タイウィン",
+"grade": 5,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c3143",
+"name": "艾庭",
+"en": "Adin",
+"ja": "アーディン",
+"grade": 3,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c3133",
+"name": "奧樂緹",
+"en": "Orte",
+"ja": "オリーナ",
+"grade": 3,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c3045",
+"name": "奧緹莉爾",
+"en": "Otillie",
+"ja": "オティーリエ",
+"grade": 3,
+"attr": "dark",
+"job": "mage"
+},
+{
+"code": "c3065",
+"name": "汪達",
+"en": "Wanda",
+"ja": "ワンダ",
+"grade": 3,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c3134",
+"name": "尹凌",
+"en": "Yoonryoung",
+"ja": "ユーリ",
+"grade": 3,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c4123",
+"name": "銀波克莉絲媞",
+"en": "Silvertide Christy",
+"ja": "銀波のクリスティ",
+"grade": 3,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c4003",
+"name": "鷹獵人可露莉",
+"en": "Falconer Kluri",
+"ja": "鷹狩のクルリ",
+"grade": 3,
+"attr": "wind",
+"job": "knight"
+},
+{
+"code": "c4065",
+"name": "疑難雜症專家汪達",
+"en": "All-Rounder Wanda",
+"ja": "万能解決士 ワンダ",
+"grade": 3,
+"attr": "dark",
+"job": "ranger"
+},
+{
+"code": "c4013",
+"name": "義賊魯茲德",
+"en": "Righteous Thief Roozid",
+"ja": "義賊のルージッド",
+"grade": 3,
+"attr": "wind",
+"job": "assassin"
+},
+{
+"code": "c3094",
+"name": "伊頓",
+"en": "Eaton",
+"ja": "イートン",
+"grade": 3,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c3025",
+"name": "伊利歐斯教斧兵",
+"en": "Church of Ilryos Axe",
+"ja": "イリオス教団 斧兵",
+"grade": 3,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c3102",
+"name": "伊安",
+"en": "Ian",
+"ja": "イアン",
+"grade": 3,
+"attr": "ice",
+"job": "ranger"
+},
+{
+"code": "c4052",
+"name": "引導者捷娜",
+"en": "Shepherd Jena",
+"ja": "導き手 ジェナ",
+"grade": 3,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c4103",
+"name": "自衛隊隊長格倫",
+"en": "Vigilante Leader Glenn",
+"ja": "自警団長 グレン",
+"grade": 3,
+"attr": "wind",
+"job": "ranger"
+},
+{
+"code": "c4004",
+"name": "自由騎士雅洛薇",
+"en": "Unbound Knight Arowell",
+"ja": "自由騎士 アロウェル",
+"grade": 3,
+"attr": "light",
+"job": "knight"
+},
+{
+"code": "c4023",
+"name": "自由自在的傭兵赫爾嘉",
+"en": "Mercenary Helga",
+"ja": "自由な傭兵 ヘルガ",
+"grade": 3,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c3051",
+"name": "卡蘿",
+"en": "Carrot",
+"ja": "キャロット",
+"grade": 3,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c3071",
+"name": "卡麥蘿茲",
+"en": "Carmainerose",
+"ja": "カーマイン・ローズ",
+"grade": 3,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c3124",
+"name": "卡蜜拉",
+"en": "Camilla",
+"ja": "カミラ",
+"grade": 3,
+"attr": "light",
+"job": "warrior"
+},
+{
+"code": "c4071",
+"name": "傳道者卡麥蘿茲",
+"en": "Zealot Carmainerose",
+"ja": "伝道師 カーマイン・ローズ",
+"grade": 3,
+"attr": "fire",
+"job": "mage"
+},
+{
+"code": "c4158",
+"name": "傳承雅蜜琪",
+"en": "Inheritor Amiki",
+"ja": "継承のアミキ",
+"grade": 3,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c4073",
+"name": "製偶師波蘿萊珍",
+"en": "Doll Maker Pearlhorizon",
+"ja": "人形作家 パール・ホライゾン",
+"grade": 3,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c3151",
+"name": "珠妮",
+"en": "Juni",
+"ja": "ジュニ",
+"grade": 3,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c4035",
+"name": "指揮官蘿里娜",
+"en": "Commander Lorina",
+"ja": "指揮官 ロリーナ",
+"grade": 3,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c3131",
+"name": "扎努塔",
+"en": "Januta",
+"ja": "ジャスタ",
+"grade": 3,
+"attr": "fire",
+"job": "warrior"
+},
+{
+"code": "c3052",
+"name": "捷娜",
+"en": "Jena",
+"ja": "ジェナ",
+"grade": 3,
+"attr": "ice",
+"job": "mage"
+},
+{
+"code": "c3032",
+"name": "塔拉諾爾禁衛隊員",
+"en": "Taranor Guard",
+"ja": "タラノル近衛隊員",
+"grade": 3,
+"attr": "ice",
+"job": "warrior"
+},
+{
+"code": "c3002",
+"name": "塔拉諾爾王宮士兵",
+"en": "Taranor Royal Guard",
+"ja": "タラノル王宮衛兵",
+"grade": 3,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c3073",
+"name": "波蘿萊珍",
+"en": "Pearlhorizon",
+"ja": "パール・ホライゾン",
+"grade": 3,
+"attr": "wind",
+"job": "mage"
+},
+{
+"code": "c3006",
+"name": "巴思克",
+"en": "Bask",
+"ja": "バスク",
+"grade": 3,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c3095",
+"name": "巴托斯",
+"en": "Batisse",
+"ja": "バータス",
+"grade": 3,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c3135",
+"name": "夏率",
+"en": "Hasol",
+"ja": "ソリア",
+"grade": 3,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c4012",
+"name": "夏天的學生雅莉莎",
+"en": "Summer's Disciple Alexa",
+"ja": "夏の弟子 アレクサ",
+"grade": 3,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c3091",
+"name": "哈坦",
+"en": "Hataan",
+"ja": "ハタン",
+"grade": 3,
+"attr": "fire",
+"job": "assassin"
+},
+{
+"code": "c3122",
+"name": "海倫",
+"en": "Helen",
+"ja": "ヘレン",
+"grade": 3,
+"attr": "ice",
+"job": "knight"
+},
+{
+"code": "c3041",
+"name": "海茲",
+"en": "Hazel",
+"ja": "ヘイゼル",
+"grade": 3,
+"attr": "fire",
+"job": "manauser"
+},
+{
+"code": "c3023",
+"name": "赫爾嘉",
+"en": "Helga",
+"ja": "ヘルガ",
+"grade": 3,
+"attr": "wind",
+"job": "warrior"
+},
+{
+"code": "c4025",
+"name": "混沌教巨斧大將軍",
+"en": "Chaos Sect Axe",
+"ja": "カオス教団 重斧総長",
+"grade": 3,
+"attr": "dark",
+"job": "warrior"
+},
+{
+"code": "c4001",
+"name": "混沌教屠殺追擊者",
+"en": "Chaos Inquisitor",
+"ja": "カオス教団 執行追跡者",
+"grade": 3,
+"attr": "fire",
+"job": "knight"
+},
+{
+"code": "c4005",
+"name": "黑騎士費莉絲",
+"en": "Shadow Knight Pyllis",
+"ja": "黒騎士 ピィリス",
+"grade": 3,
+"attr": "dark",
+"job": "knight"
+},
+{
+"code": "c3101",
+"name": "教母",
+"en": "Godmother",
+"ja": "ゴッドマザー",
+"grade": 3,
+"attr": "fire",
+"job": "ranger"
+},
+{
+"code": "c3044",
+"name": "朵莉思",
+"en": "Doris",
+"ja": "ドリス",
+"grade": 3,
+"attr": "light",
+"job": "manauser"
+},
+{
+"code": "c4142",
+"name": "清玄的艾庭",
+"en": "Serene Purity Adin",
+"ja": "清冽のアーディン",
+"grade": 3,
+"attr": "ice",
+"job": "assassin"
+},
+{
+"code": "c4051",
+"name": "研究者卡蘿",
+"en": "Researcher Carrot",
+"ja": "研究者 キャロット",
+"grade": 3,
+"attr": "fire",
+"job": "mage"
+}
+]
+}
