@@ -40,12 +40,16 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–3；階段 3 依樣張 C 修訂（「我的」三頁比資料、第一次開到能配什麼、記住上次分頁）；階段 4 切換部署要另外核准。
 
-目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 進行中，分三波。第一波完成（`4e9e76a`）：驗收測試（`npm run accept`，Playwright，A1–A14）、網站骨架、內容載入、區塊渲染、C 的導覽、深淺色、勾選進度；攻略 13 章與名詞對照 175 個 id 文字和舊頁一字不差。第二波進行中，三個 agent 同時做我有誰（`web/src/steps/roster`）、能配什麼＋怎麼穿＋養成順序（`steps/teams`、`steps/gear`、`plan`）、搜尋（`search`），各自用 `E7_ACCEPT_PORT` 分開跑驗收。第三波是頁尾、圖片延遲載入、手機細節與全部驗收。搜尋結果維持和現在一模一樣（索引從 `content/` 產生，見計畫 D7）。
+目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 完成（`4e9e76a` 起到 `ce644f1`）：新網站在 `web/`（`npm run dev`／`npm run build`），驗收 `npm run accept`（Playwright，A1–A14）537 項全過；攻略 13 章、養成順序、名詞對照的文字和舊頁一字不差，「我的」三頁比資料，搜尋 90 個基準查詢的結果與順序相同（索引從 `content/` 產生，見計畫 D7）。下一步：push 前 review，再請你核准階段 4（換上線前你在電腦和手機各看一次）。
 
 - 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
 - `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
 - `npm test`（從 PowerShell 跑）：基準格式、`content/` 的 TS 檢查（`web/src/content/validate.ts`，取代舊建置的中止條件）、衍生表格和 `tests/baseline/derived.json` 逐筆相同（角色名裝飾 `heroTitles` 屬於 D3，階段 3 才比）、重跑轉換＝已 commit 的 `content/`、基準的來源 commit 和目前的 `index.html` 相同。`npm run typecheck` 跑 `tsc`。
 - 手機設計寬度：440px（你的手機實測）。驗收 A6 用 440px，另跑 375px 當較窄手機的保險。
+- 驗收可以分開埠同時跑：設 `E7_ACCEPT_PORT`（建置輸出、埠、結果資料夾都分開）。注意 WebKit 禁用某些埠（例如 4190），截圖會整片空白。
+- 階段 3 留下的事：
+  - 數字字型改成靜態字重，是因為 Playwright 的 Windows WebKit 畫可變字型會變細線；真的 iPhone Safari 在階段 4 你看的時候順便確認。
+  - 單一 JS 檔 1.27 MB（gzip 370 KB），其中約 580 KB 是內嵌的 `content/`。要瘦身就把內容改成另外載入的 JSON（不算拆程式塊），另外把 cmdk 帶進來但沒用到的 Radix dialog 換掉約省 34 KB。都留到階段 5 之後。
 - 在家裡那台查：巴哈兩篇（`snA=14583` 旁觀者和英的鞋子與註記、`snA=12870` 灰光森林的伊賽麗亞的項鍊與戒指）這台連不上，主屬性先標＊（頁面寫「＊原文沒寫是 % 還是固定值」，對這 4 格其實是「沒查到」）。查到原文後改 `build/gear_data.py`，照第 4 節重建、轉換、重錄基準。
 
 轉換沒帶進 `content/` 的東西（階段 2、3 要另外處理）：
