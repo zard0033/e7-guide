@@ -13,7 +13,8 @@ const PORT = Number(CUSTOM ?? 4179);
 if (!Number.isInteger(PORT) || PORT <= 1024) throw new Error(`E7_ACCEPT_PORT 不是可用的埠：${CUSTOM}`);
 const DIST = CUSTOM ? `dist-accept-${PORT}` : 'dist'; // 相對於 web/（vite 的 root）
 const SERVER = CUSTOM
-  ? `npx vite build --config web/vite.config.ts --outDir ${DIST} && npx vite preview --config web/vite.config.ts --outDir ${DIST} --host 127.0.0.1 --port ${PORT} --strictPort`
+  // vite 8 一個專案同時只准一個 build／preview（command lock）；各自的 outDir 與埠已分開，所以略過這道鎖
+  ? `npx vite build --config web/vite.config.ts --outDir ${DIST} --bypass-lock && npx vite preview --config web/vite.config.ts --outDir ${DIST} --host 127.0.0.1 --port ${PORT} --strictPort --bypass-lock`
   : 'npm run build && npm run preview -- --host 127.0.0.1';
 const VIEWPORT = { width: 1280, height: 900 };
 
