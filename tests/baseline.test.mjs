@@ -47,7 +47,7 @@ const Meta = z.object({
 
 const Ids = z.record(str, normalized).refine(o => Object.keys(o).length > 0, 'ids.json 是空的');
 
-const ChromeSelectors = z.array(z.object({ selector: str, reason: str }).strict()).min(1);
+const ChromeSelectors = z.array(z.object({ selector: str, reason: str, newSiteOnly: z.literal(true).optional() }).strict()).min(1);
 
 const CorpusDoc = z.object({
   id: str, kind: z.enum(['entry', 'stage', 'raw']), title: z.string(), questions: z.string(), tags: z.string(), body: str, refs: z.string(),

@@ -10,5 +10,10 @@
   {
     "selector": ".team-alert",
     "reason": "隊伍卡的「缺 N 隻」提醒，內容跟著 e7-guide-roster 變；空的 localStorage 下本來就是空的，列進來確保有勾選時的狀態文字不會混進文字基準（build/render.js:187-205）"
+  },
+  {
+    "selector": "[data-chrome]",
+    "reason": "新站依樣張 C 另加的標示（可組／缺 N、還沒有、配裝小標、前、這章用到誰、章節編號給螢幕閱讀器的前綴），計畫 3.2 規定一律包在 data-chrome 底下；舊頁沒有這個屬性，基準不受影響",
+    "newSiteOnly": true
   }
 ]

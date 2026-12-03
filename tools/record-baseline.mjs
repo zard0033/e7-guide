@@ -119,8 +119,8 @@ async function closePage({ context, errors }, label) {
 }
 
 // 0.1：每個 id 的正規化 textContent
-function captureIds(chromeSelectors) {
-  const chrome = chromeSelectors.join(', ');
+function captureIds({ all, mustMatch }) {
+  const chrome = all.join(', ');
   const norm = s => s.replace(/[ \t\n\f\r]+/g, ' ').replace(/^ | $/g, '');
   const out = {};
   const dups = [];
@@ -132,7 +132,8 @@ function captureIds(chromeSelectors) {
     out[el.id] = norm(clone.textContent);
   }
   if (dups.length) throw new Error('重複的 id：' + dups.join(', '));
-  const unmatched = chromeSelectors.filter(s => !document.querySelector('section.chapter ' + s + ', section.chapter' + s));
+  // 防打錯字：舊頁上該有的選擇器都要對得到元素（newSiteOnly 的只在新站出現，不檢查）
+  const unmatched = mustMatch.filter(s => !document.querySelector('section.chapter ' + s + ', section.chapter' + s));
   if (unmatched.length) throw new Error('chrome-selectors.json 有選擇器在章節裡找不到元素：' + unmatched.join(', '));
   return out;
 }
@@ -431,7 +432,11 @@ function writeJson(name, value) {
 async function main() {
   const ref = process.argv[2] || defaultRef();
   const { sha, html } = loadSource(ref);
-  const chromeSelectors = JSON.parse(fs.readFileSync(path.join(OUT, 'chrome-selectors.json'), 'utf8')).map(c => c.selector);
+  const chromeEntries = JSON.parse(fs.readFileSync(path.join(OUT, 'chrome-selectors.json'), 'utf8'));
+  const chromeSelectors = {
+    all: chromeEntries.map(c => c.selector),
+    mustMatch: chromeEntries.filter(c => !c.newSiteOnly).map(c => c.selector),
+  };
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e7-baseline-'));
   fs.writeFileSync(path.join(tmp, 'index.html'), html);
   const server = await serve(tmp);
