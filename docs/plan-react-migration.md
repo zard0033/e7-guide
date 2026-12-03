@@ -36,7 +36,7 @@
 - **D4 衍生表格**：關卡出場統計（由正規式從關卡引文抽出，`build/content/c_team.py`）、官方通關統計表（`build/content/c_team_items.py:24-27`）、模式對照表與刷裝表（`build/build.py:210-222`）、亞服穿戴統計（`build/build.py:84-88`）改寫成 TS，建置時算出來，不凍結。關卡引文的解析結果連同引文 id 一起存，檢查時確認還對得上原文。（換陣容是最常做的事，凍結就會跟不上。）
 - **D5 角色別名**：目前分散七處——`data.json` 31 組、`content.py` 31 組、`build/build.py:61-62`、兩份暱稱表（`build/content/build.py:231`、`build/build.py:55`）、`build/render.js:93`、`build/content/c_team.py:11-15`、`build/content/build.py:69-74`——合成一張表。
 - **D6 路由**：沿用純 `#id`，不用 HashRouter 的 `#/`（會讓所有舊連結失效）。資產路徑一律從 `import.meta.env.BASE_URL` 組。
-- **D7 搜尋**：MiniSearch（版本與參數對齊現在內嵌的那份：bm25 k=1.2、b=0.7）＋原樣移植的斷詞器、權重、0.2 截斷（`build/content/app.js:1-29,91-102,201-241`，截斷在 `:218`）。面板用 shadcn/ui Command（底層 cmdk），關掉它自帶的篩選；保留 `/` 快捷鍵；手機全螢幕。鍵盤行為以基準為準（含循環選取 `app.js:196`、沒選取時按 Enter `:287`）；cmdk 做不到的列進允許差異並註明。
+- **D7 搜尋**：MiniSearch（版本與參數對齊現在內嵌的那份：bm25 k=1.2、b=0.7）＋原樣移植的斷詞器、權重、0.2 截斷（`build/content/app.js:1-29,91-102,201-241`，截斷在 `:218`）。面板用 shadcn/ui Command（底層 cmdk），關掉它自帶的篩選；保留 `/` 快捷鍵；手機全螢幕。鍵盤行為以基準為準（含循環選取 `app.js:196`、沒選取時按 Enter `:287`）；cmdk 做不到的列進允許差異並註明。索引文字從 `content/` 產生，不讀畫面（2026-12-03 你選定：搜尋結果和現在一模一樣）：攻略條目照舊頁的 `textLines` 規則（`build/content/app.js:68-74`），「我的」隊伍卡與配裝照舊卡片的文字（`build/render.js:139-177` 等）產生，不受第 2 節第 8 條的新畫面影響；所以搜到的隊伍可能是因為成員的神器或套裝，而 C 的隊伍卡上不印這些。MiniSearch 版本：內嵌那份沒有版本字串，拿 npm 各版的 UMD 檔逐字比對，鎖定相同的那版。
 - **D8 複製文字**：逐位元不變（`build/content/roster.js:12,66-79`）。（貼給 Claude 時靠開頭那行辨認。）
 - **D9 離線**：不做 service worker。（iOS 主畫面 PWA 會卡在舊版的前例。）
 - **D10 字型**：中文標題子集字型照樣 commit；CI 用 Node 檢查所有標題用字都在 `display_chars.txt`，缺字就失敗。切字型的程式（`build/build.py:134-164`）在階段 6 改成 `tools/subset_font.py` 保留，字型路徑改用環境變數（現在寫死本機路徑，`build/build.py:25-26`）。
@@ -149,7 +149,7 @@
 - A2 新站的步驟和攻略章節不會同時掛在畫面上，所以逐一開 `/e7-guide/#id`（空的 localStorage）再取該元素，正規化與 chrome 排除同 0.1。第 2 節第 8 條以外的 184 個 id，文字和基準相同；差異只能出現在 `allowed-diffs.json`，且每筆引用第 2 節 2–7 的編號。
 - A3 舊的三個 localStorage 值載入新站，勾選、角色、深淺色結果相同；寫入壞掉的 JSON 不會讓頁面掛掉。
 - A4 固定角色清單和日期下，複製文字在 Chromium、WebKit 各自和基準逐位元相同。
-- A5 每個固定查詢的完整結果清單（id 與順序）和基準相同；鍵盤行為和基準相同，或列在允許差異。
+- A5 搜尋索引的文件集合（984 筆）和 `tests/baseline/search.json` 的 corpus 逐筆相同；每個固定查詢的完整結果清單（id 與順序）和基準相同；鍵盤行為和基準相同，或列在允許差異。
 - A6 Playwright WebKit 在 1.3 量到的手機寬度、Chromium 在 1280px 和 1920px（另加 15px 捲軸）：每一章、搜尋面板開啟、角色篩選開啟這幾種狀態都沒有橫向溢出；輸入框 ≥16px；沒有外部請求；沒有 404。
 - A7 開 reduced motion，切章節、展開卡片後，`document.getAnimations()` 為空（Motion 的動畫是否都會出現在這裡，3.8 時先確認；不會的話改測元件的 reduced-motion 分支）。
 - A8 noindex 和頁尾致謝都在。
