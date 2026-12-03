@@ -13,13 +13,15 @@ const SIZES = [
   { name: '1920+捲軸', width: 1920, height: 1080, browser: 'chromium', scrollbar: true },
 ];
 
-/** 監看外部請求與 404 */
+/** 站內的來源：和 playwright.config.mjs 一樣，E7_ACCEPT_PORT 沒設時是 4179 */
+const ORIGIN = `http://127.0.0.1:${process.env.E7_ACCEPT_PORT ?? 4179}`;
+
+/** 監看外部請求與 404（watch 在開頁之前呼叫，page.url() 還是 about:blank，所以來源取自設定） */
 function watch(page) {
   const bad = [];
-  const origin = new URL(page.url() || 'http://127.0.0.1:4179').origin;
   page.on('request', r => {
     const u = r.url();
-    if (!u.startsWith('data:') && !u.startsWith('blob:') && !u.startsWith(origin + '/') && !u.startsWith('http://127.0.0.1:4179/')) bad.push('外部請求 ' + u);
+    if (!u.startsWith('data:') && !u.startsWith('blob:') && !u.startsWith(ORIGIN + '/')) bad.push('外部請求 ' + u);
   });
   page.on('response', r => { if (r.status() === 404) bad.push('404 ' + r.url()); });
   return bad;
