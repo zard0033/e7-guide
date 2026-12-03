@@ -250,11 +250,11 @@ frontmatter 一個 key 只放一個值，所以兩套主題拆成 `-dark` / `-li
 
 **Display Font:** E7 Display TC（自製子集 woff2，900；後備 `--cjk` 系統字）
 **Body Font:** Microsoft JhengHei UI → Microsoft JhengHei → PingFang TC → Noto Sans TC → Noto Sans CJK TC → system-ui
-**Numeral Font:** Big Shoulders Display（100–900 可變字重，只載拉丁範圍；`tabular-nums`，字距 0.01em）
+**Numeral Font:** Big Shoulders Display（靜態 400 / 700 / 800 三個字重，`@fontsource/big-shoulders-display` 5.3.0，只載拉丁範圍；`tabular-nums`，字距 0.01em）。不用可變字型：它的預設字重是 Thin，Playwright 的 WebKit（Windows）只套字寬不套字形，數字會畫成細線。要 600 的地方（搜尋鈕的 `/`）照字型比對規則用 700。
 
 **Character:** 粗黑的遊戲感標題配上平實的系統正黑內文；窄長的數字字型讓關數、層數、星等數字一眼可讀。
 
-E7 Display TC 是子集字型，標題文字必須全部落在子集內（`data.ts:62-64`）。樣張缺字時的退回行為見已知弱點。
+E7 Display TC 是子集字型，標題文字必須全部落在子集內。`npm test` 的 D10 檢查（`tests/display-font.test.mjs`）讀字型的 cmap，比對所有用標題字型顯示的字（章節編號與章名、三步名稱、頂列品牌與「攻略」、側欄標題、搜尋面板群組標題）；目前沒有缺字。缺的字瀏覽器會逐字退回 `--cjk` 系統字，檢查會失敗並要求登記。
 
 ### Hierarchy
 
@@ -337,7 +337,7 @@ E7 Display TC 是子集字型，標題文字必須全部落在子集內（`data.
 ### 頭像的四種狀態
 
 - **有（owned）**：彩色頭像加屬性填色框。我有誰 tile 右下角疊 16px ink 圓底打勾。
-- **沒有（lacking）**：**只有頭像變灰**（`grayscale(1)`），框改成 1px line-2（隊伍格位是 1.5px muted 虛線）。透明度目前各處不同：tile 0.45、格位 0.4、這章用到誰與晶片 0.5。名字保持屬性文字色與粗細不變。我有誰 tile 的名字不論有沒有都是 ink-2，本來就不用屬性色。
+- **沒有（lacking）**：**只有頭像變灰**（`grayscale(1)`），框改成 1px line-2（隊伍格位是 1.5px muted 虛線）。透明度全站同一個 token `--lack-op`：深色 0.45，淺色 0.7（淺色底上 0.4–0.5 會淡到看不清臉）。名字保持屬性文字色與粗細不變。我有誰 tile 的名字不論有沒有都是 ink-2，本來就不用屬性色。
 - **可點（有配裝的角色）**：用 `<a href="#gear-<code>">` 包起來。晶片、內文角色名與「這章用到誰」的名字加 1px 底線（屬性色 45% 混透明）；隊伍格位不加底線，改在名字下顯示「配裝」全圓小標。這章用到誰與格位 hover 時背景換一層（panel-2 / panel-3，150ms），格位按下縮到 0.97。
 - **不可點（沒有配裝的角色）**：普通 `<span>`，不加底線、不加 hover、不像連結（`ui.tsx:48-66`）。
 
@@ -401,6 +401,10 @@ history.state 的快照（重新整理或上一頁回來）
 
 樣張的寫法不同（只認 `#gear-`、key 是 `e7demo-c-tab`、最後退回我有誰，`nav.ts:51-63`、`DirC.tsx:21-29`），正式站不照搬。
 
+### 頁尾
+
+原文出處與致謝（`content/site.json` 的 `footer` 加 `content/sources.json`），13px muted，上方 1px line 分隔。放在各版面主捲動區的最後：攻略是內文底下、窄螢幕是目前這一步底下、寬螢幕三欄是中間「能配什麼」欄捲到底（工作區固定高度，放在外面會多出整頁捲動）。
+
 ### 動態
 
 - **曲線**：`--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`（`index.css:24`，Motion 裡同值為 `EASE`）。
@@ -430,14 +434,11 @@ history.state 的快照（重新整理或上一頁回來）
 
 ## 已知弱點（phase 3 要處理）
 
-- 淺色主題下，沒有的角色頭像（灰階加 0.4–0.5 透明）在白底上太淡。
 - 手機第一屏沒有提示 tile 可以點來切換有／沒有。
 - 「怎麼穿」列出全部 9 個有配裝的角色，沒有只列目前展開那隊的成員。
 - 寬螢幕的觸控目標低於 44px：屬性篩選 34×38、找角色輸入框 38、返回鈕 36、目錄項 34；手機也會用到的選單項只有 40px，「關閉」鈕沒有最小高度。
-- 沒有的頭像透明度三處不一致（0.45 / 0.4 / 0.5）。
 - 屬性篩選鈕沒按下時整顆 0.6 透明，淺色主題的紋章偏淡（未量測）。
 - 樣張的 sticky 偏移與 `scroll-padding-top` 都含樣張切換列高度（40px），正式站要拿掉。
-- 標題字型缺字時會整段退回系統字 800（`.disp-sys`）。這是子集不夠的補丁，不是第二種標題字；phase 3 要用全部標題文字重做子集，讓它不再出現。
 - 搜尋結果的「隊」「章」用一個漢字當圖示（`Palette.tsx:85-87`）。這是暫代，不列為系統規則；phase 3 改成畫的圖示或拿掉。
 
 ## Token 來源

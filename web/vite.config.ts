@@ -23,6 +23,8 @@ export default defineConfig({
     emptyOutDir: true,
     // 不拆塊（計畫 3.1）：React、Base UI、Motion 和整份內容都在同一個 JS 檔
     chunkSizeWarningLimit: 2000,
+    // 3.9：圖片、字型一律是獨立檔案，再小也不內嵌成 base64
+    assetsInlineLimit: 0,
   },
   server: { port: 5180 },
   preview: { port: 4179, strictPort: true },

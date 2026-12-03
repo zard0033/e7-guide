@@ -56,7 +56,7 @@
 }
 .who-av .av { width: 56px; height: 56px; border-radius: 14px; }
 /* 沒有：只把頭像變灰，框改成 1px line-2；名字不變 */
-.who-tile:not(.is-on) .who-av { filter: grayscale(1); opacity: 0.45; box-shadow: 0 0 0 1px var(--line-2); }
+.who-tile:not(.is-on) .who-av { filter: grayscale(1); opacity: var(--lack-op); box-shadow: 0 0 0 1px var(--line-2); }
 .who-tick {
   position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; padding: 2px; border-radius: 999px;
   background: var(--ink); color: var(--ground); stroke-width: 3.5; box-shadow: 0 0 0 2px var(--ground);

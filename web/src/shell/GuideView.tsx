@@ -13,6 +13,7 @@ import { Chapter } from '@/guide/Chapter.tsx';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Avatar, HeroLink } from '@/ui/hero.tsx';
+import { SiteFooter } from './Footer.tsx';
 import { isStep } from './locate.ts';
 import { useNav } from './nav.tsx';
 import { useChapterProgress } from './progress.ts';
@@ -200,6 +201,7 @@ export function GuideView() {
       <main className="doc">
         {nav.wide && !nav.rail && <div className="doc-picker">{picker}</div>}
         <Chapter key={ch.id} ch={ch} />
+        <SiteFooter />
       </main>
     </div>
   );

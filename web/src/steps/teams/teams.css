@@ -29,7 +29,7 @@
 .tcard a.slot-in:active { transform: scale(0.97); }
 /* 沒有：只有頭像變灰，框改成虛線，名字照屬性色 */
 .tcard .slot.is-lacking .slot-av { background: none; outline: 1.5px dashed var(--muted); outline-offset: -1.5px; }
-.tcard .slot.is-lacking .slot-av img { filter: grayscale(1); opacity: 0.4; }
+.tcard .slot.is-lacking .slot-av img { filter: grayscale(1); opacity: var(--lack-op); }
 
 /* 打法：底線文字鈕；展開時高度與透明度一起走（0.32s） */
 .tcard-toggle {

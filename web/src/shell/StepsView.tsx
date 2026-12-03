@@ -2,6 +2,7 @@
 // 每一步是 <section id="ch-…" class="chapter step">，內容由第二波的模組畫（mounts.ts 的 steps）；沒有模組時是空的。
 import { HERO } from '@/content/load.ts';
 import { cn } from '@/ui/cn.ts';
+import { SiteFooter } from './Footer.tsx';
 import { STEP_IDS, type StepId } from './locate.ts';
 import { STEP_MOUNTS } from './mounts.ts';
 import { useNav } from './nav.tsx';
@@ -21,8 +22,9 @@ export function StepsView() {
   const nav = useNav();
   const { codes } = useRoster();
   if (!nav.wide) {
-    return <div className="single"><StepSection id={nav.view as StepId} wide={false} active /></div>;
+    return <div className="single"><StepSection id={nav.view as StepId} wide={false} active /><SiteFooter /></div>;
   }
+  // 寬螢幕的頁尾放在中間欄（能配什麼）捲到底：工作區是固定高度，放在外面會多出整頁捲動
   return (
     <div className="work">
       {STEP_IDS.map(id => (
@@ -33,6 +35,7 @@ export function StepsView() {
           </header>
           <div className="col-scroll" data-scroll-key={`col-${id}`}>
             <StepSection id={id} wide active={nav.view === id} />
+            {id === 'ch-teams' && <SiteFooter />}
           </div>
         </div>
       ))}

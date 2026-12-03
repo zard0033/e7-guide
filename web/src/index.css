@@ -9,12 +9,31 @@
   font-display: swap;
   src: url("./assets/fonts/e7-display-tc.woff2") format("woff2");
 }
+/* 數字字型用靜態字重（@fontsource/big-shoulders-display 5.3.0，OFL-1.1，google/fonts v21；授權全文 assets/fonts/OFL-BigShouldersDisplay.txt）。
+   不用可變字型：它的預設字重是 Thin，Playwright 的 WebKit（Windows）只套字寬不套字形，數字會畫成細線。
+   用到的字重：700 多數數字、800 品牌「E7」、400 表格數字；600（搜尋鈕的 /）照字型比對規則用 700。 */
 @font-face {
   font-family: "Big Shoulders Display";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  src: url("./assets/fonts/big-shoulders-display-latin.woff2") format("woff2");
+  src: url("./assets/fonts/big-shoulders-display-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/big-shoulders-display-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/big-shoulders-display-latin-800.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -33,6 +52,7 @@
   --fire-tx: #b3361f; --ice-tx: #1b5cb3; --wind-tx: #256d32; --light-tx: #745600; --dark-tx: #6a3bbe;
   --fire: #c8412e; --ice: #2c6bcc; --wind: #2b7f41; --light: #d9a514; --dark: #7444c4;
   --scrim: rgba(28, 22, 34, 0.38);
+  --lack-op: 0.7; /* 沒有的角色：灰階頭像的透明度（淺色底上要比深色高，不然太淡） */
   --title-gold: #8a6517; --title-ring: #a47b22; --title-glow: 0 1px 0 rgba(255, 255, 255, 0.9);
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
@@ -46,6 +66,7 @@
     --ok: #7fd49a; --ok-bg: rgba(127, 212, 154, 0.14); --miss: #ffb08a; --miss-bg: rgba(255, 176, 138, 0.13);
     --fire-tx: #ff9178; --ice-tx: #86bcff; --wind-tx: #86d894; --light-tx: #f3d571; --dark-tx: #cbaaff;
     --scrim: rgba(8, 5, 12, 0.62);
+    --lack-op: 0.45;
     --title-gold: #f0d79c; --title-ring: #e3c37b; --title-glow: 0 0 18px rgba(240, 210, 140, 0.35), 0 2px 0 rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
@@ -57,6 +78,7 @@
   --ok: #7fd49a; --ok-bg: rgba(127, 212, 154, 0.14); --miss: #ffb08a; --miss-bg: rgba(255, 176, 138, 0.13);
   --fire-tx: #ff9178; --ice-tx: #86bcff; --wind-tx: #86d894; --light-tx: #f3d571; --dark-tx: #cbaaff;
   --scrim: rgba(8, 5, 12, 0.62);
+  --lack-op: 0.45;
   --title-gold: #f0d79c; --title-ring: #e3c37b; --title-glow: 0 0 18px rgba(240, 210, 140, 0.35), 0 2px 0 rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
@@ -225,7 +247,7 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .cast-in .av { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 2px var(--el-fill); }
 .cast-name { font-weight: 700; font-size: 15px; color: var(--el-tx); }
 .cast-n { font-size: 20px; font-weight: 700; color: var(--ink); }
-.cast .is-lacking .av { filter: grayscale(1); opacity: 0.5; box-shadow: 0 0 0 1px var(--line-2); }
+.cast .is-lacking .av { filter: grayscale(1); opacity: var(--lack-op); box-shadow: 0 0 0 1px var(--line-2); }
 a.cast-in { transition: background-color 150ms ease; }
 @media (hover: hover) and (pointer: fine) { a.cast-in:hover { background: var(--panel-2); } }
 a.cast-in .cast-name { text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--el-tx) 45%, transparent); }
@@ -358,7 +380,7 @@ details.group > summary + .stage, details.group > p.lead + .stage { border-top: 
 .chip-av { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 0 1.5px var(--el-fill); flex: none; }
 .chip-av.av-none, .chip-none .chip-av { display: inline-block; background: var(--panel-3); box-shadow: none; }
 .chip-tx { font-weight: 700; color: var(--el-tx, var(--ink)); font-size: 15px; }
-.chip.is-lacking .chip-av { filter: grayscale(1); opacity: 0.5; box-shadow: 0 0 0 1px var(--line-2); }
+.chip.is-lacking .chip-av { filter: grayscale(1); opacity: var(--lack-op); box-shadow: 0 0 0 1px var(--line-2); }
 a.chip .chip-tx { text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .status { font-size: 13px; font-weight: 800; padding: 1px 10px; border-radius: 999px; white-space: nowrap; }
 .status.ok { color: var(--ok); background: var(--ok-bg); }
@@ -367,12 +389,20 @@ a.chip .chip-tx { text-decoration: underline 1px; text-underline-offset: 4px; te
 .av { display: block; flex: none; object-fit: cover; user-select: none; background: var(--panel-3); }
 b.hn { display: inline-flex; align-items: center; gap: 3px; vertical-align: -0.2em; white-space: nowrap; margin: 0 1px; font-weight: 700; color: var(--el-tx, inherit); }
 .hn-av { width: 1.25em; height: 1.25em; border-radius: 5px; }
-.hn.is-lacking .hn-av { filter: grayscale(1); opacity: 0.5; }
+.hn.is-lacking .hn-av { filter: grayscale(1); opacity: var(--lack-op); }
 a.hn-link { text-decoration: none; }
 a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .stars { display: inline-flex; gap: 1px; line-height: 0; vertical-align: middle; }
 .stars svg { width: 1em; height: 1em; fill: currentColor; }
 .sigil { width: 1em; height: 1em; flex: none; color: var(--el-tx); }
+
+/* ---------- 頁尾（3.8）：各版面主捲動區的最後 ---------- */
+.site-footer { margin: 40px 18px 0; padding: 16px 0 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); }
+.single .site-footer { margin-inline: 14px; }
+.doc .site-footer { margin: 56px 0 0; }
+.site-footer p { margin: 0 0 8px; }
+.site-footer a { color: var(--muted); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+@media (hover: hover) and (pointer: fine) { .site-footer a:hover { color: var(--ink); } }
 
 /* 跳轉落點閃一下（舊頁 app.js:255） */
 .flash { animation: flash 1400ms var(--ease-out) 1; }
