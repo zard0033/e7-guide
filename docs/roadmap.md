@@ -41,7 +41,11 @@ content/（JSON，正本）
 - 全站目前只有 F 深色，深淺色選單先拿掉、設定照舊保存；要不要做淺色版等你決定（`.omc/autopilot/decisions-pending.md` D-1，建議只留深色）。
 - 搜尋結果的「我的」標籤改用章名（我的陣容、我的角色、角色配裝）。
 
-**下一步：你在電腦（和手機）看一次，沒問題就合併 `deploy-vite` 上線。** 看法：`npm run build` 再 `npm run preview -- --host`，開 `http://localhost:4179/e7-guide/`。
+**續點（2026-12-03 收工）：** 全站已套 F，`4542928`；typecheck、`npm test` 45、`npm run accept` 359 全過。還沒做完的收尾，照順序：
+1. 設計審查（impeccable finish reviewer）：第一輪判「重截」（截圖早於最後修改），已從 HEAD 重截一整套（重截腳本思路：每頁新開瀏覽器、只截首屏、1440／1280／440／375，含搜尋面板與抽屜），完整審查還沒跑完就收工了，下次要重跑。
+2. 程式碼審查與架構審查（autopilot 第 4 階段）：開了沒跑完，下次重跑，範圍 `git diff 38569ca..HEAD`。
+3. 依審查修正後，用 impeccable documenter 改寫 `DESIGN.md` 與 `.impeccable/design.json`（目前還是舊的方向 C，設計偵測的 68 條「不在 DESIGN.md」提醒都是這個原因）；淺色主題 D-1 未定，不寫進去。
+4. 你在電腦（和手機）看一次，沒問題就合併 `deploy-vite` 上線。看法：`npm run build` 再 `npm run preview -- --host`，開 `http://localhost:4179/e7-guide/`。
 
 5.3「從複製文字還原勾選」照原計畫放階段 5，不提前（你 2026-12-03 決定）。Safari 的 7 天清除已查證屬實（計畫第 8 節）：iPhone Safari 裡連續 7 個有開 Safari 的日子沒點過這個網站，勾的角色會被清掉；加到主畫面的不受影響。
 
