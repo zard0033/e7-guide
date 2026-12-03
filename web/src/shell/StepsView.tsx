@@ -13,12 +13,12 @@ export function StepsView() {
   const Mount = STEP_MOUNTS[id];
   const ch = CHAPTER.get(id)!;
   return (
-    <div className="single">
+    <main className="single">
       <PageHead view={id} title={ch.short} />
       <section id={id} className="chapter step" aria-label={ch.short}>
         {Mount && <Mount wide={nav.wide} active />}
       </section>
       <SiteFooter />
-    </div>
+    </main>
   );
 }
