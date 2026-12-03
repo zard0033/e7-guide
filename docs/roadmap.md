@@ -38,9 +38,9 @@ python build/build.py
 
 ## 待辦
 
-遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換）；階段 3 起要另外核准。
+遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–3；階段 3 依樣張 C 修訂（「我的」三頁比資料、第一次開到能配什麼、記住上次分頁）；階段 4 切換部署要另外核准。
 
-目前進度：階段 0–2 完成，只剩 1.3 手機寬度等你回報。下一步：push，再請你核准階段 3。
+目前進度：階段 0–2 完成並已 push，只剩 1.3 手機寬度等你回報。正在做主屬性 % 與固定值的內容修正；完成並重錄基準後，開始階段 3（在 `web/` 做正式網站）。
 
 - 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
 - `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
