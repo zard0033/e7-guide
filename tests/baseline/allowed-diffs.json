@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "file": "ids.json",
+    "key": "glossary",
+    "deviation": 7,
+    "reason": "名詞對照表顯示全部 64 組同義詞；舊頁只列 data.json、content.py 的 62 組，少了 build/build.py 加的木飛盾、柯柯兩組（搜尋本來就用 64 組）"
+  }
+]
