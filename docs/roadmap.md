@@ -28,20 +28,20 @@ python build/build.py
 
 ## 技術棧（2026-12-03 決定）
 
-- 畫面：React + Vite + TypeScript + Tailwind CSS + shadcn/ui + Motion，讓互動和動畫效果更精緻。
-- 資料：Python 繼續產生內容、檢查出處，輸出 JSON 給前端。
-- 「我的角色」勾選存在瀏覽器 localStorage，不做跨裝置同步。
+- 畫面：React + Vite + TypeScript + Tailwind CSS + shadcn/ui（Base UI 版）+ Motion，讓互動和動畫效果更精緻。shadcn/ui 只用互動骨架，外觀依遊戲攻略調性重畫，不沿用其他專案。
+- 調性：貼近遊戲本身＋精緻攻略站，屬性色必備；素材自己畫，不照抄遊戲介面。外觀由樣張選定。
+- 資料：用 Python 把現有內容**一次**轉成 JSON，之後直接改 JSON；建置只用 Node。抓官方資料、切字型的小工具仍可用 Python，只在本機跑。
+- 「我的角色」勾選存在瀏覽器 localStorage，不做跨裝置同步；不做離線（service worker）。
 - 部署：GitHub Pages。不再做成單一離線檔，圖片和字型改成獨立檔案。
 - 原始資料（含作者原文）放在這個公開 repo。
 
 ## 待辦
 
-遷移，依序做：
+遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換），停在選樣張；階段 3 起選完再核准。
 
-1. 正文、陣容、配裝、養成順序都改成由 Python 輸出 JSON；隊伍的隊名、打法、出處一起搬進資料檔，不再從 HTML 抓。DATA 只留一份（`index.orig.html` 內嵌的和 `data.json` 二選一）。
-2. 建 `web/`（React），先做出和現在一樣的章節、搜尋、勾選，再加效果。Vite 的 `base` 要設成 `/e7-guide/`。localStorage 三個 key 都要沿用，已勾的東西才不會不見：`e7-guide-roster`（我的角色）、`e7-guide-done`（攻略步驟勾選）、`e7-guide-theme`（深淺色）。
-3. Actions 改成建置 `web/` 後發布。
-4. 刪掉 `build/source.html`、`build/content/build.py` 的 HTML 輸出和 `build/build.py` 的字串取代。
+目前進度：階段 0 尚未開始。
+
+遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。
 
 還沒確認：
 
