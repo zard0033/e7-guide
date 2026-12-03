@@ -40,12 +40,12 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–3；階段 3 依樣張 C 修訂（「我的」三頁比資料、第一次開到能配什麼、記住上次分頁）；階段 4 切換部署要另外核准。
 
-目前進度：階段 0–2 完成並已 push，只剩 1.3 手機寬度等你回報。主屬性 % 與固定值的內容修正已上線。階段 3 進行中，分三波：第一波是驗收測試（`npm run accept`，Playwright）、網站骨架、內容載入、區塊渲染、C 的導覽、深淺色、勾選進度，攻略各章文字要和舊頁一字不差；第二波同時做我有誰、能配什麼＋怎麼穿＋養成順序、搜尋；第三波是頁尾、圖片延遲載入、手機細節與全部驗收。搜尋結果維持和現在一模一樣（索引從 `content/` 產生，見計畫 D7）。
+目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 進行中，分三波：第一波是驗收測試（`npm run accept`，Playwright）、網站骨架、內容載入、區塊渲染、C 的導覽、深淺色、勾選進度，攻略各章文字要和舊頁一字不差；第二波同時做我有誰、能配什麼＋怎麼穿＋養成順序、搜尋；第三波是頁尾、圖片延遲載入、手機細節與全部驗收。搜尋結果維持和現在一模一樣（索引從 `content/` 產生，見計畫 D7）。
 
 - 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
 - `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
 - `npm test`（從 PowerShell 跑）：基準格式、`content/` 的 TS 檢查（`web/src/content/validate.ts`，取代舊建置的中止條件）、衍生表格和 `tests/baseline/derived.json` 逐筆相同（角色名裝飾 `heroTitles` 屬於 D3，階段 3 才比）、重跑轉換＝已 commit 的 `content/`、基準的來源 commit 和目前的 `index.html` 相同。`npm run typecheck` 跑 `tsc`。
-- 還沒做：手機設計寬度（等你用手機開樣張回報右上角的數字）。
+- 手機設計寬度：440px（你的手機實測）。驗收 A6 用 440px，另跑 375px 當較窄手機的保險。
 - 在家裡那台查：巴哈兩篇（`snA=14583` 旁觀者和英的鞋子與註記、`snA=12870` 灰光森林的伊賽麗亞的項鍊與戒指）這台連不上，主屬性先標＊（頁面寫「＊原文沒寫是 % 還是固定值」，對這 4 格其實是「沒查到」）。查到原文後改 `build/gear_data.py`，照第 4 節重建、轉換、重錄基準。
 
 轉換沒帶進 `content/` 的東西（階段 2、3 要另外處理）：

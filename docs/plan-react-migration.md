@@ -150,7 +150,7 @@
 - A3 舊的三個 localStorage 值載入新站，勾選、角色、深淺色結果相同；寫入壞掉的 JSON 不會讓頁面掛掉。
 - A4 固定角色清單和日期下，複製文字在 Chromium、WebKit 各自和基準逐位元相同。
 - A5 搜尋索引的文件集合（984 筆）和 `tests/baseline/search.json` 的 corpus 逐筆相同；每個固定查詢的完整結果清單（id 與順序）和基準相同；鍵盤行為和基準相同，或列在允許差異。
-- A6 Playwright WebKit 在 1.3 量到的手機寬度、Chromium 在 1280px 和 1920px（另加 15px 捲軸）：每一章、搜尋面板開啟、角色篩選開啟這幾種狀態都沒有橫向溢出；輸入框 ≥16px；沒有外部請求；沒有 404。
+- A6 Playwright WebKit 在 440px（1.3 量到的手機寬度）和 375px（較窄手機的保險）、Chromium 在 1280px 和 1920px（另加 15px 捲軸）：每一章、搜尋面板開啟、角色篩選開啟這幾種狀態都沒有橫向溢出；輸入框 ≥16px；沒有外部請求；沒有 404。
 - A7 開 reduced motion，切章節、展開卡片後，`document.getAnimations()` 為空（Motion 的動畫是否都會出現在這裡，3.8 時先確認；不會的話改測元件的 reduced-motion 分支）。
 - A8 noindex 和頁尾致謝都在。
 - A9 TS 檢查全過；衍生表格和 `derived.json` 逐筆相同；2.5 逆向檢查通過。
@@ -177,7 +177,7 @@
 - shadcn/ui Command 預設會自己篩選、輸入框字級小於 16px → 3.7 實作時確認。
 - Base UI Drawer 能否滑動關閉 → 5.4 先測。
 - Node 26 跑 vitest 需要 localStorage shim → 0.0 確認。
-- 手機寬度 → 1.3 用你的手機實測。
+- 手機寬度 → 1.3 已實測：你的手機 `innerWidth` 是 440px（2026-12-03）。
 
 ## 9. 已知缺口
 
