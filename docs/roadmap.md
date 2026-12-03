@@ -39,9 +39,23 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換），停在選樣張；階段 3 起選完再核准。
 
-目前進度：階段 0 尚未開始。
+目前進度：階段 0 完成。下一步是階段 1（樣張）和階段 2（資料轉換），兩者同時做。
 
-遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。
+遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。改了 `build/` 之後在 repo 根目錄跑 `npm run baseline` 重錄基準（預設取 `a4f2fad` 的 `index.html`，可傳別的 commit）；`npm test` 檢查基準檔格式。Node 版本鎖 26（`.nvmrc`、`package.json` engines），CI 那一處等階段 4 加。
+
+- 新電腦（例如家裡那台）第一次：`npm ci`，再 `npx playwright install chromium webkit`。
+- `meta.json` 會記 Chromium、WebKit 版本，瀏覽器升級後重錄，只有這兩個欄位變是正常的。
+- Node 26.3.0 的 `localStorage`：node 環境的測試不需要 shim（實測有 setter、直接賦值會生效）；階段 3 加 DOM 測試環境時再驗一次。
+
+## 引用比對規則（階段 0 查證）
+
+5 段曾對不上原文的關卡引用（`stage-A2-29`、`stage-A4-48`、`stage-A4-53`、`stage-A4-60`、`stage-A4-64`）都只是開頭多一行關卡標籤（`6-4-6`、`挑戰1` 這類），原文庫沒收那一行；推測是擷取原文時漏掉了 6 字以下的段落。頁面顯示前，`build/content/build.py:80` 的 `STAGE_DUP` 已把標籤去掉，讀者看到的作者文字都是原文。
+
+比對規則：先去掉開頭的關卡標籤（同 `STAGE_DUP`），再去除空白、把同一網址的段落接起來做子字串比對。這樣 343 段全部對得上，不需要例外清單。
+
+待修（資料轉換時一起修）：
+
+- 關卡表顯示「＊水城主：後二人是為了解成就」，原文是 `暗槍+拉斯+暗水奶+水城主(後二人是為了解成就)auto`（`raw-A4-45`）：「後二人」指暗水奶和水城主，頁面只掛在水城主一隻。原因是拆括號註記的邏輯（`build/content/build.py:112-153`）把註記掛到最後一隻。
 
 還沒確認：
 
