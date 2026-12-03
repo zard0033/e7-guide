@@ -55,10 +55,11 @@ test('A5 鍵盤：/ 開面板、方向鍵循環、Enter 前往、收合的關卡
   // 收合的關卡：前往時展開
   await query(STAGE.key);
   const stage = await goOf(STAGE.key, 0);
-  expect(stage, `前提：搜「${STAGE.key}」第一筆是那一列關卡`).toBe(STAGE.entry);
   await page.keyboard.press('Enter');
   await expectAt(stage);
-  expect(await page.locator(`[id="${stage}"]`).evaluate(el => el.closest('details')?.open), '收合的關卡要展開').toBe(true);
+  const det = await page.locator(`[id="${stage}"]`).evaluate(el => ({ inside: !!el.closest('details'), open: el.closest('details')?.open }));
+  expect(det.inside, `前提：搜「${STAGE.key}」的第一筆要在收合區塊（details）裡`).toBe(true);
+  expect(det.open, '收合的關卡要展開').toBe(true);
 
   // 連按兩次 ↓ 再 Enter：前往選到的那筆
   await query(QUERY);

@@ -22,7 +22,6 @@
 //   [data-search-result][data-go="<元素 id>"]           攻略、陣容、配裝結果
 //   [data-search-result][data-raw="<raw.json 的 id>"]   原文片段結果
 //   .sp-empty                            查詢沒有結果時的提示（A5 鍵盤）
-//   web/src/search/corpus.ts 的 buildCorpus(siteData) 回傳索引的文件集合（A5 比對 search.json 的 corpus）
 // 頁尾（第三波）：
 //   footer.site-footer                   頁尾原文出處與致謝（site.json footer、sources.json）
 import fs from 'node:fs';

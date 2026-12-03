@@ -7,7 +7,7 @@ import path from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { buildLocator } from '../web/src/shell/locate.ts';
 import { e7Content, fsAssets, readContent } from '../web/vite-content.ts';
-import { validateContent } from '../web/src/content/validate.ts';
+import { elementIds, validateContent } from '../web/src/content/validate.ts';
 import { ROOT } from './content-load.mjs';
 
 const ICONS = path.join(ROOT, 'web', 'public', 'assets', 'icons');
@@ -53,6 +53,9 @@ describe('3.1 建置時載入 content/', () => {
 describe('3.2 深連結', () => {
   const { content } = validateContent(readContent(CONTENT).input, fsAssets(ICONS));
   const at = buildLocator(content.chapters, content.teams, content.gear);
+  test('網站認得的 id（buildLocator）和內容檢查列出的元素 id（validate.ts 的 elementIds）是同一組：A1 逐一開的就是全部', () => {
+    expect([...at.keys()].sort()).toEqual([...elementIds(content).ids].sort());
+  });
   test('每個章節與條目 id 都對到自己所在的章節', () => {
     for (const ch of content.chapters) {
       expect(at.get(ch.id)).toBe(ch.id);
