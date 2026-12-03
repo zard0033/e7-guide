@@ -40,7 +40,7 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換），停在選樣張；階段 3 起選完再核准。
 
-目前進度：階段 0 完成。樣張已選 C，正在套四點修改；改完寫 `DESIGN.md`（計畫 1.5）。資料轉換第一段完成：`npm run convert` 產生 `content/`（格式規格在 `content/README.md`），`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。下一步是轉換第二段（2.3 格式檢查、2.4 衍生表格、2.6 轉換檢查進 `npm test`）。階段 3 起等這些完成後再核准。
+目前進度：階段 0 完成。樣張選 C，四點修改已套上（`design/demos/`；開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`，port 5178，網址加 `?d=c`）；下一步寫 `DESIGN.md`（計畫 1.5）。資料轉換第一段完成：`npm run convert` 產生 `content/`（格式規格在 `content/README.md`），`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。下一步是轉換第二段（2.3 格式檢查、2.4 衍生表格、2.6 轉換檢查進 `npm test`）。階段 3 起等這些完成後再核准。
 
 轉換沒帶進 `content/` 的東西（階段 2、3 要另外處理）：
 
