@@ -1,4 +1,4 @@
-# 只把 index.html 發布到 GitHub Pages；build/ 不公開在網站上
+# 建置 web/ 的新網站並發布到 GitHub Pages（計畫 4.1）。CI 只用 Node（D1）：會呼叫 Python 的「重跑轉換」檢查只在本機跑。
 name: 部署到 GitHub Pages
 on:
   push:
@@ -19,14 +19,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: 只放 index.html
-        run: |
-          mkdir _site
-          cp index.html _site/
-          touch _site/.nojekyll
+        with:
+          fetch-depth: 0 # 基準測試要 git show 基準來源 commit 的 index.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:ci
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: web/dist
       - id: deployment
         uses: actions/deploy-pages@v4
