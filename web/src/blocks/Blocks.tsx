@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { DATA, RAW } from '@/content/load.ts';
 import { fixed0 } from '@/content/py.ts';
 import type { Block, Cell, OfficialRef } from '@/content/schema.ts';
+import { Chrome } from '@/ui/Chrome.tsx';
 import { Emph, HeroText } from '@/ui/hero.tsx';
 import { Html, HtmlWithLead } from './Html.tsx';
 
@@ -113,23 +114,34 @@ function CellBody({ c }: { c: Cell }) {
   return <Html html={c.html} />;
 }
 
+/**
+ * 表格列的標示（方向 F，例：深淵分段總表的「你在這」）：由章節提供，給表頭與列標題文字，回傳要顯示的標籤或 undefined。
+ * 標籤包在 <Chrome> 裡，不算進內文。
+ */
+export const RowMarkCtx = createContext<((head: readonly string[], first: string) => string | undefined) | null>(null);
+
 /** 表格（e7blocks.py:317-330）：每列第一格是列標題 */
 export function Table({ cls, head, rows }: { cls: string; head: readonly string[]; rows: readonly (readonly Cell[])[] }) {
+  const markOf = useContext(RowMarkCtx);
   return (
     <div className="tw">
       <table className={`t ${cls}`.trim()}>
         <thead><tr>{head.map((h, i) => <th key={i}><Emph on={false}><Html html={h} /></Emph></th>)}</tr></thead>
         <tbody>
-          {rows.map((r, i) => (
-            <tr key={i}>
-              {r.map((c, j) => {
-                const cn = typeof c === 'object' && 'cls' in c ? c.cls : undefined;
-                return j === 0
-                  ? <th key={j} scope="row" className={cn}><Emph on={false}><CellBody c={c} /></Emph></th>
-                  : <td key={j} className={cn}><CellBody c={c} /></td>;
-              })}
-            </tr>
-          ))}
+          {rows.map((r, i) => {
+            const first = r[0];
+            const mark = markOf && typeof first === 'string' ? markOf(head, first) : undefined;
+            return (
+              <tr key={i} className={mark ? 'is-here' : undefined}>
+                {r.map((c, j) => {
+                  const cn = typeof c === 'object' && 'cls' in c ? c.cls : undefined;
+                  return j === 0
+                    ? <th key={j} scope="row" className={cn}><Emph on={false}><CellBody c={c} /></Emph>{mark && <Chrome className="here-tag">{mark}</Chrome>}</th>
+                    : <td key={j} className={cn}><CellBody c={c} /></td>;
+                })}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

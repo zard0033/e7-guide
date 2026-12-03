@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { DATA } from '@/content/load.ts';
 import type { Chapter as ChapterData } from '@/content/schema.ts';
-import { Blocks } from '@/blocks/Blocks.tsx';
+import { Blocks, RowMarkCtx } from '@/blocks/Blocks.tsx';
 import { CHAPTER_MOUNTS } from '@/shell/mounts.ts';
 import { useChapterProgress } from '@/shell/progress.ts';
 import { PageHead } from '@/shell/PageHead.tsx';
@@ -12,6 +12,12 @@ import { cn } from '@/ui/cn.ts';
 import { Emph } from '@/ui/hero.tsx';
 import { Article } from './Article.tsx';
 import { Stages } from './Stages.tsx';
+import { abyssNow, bandContains } from './floorMark.ts';
+
+/** 深淵目前層數（plan.progress）；深淵章的頁首與分段總表用 */
+const ABYSS_NOW = abyssNow(DATA.plan.progress);
+const abyssRowMark = (head: readonly string[], first: string) =>
+  ABYSS_NOW !== null && head[0] === '樓層' && bandContains(first, ABYSS_NOW) ? '你在這' : undefined;
 
 /** 章節頁首（方向 F）：金色英文大字＋「編號、章名」；hideTitle 的章只留給報讀器的標題 */
 export function ChapterTitle({ ch, meta }: { ch: ChapterData; meta?: ReactNode }) {
@@ -42,15 +48,18 @@ function Progress({ chapterId }: { chapterId: string }) {
 /** afterHead：頁首正下方要放的東西（<1280 的「這章用到誰」橫列） */
 export function Chapter({ ch, afterHead }: { ch: ChapterData; afterHead?: ReactNode }) {
   const Mount = CHAPTER_MOUNTS[ch.id];
+  const isAbyss = ch.id === 'ch-abyss' && ABYSS_NOW !== null;
   return (
     <section className={cn('chapter', ch.wide && 'wide')} id={ch.id} data-short={ch.short} data-num={ch.num}>
-      <ChapterTitle ch={ch} />
+      <ChapterTitle ch={ch} meta={isAbyss ? <Chrome>你在 <b>{ABYSS_NOW}</b> 層</Chrome> : undefined} />
       {afterHead}
       {ch.intro && <div className="intro"><Emph on><Blocks blocks={ch.intro} /></Emph></div>}
       {ch.kind === 'glossary' ? <Glossary /> : (
         <>
           <Progress chapterId={ch.id} />
-          {ch.items.map(it => (it.kind === 'article' ? <Article key={it.id} it={it} /> : <Stages key={it.id} it={it} />))}
+          <RowMarkCtx.Provider value={isAbyss ? abyssRowMark : null}>
+            {ch.items.map(it => (it.kind === 'article' ? <Article key={it.id} it={it} /> : <Stages key={it.id} it={it} />))}
+          </RowMarkCtx.Provider>
           {Mount && <Mount />}
         </>
       )}
