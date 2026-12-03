@@ -2,18 +2,25 @@
 // webServer 先建置 web/ 再用 vite preview 開（base /e7-guide/），每次都重建，不沿用舊的伺服器。
 // 測試檔是 tests/accept/*.accept.mjs（不叫 .test／.spec，vitest 的 npm test 不會撿到這些慢的瀏覽器測試）。
 // 標 @webkit 的測試只在 WebKit 跑，其他只在 Chromium 跑。
+// 幾個人同時跑時，各自設 E7_ACCEPT_PORT（例 4181）：建置輸出、埠、測試結果資料夾都分開，不互相蓋掉。
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const PORT = 4179;
+const CUSTOM = process.env.E7_ACCEPT_PORT;
+const PORT = Number(CUSTOM ?? 4179);
+if (!Number.isInteger(PORT) || PORT <= 1024) throw new Error(`E7_ACCEPT_PORT 不是可用的埠：${CUSTOM}`);
+const DIST = CUSTOM ? `dist-accept-${PORT}` : 'dist'; // 相對於 web/（vite 的 root）
+const SERVER = CUSTOM
+  ? `npx vite build --config web/vite.config.ts --outDir ${DIST} && npx vite preview --config web/vite.config.ts --outDir ${DIST} --host 127.0.0.1 --port ${PORT} --strictPort`
+  : 'npm run build && npm run preview -- --host 127.0.0.1';
 const VIEWPORT = { width: 1280, height: 900 };
 
 export default defineConfig({
   testDir: '.',
   testMatch: '*.accept.mjs',
-  outputDir: path.join(ROOT, 'test-results', 'accept'),
+  outputDir: path.join(ROOT, 'test-results', CUSTOM ? `accept-${PORT}` : 'accept'),
   fullyParallel: true,
   workers: 4,
   timeout: 30_000,
@@ -31,7 +38,7 @@ export default defineConfig({
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: VIEWPORT }, grep: /@webkit/ },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1',
+    command: SERVER,
     cwd: ROOT,
     url: `http://127.0.0.1:${PORT}/e7-guide/`,
     reuseExistingServer: false,
