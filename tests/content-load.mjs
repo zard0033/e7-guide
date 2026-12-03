@@ -9,7 +9,6 @@ const ICONS = path.join(ROOT, 'build', 'assets', 'icons'); // 圖示資料夾，
 
 const readJson = rel => JSON.parse(fs.readFileSync(path.join(CONTENT, rel), 'utf8'));
 const jsonFiles = dir => fs.readdirSync(path.join(CONTENT, dir)).filter(f => f.endsWith('.json'));
-export const readBaseline = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'baseline', name), 'utf8'));
 
 export function loadContent() {
   return {

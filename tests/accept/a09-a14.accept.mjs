@@ -1,12 +1,12 @@
-// A9：TS 檢查全過；衍生表格和 derived.json 逐筆相同（npm test）；2.5 逆向檢查通過（npm run roundtrip）。
+// A9：TS 檢查與 npm test 全過。（上線前另有衍生表格、角色名裝飾比對舊流程基準與 2.5 逆向檢查；階段 4 上線時退役，最後一次全過在 1e40ac3。）
 // A10：先後開兩章，按上一頁回到前一章（刻意不同 3）。
 // A11：角色清單含一個不存在的代碼，勾選另一隻存檔後，那個代碼仍在（刻意不同 4）。
-// A12：「我的」三頁比資料（刻意不同 8）：逐欄對 content/mine/*.json 與 content/chapters/，不比順序與版面；21 個 id 都開得到。
+// A12：「我的」三頁比資料（刻意不同 8）：逐欄對 content/mine/*.json 與 content/chapters/，不比順序與版面；這三頁的 id 都開得到。
 // A13：記住分頁（刻意不同 9）。A14：切換步驟後按上一頁回到前一步（刻意不同 3 延伸到步驟）。
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import {
-  CHROME, MINE_IDS, ROOT, VIEW_KEY, expectCurrentNav, htmlText, open, pickChapter, presetStorage, readBaseline, readContent, squash,
+  CHROME, MINE_IDS, ROOT, VIEW_KEY, expectCurrentNav, htmlText, loadSiteData, open, pickChapter, presetStorage, readContent, squash,
 } from './helpers.mjs';
 
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32', stdio: 'pipe' });
@@ -14,47 +14,7 @@ const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8'
 test.describe('A9 檢查', () => {
   test.describe.configure({ timeout: 300_000 });
   test('A9 tsc --noEmit', () => { run('npx', ['tsc', '--noEmit']); });
-  test('A9 npm test（衍生表格、內容檢查、基準）', () => { run('npx', ['vitest', 'run']); });
-  test('A9 逆向檢查 npm run roundtrip', () => { run('python', ['-I', '-B', 'tools/roundtrip.py']); });
-});
-
-// A9 的衍生表格裡，derived.json 的 heroTitles（D3 名字裝飾，階段 2.4 延到階段 3）：
-// 內文角色名 b.hn 的 title、隊伍晶片（.team 裡的 [data-hero]）對到的角色，依文字統計次數，和基準逐筆相同。
-// 攻略各章一次開一章；三步在 1280px 是三欄並排，開一次全部掛上。
-test('A9 heroTitles：每個名字對到哪隻角色（D3）', async ({ page }) => {
-  test.setTimeout(120_000);
-  const base = readBaseline('derived.json').heroTitles;
-  const names = Object.fromEntries(readContent('heroes.json').heroes.map(h => [h.code, h.name]));
-  const all = { inlineNames: [], teamChips: [] };
-  const views = [...readContent('site.json').chapters.filter(c => !['ch-roster', 'ch-teams', 'ch-wardrobe'].includes(c)), 'ch-teams'];
-  for (const v of views) {
-    await open(page, '#' + v);
-    const got = await page.evaluate(names => {
-      const norm = s => s.replace(/[ \t\n\f\r]+/g, ' ').replace(/^ | $/g, '');
-      const at = el => el.parentElement.closest('[id]')?.id ?? null;
-      return {
-        inlineNames: [...document.querySelectorAll('section.chapter b.hn')].map(el => ({ text: norm(el.textContent), title: el.title, at: at(el) })),
-        teamChips: [...document.querySelectorAll('section.chapter .team > [data-hero]')].map(el => ({ text: norm(el.textContent), title: names[el.dataset.hero], at: at(el) })),
-      };
-    }, names);
-    all.inlineNames.push(...got.inlineNames);
-    all.teamChips.push(...got.teamChips);
-  }
-  const summarize = list => {
-    const byText = {};
-    for (const x of list) {
-      byText[x.text] ??= {};
-      byText[x.text][x.title] = (byText[x.text][x.title] || 0) + 1;
-    }
-    const ambiguous = list.filter(x => Object.keys(byText[x.text]).length > 1).map(x => ({ text: x.text, title: x.title, at: x.at }));
-    return { byText, ambiguous };
-  };
-  const got = { inlineNames: summarize(all.inlineNames), teamChips: summarize(all.teamChips) };
-  expect(got.teamChips.byText).toEqual(base.teamChips.byText);
-  expect(got.inlineNames.byText).toEqual(base.inlineNames.byText);
-  const key = x => `${x.text}|${x.title}|${x.at}`;
-  expect(got.inlineNames.ambiguous.map(key).sort()).toEqual(base.inlineNames.ambiguous.map(key).sort());
-  expect(got.teamChips.ambiguous.map(key).sort()).toEqual(base.teamChips.ambiguous.map(key).sort());
+  test('A9 npm test（內容檢查、建置、基準）', () => { run('npx', ['vitest', 'run']); });
 });
 
 for (const width of [1280, 440]) {
@@ -151,7 +111,7 @@ function expectAll(text, parts, label) {
   expect(missing, `${label} 找不到這些內容`).toEqual([]);
 }
 
-test('A12 21 個 id 都能用 #id 開到', async ({ page }) => {
+test('A12 「我的」三頁的每個 id 都能用 #id 開到', async ({ page }) => {
   for (const id of MINE_IDS) {
     await open(page, '#' + id);
     await expect(page.locator(`[id="${id}"]`), `#${id}`).toBeVisible();
@@ -183,7 +143,7 @@ for (const ch of ['ch-teams', 'ch-roster']) {
 }
 
 const GEAR = readContent('mine/gear.json');
-const DERIVED_BASE = readBaseline('derived.json');
+const SITE = await loadSiteData();
 for (const g of GEAR.gear) {
   test(`A12 配裝 gear-${g.code}：每套配裝的欄位、各來源主屬性、亞服統計`, async ({ page }) => {
     const text = await textAt(page, `gear-${g.code}`);
@@ -193,7 +153,7 @@ for (const g of GEAR.gear) {
       if (b.main) parts.push(...b.main.neck.split('或'), ...b.main.ring.split('或'), ...b.main.boots.split('或'), b.main.src);
     }
     for (const m of g.mains) parts.push(m.src, m.date, m.build, ...[m.neck, m.ring, m.boots].filter(Boolean).flatMap(v => v.split('或')), m.note);
-    const asia = DERIVED_BASE.mine.gear.find(x => x.code === g.code).asia;
+    const asia = SITE.official.asia[g.code];
     for (const [n, pct] of [...asia.sets, ...asia.arts]) parts.push(n, `${pct.toFixed(1)}%`);
     for (const [who, words] of g.author) parts.push(who, words);
     if (g.warn) parts.push(g.warn);

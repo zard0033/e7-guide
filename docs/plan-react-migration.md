@@ -49,6 +49,7 @@
 - `content/` 的 JSON 一律由 `tools/convert.py` 產生，不手改；`npm test` 檢查「重跑轉換的結果＝已 commit 的 `content/`」，不一致就失敗（本機跑，見 2.6）。
 - 每次改了舊流程，重跑 `npm run baseline` 更新基準（基準檔記錄來源 commit）。
 - 階段 4 上線那一刻起，JSON 變成正本，舊流程凍結不再修改，階段 6 刪除。
+- 上線時（2026-12-03 你決定）同時退役拿舊頁或舊流程當標準的檢查：重跑轉換、逆向檢查、A2 逐字比對、A5 語料與查詢結果、衍生表格與角色名裝飾比基準。最後一次全過在 `1e40ac3`；之後改 `content/` 只受 `validate.ts` 規則與行為驗收約束，改了什麼看 git diff。`convert`、`roundtrip`、`baseline` 三個 npm 指令一併拿掉（`convert` 會用 `build/` 蓋掉 JSON）。
 
 ## 5. 階段與步驟
 

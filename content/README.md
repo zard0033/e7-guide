@@ -1,11 +1,8 @@
 # content/：攻略內容的 JSON
 
-階段 4 上線前，舊的 Python 流程（`build/`）仍是正本。這裡的 JSON 一律由 `tools/convert.py` 產生，不要手改（`docs/plan-react-migration.md` 第 4 節）。`tools/roundtrip.py` 用這些 JSON 重建舊流程的輸出，證明轉換沒漏東西：
+**這裡的 JSON 是正本**（階段 4 上線起）：要改內容就直接改這些檔，`npm test` 會跑 `web/src/content/validate.ts` 的規則檢查，`npm run build` 建置時也會再檢查一次，有問題就失敗並列出。改了什麼看 `content/` 的 git diff。
 
-```
-npm run convert     # 產生 content/（只寫檔不刪檔，多出不認得的檔案會停下來列出）
-npm run roundtrip   # (a) 逐條目 (b) build/source.html (c) index.html 都要逐字相同
-```
+這些檔最初由 `tools/convert.py` 從舊的 `build/` 流程一次轉出，`tools/roundtrip.py` 曾用它們重建舊頁、證明轉換沒漏東西（最後一次全過在 `1e40ac3`）。兩支程式留到階段 6 跟 `build/` 一起刪，**不要再跑 `tools/convert.py`**：它會用 `build/` 蓋掉這裡的修改。
 
 這份說明是給之後 TypeScript（zod 檢查、衍生表格、React 元件）照著寫的格式規格。
 

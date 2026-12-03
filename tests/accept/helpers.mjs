@@ -10,7 +10,6 @@
 //   section#<章節 id>                    攻略模式只掛目前這章；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
 //   b.hn[title=官方名][data-hero=代碼]    內文角色名（web/src/ui/hero.tsx 的 NameTag）
 //   .team > [data-hero=代碼]             隊伍晶片（TeamChip），認不得的晶片沒有 data-hero
-//   dl.gloss > dt + dd                   名詞對照的一組（dt 是第一個名字，A2 的 dropTerms 用）
 // 我有誰（第二波，web/src/steps/roster）：
 //   [data-roster-code="<代碼>"]          一隻角色的勾選格（點它切換有／沒有），裡面的 input[type=checkbox] 反映勾選
 //   [data-roster-attr]                   屬性篩選鈕
@@ -39,7 +38,24 @@ export const META = readBaseline('meta.json');
 /** chrome-selectors.json 的全部選擇器（含 newSiteOnly 的 [data-chrome]） */
 export const CHROME = readBaseline('chrome-selectors.json').map(c => c.selector).join(', ');
 
-/** 刻意不同 8：「我的」三頁的 21 個 id，不逐字比（A2），改比資料（A12） */
+/** 用網站自己的程式驗證並載入 content/（和建置同一套：web/vite-content.ts、validate.ts）；有問題就丟錯 */
+export async function loadContentChecked() {
+  const { fsAssets, readContent: readDir } = await import('../../web/vite-content.ts');
+  const { validateContent } = await import('../../web/src/content/validate.ts');
+  const assets = fsAssets(path.join(ROOT, 'web', 'public', 'assets', 'icons'));
+  const { content, problems } = validateContent(readDir(path.join(ROOT, 'content')).input, assets);
+  if (problems.length) throw new Error(`content/ 沒通過檢查：\n${problems.map(p => `${p.where}：${p.message}`).join('\n')}`);
+  return { content, assets };
+}
+
+/** 網站拿到的資料（buildSiteData：衍生表格、亞服統計、搜尋語料都從這裡來） */
+export async function loadSiteData() {
+  const { buildSiteData } = await import('../../web/src/content/sitedata.ts');
+  const { content, assets } = await loadContentChecked();
+  return buildSiteData(content, assets);
+}
+
+/** 刻意不同 8：「我的」三頁的 id（從 content/ 推出來），A12 比資料 */
 export const MINE_IDS = (() => {
   const ids = new Set(['ch-roster', 'ch-teams', 'ch-wardrobe']);
   for (const ch of ['ch-roster', 'ch-teams', 'ch-wardrobe']) for (const it of readContent(`chapters/${ch}.json`).items) ids.add(it.id);
@@ -52,27 +68,6 @@ export const MINE_IDS = (() => {
 export async function open(page, hash = '') {
   await page.goto(hash);
   await page.waitForSelector('html[data-ready="1"]', { state: 'attached' });
-}
-
-/** 讀一個元素的文字：做法同 tools/record-baseline.mjs 的 captureIds（刪掉 chrome 子樹、正規化 ASCII 空白） */
-export function elementText(page, id) {
-  return page.evaluate(({ id, chrome }) => {
-    const els = document.querySelectorAll(`[id="${CSS.escape(id)}"]`);
-    if (els.length !== 1) return { error: `#${id} 有 ${els.length} 個元素` };
-    const el = els[0];
-    if (el.closest(chrome)) return { error: `#${id} 落在 chrome 裡` };
-    const clone = el.cloneNode(true);
-    clone.querySelectorAll(chrome).forEach(n => n.remove());
-    return { text: clone.textContent.replace(/[ \t\n\f\r]+/g, ' ').replace(/^ | $/g, '') };
-  }, { id, chrome: CHROME });
-}
-
-/** 兩段文字第一個不同的地方，給失敗訊息用 */
-export function firstDiff(got, want) {
-  let i = 0;
-  while (i < got.length && i < want.length && got[i] === want[i]) i++;
-  const at = s => JSON.stringify(s.slice(Math.max(0, i - 30), i + 50));
-  return `第 ${i} 字開始不同（新 ${got.length} 字／基準 ${want.length} 字）\n  新站：${at(got)}\n  基準：${at(want)}`;
 }
 
 /** 去掉所有空白（A12 只比「找得到」，不比排版） */
