@@ -40,7 +40,7 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–3；階段 3 依樣張 C 修訂（「我的」三頁比資料、第一次開到能配什麼、記住上次分頁）；階段 4 切換部署要另外核准。
 
-目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 進行中，分三波：第一波是驗收測試（`npm run accept`，Playwright）、網站骨架、內容載入、區塊渲染、C 的導覽、深淺色、勾選進度，攻略各章文字要和舊頁一字不差；第二波同時做我有誰、能配什麼＋怎麼穿＋養成順序、搜尋；第三波是頁尾、圖片延遲載入、手機細節與全部驗收。搜尋結果維持和現在一模一樣（索引從 `content/` 產生，見計畫 D7）。
+目前進度：階段 0–2 完成並已 push。主屬性 % 與固定值的內容修正已上線。階段 3 進行中，分三波。第一波完成（`4e9e76a`）：驗收測試（`npm run accept`，Playwright，A1–A14）、網站骨架、內容載入、區塊渲染、C 的導覽、深淺色、勾選進度；攻略 13 章與名詞對照 175 個 id 文字和舊頁一字不差。第二波進行中，三個 agent 同時做我有誰（`web/src/steps/roster`）、能配什麼＋怎麼穿＋養成順序（`steps/teams`、`steps/gear`、`plan`）、搜尋（`search`），各自用 `E7_ACCEPT_PORT` 分開跑驗收。第三波是頁尾、圖片延遲載入、手機細節與全部驗收。搜尋結果維持和現在一模一樣（索引從 `content/` 產生，見計畫 D7）。
 
 - 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
 - `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
