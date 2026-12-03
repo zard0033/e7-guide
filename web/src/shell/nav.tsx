@@ -6,20 +6,25 @@
 // #id：切到它所在的頁、展開外層 <details>、捲到那裡並閃一下；章節本身的 id 捲到頁首。不合法的值忽略。
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CHAPTER, CHAPTERS, DATA } from '@/content/load.ts';
-import { buildLocator, isStep, type StepId } from './locate.ts';
+import { HOME_VIEW, buildLocator, isStep } from './locate.ts';
 import { EXTRA_IDS } from './mounts.ts';
 import { readKey, writeKey } from './storage.ts';
 
 /** 刻意不同 9：上次停的頁（章節 id；三步也是章節 id） */
 export const VIEW_KEY = 'e7-guide-view';
-/** 第一次開（沒存過、沒有 #id）照舊開「能配什麼」（build/build.py:288） */
-export const DEFAULT_VIEW: StepId = 'ch-teams';
+export { HOME_VIEW };
+/** 第一次開（沒存過、沒有 #id）開首頁「現在」（2026-12-03 重做：第一屏回答現在該做什麼） */
+export const DEFAULT_VIEW = HOME_VIEW;
+/** 能當 view 的值：章節 id 或首頁 */
+const isView = (v: string) => v === HOME_VIEW || CHAPTER.has(v);
 /** 攻略模式的章節（三步以外的 15 章），照 site.json 的順序 */
 export const GUIDE_CHAPTERS: readonly string[] = CHAPTERS.filter(c => !isStep(c.id)).map(c => c.id);
 
-const LOCATOR = buildLocator(CHAPTERS, DATA.teams, DATA.gear, EXTRA_IDS);
+// 第一次用到才建：web/src/home 會 import 這支，而這支 import 的 mounts.ts 又載入 home，
+// 模組載入當下 EXTRA_IDS 可能還沒填好（「now」會漏掉，go('now') 變成什麼都不做）
+let LOCATOR: Map<string, string> | undefined;
 /** 元素 id 在哪一頁（章節 id）；不認得回傳 undefined */
-export const locate = (id: string): string | undefined => LOCATOR.get(id);
+export const locate = (id: string): string | undefined => (LOCATOR ??= buildLocator(CHAPTERS, DATA.teams, DATA.gear, EXTRA_IDS)).get(id);
 
 interface Snap { e7: 1; view: string; y: number; scrolls: Record<string, number> }
 type Pending =
@@ -28,7 +33,7 @@ type Pending =
   | { kind: 'restore'; y: number; scrolls: Record<string, number> };
 
 const isSnap = (s: unknown): s is Snap =>
-  !!s && typeof s === 'object' && (s as Snap).e7 === 1 && typeof (s as Snap).view === 'string' && CHAPTER.has((s as Snap).view);
+  !!s && typeof s === 'object' && (s as Snap).e7 === 1 && typeof (s as Snap).view === 'string' && isView((s as Snap).view);
 
 function hashId(): string | null {
   if (location.hash.length < 2) return null;
@@ -49,7 +54,7 @@ function boot(): { view: string; pending: Pending } {
   const v = id === null ? undefined : locate(id);
   if (id !== null && v) return { view: v, pending: toPending(id, v) };
   const saved = readKey(VIEW_KEY);
-  if (saved && CHAPTER.has(saved)) return { view: saved, pending: { kind: 'top' } };
+  if (saved && isView(saved)) return { view: saved, pending: { kind: 'top' } };
   return { view: DEFAULT_VIEW, pending: { kind: 'top' } };
 }
 
@@ -93,9 +98,9 @@ function useMedia(query: string): boolean {
 }
 
 export interface Nav {
-  /** 目前的頁：章節 id（三步是 ch-roster／ch-teams／ch-wardrobe） */
+  /** 目前的頁：章節 id（三步是 ch-roster／ch-teams／ch-wardrobe），首頁是 HOME_VIEW */
   view: string;
-  mode: 'steps' | 'guide';
+  mode: 'home' | 'steps' | 'guide';
   /** 按「攻略」時開哪一章：這次看過的最後一章，沒有就是第一章 */
   lastGuide: string;
   /**
@@ -146,7 +151,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       setState(s => ({ view: v, seq: s.seq + 1 }));
       return true;
     };
-    return { view: state.view, mode: isStep(state.view) ? 'steps' : 'guide', lastGuide, go, wide, rail };
+    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', lastGuide, go, wide, rail };
   }, [state.view, lastGuide, wide, rail]);
 
   // 第一次進來：這筆紀錄標上快照（不新增紀錄），捲動自己管

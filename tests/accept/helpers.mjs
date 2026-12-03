@@ -1,5 +1,10 @@
 // 驗收測試共用的東西，以及網站對測試承諾的 DOM 約定（第二波照這些約定做，選擇器只寫在這裡）。
 //
+// 首頁（2026-12-03 重做，web/src/home）：
+//   .home                                首頁「現在」整頁；第一次開（沒存過、沒有 #id）開這頁
+//   .h-rail [data-nav="now"]            導覽的「現在」，目前頁 aria-current="page"
+//   .h-rail [data-toc="<章節 id>"]       導覽的章節
+//   .brand[data-nav="now"]               其他頁頂列的品牌，點了回首頁
 // 殼（第一波，web/src/shell）：
 //   html[data-ready="1"]                第一次導覽完成（目標已捲到、外層已展開）
 //   .step-link[data-nav="ch-roster|ch-teams|ch-wardrobe|guide"]   頂列的三步與「攻略」，目前的那個 aria-current="step"
@@ -79,6 +84,12 @@ export const htmlText = html => html.replace(/<[^>]*>/g, '')
 /** 頂列目前的步驟（data-nav 值） */
 export async function expectCurrentNav(page, nav) {
   await expect(page.locator(`.step-link[data-nav="${nav}"]`)).toHaveAttribute('aria-current', 'step');
+}
+
+/** 首頁「現在」（view now，web/src/home）：整頁是 .home，導覽的「現在」是目前頁 */
+export async function expectHome(page) {
+  await expect(page.locator('.home')).toBeVisible();
+  await expect(page.locator('.h-rail [data-nav="now"]')).toHaveAttribute('aria-current', 'page');
 }
 
 /** localStorage 三個舊 key 加新 key */

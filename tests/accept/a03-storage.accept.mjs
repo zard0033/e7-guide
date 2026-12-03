@@ -2,7 +2,7 @@
 // 操作順序照 tests/baseline/storage.json（tools/record-baseline.mjs 的 recordStorage）：按深色 → 勾前兩個步驟 → 勾前三隻角色 → 按自動。
 // 新站多一個 key e7-guide-view（刻意不同 9），其他 key 不能多。
 import { expect, test } from '@playwright/test';
-import { KEYS, META, VIEW_KEY, expectCurrentNav, open, pickTheme, presetStorage, readBaseline, readStorage } from './helpers.mjs';
+import { KEYS, META, VIEW_KEY, expectHome, open, pickTheme, presetStorage, readBaseline, readStorage } from './helpers.mjs';
 
 const STORAGE = readBaseline('storage.json');
 const last = STORAGE.steps.at(-2).values; // 「按自動」之前：三個 key 都有值
@@ -30,8 +30,8 @@ for (const bad of ['{', '[1,', 'null', '"c1176"', '{"a":1}']) {
     page.on('pageerror', e => errors.push(e.message));
     await presetStorage(page, Object.fromEntries(KEYS.map(k => [k, bad])));
     await open(page);
-    await expectCurrentNav(page, 'ch-teams');
-    await page.locator('.step-link[data-nav="guide"]').click();
+    await expectHome(page);
+    await page.locator('.h-rail [data-toc="ch-overview"]').click();
     await expect(page.locator('section.chapter')).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -39,7 +39,7 @@ for (const bad of ['{', '[1,', 'null', '"c1176"', '{"a":1}']) {
 
 test('A3 操作後三個 key 的值和 storage.json 相同', async ({ page }) => {
   await page.clock.setFixedTime(new Date(META.fixedTime));
-  await open(page);
+  await open(page, '#ch-teams');
   const got = [];
   const snap = async action => {
     const s = await readStorage(page);

@@ -35,9 +35,11 @@ export interface MountModule {
   search?: ComponentType<SearchMountProps>;
   /** content/ 推不出來的元素 id → 所在章節 id，讓 #id 深連結認得（web/src/shell/locate.ts） */
   ids?: Record<string, string>;
+  /** 首頁「現在」（view HOME_VIEW）。整頁自己畫，含導覽；onSearch 開搜尋面板 */
+  home?: ComponentType<{ onSearch?: (() => void) | undefined }>;
 }
 
-const found = import.meta.glob<MountModule>(['../steps/*/index.tsx', '../plan/index.tsx', '../search/index.tsx'], { eager: true, import: 'mount' });
+const found = import.meta.glob<MountModule>(['../steps/*/index.tsx', '../plan/index.tsx', '../search/index.tsx', '../home/index.tsx'], { eager: true, import: 'mount' });
 
 const mods = Object.values(found);
 const searches = mods.flatMap(m => (m.search ? [m.search] : []));
@@ -48,3 +50,4 @@ export const CHAPTER_MOUNTS: Record<string, ComponentType> = Object.assign({}, .
 /** 沒有搜尋模組時是 undefined，頂列就不放搜尋鈕 */
 export const SEARCH_MOUNT: ComponentType<SearchMountProps> | undefined = searches[0];
 export const EXTRA_IDS: Record<string, string> = Object.assign({}, ...mods.map(m => m.ids));
+export const HOME_MOUNT: MountModule['home'] = mods.find(m => m.home)?.home;

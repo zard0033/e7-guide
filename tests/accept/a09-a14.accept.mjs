@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import {
-  CHROME, MINE_IDS, ROOT, VIEW_KEY, expectCurrentNav, htmlText, loadSiteData, open, pickChapter, presetStorage, readContent, squash,
+  CHROME, MINE_IDS, ROOT, VIEW_KEY, expectCurrentNav, expectHome, htmlText, loadSiteData, open, pickChapter, presetStorage, readContent, squash,
 } from './helpers.mjs';
 
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32', stdio: 'pipe' });
@@ -33,7 +33,7 @@ for (const width of [1280, 440]) {
     });
 
     test(`A14 換步驟後上一頁回到前一步（${width}）`, async ({ page }) => {
-      await open(page);
+      await open(page, '#ch-teams');
       await expectCurrentNav(page, 'ch-teams');
       await page.locator('.step-link[data-nav="ch-roster"]').click();
       await expectCurrentNav(page, 'ch-roster');
@@ -46,7 +46,7 @@ for (const width of [1280, 440]) {
     });
 
     test(`A13 記住分頁（${width}）`, async ({ page, context }) => {
-      await open(page);
+      await open(page, '#ch-teams');
       await page.locator('.step-link[data-nav="ch-wardrobe"]').click();
       await expectCurrentNav(page, 'ch-wardrobe');
       await page.reload();
@@ -71,11 +71,19 @@ for (const width of [1280, 440]) {
       const p5 = await context.newPage();
       await open(p5, '#no-such-id');
       await expectCurrentNav(p5, 'ch-roster');
-      // 清空 localStorage：第一次開到能配什麼
+      // 清空 localStorage：第一次開到首頁「現在」（2026-12-03 重做，原本是能配什麼）
       await p5.evaluate(() => localStorage.clear());
       const p6 = await context.newPage();
       await open(p6);
-      await expectCurrentNav(p6, 'ch-teams');
+      await expectHome(p6);
+      // 首頁也會被記住；其他頁頂列的品牌點了回首頁
+      await p6.locator('.h-rail [data-toc="ch-abyss"]').click();
+      await expect(p6.locator('section#ch-abyss')).toBeVisible();
+      await p6.locator('.brand[data-nav="now"]').click();
+      await expectHome(p6);
+      const p7 = await context.newPage();
+      await open(p7);
+      await expectHome(p7);
     });
   });
 }

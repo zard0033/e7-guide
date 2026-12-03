@@ -6,6 +6,8 @@ import type { Chapter, Gear, Teams } from '../content/schema.ts';
 export const STEP_IDS = ['ch-roster', 'ch-teams', 'ch-wardrobe'] as const;
 export type StepId = (typeof STEP_IDS)[number];
 export const isStep = (id: string): id is StepId => (STEP_IDS as readonly string[]).includes(id);
+/** 首頁「現在」的 view 與元素 id（不是章節；由 web/src/home 的 mount.ids 登記給深連結） */
+export const HOME_VIEW = 'now';
 
 /** build/plan.js 執行時產生的元素 id（同 web/src/content/validate.ts 的 PLAN_IDS；那邊會帶進 zod，網站不 import 它） */
 export const PLAN_IDS = ['plan-steps', 'plan-progress', 'plan-now', 'plan-next', 'plan-later', 'plan-matrix', 'plan-resources', 'plan-farm'];

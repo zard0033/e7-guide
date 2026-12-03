@@ -1,7 +1,7 @@
 // A6 共用：a06-layout.accept.mjs（一般寬度）與 a06-scrollbar.accept.mjs（1920＋捲軸）都用這裡的 layoutSuite。
 // 捲軸情境要改 Chromium 的啟動參數，Playwright 只准在測試檔頂層設 launchOptions，所以拆成兩個檔。
 import { expect, test } from '@playwright/test';
-import { open, readContent } from './helpers.mjs';
+import { open, presetStorage, readContent } from './helpers.mjs';
 
 const CHAPTERS = readContent('site.json').chapters;
 const STEPS = ['ch-roster', 'ch-teams', 'ch-wardrobe'];
@@ -66,6 +66,16 @@ export function layoutSuite(size) {
         await check(page, bad, id);
       });
     }
+    test(`A6 ${size.name} 首頁「現在」${tag}`, async ({ page }) => {
+      const bad = watch(page);
+      // 先記住別的分頁：#now 沒被認得的話會開到深淵，不會碰巧落在預設的首頁
+      await presetStorage(page, { 'e7-guide-view': 'ch-abyss' });
+      await open(page, '#now');
+      await expect(page.locator('.home')).toBeVisible();
+      await page.waitForLoadState('networkidle');
+      await expectScrollbar(page, size);
+      await check(page, bad, '首頁');
+    });
     test(`A6 ${size.name} 搜尋面板開啟${tag}`, async ({ page }) => {
       const bad = watch(page);
       await open(page);

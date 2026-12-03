@@ -116,7 +116,7 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
   display: flex; align-items: center; gap: 24px; padding: 0 20px;
   background: var(--ground); border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: baseline; gap: 8px; margin: 0; white-space: nowrap; }
+.brand { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
 .brand b { font-size: 26px; font-weight: 800; line-height: 1; }
 .brand .disp { font-size: 16px; color: var(--muted); }
 .chain { display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center; }

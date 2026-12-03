@@ -127,6 +127,8 @@ const CSS_SOURCES = {
   '.disp': () => [],
   // 搜尋面板的群組標題：cmdk 把 <CommandGroup heading="…"> 畫成 [cmdk-group-heading]
   '.sp-panel [cmdk-group-heading]': () => [...readSrc('search/SearchPanel.tsx').matchAll(/<CommandGroup[^>]*\bheading="([^"]+)"/g)].map(m => m[1]),
+  // 首頁「現在」的中文頁標
+  '.h-title-zh': () => [...readSrc('home/index.tsx').matchAll(/className="h-title-zh">([^<]+)</g)].map(m => m[1]),
 };
 
 function displayStrings() {

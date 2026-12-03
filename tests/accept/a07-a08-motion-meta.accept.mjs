@@ -20,7 +20,7 @@ test.describe('A7 減少動態', () => {
     expect(await noAnimations(page)).toEqual([]);
   });
   test('A7 切步驟、展開隊伍卡後沒有動畫', async ({ page }) => {
-    await open(page);
+    await open(page, '#ch-teams');
     await page.locator('.step-link[data-nav="ch-wardrobe"]').click();
     await page.locator('.step-link[data-nav="ch-teams"]').click();
     await page.locator('[data-team-toggle]').first().click();
@@ -69,7 +69,7 @@ test('A8 noindex', async ({ page }) => {
 test('A8 頁尾：原文出處與致謝（site.json footer）', async ({ page }) => {
   const site = readContent('site.json');
   const sources = readContent('sources.json');
-  await open(page);
+  await open(page, '#ch-teams');
   const footer = page.locator('footer.site-footer');
   await expect(footer).toBeAttached();
   const text = squash(await footer.textContent());

@@ -3,7 +3,7 @@ import { Menu } from '@base-ui/react/menu';
 import { BookOpen, Check, ChevronRight, Monitor, Moon, Search, Sun } from 'lucide-react';
 import { SITE } from '@/content/load.ts';
 import { cn } from '@/ui/cn.ts';
-import { STEP_IDS } from './locate.ts';
+import { HOME_VIEW, STEP_IDS } from './locate.ts';
 import { useNav } from './nav.tsx';
 import { THEMES, applyTheme, useTheme, type Theme } from './theme.ts';
 
@@ -41,7 +41,9 @@ export function TopBar({ onSearch }: { onSearch?: (() => void) | undefined }) {
   const nav = useNav();
   return (
     <header className="topbar">
-      <p className="brand" title={SITE.title}><b className="num">E7</b><span className="disp">原石鑄界</span></p>
+      <button type="button" className="brand" title={`${SITE.title}：回首頁`} data-nav={HOME_VIEW} onClick={() => nav.go(HOME_VIEW)}>
+        <b className="num">E7</b><span className="disp">原石鑄界</span>
+      </button>
       <nav className="chain" aria-label="查法">
         {STEP_IDS.map((id, i) => (
           <button key={id} type="button" className="step-link" data-nav={id} aria-current={nav.view === id ? 'step' : undefined} onClick={() => nav.go(id)}>

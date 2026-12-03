@@ -3,7 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { SITE } from '@/content/load.ts';
 import { GuideView } from '@/shell/GuideView.tsx';
-import { SEARCH_MOUNT } from '@/shell/mounts.ts';
+import { HOME_MOUNT, SEARCH_MOUNT } from '@/shell/mounts.ts';
 import { NavProvider, useNav } from '@/shell/nav.tsx';
 import { StepsView } from '@/shell/StepsView.tsx';
 import { TopBar } from '@/shell/TopBar.tsx';
@@ -31,6 +31,15 @@ function Shell() {
   const openSearch = useCallback(() => setSearchOpen(true), []);
   useSlashKey(openSearch, !!SEARCH_MOUNT);
   const Search = SEARCH_MOUNT;
+  const Home = HOME_MOUNT;
+  if (nav.mode === 'home' && Home) {
+    return (
+      <>
+        <Home onSearch={Search ? openSearch : undefined} />
+        {Search && <Search open={searchOpen} onOpenChange={setSearchOpen} />}
+      </>
+    );
+  }
   return (
     <div className={cn('app', nav.wide ? 'is-wide' : 'is-narrow', nav.mode === 'guide' ? 'mode-guide' : 'mode-steps')}>
       <h1 className="sr-only">{SITE.title}</h1>
