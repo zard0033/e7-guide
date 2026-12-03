@@ -164,6 +164,13 @@ def asia_slices(tree):
     return found
 
 
+def slot_files(tree):
+    """build/build.py:196：for zh, f in {"項鍊": "necklace", …}.items()（部位圖示的對照寫在 for 裡）"""
+    return _one((n.iter.func.value for n in ast.walk(tree) if isinstance(n, ast.For) and isinstance(n.iter, ast.Call)
+                 and isinstance(n.iter.func, ast.Attribute) and n.iter.func.attr == 'items'
+                 and isinstance(n.iter.func.value, ast.Dict)), 'for … in {…}.items()（部位圖示）')
+
+
 def mine_dict(tree):
     node = assign(tree, 'mine').value
     keys = [k.value for k in node.keys]

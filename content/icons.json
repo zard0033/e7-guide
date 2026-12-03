@@ -1,0 +1,33 @@
+{
+  "set": {
+    "速度": "sets/setspeed.png",
+    "命中": "sets/sethit.png",
+    "抵抗": "sets/setresist.png",
+    "回擊": "sets/setriposte.png",
+    "破滅": "sets/setdestruction.png",
+    "免疫": "sets/setimmunity.png",
+    "生命力": "sets/sethealth.png",
+    "反擊": "sets/setcounter.png",
+    "追擊": "sets/setpursuit.png",
+    "貫穿": "sets/setpenetration.png",
+    "弱化": "sets/setweakening.png",
+    "暴擊": "sets/setcritical.png",
+    "激流": "sets/settorrent.png",
+    "攻擊": "sets/setattack.png",
+    "防禦": "sets/setdefense.png",
+    "傷口": "sets/setinjury.png",
+    "吸血": "sets/setlifesteal.png",
+    "守護": "sets/setprotection.png",
+    "憤怒": "sets/setrage.png",
+    "逆襲": "sets/setreversal.png",
+    "開戰": "sets/setwarfare.png",
+    "復仇": "sets/setrevenge.png",
+    "全力": "sets/setfervor.png",
+    "夾攻": "sets/setunity.png"
+  },
+  "slot": {
+    "項鍊": "sets/gearnecklace.png",
+    "戒指": "sets/gearring.png",
+    "鞋子": "sets/gearboots.png"
+  }
+}

@@ -38,13 +38,18 @@ python build/build.py
 
 ## 待辦
 
-遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換），停在選樣張；階段 3 起選完再核准。
+遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換）；階段 3 起要另外核准。
 
-目前進度：階段 0 完成。樣張選 C，四點修改已套上（`design/demos/`；開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`，port 5178，網址加 `?d=c`）；下一步寫 `DESIGN.md`（計畫 1.5）。資料轉換第一段完成：`npm run convert` 產生 `content/`（格式規格在 `content/README.md`），`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。下一步是轉換第二段（2.3 格式檢查、2.4 衍生表格、2.6 轉換檢查進 `npm test`）。階段 3 起等這些完成後再核准。
+目前進度：階段 0–2 完成。下一步：push 前 review，再請你核准階段 3。
+
+- 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
+- `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
+- `npm test`（從 PowerShell 跑）：基準格式、`content/` 的 TS 檢查（`web/src/content/validate.ts`，取代舊建置的中止條件）、衍生表格和 `tests/baseline/derived.json` 逐筆相同、重跑轉換＝已 commit 的 `content/`。`npm run typecheck` 跑 `tsc`。
+- 還沒做：手機設計寬度（等你用手機開樣張回報右上角的數字）；主屬性 % 與固定值的內容修正（見許願）。
+- 檢查缺口：配裝用到的套裝名稱沒有檢查是否有圖示（舊建置也沒檢查，只查了神器），寫錯名字只會被衍生表格和轉換檢查間接抓到。做主屬性修正時順便補一條規則。
 
 轉換沒帶進 `content/` 的東西（階段 2、3 要另外處理）：
 
-- 圖示檔名對照（`build/build.py:186-197` 的 `SET_FILES`、部位圖示），2.3 檢查圖示時要用。
 - JS 裡的介面文字（勾選牆、`render.js`、`plan.js` 的標籤）和執行時才產生的 id（9 個 `gear-<代碼>`、8 個 `plan-*`），階段 3 照原檔搬；基準的 `ids.json` 會抓漏。
 - Python 註解（`c2013`、反擊套裝的理由，`gear_data.py`、`plan_data.py` 的出處說明）沒有轉；要查原因看 `build/` 的原檔。
 

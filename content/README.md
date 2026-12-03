@@ -16,7 +16,7 @@ npm run roundtrip   # (a) 逐條目 (b) build/source.html (c) index.html 都要�
 | `site.json` | 網頁標題、robots、品牌、搜尋框提示、範例問題、頁尾、章節順序 | `build/build.py:132,175-177,308-310`、`build/content/app.js:309-313`、`content.py:14` |
 | `chapters/<章節 id>.json` | 一章一檔：章節欄位、開頭說明、條目 | `content.py`、`c_*.py`、`build/build.py:109-129`、`build/content/build.py:194-198` |
 | `entries.json` | 167 個原條目（引文、外部資料、附圖）與刻意刪除清單 | `build/content/data.json` 的 `entries`、`content.py` 的 `OVERRIDE_DROPPED` |
-| `raw.json` | 805 段作者原文（純文字） | `data.json` 的 `raw` |
+| `raw.json` | 805 段作者原文：`id`、`body`、`url`、`where`，留言多一個 `context`（被回覆的那句話，搜尋時接在 `body` 前面，`build/content/app.js:101`），都是【文字】 | `data.json` 的 `raw` |
 | `sources.json` | 兩篇原文的出處（頁尾用） | `data.json` 的 `sources` |
 | `aliases.json` | 別名：D5 的七處合成一檔 | 見「別名」 |
 | `heroes.json` | 官方英雄清單（394 隻，原樣） | `build/content/official/heroes.json` |
@@ -24,6 +24,7 @@ npm run roundtrip   # (a) 逐條目 (b) build/source.html (c) index.html 都要�
 | `mine/teams.json` | 7 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
 | `mine/gear.json` | 9 隻角色的配裝與主屬性來源 | `build/gear_data.py` 的 `GEAR`（`MAINS` 已併入） |
 | `mine/plan.json` | 養成順序頁的資料 | `build/plan_data.py` |
+| `icons.json` | 套裝、部位名稱 → 圖檔路徑 | `build/build.py:186-197` 的 `SET_FILES` 與部位對照，見「圖示」 |
 | `official/*.json` | 官方 API 原始資料（只換成 `\n` 換行，其他位元組不動） | `build/content/official/stats.json`、`build/data/official/` |
 | `legacy.json` | 只給逆向檢查重建 `build/source.html` 用，新網站不讀 | 見「legacy.json」 |
 
@@ -188,6 +189,7 @@ D4 列的衍生表格都在建置時重算，不凍結。輸入是 `content/` �
   - 各名之間用「、」接。
   - 目前 15 格：官方通關統計表 10 格（`k` = 5），討伐表 5 格（`k` = 4）。
 - `teamStats`：作者出場統計（`c_team.py`）。
+  - `head`、`rows`、各段 `label` 會原樣放進表格 HTML，所以算【HTML】，要過白名單。
   - `segments`：依序取原條目（`stage: true`），`title` 以 `titlePrefix` 任一開頭，而且 `title` 裡第一個整數落在 `floorMin`～`floorMax`（有寫才比）。
   - 每段數每個名字在幾關出現：用 `aliases.json` 裡 `teamNames.names` 中 `stats: true` 的名字做隊伍正規式（同關卡速查，但不含沒寫名字的第四人），在第一段引文 `text` 裡找全部隊伍。
   - 括號外以 `+` 切開成員，去掉括號，經 `statsAs` 換名，同一隊同名只算一次。
@@ -232,7 +234,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 
 ## 原條目：`entries.json`
 
-`{"dropped": {...}, "entries": [...]}`。`dropped` 是刻意刪除清單（`content.py` 的 `OVERRIDE_DROPPED`，目前是空的）。每個原條目都要被某個條目的 `refs` 或某列速查的 `entry` 用到，不然就要列在 `dropped`，這是 2.3 的檢查（`build/content/build.py:19-32`）。
+`{"dropped": {...}, "entries": [...]}`。`dropped` 是刻意刪除清單（`content.py` 的 `OVERRIDE_DROPPED`，目前是空的；舊程式只看鍵，`build/content/build.py:27`）。每個原條目都要被某個條目的 `refs` 或某列速查的 `entry` 用到，不然就要列在 `dropped`，這是 2.3 的檢查（`build/content/build.py:19-32`）。
 
 原條目欄位（鍵的順序照原檔，關卡條目多一個 `stage`，而且 `quotes` 的位置不同）：
 
@@ -279,6 +281,17 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
   - 字串都是【文字】。
   - `src` 類欄位是條目 id（站內跳轉）或 `http` 開頭的網址（`build/plan.js:7-9`）。
 
+## 圖示：`icons.json`
+
+`{"set": {套裝名: 路徑}, "slot": {部位名: 路徑}}`，順序照 `build/build.py`。
+
+- 路徑相對於圖示資料夾，現在是 `build/assets/icons/`，例如 `"速度": "sets/setspeed.png"`、`"項鍊": "sets/gearnecklace.png"`。
+- `convert.py` 從 `build/build.py` 讀出對照，再拿每張圖和舊程式嵌進頁面的 data: 網址比對，同一個檔才寫出。
+- 下面這些圖不在 `icons.json`，由規則找檔：
+  - 神器：`arts/<artifact_code>.webp`，名字用 `official/artlist_zh-TW.json` 對（`build/build.py:198-206`）。
+  - 小頭像：`webp/<角色代碼>.webp`。
+  - 大頭像：`w112/<角色代碼>.webp`，陣容成員和配裝角色都要有（`build/build.py:72-76`）。
+
 ## id 與連結
 
 - 元素 id 只有一個命名空間：章節 id、條目 id、速查列的原條目 id（例如 `stage-A4-60`）、隊伍 id（`team-gvg-d1`）。另外還有 `render.js`／`plan.js` 執行時產生的 id，例如 `gear-<code>`、`plan-now`。
@@ -299,6 +312,25 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
   - 目前只有 `ch-roster`：舊頁面的 `my-teams` 是原本的陣容卡版本，含 7 張陣容卡、「裝備方向」一段、舊的柯柯那一條。網站版在 `chapters/ch-teams.json`。
 - `dataChapters`：`data.json` 的 `chapters`。這是舊版攻略的章節清單，沒有東西會顯示它，存著是為了逐位元重建 `data.json`。
 
+## TypeScript 檢查（計畫 2.3、2.4、2.6）
+
+`npm test` 跑三組，`npm run typecheck` 跑 `tsc --noEmit`：
+
+| 測試 | 內容 |
+| --- | --- |
+| `tests/content-checks.test.mjs` | 2.3：zod 格式加上取代舊建置中止條件的規則，一條規則一個測試，規則清單與對應的舊程式行號在 `validate.ts` 的 `RULES` |
+| `tests/content-derived.test.mjs` | 2.4：衍生表格和 `tests/baseline/derived.json` 逐筆相同（`tables` 四張表、`mine`、`avatars`；`heroTitles` 是 D3 的名字裝飾，階段 3 做） |
+| `tests/convert-drift.test.mjs` | 2.6：`python -I -B tools/convert.py --check` 重跑轉換只比對不寫檔，要和 `content/` 逐位元相同 |
+
+程式在 `web/src/content/`，是純 TypeScript，不讀檔、不碰 React，階段 3 的網站直接 import：
+
+- `schema.ts`：各檔的 zod 格式。【HTML】欄位在格式檢查時一起過白名單。
+- `validate.ts`：`validateContent(內容, 圖示)` 回傳問題清單。
+  - 檔案由呼叫端讀好傳進來（`tests/content-load.mjs`）。
+  - 圖示只透過 `Assets` 介面問「有沒有這個檔、開頭幾個位元組」，圖示資料夾現在是 `build/assets/icons/`。
+  - 任何一檔格式或白名單沒過，就不跑後面的規則。
+- `derived.ts`：衍生表格。`stage.ts`：關卡筆記拆解。`inline.ts`：白名單。`py.ts`：Python 相容的小工具。
+
 ## 給 TypeScript 單元的注意事項
 
 - 四捨五入：
@@ -307,9 +339,14 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
   - `n >= total * hi` 用浮點數比，照抄即可。
 - 正規式：
   - Python 的 `\d`、`\s` 認 Unicode，JS 的 `\d` 只認 ASCII。目前標題和引文的數字都是半形，但移植時要用明確的字元集，不要依賴 `\d` 的範圍。
+  - 已移植的程式數字一律用 `[0-9]`。`validate.ts` 會擋下關卡標題與第一段引文裡的非半形數字，兩邊結果才會相同。
+  - 空白用 `py.ts` 的 `WS`，範圍同 Python `str.isspace()`：比 JS 的 `\s` 多 `\x1c-\x1f`、`\x85`，少 `﻿`。`strip()` 也用這個範圍，不用 `String#trim`。
+  - Python 的 `.` 只不吃 `\n`；沒開 MULTILINE 的 `$` 也會停在結尾的換行前。
+  - 「隊伍在行首 6 字內」的位置是 Python 的字元數，要算 code point（`py.ts` 的 `pyLen`）。
   - 隊伍名單按長度排序時，長度是 Python 的字元數；名單都是 BMP 字元，和 JS 的 `length` 相同。
 - 跳脫：要和 Python `html.escape(quote=True)` 相同，單引號是 `&#x27;`。
 - 去重：搜尋問題用 `dict.fromkeys`，保留第一次出現的順序。
 - 白名單：zod 檢查【HTML】欄位時用上面的白名單。React 解析器只需要支援這四條規則加 `&gt;`。
 - `dropped` 和刻意刪除清單不影響輸出，逆向檢查驗不到，要靠 2.3 的檢查。
+- zod 解析後的物件，鍵照 schema 的欄位順序排，和 JSON 檔不一定相同（例如 `gear` 的 `warn`、`mains`）。要照檔案順序就用原始 JSON。
 - 速查列的拆解結果是凍結的（D4：存結果、檢查時對原文）。`aliases.json` 的 `teamNames` 改了，速查列不會自動跟著變。`roundtrip.py` 的 (b) 會用 `teamNames` 重拆一次，和 (a) 的凍結結果互相驗證。

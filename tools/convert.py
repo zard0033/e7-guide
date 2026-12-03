@@ -1,6 +1,7 @@
 """一次性轉換：舊 Python 產生器的內容 → content/ 的 JSON（docs/plan-react-migration.md 2.1、2.2）。
 
-用法（repo 根目錄或任何地方）：C:/Python314/python -I -B tools/convert.py
+用法（repo 根目錄或任何地方）：C:/Python314/python -I -B tools/convert.py [--check]
+  --check  不寫檔，只比對重跑的結果和已 commit 的 content/ 是否逐位元相同，不同就列出並以非零結束（npm test 用）
 
 做法：
   1. 唯讀 import build/content/ 的 content.py 與 c_*.py（不寫 .pyc），拿到章節、條目的 HTML 字串；
@@ -8,11 +9,12 @@
   2. 在暫存副本裡跑兩支舊建置程式（tools/oldpipe.py），拿到 build/source.html 與根目錄 index.html 的新鮮版本；
      build/build.py 寫死的內容（陣容章、配裝與養成章開頭、網頁標題、搜尋提示、品牌、頁尾致謝）從這份輸出拆。
   3. 用 tools/e7blocks.py 把 HTML 拆成區塊；每個區塊、每一章都當場渲染回去，必須和舊輸出逐字相同。
-  4. 寫出 content/。只寫檔、不刪檔；content/ 裡多出不認得的檔案就停下來列出。
+  4. 寫出 content/。只寫檔、不刪檔；content/ 裡多出不認得的檔案就停下來列出。--check 時不寫，只比對。
 
 轉換只照搬、不修內容（例：split_member 把結尾括號當成單一角色補充的問題，原字串與拆解結果都存，不修）。
 """
 import ast
+import base64
 import html
 import json
 import re
@@ -99,7 +101,8 @@ def run_old_pipeline():
         b = oldpipe.copy_build(tmp)
         r1, _ = oldpipe.run(b / 'content' / 'build.py', [str(b / 'source.html')], {'glossary': 'glossary'})
         source = (b / 'source.html').read_text(encoding='utf-8')
-        r2, _ = oldpipe.run(b / 'build.py', [], {'s': 's', 'TEAMS': 'TEAMS', 'synonyms': "data['synonyms']"})
+        r2, _ = oldpipe.run(b / 'build.py', [], {'s': 's', 'TEAMS': 'TEAMS', 'synonyms': "data['synonyms']",
+                                                 'icons': "{k: icons[k] for k in ('set', 'slot')}"})
         return source, r1['glossary'], r2
     finally:
         shutil.rmtree(tmp)
@@ -304,7 +307,26 @@ def site_build_facts(teams):
     nicks = literal(oldpipe.assign(tree, 'NICKS').value)
     appends = [literal(n.value.args[0]) for n in oldpipe.synonym_appends(tree)]
     return {'columns': columns, 'skip': skip, 'extra': extra, 'asia': {'sets': sl['eq'].slice.upper.value, 'arts': sl['ar'].slice.upper.value},
-            'g8Date': literal(node.values[keys.index('g8Date')]), 'nicks': nicks, 'appends': appends}
+            'g8Date': literal(node.values[keys.index('g8Date')]), 'nicks': nicks, 'appends': appends,
+            'iconFiles': {'set': literal(oldpipe.assign(tree, 'SET_FILES').value), 'slot': literal(oldpipe.slot_files(tree))}}
+
+
+# build/build.py:192、197 組圖示路徑的寫法（相對 build/assets/icons/）；icon_map() 會用舊程式實際讀到的圖檔逐張驗證
+ICON_PATHS = {'set': 'sets/set{}.png', 'slot': 'sets/gear{}.png'}
+
+
+def icon_map(icon_files, old_icons):
+    """套裝、部位名稱 → 圖檔路徑。每張都要和 build/build.py 實際嵌進頁面的 data: 網址同一個檔。"""
+    out = {}
+    for kind, pattern in ICON_PATHS.items():
+        out[kind] = {zh: pattern.format(f) for zh, f in icon_files[kind].items()}
+        if list(out[kind]) != list(old_icons[kind]):
+            fail(f'{kind} 圖示的名稱或順序和 build/build.py 的 icons["{kind}"] 不同')
+        for zh, rel in out[kind].items():
+            p = BUILD / 'assets' / 'icons' / rel
+            if not p.is_file() or 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() != old_icons[kind][zh]:
+                fail(f'{kind} 圖示「{zh}」對到 {rel}，和 build/build.py 嵌進頁面的圖不同')
+    return out
 
 
 def free_heroes(c_team_items):
@@ -371,6 +393,10 @@ def name_codes():
 
 # ---------------------------------------------------------------- 4. 主程式
 def main():
+    args = sys.argv[1:]
+    if set(args) - {'--check'}:
+        fail(f'看不懂的參數 {args}；只接受 --check')
+    check = '--check' in args
     data, content, c_team, c_team_items, gear_data, plan_data, top_calls = load_sources()
     source_page, glossary_html, r2 = run_old_pipeline()
     final_page = r2['s']
@@ -529,6 +555,7 @@ def main():
         'aliases.json': aliases, 'derived.json': derived, 'entries.json': {'dropped': content.OVERRIDE_DROPPED, 'entries': entries},
         'raw.json': data['raw'], 'sources.json': data['sources'], 'heroes.json': heroes_obj, 'site.json': site,
         'legacy.json': legacy, 'mine/teams.json': teams, 'mine/gear.json': gear, 'mine/plan.json': plan,
+        'icons.json': icon_map(sb['iconFiles'], r2['icons']),
     }
     for ch in site_chapters:
         files[f'chapters/{ch["id"]}.json'] = ch
@@ -541,13 +568,15 @@ def main():
         if name.startswith('official/'):
             json.loads(b)
     check_readme(parser, used)
+    if check:
+        check_drift(blobs)
+        return
     for name, b in sorted(blobs.items()):
         p = OUT / name
         p.parent.mkdir(parents=True, exist_ok=True)
         if not p.exists() or p.read_bytes() != b:
             p.write_bytes(b)
-    extra = sorted(str(p.relative_to(OUT)).replace('\\', '/') for p in OUT.rglob('*')
-                   if p.is_file() and str(p.relative_to(OUT)).replace('\\', '/') not in blobs and p.name != 'README.md')
+    extra = extra_files(blobs)
     if extra:
         fail('content/ 有轉換程式沒寫的檔案（不會自動刪，請確認後手動處理）：' + '、'.join(extra))
 
@@ -566,6 +595,30 @@ def main():
     print(f'  區塊：{dict(sorted(parser.block_types.items()))}')
     print(f'  行內白名單用到：{dict(sorted(used.items()))}；官方數據格子 {len(official_cells)}')
     print(f'  陣容卡成員名{"等於" if card_names_match else "不等於"} heroes.json 的官方名')
+
+
+def extra_files(blobs):
+    return sorted(str(p.relative_to(OUT)).replace('\\', '/') for p in OUT.rglob('*')
+                  if p.is_file() and str(p.relative_to(OUT)).replace('\\', '/') not in blobs and p.name != 'README.md')
+
+
+def check_drift(blobs):
+    """--check：重跑的結果要和 content/ 逐位元相同（計畫第 4 節：content/ 不手改，舊流程改了要重跑轉換）。"""
+    problems = []
+    for name, b in sorted(blobs.items()):
+        p = OUT / name
+        if not p.is_file():
+            problems.append(f'content/{name}：重跑轉換會產生這個檔，但 content/ 裡沒有')
+        elif p.read_bytes() != b:
+            got, want = p.read_bytes().decode('utf-8', 'replace'), b.decode('utf-8', 'replace')
+            n = next((k for k in range(min(len(got), len(want))) if got[k] != want[k]), min(len(got), len(want)))
+            problems.append(f'content/{name}：和重跑轉換的結果不同，第 {n} 字開始不同\n'
+                            f'  現有：{got[max(0, n - 60):n + 80]!r}\n  重跑：{want[max(0, n - 60):n + 80]!r}')
+    problems += [f'content/{x}：轉換程式不會產生這個檔' for x in extra_files(blobs)]
+    if problems:
+        fail('content/ 和重跑轉換的結果不同（content/ 不能手改；改了 build/ 要跑 npm run convert 再 commit）：\n'
+             + '\n'.join(problems))
+    print(f'OK content/ 和重跑轉換的結果逐位元相同（{len(blobs)} 個檔）')
 
 
 def check_readme(parser, used):
