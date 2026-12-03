@@ -21,9 +21,9 @@ GEAR = [
         "builds": [
             {"name": "閃避反擊型", "use": "PvP", "art": "危險呢喃",
              "sets": [[4, ["回擊", "破滅"]], [2, ["免疫", "生命力"]]],
-             "main": {"neck": "生命力也行（用破滅套時，爆傷仍容易維持）", "ring": "生命力", "boots": "速度或生命力", "src": "Game8"},
+             "main": {"neck": "生命力＊也行（用破滅套時，爆傷仍容易維持）", "ring": "生命力＊", "boots": "速度或生命力＊", "src": "Game8"},
              "tgt": [["生命", "20000–25000"], ["攻擊", "2000–2500"], ["速度", "120–170"], ["暴擊", "100%"], ["爆傷", "250–300%"]],
-             "why": "戒指建議生命力。破滅套的話，項鍊放生命力也比較容易維持爆傷。鞋子選生命力或速度，太慢會太依賴反擊，想泛用就選速度。考慮到神器之類的暈眩，副套裝選免疫。"},
+             "why": "戒指建議生命力＊。破滅套的話，項鍊放生命力＊也比較容易維持爆傷。鞋子選生命力＊或速度，太慢會太依賴反擊，想泛用就選速度。考慮到神器之類的暈眩，副套裝選免疫。"},
         ],
         "author": [["橘雪莉", "雪花穿商店的傷口套（她說不想特地搞裝，暴擊率看運氣，只撐到 85%）。", SNOW_URL]],
     },
@@ -46,7 +46,7 @@ GEAR = [
         "builds": [
             {"name": "反擊型", "use": "PvP", "art": "埃布利斯的寶劍",
              "sets": [[4, ["反擊"]], [2, ["免疫", "追擊"]]],
-             "main": {"neck": "攻擊力或生命力", "ring": "攻擊力或生命力", "boots": "攻擊力或生命力", "src": "Game8"},
+             "main": {"neck": "攻擊力＊或生命力＊", "ring": "攻擊力＊或生命力＊", "boots": "攻擊力＊或生命力＊", "src": "Game8"},
              "tgt": [["攻擊", "4000–4500"], ["生命", "18000"], ["防禦", "1500"], ["抵抗", "0–100%"]],
              "why": "重視攻擊力和生命力。想擋的減益多半 100% 左右擋不住，抵抗乾脆放 0 也沒問題。"},
             {"name": "速度追擊型", "use": "PvP", "art": "開闢之鎗",
@@ -142,67 +142,68 @@ TEAMS = [
 
 # 主屬性：社群來源（2026-12-02 研究 agent 查證，原文與網址存於 D:/Temp/e7mainstat/raw）。
 # 每列照來源原文翻成中文；None＝該來源沒寫這個部位。
+# 攻擊力、生命力、防禦力照原文標 %（原文寫 HP%、Attack % 之類）或（固定值）；原文沒寫、或原文打不開的標＊，不自己補。
 TOOLS = "epic7tools.dev"
 BARON = "e7baron.com"
 E7X = "epic7x.com"
 MAINS = {
     "c6005": [
         {"src": BARON, "url": "https://e7baron.com/guides/lady-of-the-scales-build-guide", "date": "約 2025-12", "build": "PvP，速度＋抵抗",
-         "neck": "效果抵抗或生命力", "ring": "生命力或防禦力", "boots": "速度",
+         "neck": "效果抵抗或生命力%", "ring": "生命力%或防禦力%", "boots": "速度",
          "note": "巴哈 15663（2026）寫效果抵抗主屬性只出在戒指、項鍊沒有，跟這列的項鍊說法衝突。"},
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/lady-of-the-scales/", "date": "2026-11-20", "build": "速度 ×4＋免疫 ×2",
-         "neck": "生命力", "ring": "效果抵抗", "boots": "速度", "note": ""},
+         "neck": "生命力%", "ring": "效果抵抗", "boots": "速度", "note": ""},
     ],
     "c1176": [
         {"src": BARON, "url": "https://e7baron.com/guides/setsuka-build-guide", "date": "約 2025-12", "build": "反擊＋免疫",
-         "neck": "暴擊傷害", "ring": "生命力", "boots": "速度", "note": "副屬性能湊到速度目標的話，鞋子也可以生命力。"},
+         "neck": "暴擊傷害", "ring": "生命力%", "boots": "速度", "note": "副屬性能湊到速度目標的話，鞋子也可以生命力%。"},
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/setsuka/", "date": "2026-11-20", "build": "回擊 ×4＋免疫 ×2",
-         "neck": "暴擊率", "ring": "生命力", "boots": "生命力", "note": ""},
+         "neck": "暴擊率", "ring": "生命力%", "boots": "生命力%", "note": ""},
     ],
     "c1183": [
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/estelle/", "date": "2026-11-20", "build": "反擊 ×4＋免疫 ×2",
-         "neck": "暴擊傷害", "ring": "生命力", "boots": "生命力", "note": "想比對手先動的話，鞋子換速度。"},
+         "neck": "暴擊傷害", "ring": "生命力%", "boots": "生命力%", "note": "想比對手先動的話，鞋子換速度。"},
     ],
     "c6024": [
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/monarch-of-the-sword-iseria/", "date": "2026-11-23", "build": "反擊 ×4＋追擊 ×2",
-         "neck": "攻擊力", "ring": "攻擊力", "boots": "生命力", "note": "對手是減益隊的話，戒指換效果抵抗。"},
+         "neck": "攻擊力%", "ring": "攻擊力%", "boots": "生命力%", "note": "對手是減益隊的話，戒指換效果抵抗。"},
         {"src": "巴哈 Azraeldesire", "url": "https://forum.gamer.com.tw/C.php?bsn=34880&snA=15266", "date": "2026-02-09", "build": "PvP／騎士團",
          "neck": None, "ring": None, "boots": None,
          "note": "原文「目前平均配置在 攻擊4000(右2攻%+1生命%)~5000(右3攻％)」，只說右邊三件的比例，沒指定哪個部位。"},
     ],
     "c2128": [
         {"src": E7X, "url": "https://epic7x.com/character/bystander-hwayoung/", "date": "沒寫", "build": "破滅＋貫穿",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": ""},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": ""},
         {"src": "巴哈 saber611522", "url": "https://forum.gamer.com.tw/C.php?bsn=34880&snA=14583", "date": "2025-01-07", "build": "破滅＋貫穿",
-         "neck": None, "ring": None, "boots": "生命力或速度", "note": "回覆單一玩家：破滅貫穿的身板太軟，鞋子主屬性改生命或速度。"},
+         "neck": None, "ring": None, "boots": "生命力＊或速度", "note": "回覆單一玩家：破滅貫穿的身板太軟，鞋子主屬性改生命＊或速度。"},
     ],
     "c5112": [
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/uncharted-pioneer-politis/", "date": "2026-11-28", "build": "速度 ×4＋追擊 ×2",
-         "neck": "生命力", "ring": "效果命中", "boots": "速度", "note": "唯一的來源。"},
+         "neck": "生命力%", "ring": "效果命中", "boots": "速度", "note": "唯一的來源。"},
     ],
     "c2024": [
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/briar-witch-iseria/", "date": "2026-11-20", "build": "速度 ×4＋暴擊 ×2",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": ""},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": ""},
         {"src": E7X, "url": "https://epic7x.com/character/briar-witch-iseria/", "date": "沒寫", "build": "速度＋暴擊",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": ""},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": ""},
         {"src": "巴哈 a0935025688", "url": "https://forum.gamer.com.tw/C.php?bsn=34880&snA=12870", "date": "2023-02-27（舊文）", "build": "攻擊套，競技場核爆隊",
-         "neck": "攻擊力", "ring": "攻擊力", "boots": None, "note": ""},
+         "neck": "攻擊力＊", "ring": "攻擊力＊", "boots": None, "note": ""},
     ],
     "c2007": [
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/arbiter-vildred/", "date": "2026-11-23", "build": "速度 ×4＋暴擊 ×2",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": "暴擊率不夠的話，項鍊換暴擊率。"},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": "暴擊率不夠的話，項鍊換暴擊率。"},
         {"src": BARON, "url": "https://e7baron.com/guides/arbiter-vildred-build-guide", "date": "約 2025-12", "build": "競技場／騎士團，速度＋暴擊或破滅＋激流",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": ""},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": ""},
         {"src": E7X, "url": "https://epic7x.com/character/arbiter-vildred/", "date": "沒寫", "build": "破滅＋暴擊",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "攻擊力", "note": "同頁另一套速度＋暴擊：暴擊傷害／攻擊力／速度。"},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "攻擊力%", "note": "同頁另一套速度＋暴擊：暴擊傷害／攻擊力%／速度。"},
     ],
     "c5110": [
         {"src": TOOLS, "url": "https://epic7tools.dev/heroes/afternoon-soak-flan/", "date": "2026-11-20", "build": "破滅 ×4＋貫穿 ×2",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": ""},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": ""},
         {"src": BARON, "url": "https://e7baron.com/guides/afternoon-soak-flan-build-guide", "date": "約 2025-12", "build": "破滅／速度／吸血＋貫穿",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": "不需要暴擊率。"},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": "不需要暴擊率。"},
         {"src": E7X, "url": "https://epic7x.com/character/afternoon-soak-flan/", "date": "沒寫", "build": "速度＋暴擊",
-         "neck": "暴擊傷害", "ring": "攻擊力", "boots": "速度", "note": ""},
+         "neck": "暴擊傷害", "ring": "攻擊力%", "boots": "速度", "note": ""},
     ],
 }
 for _g in GEAR:

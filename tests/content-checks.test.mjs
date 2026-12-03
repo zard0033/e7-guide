@@ -14,6 +14,24 @@ test.each(Object.keys(RULES))('%s', rule => {
   expect(found, RULES[rule]).toEqual([]);
 });
 
+describe('規則抓得到錯', () => {
+  test('set-icons：配裝的套裝名打錯（破滅→破壞）會報出來', () => {
+    const input = loadContent();
+    const gear = structuredClone(input.gear);
+    const sets = gear.gear.find(g => g.code === 'c1176').builds[0].sets[0][1];
+    sets[sets.indexOf('破滅')] = '破壞';
+    const found = validateContent({ ...input, gear }, iconAssets).problems.filter(p => p.rule === 'set-icons');
+    expect(found.map(p => p.message)).toEqual(['這些套裝在 icons.json 沒有圖示：破壞']);
+  });
+  test('set-icons：亞服統計的套裝名（帶「套裝」）打錯也會報出來', () => {
+    const input = loadContent();
+    const official = structuredClone(input.official);
+    official['eq_c1176.json'].value.guide_list[0].equip_name = '破壞套裝';
+    const found = validateContent({ ...input, official }, iconAssets).problems.filter(p => p.rule === 'set-icons');
+    expect(found.map(p => `${p.where}：${p.message}`)).toEqual(['mine/gear.json c1176：這些套裝在 icons.json 沒有圖示：破壞']);
+  });
+});
+
 describe('檢查真的有跑到全部內容', () => {
   test('167 個原條目、343 段引文、89 列速查都在', () => {
     expect(content.entries.entries).toHaveLength(167);

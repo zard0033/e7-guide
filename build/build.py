@@ -110,6 +110,7 @@ notes = ('<article class="entry" id="my-teams" data-label="陣容說明與出處
          'data-q="我的陣容 騎士團戰陣容 競技場陣容 GVG 怎麼配 防守放什麼" data-tags="PVP GVG 騎士團戰 競技場 配隊">'
          '<h3><span>陣容說明與出處（12/2 的清單）</span></h3><div class="body">'
          "<p>每張卡片掛的是 Game8 列的第一套配裝，底下標 Game8 寫的用途（PvP 或 PvP・PvE）；點「看全部配裝」看其他套、各來源的主屬性和亞服統計。</p>"
+         "<p>＊原文沒寫是 % 還是固定值</p>"
          f"<p>{paras[0]}</p><p>{paras[1]}</p>"
          f"<h4>騎士團戰</h4><p>{paras[2]}</p><h4>競技場</h4><p>每隊 4 人，第一個是前排。</p>"
          f"<h4>要注意</h4><ul>{lists[0][1]}</ul><h4>有這幾隻就換</h4><ul>{swap}</ul>"
@@ -121,7 +122,8 @@ teams_sec = ('<section class="chapter wide" id="ch-teams" data-short="我的陣�
 wardrobe_sec = ('<section class="chapter wide" id="ch-wardrobe" data-short="角色配裝" data-num="" data-group="me">'
                 '<h2>角色配裝</h2><div class="intro"><p>每隻角色列 Game8 的配裝（有幾套列幾套，標 Game8 寫的用途），'
                 '下面是官方攻略圖鑑的亞服穿戴統計。Game8 的數值目標很高，新服先照套裝方向穿。'
-                '主屬性每一格都標出處；官方的穿戴統計只有套裝和神器，查不到來源的主屬性就留空，不補。</p></div></section>')
+                '主屬性每一格都標出處；官方的穿戴統計只有套裝和神器，查不到來源的主屬性就留空，不補。</p>'
+                '<p>＊原文沒寫是 % 還是固定值</p></div></section>')
 plan_sec = ('<section class="chapter wide" id="ch-plan" data-short="養成順序" data-num="" data-group="me">'
             '<h2>養成順序</h2><div class="intro"><p>依你 2026-12-02 的進度（主線 EP3 第 8 章、深淵 70 層、雙足飛龍異界、魔像和報喪妖地獄級）排的。'
             '每條都標出處，點了跳到攻略原文；系統送的角色依進度當作你已經有。</p></div></section>')

@@ -22,6 +22,7 @@ export const RULES = {
   nicknames: '依代碼補的暱稱不能蓋掉已有的暱稱（build/build.py:56-60）',
   'big-avatars': '陣容成員與配裝角色都有大頭像 w112/<代碼>.webp（build/build.py:72-76）',
   icons: '套裝圖示是 PNG、部位圖示存在、神器圖示都對得到官方名、用到的神器都有圖示（build/build.py:190-209）',
+  'set-icons': '配裝和亞服統計用到的套裝都在 icons.json 的 set 裡（舊建置沒查：build/render.js:26 找不到圖示就不畫，套裝名寫錯不會報錯）',
   quotes: '每段引文都是作者原文的子字串：去掉開頭關卡標籤、去空白、同網址段落接起來比（docs/roadmap.md「引用比對規則」）',
   'id-ref': '所有參照都對得到：站內連結、refs、webrefs、速查列 entry、rawQuotes、plan.json 的 src、角色代碼、官方資料'
     + '（refs 找不到原條目是 build/content/build.py:24-25；其他是舊程式執行時才會壞，例如 build/plan.js:50 的 throw）',
@@ -234,6 +235,13 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
   const usedArts = new Set([...c.gear.gear.flatMap(g => g.builds.map(b => b.art)), ...[...asiaOf.values()].flatMap(a => a.arts.map(([n]) => n))]);
   const noIcon = [...usedArts].filter(n => !artIcons.has(n));
   if (noIcon.length) add('icons', 'arts/', `這些神器沒有圖示：${noIcon.join('、')}`);
+
+  // ---- set-icons：亞服統計的套裝名帶「套裝」，和 build/render.js:26 一樣去掉再查
+  for (const g of c.gear.gear) {
+    const names = [...g.builds.flatMap(b => b.sets.flatMap(s => s[1])), ...(asiaOf.get(g.code)?.sets ?? []).map(([n]) => n)];
+    const noSetIcon = [...new Set(names.map(n => n.replace(/套裝$/, '')))].filter(n => !(n in c.icons.set));
+    if (noSetIcon.length) add('set-icons', `mine/gear.json ${g.code}`, `這些套裝在 icons.json 沒有圖示：${noSetIcon.join('、')}`);
+  }
 
   // ---- quotes：原文同網址的段落接起來、去空白；引文去開頭關卡標籤、去空白，要是它的子字串
   const original = new Map<string, string>();
