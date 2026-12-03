@@ -4,9 +4,10 @@ import type { Dir } from './shared/nav'
 import { DirA } from './dirA/DirA'
 import { DirB } from './dirB/DirB'
 import { DirC } from './dirC/DirC'
+import { DirD, DirE, DirF } from './next/Dirs'
 
 type Theme = 'light' | 'dark'
-const DIRS: [Dir, string][] = [['a', 'A 貼近遊戲'], ['b', 'B 攻略站'], ['c', 'C 重想版']]
+const DIRS: [Dir, string][] = [['a', 'A 貼近遊戲'], ['b', 'B 攻略站'], ['c', 'C 重想版'], ['d', 'D 型錄延續'], ['e', 'E 星圖延續'], ['f', 'F 融合']]
 
 /** 封鎖儲存的瀏覽器連讀取都會丟錯：讀不到當作沒存過，存不了就只留在這次 */
 function getPref(key: string): string | null {
@@ -20,7 +21,7 @@ function readDir(): Dir {
   const s = history.state as { dir?: Dir } | null
   const q = new URLSearchParams(location.search).get('d')
   const d = s?.dir ?? q ?? getPref('e7demo-dir')
-  return d === 'b' || d === 'c' ? d : 'a'
+  return d === 'b' || d === 'c' || d === 'd' || d === 'e' || d === 'f' ? d : 'a'
 }
 function readTheme(): Theme {
   const q = new URLSearchParams(location.search).get('theme') ?? getPref('e7demo-theme')
@@ -95,6 +96,9 @@ export default function App() {
       {dir === 'a' && <DirA key="a" />}
       {dir === 'b' && <DirB key="b" />}
       {dir === 'c' && <DirC key="c" />}
+      {dir === 'd' && <DirD key="d" />}
+      {dir === 'e' && <DirE key="e" />}
+      {dir === 'f' && <DirF key="f" />}
     </MotionConfig>
   )
 }

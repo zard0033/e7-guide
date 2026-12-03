@@ -1,0 +1,80 @@
+/* E 星圖延續：樣張 A 的夜空青金長成新結構。深藍底帶極淡星點、金色細線、標題金字。
+   招牌「星軌」：凡是有先後的東西（下一步、深淵樓層）都串在一條金線上，每一項是一顆星：
+   做完／打過的是實心星，目前這一項發光，還沒到的是空心星。金色只用在星軌、標題與目前位置。 */
+.n-root.dir-e {
+  --ground: #0b1024; --rail: #080c1d; --top: rgba(11, 16, 36, 0.92); --panel: #121a3a; --panel-2: #1a2350;
+  --ink: #edeffa; --ink-2: #ccd2ee; --muted: #9ea6cc; --rule: rgba(227, 195, 123, 0.2);
+  --gold: #e3c37b; --gold-ink: #f0d79c;
+  --rail-ink: #dfe3f7; --rail-mute: #8790bb; --rail-hover: #141c40;
+  --on: rgba(227, 195, 123, 0.16); --on-ink: #f0d79c; --check: #e3c37b; --focus: #f0d79c;
+  --field: #10173a; --field-line: rgba(227, 195, 123, 0.3);
+  --sel: #e3c37b; --sel-ink: #0b1024;
+  --fire-tx: #ff9078; --ice-tx: #84bcff; --wind-tx: #86d894; --light-tx: #f4d677; --dark-tx: #c9a8ff;
+  --fire: #e0533b; --ice: #3e86e8; --wind: #3fa154; --light: #e9b92f; --dark: #9461e0;
+  --r-item: 8px; --r-ctl: 10px; --r-chip: 7px;
+  color-scheme: dark;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(240, 215, 156, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 68% 8%, rgba(237, 239, 250, 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 42%, rgba(240, 215, 156, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 37% 64%, rgba(237, 239, 250, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 55% 88%, rgba(240, 215, 156, 0.35), transparent 60%);
+  background-size: 420px 420px;
+}
+html[data-dir="e"] body { background: #0b1024; }
+.dir-e .n-rail { background-color: var(--rail); }
+.dir-e .n-rail button[aria-current="page"] { box-shadow: inset 0 0 0 1px rgba(227, 195, 123, 0.45); }
+
+.dir-e .n-brand-word { display: block; font-family: var(--disp); font-weight: 900; font-size: 24px; line-height: 1.2; color: var(--gold-ink); text-shadow: 0 0 14px rgba(240, 210, 140, 0.35); }
+.dir-e .n-brand-sub { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+.dir-e .n-title-big { display: none; }
+.dir-e .n-title-zh { font-size: 36px; color: var(--gold-ink); text-shadow: 0 0 18px rgba(240, 210, 140, 0.3), 0 2px 0 rgba(0, 0, 0, 0.35); letter-spacing: 0.04em; }
+.dir-e .n-now-num { font: 800 30px/1 var(--num); color: var(--gold-ink); margin: 0 2px; }
+.dir-e .n-h2 { color: var(--ink); }
+
+/* 招牌：星軌 */
+.dir-e .n-steps, .dir-e .n-floors { position: relative; }
+.dir-e .n-steps::before, .dir-e .n-floors::before {
+  content: ""; position: absolute; top: 26px; bottom: 26px; width: 1px;
+  background: linear-gradient(var(--gold), rgba(227, 195, 123, 0.25));
+}
+.dir-e .n-steps::before { left: 11px; }
+.dir-e .n-floors::before { left: 25px; }
+.dir-e .n-step { grid-template-columns: 24px 40px minmax(0, 1fr); }
+.dir-e .n-step input {
+  appearance: none; position: relative; z-index: 1; width: 22px; height: 22px; margin: 2px 0 0;
+  background: var(--ground); border: 1.5px solid var(--gold); border-radius: 50%;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.dir-e .n-step input:checked { background: var(--gold) radial-gradient(circle, #fff7df 0 22%, transparent 24%); }
+.dir-e li:first-child:not(.is-done) .n-step input { box-shadow: 0 0 0 4px rgba(227, 195, 123, 0.18), 0 0 14px rgba(240, 210, 140, 0.6); }
+.dir-e .n-step-num { font-size: 26px; color: var(--gold); }
+
+.dir-e .n-floors li { grid-template-columns: 52px 76px 300px minmax(0, 1fr); }
+.dir-e .n-floors li::before {
+  content: ""; position: relative; z-index: 1; justify-self: center; margin-top: 5px; width: 13px; height: 13px; border-radius: 50%;
+  border: 1.5px solid var(--gold); background: var(--ground);
+}
+.dir-e .n-floors .is-past::before { background: var(--gold); }
+.dir-e .n-floors .is-past { opacity: 0.6; }
+.dir-e .n-floors .is-here::before { background: #fff3cf; box-shadow: 0 0 0 4px rgba(227, 195, 123, 0.22), 0 0 16px rgba(240, 210, 140, 0.8); }
+.dir-e .n-floors .is-here { background: rgba(227, 195, 123, 0.08); border-radius: 10px; }
+.dir-e .n-floors .is-here .n-floor { color: var(--gold-ink); }
+
+/* 面板：深藍底、金色細框 */
+.dir-e .n-mode { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; }
+.dir-e .n-mode.is-link { border-color: rgba(227, 195, 123, 0.6); }
+.dir-e .n-mode-now { color: var(--gold-ink); }
+.dir-e .n-mode-go { border: 1px solid rgba(227, 195, 123, 0.6); background: rgba(227, 195, 123, 0.12); color: var(--gold-ink); }
+.dir-e .n-side > section { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+.dir-e .n-train .n-av, .dir-e .n-team-avs .n-av { border-radius: 10px; box-shadow: 0 0 0 2px var(--el-fill); }
+.dir-e .n-teams li + li, .dir-e .n-train li + li { border-top: 1px solid var(--rule); }
+
+.dir-e .n-table { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.dir-e .n-table thead th { color: var(--gold); letter-spacing: 0.06em; border-bottom: 1px solid var(--rule); }
+.dir-e .n-table tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.dir-e .n-band { color: var(--ink); }
+.dir-e .n-table tbody tr.is-here > * { background: rgba(227, 195, 123, 0.1); }
+.dir-e .n-table tbody tr.is-here .n-band { color: var(--gold-ink); }
+.dir-e .n-here { background: rgba(227, 195, 123, 0.18); color: var(--gold-ink); box-shadow: 0 0 12px rgba(240, 210, 140, 0.35); }

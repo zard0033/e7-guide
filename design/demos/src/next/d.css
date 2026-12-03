@@ -1,0 +1,59 @@
+/* D 型錄延續：舊頁 lookbook 的語言長成新結構。炭黑底、整頁大寫英文大標配中文標題、粗黑線分段的規格表、
+   圓形大頭像配屬性色環；強調色只有一個橘，用在「目前在哪」（導覽目前項、你在這、勾選）。
+   招牌：每頁開頭的巨大英文字（NOW、ABYSS）壓在中文標題旁，像型錄的分頁。 */
+.n-root.dir-d {
+  --ground: #161514; --rail: #100f0e; --top: rgba(22, 21, 20, 0.92); --panel: #1f1e1c; --panel-2: #2a2826;
+  --ink: #f3f0ea; --ink-2: #d4cfc6; --muted: #a39d93; --rule: #34312d; --rule-strong: #f3f0ea;
+  --rail-ink: #e6e1d8; --rail-mute: #8f897f; --rail-hover: #1f1d1b;
+  --on: #ff6a2c; --on-ink: #160c06; --check: #ff6a2c; --focus: #ff8a55;
+  --field: #1f1e1c; --field-line: #3a3632;
+  --sel: #ff6a2c; --sel-ink: #160c06;
+  --fire-tx: #ff9a80; --ice-tx: #8cc2ff; --wind-tx: #8fdc9c; --light-tx: #f5d77a; --dark-tx: #cdb0ff;
+  --fire: #e0533b; --ice: #3e86e8; --wind: #3fa154; --light: #e9b92f; --dark: #9461e0;
+  --r-item: 6px; --r-ctl: 8px; --r-chip: 50%;
+  color-scheme: dark;
+}
+html[data-dir="d"] body { background: #161514; }
+
+.dir-d .n-brand-word { display: block; font: 800 34px/0.9 var(--num); letter-spacing: 0.01em; color: var(--ink); }
+.dir-d .n-brand-sub { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* 招牌：巨大英文字壓在中文標題旁 */
+.dir-d .n-head { border-bottom: 2px solid var(--rule-strong); padding-bottom: 14px; }
+.dir-d .n-title-big { font: 800 112px/0.82 var(--num); letter-spacing: -0.01em; color: var(--ink); }
+.dir-d .n-title-zh { font-size: 32px; }
+.dir-d .n-head-meta { padding-bottom: 6px; }
+.dir-d .n-now-num { font: 800 30px/1 var(--num); color: var(--on); margin: 0 2px; }
+
+.dir-d .n-h2 { display: flex; align-items: center; gap: 12px; font-size: 18px; }
+.dir-d .n-h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+/* 下一步：規格表式的列，粗黑線起頭、細線分隔 */
+.dir-d .n-steps { border-top: 2px solid var(--rule-strong); }
+.dir-d .n-steps li + li { border-top: 1px solid var(--rule); }
+.dir-d .n-step-num { color: var(--ink); }
+.dir-d li:first-child:not(.is-done) .n-step-num { color: var(--on); }
+
+/* 各模式：細框格，數值用數字字型 */
+.dir-d .n-mode { border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); }
+.dir-d .n-mode-now { font-family: var(--num); font-size: 23px; letter-spacing: 0.01em; }
+.dir-d .n-mode.is-link { border-color: var(--on); }
+.dir-d .n-mode-go { border: 0; background: var(--on); color: var(--on-ink); }
+
+/* 右欄：圓形大頭像配屬性色環（舊頁的 LOOK 頭像） */
+.dir-d .n-train .n-av { border-radius: 50%; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
+.dir-d .n-train li + li, .dir-d .n-teams li + li { border-top: 1px solid var(--rule); }
+.dir-d .n-train, .dir-d .n-teams { border-top: 2px solid var(--rule-strong); }
+.dir-d .n-team-avs .n-av { border-radius: 50%; box-shadow: 0 0 0 1.5px var(--el-fill); }
+
+/* 深淵：表頭是淺色實心橫條（舊頁表格），目前所在段落橘色底＋標籤 */
+.dir-d .n-table thead th { background: var(--ink); color: #161514; }
+.dir-d .n-table tbody th, .dir-d .n-table td { border-top: 1px solid var(--rule); }
+.dir-d .n-table tbody tr.is-here > * { background: rgba(255, 106, 44, 0.12); border-top-color: var(--on); }
+.dir-d .n-table tbody tr.is-here + tr > * { border-top-color: var(--on); }
+.dir-d .n-here { background: var(--on); color: var(--on-ink); }
+.dir-d .n-floors { border-top: 2px solid var(--rule-strong); }
+.dir-d .n-floors li + li { border-top: 1px solid var(--rule); }
+.dir-d .n-floors .is-here { background: rgba(255, 106, 44, 0.12); }
+.dir-d .n-floors .is-here .n-floor { color: var(--on); }
+.dir-d .chip-av { border-radius: 50%; }

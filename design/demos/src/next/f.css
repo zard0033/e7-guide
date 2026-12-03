@@ -1,0 +1,39 @@
+/* F 融合（使用者 2026-12-03：D 的 bold、E 的配色、不要 D 的實心橘按鈕）。
+   疊在 e.css 上（根元素同時有 dir-e、dir-f）：深藍星空、金色、星軌照 E；
+   D 的大膽換成金色語言：巨大英文字頁標、2px 金線分段、大號數字。按鈕與目前位置維持 E 的淡金底，不用實心色塊。 */
+.n-root.dir-f { --rule-strong: #e3c37b; }
+
+.dir-f .n-brand-word { font: 800 34px/0.9 var(--num); letter-spacing: 0.01em; color: var(--gold-ink); text-shadow: none; }
+
+/* 招牌一（來自 D）：巨大英文字壓在中文標題旁，金色細線收底 */
+.dir-f .n-head { border-bottom: 2px solid var(--rule-strong); padding-bottom: 14px; }
+.dir-f .n-title-big {
+  display: inline; font: 800 80px/0.82 var(--num); letter-spacing: -0.01em; color: var(--gold-ink);
+  text-shadow: 0 0 28px rgba(240, 210, 140, 0.25);
+}
+.dir-f .n-title-zh { font-size: 32px; color: var(--ink); text-shadow: none; letter-spacing: 0; }
+.dir-f .n-head-meta { padding-bottom: 6px; }
+
+.dir-f .n-h2 { display: flex; align-items: center; gap: 12px; font-size: 18px; }
+.dir-f .n-h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+/* 規格表式的分段：每個清單以 2px 金線起頭 */
+.dir-f .n-steps, .dir-f .n-floors { border-top: 2px solid var(--rule-strong); }
+.dir-f .n-steps li + li, .dir-f .n-floors li + li { border-top: 1px solid var(--rule); }
+.dir-f .n-step-num { font-size: 34px; }
+.dir-f .n-train, .dir-f .n-teams { border-top: 2px solid var(--rule-strong); }
+
+/* 各模式：數值用數字字型、放大 */
+.dir-f .n-mode { border-radius: 6px; }
+.dir-f .n-mode-now { font-family: var(--num); font-size: 24px; letter-spacing: 0.01em; }
+
+/* 右欄不包面板，改成 D 的開放清單；頭像用 D 的圓形屬性色環 */
+.dir-f .n-side > section { background: none; border: 0; padding: 0; }
+.dir-f .n-train .n-av { border-radius: 50%; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
+.dir-f .n-team-avs .n-av { border-radius: 50%; box-shadow: 0 0 0 1.5px var(--el-fill); }
+
+/* 深淵表：保留 E 的面板，表頭換成 D 的實心橫條（金底深字） */
+.dir-f .n-table { border-radius: 6px; }
+.dir-f .n-table thead th { background: var(--gold); color: #0b1024; letter-spacing: 0.04em; border-bottom: 0; }
+.dir-f .n-band { font-size: 28px; }
+html[data-dir="f"] body { background: #0b1024; }

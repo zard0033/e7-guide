@@ -1,0 +1,128 @@
+/* D、E 共用的結構與版面（只放位置、尺寸、字級；顏色與質感各方向自己給：d.css、e.css） */
+.n-root {
+  --rail-w: 244px;
+  display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  min-height: calc(100dvh - var(--demo-h));
+  background: var(--ground); color: var(--ink);
+  font-family: var(--cjk); font-size: 16px; line-height: 1.7;
+}
+.n-root ::selection { background: var(--sel); color: var(--sel-ink); }
+.n-root :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* 導覽 */
+.n-rail {
+  position: sticky; top: var(--demo-h); height: calc(100dvh - var(--demo-h)); overflow-y: auto;
+  padding: 22px 14px 28px; background: var(--rail); border-right: 1px solid var(--rule);
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+}
+.n-brand { padding: 0 10px 22px; }
+.n-rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.n-rail button {
+  width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 10px;
+  border: 0; border-radius: var(--r-item); background: none; color: var(--rail-ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.n-rail button:disabled { cursor: default; color: var(--rail-mute); }
+.n-rail button[aria-current="page"] { background: var(--on); color: var(--on-ink); font-weight: 800; }
+@media (hover: hover) { .n-rail button:not(:disabled):not([aria-current]):hover { background: var(--rail-hover); } }
+.n-primary button { min-height: 42px; font-size: 17px; font-weight: 700; }
+.n-group { margin-top: 22px; }
+.n-group-h { margin: 0 0 6px; padding: 0 10px; font-size: 13px; font-weight: 700; color: var(--rail-mute); letter-spacing: 0.08em; }
+.n-num { width: 2em; flex: none; text-align: right; font-size: 14px; opacity: 0.75; }
+.n-tertiary { margin-top: 22px; padding-top: 14px !important; border-top: 1px solid var(--rule); }
+
+/* 主區 */
+.n-main { min-width: 0; }
+.n-top { position: sticky; top: var(--demo-h); z-index: 5; display: flex; padding: 14px 40px; background: var(--top); border-bottom: 1px solid var(--rule); }
+.n-search {
+  display: flex; align-items: center; gap: 10px; width: min(560px, 100%); height: 42px; padding: 0 12px;
+  border: 1px solid var(--field-line); border-radius: var(--r-ctl); background: var(--field); color: var(--muted);
+}
+.n-search svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+.n-search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 16px; outline: none; }
+.n-search input::placeholder { color: var(--muted); }
+.n-search kbd { font: 600 13px/1 var(--num); padding: 3px 7px; border: 1px solid var(--field-line); border-radius: 6px; color: var(--muted); }
+
+.n-page { padding: 34px 40px 96px; max-width: 1240px; }
+.n-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+.n-title { margin: 0; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.n-title-zh { font-family: var(--disp); font-weight: 900; font-size: 34px; line-height: 1.2; }
+.n-head-meta { margin: 0; color: var(--muted); font-size: 15px; white-space: nowrap; }
+.n-h2 { margin: 0 0 14px; font-size: 19px; font-weight: 800; line-height: 1.4; }
+.n-page section + section { margin-top: 44px; }
+
+/* 首頁：左欄下一步＋各模式，右欄練誰＋陣容 */
+.n-now { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 40px; align-items: start; }
+.n-now > .n-head { grid-column: 1 / -1; }
+.n-now > .n-modes { grid-column: 1 / -1; margin-bottom: 40px; }
+.n-now > .n-next { grid-column: 1; margin-top: 0; }
+.n-now > .n-side { grid-column: 2; grid-row: 3; display: grid; gap: 40px; }
+
+.n-steps { list-style: none; margin: 0; padding: 0; }
+.n-step { display: grid; grid-template-columns: 24px 56px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 16px 0; cursor: pointer; }
+.n-step input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--check); cursor: pointer; }
+.n-step-num { font: 800 34px/0.9 var(--num); font-variant-numeric: tabular-nums; }
+.n-step-body { display: grid; gap: 4px; min-width: 0; }
+.n-step-t { font-size: 18px; font-weight: 800; line-height: 1.45; }
+.n-step-d { color: var(--ink-2); font-size: 15px; line-height: 1.75; max-width: 70ch; }
+.is-done .n-step-t { text-decoration: line-through; text-decoration-thickness: 2px; }
+.is-done .n-step-t, .is-done .n-step-d, .is-done .n-step-num { opacity: 0.5; }
+
+.n-mode-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.n-mode { display: grid; align-content: start; gap: 6px; padding: 12px 14px 14px; }
+.n-mode-top { display: grid; gap: 2px; }
+.n-mode-name { font-size: 14px; font-weight: 700; color: var(--muted); }
+.n-mode-now { font-size: 19px; font-weight: 800; line-height: 1.3; }
+.n-mode-next { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.n-mode-next b { margin-right: 6px; color: var(--ink); }
+.n-mode-go { justify-self: start; margin-top: 2px; padding: 6px 12px; min-height: 34px; border-radius: var(--r-ctl); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+.n-train, .n-teams { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.n-train li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.n-train-tx { display: grid; min-width: 0; }
+.n-train-name { font-weight: 800; color: var(--el-tx, var(--ink)); }
+.n-train-gear { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.n-teams li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; }
+.n-team-name { font-weight: 800; font-size: 15px; display: grid; line-height: 1.35; }
+.n-team-mode { font-size: 12px; font-weight: 700; color: var(--muted); }
+.n-team-avs { display: flex; gap: 4px; }
+
+.n-av { display: inline-block; flex: none; overflow: hidden; background: var(--panel-2); }
+.n-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 深淵 */
+.n-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.n-table th, .n-table td { text-align: left; vertical-align: top; padding: 12px 14px; }
+.n-table thead th { font-size: 13px; font-weight: 700; }
+.n-bands tbody th { width: 128px; white-space: nowrap; }
+.n-bands td:nth-child(2) { width: 300px; }
+.n-band { font: 800 24px/1 var(--num); font-variant-numeric: tabular-nums; display: block; }
+.n-here { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.n-prose { max-width: 72ch; margin-top: 18px; color: var(--ink-2); }
+.n-prose ul { list-style: disc; padding-left: 1.2em; margin: 0; display: grid; gap: 6px; }
+.n-prose p { margin: 14px 0 0; }
+
+.n-floors { list-style: none; margin: 0; padding: 0; display: grid; }
+.n-floors li { display: grid; grid-template-columns: 76px 320px minmax(0, 1fr); gap: 6px 18px; align-items: start; padding: 12px 14px; }
+.n-floor { display: grid; justify-items: start; gap: 6px; font: 800 26px/1 var(--num); font-variant-numeric: tabular-nums; }
+.n-floor .n-here { margin-top: 0; font-family: var(--cjk); }
+.n-floor small { font-family: var(--cjk); font-size: 12px; font-weight: 700; margin-left: 3px; color: var(--muted); }
+.n-floor-note { font-size: 14px; line-height: 1.7; color: var(--ink-2); max-width: 70ch; }
+.n-floors .is-past { opacity: 0.55; }
+
+/* 沿用正式站元件的 class：隊伍晶片、內文角色名、數字 */
+.n-root .team { display: inline-flex; flex-wrap: wrap; gap: 6px 8px; }
+.n-root .chip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; }
+.n-root .chip-av { width: 24px; height: 24px; border-radius: var(--r-chip); box-shadow: 0 0 0 1.5px var(--el-fill, var(--rule)); }
+.n-root .chip-tx { font-weight: 700; font-size: 15px; color: var(--el-tx, var(--ink)); }
+.n-root b.hn { display: inline-flex; align-items: center; gap: 3px; vertical-align: -0.2em; white-space: nowrap; margin: 0 1px; font-weight: 700; color: var(--el-tx, inherit); }
+.n-root .hn-av { width: 1.25em; height: 1.25em; border-radius: 5px; }
+.n-root a.hn-link, .n-root .hero-link { text-decoration: none; }
+.n-root .nb { font-family: var(--num); font-size: 1.12em; font-weight: 800; color: var(--ink); }
+.n-root a.xref { color: var(--ink); text-underline-offset: 4px; }
+.n-root .el-fire { --el-tx: var(--fire-tx); --el-fill: var(--fire); }
+.n-root .el-ice { --el-tx: var(--ice-tx); --el-fill: var(--ice); }
+.n-root .el-wind { --el-tx: var(--wind-tx); --el-fill: var(--wind); }
+.n-root .el-light { --el-tx: var(--light-tx); --el-fill: var(--light); }
+.n-root .el-dark { --el-tx: var(--dark-tx); --el-fill: var(--dark); }
+.n-floor-same { font-size: 14px; color: var(--muted); }

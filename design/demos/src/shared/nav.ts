@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { hasGear } from './data'
 
-export type Dir = 'a' | 'b' | 'c'
+export type Dir = 'a' | 'b' | 'c' | 'd' | 'e' | 'f'
 
 /** 存進 history.state 的東西：回來時要還原的畫面 */
 interface Snap {
