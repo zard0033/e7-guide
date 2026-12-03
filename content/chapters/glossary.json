@@ -1,0 +1,14 @@
+{
+  "id": "glossary",
+  "num": "",
+  "short": "名詞對照",
+  "title": "名詞對照",
+  "kind": "glossary",
+  "intro": [
+    {
+      "type": "p",
+      "html": "同一個角色或系統常有好幾種叫法。搜尋時打任何一種都會一起找。"
+    }
+  ],
+  "items": []
+}

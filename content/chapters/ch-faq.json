@@ -1,0 +1,78 @@
+{
+  "id": "ch-faq",
+  "num": "十三",
+  "short": "常見問題",
+  "title": "常見問題",
+  "items": [
+    {
+      "id": "returning",
+      "kind": "article",
+      "title": "回鍋玩家：舊帳號要不要重開",
+      "refs": [
+        "returning"
+      ],
+      "body": [
+        {
+          "type": "p",
+          "html": "艾爾認為不用重開，照遊戲內建的繼承者之路做就好。帳號角色很不完整才考慮重開；對舊帳號有感情就繼續玩，體力分配照<a href=\"#stamina\">體力那節</a>。"
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "kind": "article",
+      "title": "遠征去哪了",
+      "refs": [
+        "expedition"
+      ],
+      "body": [
+        {
+          "type": "p",
+          "html": "改成賽季了。"
+        }
+      ]
+    },
+    {
+      "id": "ancient",
+      "kind": "article",
+      "title": "騎士團古代遺產怎麼打",
+      "refs": [
+        "ancient"
+      ],
+      "body": [
+        {
+          "type": "p",
+          "html": "機制和去年一樣，留言推薦可魯做的攻略和一部影片，連結在原文出處裡。"
+        }
+      ]
+    },
+    {
+      "id": "hel-vs-sena",
+      "kind": "article",
+      "title": "光賽娜還是赫爾賽蒂",
+      "refs": [
+        "hel-vs-sena"
+      ],
+      "body": [
+        {
+          "type": "p",
+          "html": "留言多推赫爾賽蒂：她的機制可以彌補新手高速裝備少的缺點。光賽娜是先倒下再試圖反打。真的比較喜歡光賽娜也沒關係。"
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "kind": "article",
+      "title": "有問題去哪裡問",
+      "refs": [
+        "discord"
+      ],
+      "body": [
+        {
+          "type": "p",
+          "html": "艾爾建議新手問題去「可魯群」，RTA 問題去「阿智群」，連結在原文。"
+        }
+      ]
+    }
+  ]
+}

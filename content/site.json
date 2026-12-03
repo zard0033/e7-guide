@@ -1,0 +1,45 @@
+{
+  "title": "第七史詩 我的陣容與新手攻略（原石鑄界）",
+  "robots": "noindex, nofollow",
+  "brand": {
+    "name": "E7 LOOKBOOK",
+    "tagline": "第七史詩・原石鑄界<br>我的陣容與新手攻略"
+  },
+  "searchPlaceholder": "直接問，例如：雪花穿什麼套",
+  "examples": [
+    "前期要練誰",
+    "討伐用誰",
+    "寵物券要留幾張",
+    "沒有斐妮怎麼辦",
+    "體力太多怎麼存",
+    "深淵92怎麼打"
+  ],
+  "footer": {
+    "sourcesBefore": "正文以巴哈姆特第七史詩哈啦板兩篇新手文為底：",
+    "sourcesAfter": "。每條後面的「原文出處」保留原作者用字，著作權屬原作者，僅供個人參考。",
+    "paragraphs": [
+      "標「外部資料」的段落是另外查的，附來源與日期。遊戲改版後內容可能過時，以遊戲內為準。勾選進度只存在這台裝置的瀏覽器。",
+      "角色頭像、神器圖示取自官方攻略圖鑑的圖片伺服器；套裝與部位圖示取自 Fribbels E7 Optimizer（GitHub）。圖像著作權屬 Smilegate。"
+    ]
+  },
+  "chapters": [
+    "ch-overview",
+    "ch-start",
+    "core-team",
+    "ch-day1",
+    "ch-guide",
+    "ch-story",
+    "ch-abyss",
+    "ch-modes",
+    "ch-res",
+    "ch-daily",
+    "ch-gear",
+    "ch-pvp",
+    "ch-faq",
+    "ch-teams",
+    "ch-plan",
+    "ch-wardrobe",
+    "ch-roster",
+    "glossary"
+  ]
+}

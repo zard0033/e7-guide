@@ -40,7 +40,13 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換），停在選樣張；階段 3 起選完再核准。
 
-目前進度：階段 0 完成。樣張已選 C，正在套四點修改；改完寫 `DESIGN.md`（計畫 1.5）。資料轉換第一段（`tools/convert.py`、`content/`）在做最後的比對檢查。階段 3 起等這兩件完成後再核准。
+目前進度：階段 0 完成。樣張已選 C，正在套四點修改；改完寫 `DESIGN.md`（計畫 1.5）。資料轉換第一段完成：`npm run convert` 產生 `content/`（格式規格在 `content/README.md`），`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。下一步是轉換第二段（2.3 格式檢查、2.4 衍生表格、2.6 轉換檢查進 `npm test`）。階段 3 起等這些完成後再核准。
+
+轉換沒帶進 `content/` 的東西（階段 2、3 要另外處理）：
+
+- 圖示檔名對照（`build/build.py:186-197` 的 `SET_FILES`、部位圖示），2.3 檢查圖示時要用。
+- JS 裡的介面文字（勾選牆、`render.js`、`plan.js` 的標籤）和執行時才產生的 id（9 個 `gear-<代碼>`、8 個 `plan-*`），階段 3 照原檔搬；基準的 `ids.json` 會抓漏。
+- Python 註解（`c2013`、反擊套裝的理由，`gear_data.py`、`plan_data.py` 的出處說明）沒有轉；要查原因看 `build/` 的原檔。
 
 遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。改了 `build/` 之後在 repo 根目錄跑 `npm run baseline` 重錄基準（預設取 `a4f2fad` 的 `index.html`，可傳別的 commit）；`npm test` 檢查基準檔格式。Node 版本鎖 26（`.nvmrc`、`package.json` engines），CI 那一處等階段 4 加。
 

@@ -1,0 +1,651 @@
+{
+  "synonyms": [
+    {
+      "names": [
+        "暗刺",
+        "暗維德瑞",
+        "執行官維德瑞"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "木刺",
+        "木維德瑞"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "斐妮",
+        "裴妮",
+        "水精靈師斐妮",
+        "水奶媽"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "偶像",
+        "塔瑪林爾"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "鬥神",
+        "諾托斯"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "天秤",
+        "天秤之主"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "暗蝶",
+        "暗雙胞胎",
+        "暗雙子"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "新服",
+        "原石鑄界",
+        "新伺服器",
+        "foundry"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "亞服",
+        "亞洲服"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "繼承者之路",
+        "新手指南",
+        "指南"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "騎士團",
+        "公會",
+        "軍團"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "騎士團戰",
+        "團戰",
+        "公會戰",
+        "gvg"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "競技場",
+        "pvp",
+        "對戰"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "世界競技場",
+        "rta"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "天空石",
+        "鑽石"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "聖約書籤",
+        "書籤"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "月光書籤",
+        "月光抽"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "神秘召喚",
+        "神秘抽",
+        "神秘獎牌"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "光譜核心",
+        "核心"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "體力",
+        "行動力"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "寵物券",
+        "寵券",
+        "寵物領養券"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "委託戰鬥",
+        "自動重複"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "刷首抽",
+        "首抽",
+        "重開",
+        "重刷",
+        "開局",
+        "初始號"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "換日",
+        "重置",
+        "刷新時間"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "光暗自選",
+        "自選光暗"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "選擇召喚",
+        "篩選召喚"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "專屬武器",
+        "專武"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "星座試煉",
+        "星座"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "深淵",
+        "abyss"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "異界之隙",
+        "異界"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "討伐",
+        "打龍",
+        "龍討伐"
+      ],
+      "from": "build/content/data.json"
+    },
+    {
+      "names": [
+        "暗槍",
+        "蘿里娜",
+        "指揮官蘿里娜"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "拉斯",
+        "冒險家拉斯"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光拉斯",
+        "起源拉斯",
+        "五星光拉斯"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗水奶",
+        "罪戾的安潔莉卡"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "水城主",
+        "尤貝烏斯"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "毒弓",
+        "奇麗絲"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "火芙蘭",
+        "午時戲水芙蘭"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光帕",
+        "司令官帕貝爾"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光艾庭",
+        "救援者艾庭"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "白日夢",
+        "白日夢小丑"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光泰悟",
+        "繼承人太悟"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗迪埃妮",
+        "黑暗牧者迪埃妮"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗卡爾圖哈",
+        "殺手卡爾圖哈"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光賽娜",
+        "龍之伴侶賽娜"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光露娜",
+        "新月露娜"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光泰妮",
+        "湖畔魔女泰妮布里雅"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "火泰妮",
+        "泰妮布里雅"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "瑞兒",
+        "光之瑞兒"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗和英",
+        "旁觀者和英"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗伊賽麗亞",
+        "灰光森林的伊賽麗亞"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗艾庭",
+        "轉學生艾庭"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "暗維爾蘿娜",
+        "一輪孤月維爾蘿娜"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "雙足飛龍",
+        "飛龍",
+        "龍討伐"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "魔像",
+        "哥雷姆"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "報喪妖",
+        "女妖"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "成長的庇護",
+        "庇護"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "神獸",
+        "杰翁",
+        "神獸杰翁"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "異界傳說級別裝備",
+        "煙裝",
+        "異界裝"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "故事召喚",
+        "選擇召喚"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "光輝的里程碑",
+        "里程碑",
+        "里程"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "5★月光英雄選擇券",
+        "光暗自選",
+        "五星自選"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "木飛盾",
+        "艾絲黛"
+      ],
+      "from": "build/build.py"
+    },
+    {
+      "names": [
+        "柯柯",
+        "利納柯"
+      ],
+      "from": "build/build.py"
+    }
+  ],
+  "nicknames": [
+    {
+      "name": "維德瑞",
+      "nick": "木刺",
+      "from": "build/content/build.py"
+    },
+    {
+      "code": "c1183",
+      "nick": "木飛盾",
+      "from": "build/build.py"
+    },
+    {
+      "code": "c2185",
+      "nick": "暗蝶",
+      "from": "build/build.py"
+    },
+    {
+      "code": "c1168",
+      "nick": "柯柯",
+      "from": "build/build.py"
+    }
+  ],
+  "nameCodes": [
+    {
+      "name": "暗槍",
+      "code": "c4035",
+      "note": "攻略：暗槍是轉職後的指揮官蘿里娜",
+      "from": "build/render.js"
+    }
+  ],
+  "teamNames": {
+    "names": [
+      {
+        "name": "暗槍",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "拉斯",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "暗刺",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "木刺",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "斐妮",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "布里克",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "偶像",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "卡蜜拉",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "木飛盾",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "四星暗水奶",
+        "stage": true,
+        "stats": true,
+        "display": [
+          "暗水奶",
+          "四星"
+        ],
+        "statsAs": "暗水奶"
+      },
+      {
+        "name": "暗水奶",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "討伐送四星水城主湊數",
+        "stage": true,
+        "stats": false,
+        "display": [
+          "水城主",
+          "四星，討伐送，湊數用"
+        ]
+      },
+      {
+        "name": "討伐送四星水城主",
+        "stage": true,
+        "stats": true,
+        "display": [
+          "水城主",
+          "四星，討伐送"
+        ],
+        "statsAs": "水城主"
+      },
+      {
+        "name": "水城主",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "卡威利",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "毒弓",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "雪花",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "火芙蘭",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "修尼爾",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "魔勒",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "羅安納",
+        "stage": true,
+        "stats": true
+      },
+      {
+        "name": "查爾斯",
+        "stage": true,
+        "stats": false
+      },
+      {
+        "name": "神獸杰翁",
+        "stage": true,
+        "stats": true,
+        "statsAs": "杰翁"
+      },
+      {
+        "name": "木艾蓮西雅",
+        "stage": true,
+        "stats": false
+      }
+    ],
+    "anonymous": [
+      "隨便一隻",
+      ""
+    ]
+  }
+}
