@@ -1,7 +1,7 @@
 /* 我有誰（DESIGN.md「我有誰 tile」「頭像的四種狀態」；來源 design/demos/src/dirC/c.css:84-104）。
    class 一律 who- 開頭，不和 index.css 撞名。窄螢幕（.is-narrow，<1100px）的觸控目標拉到 44px。 */
-.who-step { padding: 14px 16px 30px; }
-.is-narrow .who-step { padding: 14px 14px 30px; }
+.who-step { padding: 0 0 20px; }
+.is-narrow .who-step { padding: 0 0 20px; }
 
 .who-bar { display: grid; gap: 8px; }
 .who-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -19,13 +19,14 @@
 .who-attr .sigil { width: 20px; height: 20px; }
 .who-grade { display: inline-flex; align-items: center; gap: 2px; padding: 0 10px; color: var(--ink); font-size: 17px; font-weight: 700; }
 .who-grade .stars svg { width: 13px; height: 13px; }
-.who-attr[aria-pressed="true"], .who-grade[aria-pressed="true"] { opacity: 1; background: var(--panel-3); }
+.who-attr[aria-pressed="true"], .who-grade[aria-pressed="true"] { opacity: 1; background: var(--gold-tint); box-shadow: inset 0 0 0 1px var(--gold-edge); }
 .who-btn {
   height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink);
   cursor: pointer; font-size: 15px; font-weight: 700; white-space: nowrap;
 }
-.who-btn[aria-pressed="true"], .who-btn.is-main { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-.who-btn.is-danger { background: var(--miss); color: var(--ground); border-color: var(--miss); }
+/* 方向 F：主要與按下的鈕用淡金底細框，不用實心色塊；危險（確認清除）用淡紅底 */
+.who-btn[aria-pressed="true"], .who-btn.is-main { background: var(--gold-tint); color: var(--gold-ink); border-color: var(--gold-edge); }
+.who-btn.is-danger { background: var(--miss-bg); color: var(--miss); border-color: var(--miss); }
 .who-btn:active, .who-attr:active, .who-grade:active { scale: 0.97; }
 .who-count, .who-ask { margin-right: auto; font-size: 14px; color: var(--muted); }
 .who-count b { font-size: 18px; color: var(--ink); }
@@ -51,10 +52,10 @@
 .who-tile { position: relative; display: grid; justify-items: center; gap: 3px; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
 .who-tile input { position: absolute; top: 0; left: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .who-av {
-  position: relative; width: 56px; height: 56px; border-radius: 14px; background: var(--panel-3);
+  position: relative; width: 56px; height: 56px; border-radius: 50%; background: var(--panel-3);
   box-shadow: 0 0 0 2px var(--el-fill); transition: filter 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
 }
-.who-av .av { width: 56px; height: 56px; border-radius: 14px; }
+.who-av .av { width: 56px; height: 56px; border-radius: 50%; }
 /* 沒有：只把頭像變灰，框改成 1px line-2；名字不變 */
 .who-tile:not(.is-on) .who-av { filter: grayscale(1); opacity: var(--lack-op); box-shadow: 0 0 0 1px var(--line-2); }
 .who-tick {

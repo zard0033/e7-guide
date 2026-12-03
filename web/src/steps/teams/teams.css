@@ -1,9 +1,9 @@
 /* 能配什麼（DESIGN.md「隊伍卡」「頭像的四種狀態」；樣張 design/demos/src/dirC/c.css:110-136,271-281） */
-.teams-step { padding: 16px 18px 40px; }
-.single .teams-step { padding: 14px 14px 30px; }
-.tcards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 36px; }
+.teams-step { padding: 0 0 20px; }
+/* 方向 F：隊伍卡排成格（寬螢幕兩到三欄），卡片高度各自長 */
+.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; gap: 14px; margin-bottom: 36px; }
 
-.tcard { padding: 14px 16px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.tcard { padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
 .tcard.is-miss { background: var(--panel-2); }
 .tcard-h { display: flex; align-items: center; gap: 10px; }
 .tcard-mode { font-size: 13px; color: var(--muted); white-space: nowrap; }
@@ -13,11 +13,12 @@
 /* 成員格位：四格等寬，頭像外是 3px 屬性填色框；第一格左上角「前」 */
 .tcard .slots { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .tcard .slot-in { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px 10px; border-radius: 12px; text-align: center; color: var(--ink); text-decoration: none; }
-.tcard .slot-av { position: relative; display: block; width: 100%; max-width: 72px; aspect-ratio: 1; padding: 3px; border-radius: 16px; overflow: hidden; background: var(--el-fill, var(--panel-3)); }
-.tcard .slot-av img { display: block; width: 100%; height: 100%; border-radius: 13px; object-fit: cover; background: var(--panel-3); }
+/* 方向 F：圓形頭像配屬性色環 */
+.tcard .slot-av { position: relative; display: block; width: 100%; max-width: 72px; aspect-ratio: 1; padding: 3px; border-radius: 50%; background: var(--el-fill, var(--panel-3)); }
+.tcard .slot-av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--panel-3); }
 .tcard .slot-front {
-  position: absolute; left: 4px; top: 4px; padding: 3px 4px; border-radius: 5px;
-  font-size: 11px; font-weight: 800; line-height: 1; background: rgba(0, 0, 0, 0.62); color: #fff;
+  position: absolute; left: -2px; top: -2px; padding: 3px 5px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; line-height: 1; background: var(--gold); color: var(--ground);
 }
 .tcard .slot-name { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--el-tx, var(--ink)); overflow-wrap: anywhere; }
 .tcard .slot-go {

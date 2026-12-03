@@ -1,31 +1,28 @@
 /* 怎麼穿（DESIGN.md「配裝欄的屬性色帶」；樣張 design/demos/src/dirC/c.css:139-182） */
 .gear-step { padding-bottom: 40px; }
-.gear-intro { padding: 14px 18px 2px; font-size: 14.5px; }
+.gear-intro { padding: 0 0 12px; font-size: 14.5px; }
 .gear-intro.intro p { margin: 0 0 8px; }
-.single .gear-intro { padding: 14px 14px 2px; }
 
 .gear-sec { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-/* 色帶：整條屬性填色，76px 頭像、24px 名字、紋章＋屬性名＋星等 */
-.gband { display: flex; align-items: center; gap: 14px; padding: 18px 18px 16px; background: var(--el-fill); color: var(--band-ink); }
+/* 角色列（方向 F，取代整條屬性填色的色帶）：深藍面板、2px 金線起頭、76px 圓形頭像配屬性色環、名字用屬性文字色 */
+.gband { display: flex; align-items: center; gap: 16px; padding: 18px 18px 16px; background: var(--panel); border-top: 2px solid var(--gold); color: var(--ink); }
 .gband-av {
-  flex: none; width: 76px; height: 76px; border-radius: 16px; object-fit: cover; background: rgba(0, 0, 0, 0.2);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--band-ink) 86%, transparent);
+  flex: none; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; background: var(--panel-3);
+  box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--el-fill);
 }
-.el-light .gband-av { box-shadow: 0 0 0 3px color-mix(in srgb, var(--band-ink) 78%, transparent); }
 .gband-tx { min-width: 0; }
-.gband h3 { margin: 0; font-size: 24px; font-weight: 900; line-height: 1.25; color: var(--band-ink); overflow-wrap: anywhere; }
-.gband-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 14px; }
-.gband .sigil { width: 17px; height: 17px; color: var(--band-ink); }
-.gband .stars { font-size: 12px; color: var(--band-ink); }
-.gband-notmine { margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--band-ink); color: var(--el-fill); }
-.gband-en { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 2px 0 0; font-size: 13px; line-height: 1.5; }
-/* 從頭像跳過來：色帶閃一次 4px 內框（取代 index.css 的通用閃框） */
+.gband h3 { margin: 0; font-size: 24px; font-weight: 900; line-height: 1.25; color: var(--el-tx, var(--ink)); overflow-wrap: anywhere; }
+.gband-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.gband .sigil { width: 17px; height: 17px; }
+.gband .stars { font-size: 12px; color: var(--gold); }
+.gband-notmine { margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--miss-bg); color: var(--miss); }
+.gband-en { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* 從頭像跳過來：角色列閃一次金色內框（取代 index.css 的通用閃框） */
 .gear-sec.flash { animation: none; }
 .gear-sec.flash > .gband { animation: gear-flash 1200ms var(--ease-out) 1; }
-@keyframes gear-flash { 0% { box-shadow: inset 0 0 0 4px var(--band-ink); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
+@keyframes gear-flash { 0% { box-shadow: inset 0 0 0 3px var(--gold-ink); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
 
-.gear-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 18px 0; }
-.single .gear-body { padding: 14px 14px 0; }
+.gear-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 0 0; }
 .gear-in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 13px; color: var(--muted); }
 .gear-in a {
   display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px;
@@ -33,11 +30,11 @@
 }
 @media (hover: hover) and (pointer: fine) { .gear-in a:hover { background: var(--line-2); } }
 .gear-in .off { color: var(--muted); }
-.gear-warn { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 14.5px; color: var(--ink-2); }
+.gear-warn { margin: 0; padding: 10px 14px; border-radius: 6px; background: rgba(227, 195, 123, 0.07); border: 1px solid var(--line-2); font-size: 14.5px; color: var(--ink-2); }
 .gear-warn b { margin-right: 8px; color: var(--ink); font-weight: 800; }
 
 /* 配裝方案卡：欄位是 3.4em | 1fr 的定義列表 */
-.gear-sec .build { padding: 12px 14px; border-radius: 12px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.gear-sec .build { padding: 12px 14px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
 .gear-sec .build-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 8px; }
 .gear-sec .build-h h4 { margin: 0; font-size: 16px; font-weight: 800; color: var(--el-tx); }
 .gear-sec .build-use { font-size: 12px; color: var(--muted); }
