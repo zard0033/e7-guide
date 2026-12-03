@@ -1,0 +1,70 @@
+// D3 名字裝飾的比對規則（純 TypeScript）：移植 build/render.js 的 emphasize（:80-132）與 decorateTeamChips（:252-273）。
+// React 元件在 web/src/ui/hero.tsx；這裡只回答「這段字裡哪些是角色名、對到哪隻」。
+// 兩者的對照表不同（照舊程式）：內文名字多了 nameCodes 的強制對照（暗槍→c4035 指揮官蘿里娜），而且只收 2 字以上；
+// 隊伍晶片沒有強制對照，所以晶片上的「暗槍」對到 c1003 蘿里娜。
+import type { Aliases } from './schema.ts';
+import type { SiteHero } from './sitedata.ts';
+
+export type NameSeg = string | { kind: 'hero'; text: string; code: string } | { kind: 'num'; text: string };
+
+export interface NameIndex {
+  /** 內文：切出角色名與「數字＋%／次／回合／倍」。prefer 是上下文的角色（這隊成員、這隻角色），簡稱是其中某隻全名的一部分時算那隻 */
+  split(text: string, prefer?: readonly string[]): NameSeg[];
+  /** 隊伍晶片（.team 裡每一格的字）對到的角色代碼；認不得回傳 undefined */
+  chipCode(text: string): string | undefined;
+}
+
+const reEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // render.js:94
+
+export function nameIndex(heroes: readonly SiteHero[], aliases: Aliases): NameIndex {
+  const byCode = new Map(heroes.map(h => [h.code, h]));
+  // render.js:86-93
+  const nameCode = new Map<string, string>();
+  for (const h of heroes) {
+    for (const n of [h.name, ...h.nick.split('、')]) if (n && n.length >= 2 && !nameCode.has(n)) nameCode.set(n, h.code);
+  }
+  for (const g of aliases.synonyms) {
+    const code = g.names.map(w => nameCode.get(w)).find(Boolean);
+    if (code) for (const w of g.names) if (w.length >= 2 && !nameCode.has(w)) nameCode.set(w, code);
+  }
+  for (const x of aliases.nameCodes) nameCode.set(x.name, x.code);
+  const keys = [...nameCode.keys()].sort((a, b) => b.length - a.length).map(reEscape);
+  const source = '(' + keys.join('|') + ')|(\\d+(?:[.,]\\d+)?\\s?(?:%|％|次|回合|倍))'; // render.js:95
+
+  // render.js:253-261
+  const lookup = new Map<string, string>();
+  for (const h of heroes) {
+    lookup.set(h.name, h.code);
+    for (const n of h.nick.split('、')) if (n && !lookup.has(n)) lookup.set(n, h.code);
+  }
+  for (const g of aliases.synonyms) {
+    const code = g.names.map(w => lookup.get(w)).find(Boolean);
+    if (code) for (const w of g.names) if (!lookup.has(w)) lookup.set(w, code);
+  }
+
+  return {
+    split(text, prefer = []) {
+      const re = new RegExp(source, 'g');
+      const out: NameSeg[] = [];
+      let last = 0;
+      for (let m = re.exec(text); m; m = re.exec(text)) {
+        if (m.index > last) out.push(text.slice(last, m.index));
+        const name = m[1];
+        if (name) {
+          // render.js:111
+          const p = prefer.map(c => byCode.get(c)).find(h => h && h.name !== name && (h.name.includes(name) || h.nick.includes(name)));
+          out.push({ kind: 'hero', text: m[0], code: p ? p.code : nameCode.get(name)! });
+        } else {
+          out.push({ kind: 'num', text: m[0] });
+        }
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) out.push(text.slice(last));
+      return out;
+    },
+    chipCode(text) {
+      const key = text.replace(/[＊*]/g, '').split(/[／/]|或/)[0]!.trim(); // render.js:265
+      return lookup.get(key);
+    },
+  };
+}

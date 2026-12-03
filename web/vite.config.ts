@@ -1,0 +1,29 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { e7Content, singleChunk } from './vite-content.ts';
+
+const WEB = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(WEB, '..');
+
+export default defineConfig({
+  root: WEB,
+  base: '/e7-guide/', // GitHub Pages 的子路徑；資產路徑一律從 import.meta.env.BASE_URL 組（D6）
+  plugins: [
+    react(),
+    tailwindcss(),
+    e7Content({ contentDir: path.join(ROOT, 'content'), iconsDir: path.join(WEB, 'public', 'assets', 'icons') }),
+    singleChunk(),
+  ],
+  resolve: { alias: { '@': path.join(WEB, 'src') } },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    // 不拆塊（計畫 3.1）：React、Base UI、Motion 和整份內容都在同一個 JS 檔
+    chunkSizeWarningLimit: 2000,
+  },
+  server: { port: 5180 },
+  preview: { port: 4179, strictPort: true },
+});

@@ -1,19 +1,24 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "lib": ["esnext"],
+    "lib": ["esnext", "dom", "dom.iterable"],
     "module": "esnext",
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
     "noEmit": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "skipLibCheck": true,
-    "types": []
+    "types": ["node", "vite/client"],
+    "paths": { "@/*": ["./web/src/*"] }
   },
-  "include": ["web/src/content"]
+  "include": ["web/src", "web/vite.config.ts", "web/vite-content.ts"]
 }

@@ -1,0 +1,120 @@
+// 驗收測試共用的東西，以及網站對測試承諾的 DOM 約定（第二波照這些約定做，選擇器只寫在這裡）。
+//
+// 殼（第一波，web/src/shell）：
+//   html[data-ready="1"]                第一次導覽完成（目標已捲到、外層已展開）
+//   .step-link[data-nav="ch-roster|ch-teams|ch-wardrobe|guide"]   頂列的三步與「攻略」，目前的那個 aria-current="step"
+//   [data-toc="<章節 id>"]               章節選單的一列（≥1280 左欄是連結；以下在 [data-chapter-picker] 下拉裡）
+//   [data-toc-item="<條目 id>"]          章節選單裡目前這章的條目；捲動定位的那個 aria-current="location"
+//   [data-theme-menu] → [data-theme-choice="auto|light|dark"]      深淺色選單
+//   input[data-step="<條目 id>"]         步驟勾選框
+//   section#<章節 id>                    攻略模式只掛目前這章；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
+//   b.hn[title=官方名][data-hero=代碼]    內文角色名（web/src/ui/hero.tsx 的 NameTag）
+//   .team > [data-hero=代碼]             隊伍晶片（TeamChip），認不得的晶片沒有 data-hero
+// 我有誰（第二波，web/src/steps/roster）：
+//   [data-roster-code="<代碼>"]          一隻角色的勾選格（點它切換有／沒有），裡面的 input[type=checkbox] 反映勾選
+//   [data-roster-attr]                   屬性篩選鈕
+//   [data-roster-action="copy"]          複製按鈕
+// 能配什麼（第二波，web/src/steps/teams）：
+//   [data-team-toggle]                   隊伍卡的「打法」展開鈕
+// 搜尋（第二波，web/src/search）：
+//   [data-search-input]                  面板裡的搜尋框
+//   [data-search-results][data-search-query="<查詢>"]   這次查詢畫好的結果區
+//   [data-search-result][data-go="<元素 id>"]           攻略、陣容、配裝結果
+//   [data-search-result][data-raw="<raw.json 的 id>"]   原文片段結果
+//   web/src/search/corpus.ts 的 buildCorpus(siteData) 回傳索引的文件集合（A5 比對 search.json 的 corpus）
+// 頁尾（第三波）：
+//   footer.site-footer                   頁尾原文出處與致謝（site.json footer、sources.json）
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect } from '@playwright/test';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const readBaseline = name => JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'baseline', name), 'utf8'));
+export const readContent = rel => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', rel), 'utf8'));
+export const META = readBaseline('meta.json');
+
+/** chrome-selectors.json 的全部選擇器（含 newSiteOnly 的 [data-chrome]） */
+export const CHROME = readBaseline('chrome-selectors.json').map(c => c.selector).join(', ');
+
+/** 刻意不同 8：「我的」三頁的 21 個 id，不逐字比（A2），改比資料（A12） */
+export const MINE_IDS = (() => {
+  const ids = new Set(['ch-roster', 'ch-teams', 'ch-wardrobe']);
+  for (const ch of ['ch-roster', 'ch-teams', 'ch-wardrobe']) for (const it of readContent(`chapters/${ch}.json`).items) ids.add(it.id);
+  for (const t of readContent('mine/teams.json')) ids.add(t.id);
+  for (const g of readContent('mine/gear.json').gear) ids.add(`gear-${g.code}`);
+  return ids;
+})();
+
+/** 開頁（相對於 /e7-guide/），等第一次導覽完成 */
+export async function open(page, hash = '') {
+  await page.goto(hash);
+  await page.waitForSelector('html[data-ready="1"]', { state: 'attached' });
+}
+
+/** 讀一個元素的文字：做法同 tools/record-baseline.mjs 的 captureIds（刪掉 chrome 子樹、正規化 ASCII 空白） */
+export function elementText(page, id) {
+  return page.evaluate(({ id, chrome }) => {
+    const els = document.querySelectorAll(`[id="${CSS.escape(id)}"]`);
+    if (els.length !== 1) return { error: `#${id} 有 ${els.length} 個元素` };
+    const el = els[0];
+    if (el.closest(chrome)) return { error: `#${id} 落在 chrome 裡` };
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll(chrome).forEach(n => n.remove());
+    return { text: clone.textContent.replace(/[ \t\n\f\r]+/g, ' ').replace(/^ | $/g, '') };
+  }, { id, chrome: CHROME });
+}
+
+/** 兩段文字第一個不同的地方，給失敗訊息用 */
+export function firstDiff(got, want) {
+  let i = 0;
+  while (i < got.length && i < want.length && got[i] === want[i]) i++;
+  const at = s => JSON.stringify(s.slice(Math.max(0, i - 30), i + 50));
+  return `第 ${i} 字開始不同（新 ${got.length} 字／基準 ${want.length} 字）\n  新站：${at(got)}\n  基準：${at(want)}`;
+}
+
+/** 去掉所有空白（A12 只比「找得到」，不比排版） */
+export const squash = s => String(s).replace(/\s+/g, '');
+
+/** 【HTML】→ 文字：去標籤、解開舊程式會產生的字元參照 */
+export const htmlText = html => html.replace(/<[^>]*>/g, '')
+  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+
+/** 頂列目前的步驟（data-nav 值） */
+export async function expectCurrentNav(page, nav) {
+  await expect(page.locator(`.step-link[data-nav="${nav}"]`)).toHaveAttribute('aria-current', 'step');
+}
+
+/** localStorage 三個舊 key 加新 key */
+export const KEYS = ['e7-guide-theme', 'e7-guide-done', 'e7-guide-roster'];
+export const VIEW_KEY = 'e7-guide-view';
+export const readStorage = page => page.evaluate(keys => ({
+  values: Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)])),
+  otherKeys: Object.keys(localStorage).filter(k => !keys.includes(k)).sort(),
+  htmlDataTheme: document.documentElement.dataset.theme ?? null,
+}), KEYS);
+
+/** 開頁前寫好 localStorage（每個 context 第一次載入時寫，重新整理不再覆蓋） */
+export async function presetStorage(page, values) {
+  await page.addInitScript(v => {
+    if (sessionStorage.getItem('__preset')) return;
+    sessionStorage.setItem('__preset', '1');
+    for (const [k, x] of Object.entries(v)) localStorage.setItem(k, x);
+  }, values);
+}
+
+export async function pickTheme(page, theme) {
+  await page.locator('[data-theme-menu]').click();
+  await page.locator(`[data-theme-choice="${theme}"]`).click();
+}
+
+/** 攻略模式切到某一章：≥1280 點左欄，以下開下拉選單 */
+export async function pickChapter(page, id) {
+  const rail = page.locator(`nav.toc [data-toc="${id}"]`);
+  if (await rail.count()) await rail.click();
+  else {
+    await page.locator('[data-chapter-picker]').click();
+    await page.locator(`[role="menu"] [data-toc="${id}"]`).click();
+  }
+  await expect(page.locator(`section#${id}`)).toBeAttached();
+}
