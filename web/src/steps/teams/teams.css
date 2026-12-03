@@ -1,0 +1,61 @@
+/* 能配什麼（DESIGN.md「隊伍卡」「頭像的四種狀態」；樣張 design/demos/src/dirC/c.css:110-136,271-281） */
+.teams-step { padding: 16px 18px 40px; }
+.single .teams-step { padding: 14px 14px 30px; }
+.tcards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 36px; }
+
+.tcard { padding: 14px 16px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.tcard.is-miss { background: var(--panel-2); }
+.tcard-h { display: flex; align-items: center; gap: 10px; }
+.tcard-mode { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tcard-name { flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.tcard-sub { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
+
+/* 成員格位：四格等寬，頭像外是 3px 屬性填色框；第一格左上角「前」 */
+.tcard .slots { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tcard .slot-in { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px 10px; border-radius: 12px; text-align: center; color: var(--ink); text-decoration: none; }
+.tcard .slot-av { position: relative; display: block; width: 100%; max-width: 72px; aspect-ratio: 1; padding: 3px; border-radius: 16px; overflow: hidden; background: var(--el-fill, var(--panel-3)); }
+.tcard .slot-av img { display: block; width: 100%; height: 100%; border-radius: 13px; object-fit: cover; background: var(--panel-3); }
+.tcard .slot-front {
+  position: absolute; left: 4px; top: 4px; padding: 3px 4px; border-radius: 5px;
+  font-size: 11px; font-weight: 800; line-height: 1; background: rgba(0, 0, 0, 0.62); color: #fff;
+}
+.tcard .slot-name { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--el-tx, var(--ink)); overflow-wrap: anywhere; }
+.tcard .slot-go {
+  padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1.6; color: var(--el-tx);
+  border: 1px solid color-mix(in srgb, var(--el-tx) 50%, transparent);
+}
+.tcard a.slot-in { transition: background-color 150ms ease, transform 150ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .tcard a.slot-in:hover { background: var(--panel-3); } }
+.tcard a.slot-in:active { transform: scale(0.97); }
+/* 沒有：只有頭像變灰，框改成虛線，名字照屬性色 */
+.tcard .slot.is-lacking .slot-av { background: none; outline: 1.5px dashed var(--muted); outline-offset: -1.5px; }
+.tcard .slot.is-lacking .slot-av img { filter: grayscale(1); opacity: 0.4; }
+
+/* 打法：底線文字鈕；展開時高度與透明度一起走（0.32s） */
+.tcard-toggle {
+  margin-top: 8px; padding: 4px 0; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 14px;
+  text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: var(--line-2);
+}
+.tcard-toggle[aria-expanded="true"] { color: var(--ink); }
+.tcard-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 320ms var(--ease-out), opacity 320ms var(--ease-out); }
+/* 減少動態：直接開合，不建立轉場（A7：展開後 getAnimations() 為空） */
+@media (prefers-reduced-motion: reduce) { .tcard-more { transition: none; } }
+.tcard-more.is-open { grid-template-rows: 1fr; opacity: 1; }
+.tcard-more-in { min-height: 0; overflow: hidden; }
+.tcard-more p { margin: 8px 0 0; font-size: 15px; line-height: 1.75; color: var(--ink-2); }
+.tcard-more p.tcard-src { font-size: 14px; color: var(--muted); }
+.tcard-k { margin-right: 8px; padding: 0 8px; border-radius: 999px; background: var(--panel-3); color: var(--ink); font-size: 12px; font-weight: 700; }
+
+/* 窄螢幕：「打法」改成整列 44px、ink 粗體 */
+.is-narrow .tcard-toggle { display: flex; align-items: center; width: 100%; min-height: 44px; color: var(--ink); font-weight: 800; text-decoration: none; }
+
+@media (max-width: 719px) {
+  .tcard .slots { gap: 4px; }
+  .tcard .slot-av { max-width: 64px; }
+  .tcard .slot-in { padding: 6px 0 8px; }
+  .tcard .slot-name { font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .tcard .slot-av { max-width: 58px; border-radius: 14px; }
+  .tcard .slot-go { padding: 0 6px; font-size: 11px; }
+}

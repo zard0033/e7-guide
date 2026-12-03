@@ -1,0 +1,85 @@
+/* 養成順序（攻略模式的 ch-plan）：卡片用色階加 1px 內描邊分層，色相只來自屬性（DESIGN.md「Named Rules」） */
+.entry.plan > h3 .en {
+  margin-right: 10px; font-family: var(--num); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
+}
+.plan .tier-lead { margin: 0 0 12px; }
+.plan a.src-link { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* 接下來做什麼 */
+.plan ol.steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.plan ol.steps > li {
+  display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 14px; margin: 0; padding: 10px 14px;
+  border-radius: 12px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line);
+}
+.plan ol.steps > li > b { color: var(--ink); font-weight: 800; }
+@media (max-width: 719px) { .plan ol.steps > li { grid-template-columns: minmax(0, 1fr); } }
+
+/* 依截圖的現況 */
+.plan .st-wrap { display: grid; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.plan .st-h { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.plan .st-heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 10px 6px; }
+.plan .st-hero { display: grid; justify-items: center; align-content: start; gap: 3px; text-align: center; }
+.plan .st-hero .pav { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 0 0 2px var(--el-fill); }
+.plan .st-hero small { font-size: 12px; line-height: 1.3; color: var(--ink-2); overflow-wrap: anywhere; }
+
+.plan .lv { display: inline-block; padding: 0 7px; border-radius: 999px; font: 700 13px/1.5 var(--num); letter-spacing: 0.02em; white-space: nowrap; }
+.plan .lv-max { background: var(--ink); color: var(--ground); }
+.plan .lv-low { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink-2); }
+.plan .lv-unk { box-shadow: inset 0 0 0 1px var(--line-2); color: var(--muted); font-family: var(--cjk); font-weight: 400; font-size: 12px; }
+
+/* 你的進度 */
+.plan .prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.plan .prog { padding: 12px 14px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.plan .prog-mode { margin: 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.plan .prog-now { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: var(--ink); }
+.plan .prog ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.plan .prog li { margin: 0; font-size: 14.5px; line-height: 1.65; }
+.plan .prog li > b { display: block; color: var(--ink); font-weight: 800; font-size: 13.5px; }
+
+/* 三段優先序 */
+.plan .prows { display: grid; gap: 12px; }
+.plan .prow {
+  display: grid; grid-template-columns: 12.5em minmax(0, 1fr); grid-template-areas: "id dl" "id src"; gap: 6px 18px;
+  padding: 14px 16px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line);
+}
+.plan .prow.transit { background: var(--panel-2); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.plan-id { grid-area: id; display: flex; align-items: flex-start; gap: 10px; }
+.plan-id .pav { flex: none; width: 56px; height: 56px; padding: 3px; border-radius: 14px; background: var(--el-fill); }
+.plan-id p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; margin: 0; }
+.plan-id b { flex-basis: 100%; font-size: 17px; font-weight: 800; color: var(--el-tx); line-height: 1.3; }
+.plan-id small { flex-basis: 100%; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.plan-id .tag { padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.plan-id .modes { font-size: 12.5px; color: var(--muted); }
+.plan .prow dl { grid-area: dl; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: 14.5px; line-height: 1.7; }
+.plan .prow dt { padding-top: 2px; font-size: 13px; color: var(--muted); }
+.plan .prow dd { margin: 0; color: var(--ink-2); }
+.plan .prow-src { grid-area: src; display: flex; gap: 12px; justify-content: flex-end; margin: 0; }
+@media (max-width: 719px) {
+  .plan .prow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "dl" "src"; }
+  .plan .prow-src { justify-content: flex-start; }
+}
+
+/* 模式對照表：點的顏色是角色屬性，細節放 title（同舊頁） */
+table.ptab th, table.ptab td { vertical-align: middle; }
+/* 隱藏的說明字以格子為定位框，才會跟著表格在 .tw 裡捲，不撐寬整頁 */
+table.ptab td.dot { position: relative; width: 3.6em; text-align: center; }
+table.ptab td.dot i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--el-fill); }
+table.ptab td.dot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+table.ptab td.dot.off { background: var(--panel-2); }
+table.ptab td.n b { font-size: 18px; color: var(--ink); }
+.plan .pt-hero, .plan .farm-hero { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plan .pt-hero .pav, .plan .farm-hero .pav { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 0 1.5px var(--el-fill); }
+
+/* 資源給誰 */
+.plan dl.res-list { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px 14px; margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.plan .res-list dt { font-weight: 800; color: var(--ink); }
+.plan .res-list dd { margin: 0; }
+@media (max-width: 719px) { .plan dl.res-list { grid-template-columns: minmax(0, 1fr); gap: 2px; } .plan .res-list dd { margin-bottom: 8px; } }
+
+/* 裝備去哪刷 */
+.plan .ftab th[scope="row"] { white-space: nowrap; }
+.plan .ftab .sets, .plan .ftab .who { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.plan .ftab .opt { display: inline-flex; align-items: center; font-weight: 700; white-space: nowrap; }
+.plan .ftab .si { flex: none; margin-right: 3px; }
+.plan .ftab .farm-hero { color: var(--el-tx); font-weight: 700; text-decoration: none; }
+.plan .ftab .or { color: var(--muted); }
