@@ -11,7 +11,6 @@ import { CHAPTERS, DATA, GEAR_CODES, HERO, RAW, SITE } from '@/content/load.ts';
 import { PLAN_IDS, isStep } from '@/shell/locate.ts';
 import type { SearchMountProps } from '@/shell/mounts.ts';
 import { useNav } from '@/shell/nav.tsx';
-import { STEP_LABEL } from '@/shell/TopBar.tsx';
 import { Sigil } from '@/ui/glyphs.tsx';
 import { Avatar } from '@/ui/hero.tsx';
 import { Command, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList, DialogClose } from './command.tsx';
@@ -21,18 +20,18 @@ import './search.css';
 
 interface Engine { search(q: string): Results; doc: Map<string, CorpusDoc>; where: Map<string, string> }
 
-/** 每筆結果在哪一頁：攻略章節「七、深淵」（舊頁目錄的寫法，app.js:145），關卡再接群組名；「我的」用新的步驟名 */
+/** 每筆結果在哪一頁：攻略章節「七、深淵」（舊頁目錄的寫法，app.js:145），關卡再接群組名；「我的」用章名（我的陣容…，同左側導覽） */
 function whereLabels(): Map<string, string> {
   const m = new Map<string, string>();
-  const label = new Map(CHAPTERS.map(c => [c.id, isStep(c.id) ? STEP_LABEL[c.id] : c.num ? `${c.num}、${c.short}` : c.short]));
+  const label = new Map(CHAPTERS.map(c => [c.id, isStep(c.id) || !c.num ? c.short : `${c.num}、${c.short}`]));
   for (const ch of CHAPTERS) {
     for (const it of ch.items) {
       if (it.kind === 'stages') for (const r of it.stages) m.set(r.entry, `${label.get(ch.id)}・${it.title}`);
       else m.set(it.id, label.get(ch.id)!);
     }
   }
-  for (const t of DATA.teams) m.set(t.id, STEP_LABEL['ch-teams']);
-  for (const g of DATA.gear.gear) m.set(`gear-${g.code}`, STEP_LABEL['ch-wardrobe']);
+  for (const t of DATA.teams) m.set(t.id, label.get('ch-teams')!);
+  for (const g of DATA.gear.gear) m.set(`gear-${g.code}`, label.get('ch-wardrobe')!);
   for (const id of PLAN_IDS) m.set(id, label.get('ch-plan') ?? '');
   return m;
 }

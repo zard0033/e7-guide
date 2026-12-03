@@ -76,6 +76,15 @@ export function layoutSuite(size) {
       await expectScrollbar(page, size);
       await check(page, bad, '首頁');
     });
+    if (size.width < 1100) {
+      test(`A6 ${size.name} 目錄抽屜開啟${tag}`, async ({ page }) => {
+        const bad = watch(page);
+        await open(page, '#ch-abyss');
+        await page.locator('[data-rail-open]').click();
+        await expect(page.locator('.drawer .h-rail')).toBeVisible();
+        await check(page, bad, '目錄抽屜');
+      });
+    }
     test(`A6 ${size.name} 搜尋面板開啟${tag}`, async ({ page }) => {
       const bad = watch(page);
       await open(page);

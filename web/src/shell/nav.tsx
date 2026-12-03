@@ -17,8 +17,6 @@ export { HOME_VIEW };
 export const DEFAULT_VIEW = HOME_VIEW;
 /** 能當 view 的值：章節 id 或首頁 */
 const isView = (v: string) => v === HOME_VIEW || CHAPTER.has(v);
-/** 攻略模式的章節（三步以外的 15 章），照 site.json 的順序 */
-export const GUIDE_CHAPTERS: readonly string[] = CHAPTERS.filter(c => !isStep(c.id)).map(c => c.id);
 
 // 第一次用到才建：web/src/home 會 import 這支，而這支 import 的 mounts.ts 又載入 home，
 // 模組載入當下 EXTRA_IDS 可能還沒填好（「now」會漏掉，go('now') 變成什麼都不做）
@@ -101,16 +99,14 @@ export interface Nav {
   /** 目前的頁：章節 id（三步是 ch-roster／ch-teams／ch-wardrobe），首頁是 HOME_VIEW */
   view: string;
   mode: 'home' | 'steps' | 'guide';
-  /** 按「攻略」時開哪一章：這次看過的最後一章，沒有就是第一章 */
-  lastGuide: string;
   /**
    * 前往任何元素 id（含章節 id）。跨頁 pushState，同頁 replaceState；網址改成 #id。
    * 章節 id 捲到頁首；其他元素展開外層 details、捲過去，flash 預設 true。不認得的 id 回傳 false、什麼都不做。
    */
   go(id: string, opts?: { flash?: boolean }): boolean;
-  /** ≥1100px：三步並排三欄、攻略有右側「這章用到誰」 */
+  /** ≥1100px：左欄導覽與黏頂搜尋列（以下是精簡列＋抽屜） */
   wide: boolean;
-  /** ≥1280px：攻略的章節選單是左欄（以下是下拉） */
+  /** ≥1280px：攻略的「這章用到誰」是右欄（以下在頁首下方橫列） */
   rail: boolean;
 }
 
@@ -128,11 +124,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
   const pending = useRef<Pending | null>(init.pending);
   const viewRef = useRef(init.view);
   viewRef.current = state.view;
-  const [lastGuide, setLastGuide] = useState(() => {
-    if (GUIDE_CHAPTERS.includes(init.view)) return init.view;
-    const saved = readKey(VIEW_KEY);
-    return saved && GUIDE_CHAPTERS.includes(saved) ? saved : GUIDE_CHAPTERS[0]!;
-  });
   const wide = useMedia('(min-width: 1100px)');
   const rail = useMedia('(min-width: 1280px)');
 
@@ -151,8 +142,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       setState(s => ({ view: v, seq: s.seq + 1 }));
       return true;
     };
-    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', lastGuide, go, wide, rail };
-  }, [state.view, lastGuide, wide, rail]);
+    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', go, wide, rail };
+  }, [state.view, wide, rail]);
 
   // 第一次進來：這筆紀錄標上快照（不新增紀錄），捲動自己管
   useLayoutEffect(() => {
@@ -162,7 +153,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     writeKey(VIEW_KEY, state.view);
-    if (GUIDE_CHAPTERS.includes(state.view)) setLastGuide(state.view);
+    // 目前頁：給 CSS 與驗收測試用（導覽在抽屜裡沒掛上時也看得到）
+    document.documentElement.dataset.view = state.view;
   }, [state.view]);
 
   // 畫好之後才捲：目標可能要等這一頁掛上去，版面也可能因字型、圖片晚到而位移，所以連套三個畫格

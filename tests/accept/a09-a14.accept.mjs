@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import {
-  CHROME, MINE_IDS, ROOT, VIEW_KEY, expectCurrentNav, expectHome, htmlText, loadSiteData, open, pickChapter, presetStorage, readContent, squash,
+  CHROME, MINE_IDS, ROOT, VIEW_KEY, expectCurrentNav, expectHome, goHome, htmlText, loadSiteData, open, pickChapter, presetStorage, readContent, squash,
 } from './helpers.mjs';
 
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32', stdio: 'pipe' });
@@ -35,10 +35,8 @@ for (const width of [1280, 440]) {
     test(`A14 換步驟後上一頁回到前一步（${width}）`, async ({ page }) => {
       await open(page, '#ch-teams');
       await expectCurrentNav(page, 'ch-teams');
-      await page.locator('.step-link[data-nav="ch-roster"]').click();
-      await expectCurrentNav(page, 'ch-roster');
-      await page.locator('.step-link[data-nav="ch-wardrobe"]').click();
-      await expectCurrentNav(page, 'ch-wardrobe');
+      await pickChapter(page, 'ch-roster');
+      await pickChapter(page, 'ch-wardrobe');
       await page.goBack();
       await expectCurrentNav(page, 'ch-roster');
       await page.goBack();
@@ -47,8 +45,7 @@ for (const width of [1280, 440]) {
 
     test(`A13 記住分頁（${width}）`, async ({ page, context }) => {
       await open(page, '#ch-teams');
-      await page.locator('.step-link[data-nav="ch-wardrobe"]').click();
-      await expectCurrentNav(page, 'ch-wardrobe');
+      await pickChapter(page, 'ch-wardrobe');
       await page.reload();
       await expectCurrentNav(page, 'ch-wardrobe');
       // 新開一頁（沒有 history.state）：照 e7-guide-view
@@ -56,12 +53,11 @@ for (const width of [1280, 440]) {
       await open(p2);
       await expectCurrentNav(p2, 'ch-wardrobe');
       // 攻略：存章節 id，下次開回那一章
-      await p2.locator('.step-link[data-nav="guide"]').click();
       await pickChapter(p2, 'ch-abyss');
       expect(await p2.evaluate(k => localStorage.getItem(k), VIEW_KEY)).toBe('ch-abyss');
       const p3 = await context.newPage();
       await open(p3);
-      await expectCurrentNav(p3, 'guide');
+      await expectCurrentNav(p3, 'ch-abyss');
       await expect(p3.locator('section#ch-abyss')).toBeVisible();
       // 網址有合法的 #id 時以網址為準
       const p4 = await context.newPage();
@@ -77,10 +73,8 @@ for (const width of [1280, 440]) {
       await open(p6);
       await expectHome(p6);
       // 首頁也會被記住；其他頁頂列的品牌點了回首頁
-      await p6.locator('.h-rail [data-toc="ch-abyss"]').click();
-      await expect(p6.locator('section#ch-abyss')).toBeVisible();
-      await p6.locator('.brand[data-nav="now"]').click();
-      await expectHome(p6);
+      await pickChapter(p6, 'ch-abyss');
+      await goHome(p6);
       const p7 = await context.newPage();
       await open(p7);
       await expectHome(p7);

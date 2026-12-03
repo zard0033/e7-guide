@@ -1,18 +1,18 @@
 // 驗收測試共用的東西，以及網站對測試承諾的 DOM 約定（第二波照這些約定做，選擇器只寫在這裡）。
 //
-// 首頁（2026-12-03 重做，web/src/home）：
-//   .home                                首頁「現在」整頁；第一次開（沒存過、沒有 #id）開這頁
-//   .h-rail [data-nav="now"]            導覽的「現在」，目前頁 aria-current="page"
-//   .h-rail [data-toc="<章節 id>"]       導覽的章節
-//   .brand[data-nav="now"]               其他頁頂列的品牌，點了回首頁
-// 殼（第一波，web/src/shell）：
+// 外框（2026-12-03 改方向 F，web/src/shell/TopBar.tsx、Rail.tsx）：
 //   html[data-ready="1"]                第一次導覽完成（目標已捲到、外層已展開）
-//   .step-link[data-nav="ch-roster|ch-teams|ch-wardrobe|guide"]   頂列的三步與「攻略」，目前的那個 aria-current="step"
-//   [data-toc="<章節 id>"]               章節選單的一列（≥1280 左欄是連結；以下在 [data-chapter-picker] 下拉裡）
-//   [data-toc-item="<條目 id>"]          章節選單裡目前這章的條目；捲動定位的那個 aria-current="location"
-//   [data-theme-menu] → [data-theme-choice="auto|light|dark"]      深淺色選單
+//   html[data-view="<view>"]            目前頁：章節 id、三步的章節 id，或首頁 now（導覽在抽屜裡沒掛上時也看得到）
+//   .h-rail                              左側導覽（≥1100 是左欄；<1100 在抽屜裡，按 [data-rail-open] 打開；全站只有一份）
+//   .h-rail [data-toc="<章節 id>"]       導覽的章節（目前頁 aria-current="page"）；三步也是章節
+//   .h-rail [data-nav="now"]             導覽的「現在」
+//   [data-toc-item="<條目 id>"]          導覽裡目前這章的條目；捲動定位的那個 aria-current="location"
+//   .brand[data-nav="now"]               品牌，點了回首頁（≥1100 在左欄頂端，<1100 在黏頂列）
+//   [data-search-open]                   開搜尋面板的鈕
+//   .home                                首頁「現在」；第一次開（沒存過、沒有 #id）開這頁
+//   深淺色選單先拿掉（decisions-pending D-1），e7-guide-theme 照樣讀寫
 //   input[data-step="<條目 id>"]         步驟勾選框
-//   section#<章節 id>                    攻略模式只掛目前這章；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
+//   section#<章節 id>                    一次只掛目前這頁；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
 //   b.hn[title=官方名][data-hero=代碼]    內文角色名（web/src/ui/hero.tsx 的 NameTag）
 //   .team > [data-hero=代碼]             隊伍晶片（TeamChip），認不得的晶片沒有 data-hero
 // 我有誰（第二波，web/src/steps/roster）：
@@ -81,15 +81,24 @@ export const squash = s => String(s).replace(/\s+/g, '');
 export const htmlText = html => html.replace(/<[^>]*>/g, '')
   .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
 
-/** 頂列目前的步驟（data-nav 值） */
-export async function expectCurrentNav(page, nav) {
-  await expect(page.locator(`.step-link[data-nav="${nav}"]`)).toHaveAttribute('aria-current', 'step');
+const STEP_VIEWS = ['ch-roster', 'ch-teams', 'ch-wardrobe'];
+/** 目前頁（html[data-view]）；'guide' 表示「任一攻略章節」 */
+export async function expectCurrentNav(page, view) {
+  const html = page.locator('html');
+  if (view === 'guide') await expect(html).toHaveAttribute('data-view', new RegExp(`^(?!(${[...STEP_VIEWS, 'now'].join('|')})$).+`));
+  else await expect(html).toHaveAttribute('data-view', view);
 }
 
 /** 首頁「現在」（view now，web/src/home）：整頁是 .home，導覽的「現在」是目前頁 */
 export async function expectHome(page) {
+  await expect(page.locator('html')).toHaveAttribute('data-view', 'now');
   await expect(page.locator('.home')).toBeVisible();
-  await expect(page.locator('.h-rail [data-nav="now"]')).toHaveAttribute('aria-current', 'page');
+}
+
+/** 點品牌回首頁 */
+export async function goHome(page) {
+  await page.locator('.brand[data-nav="now"]').filter({ visible: true }).first().click();
+  await expectHome(page);
 }
 
 /** localStorage 三個舊 key 加新 key */
@@ -110,18 +119,16 @@ export async function presetStorage(page, values) {
   }, values);
 }
 
-export async function pickTheme(page, theme) {
-  await page.locator('[data-theme-menu]').click();
-  await page.locator(`[data-theme-choice="${theme}"]`).click();
-}
-
-/** 攻略模式切到某一章：≥1280 點左欄，以下開下拉選單 */
+/** 從左側導覽前往一頁（章節或三步）：<1100 先打開抽屜。前往後那一頁的 section 要掛上 */
 export async function pickChapter(page, id) {
-  const rail = page.locator(`nav.toc [data-toc="${id}"]`);
-  if (await rail.count()) await rail.click();
-  else {
-    await page.locator('[data-chapter-picker]').click();
-    await page.locator(`[role="menu"] [data-toc="${id}"]`).click();
+  const opener = page.locator('[data-rail-open]');
+  if (await opener.isVisible()) {
+    await opener.click();
+    await page.locator(`.drawer [data-toc="${id}"]`).click();
+    await expect(page.locator('.drawer')).toHaveCount(0);
+  } else {
+    await page.locator(`.h-rail [data-toc="${id}"]`).click();
   }
   await expect(page.locator(`section#${id}`)).toBeAttached();
+  await expectCurrentNav(page, id);
 }

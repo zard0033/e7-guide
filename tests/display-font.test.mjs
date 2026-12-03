@@ -108,18 +108,10 @@ const chapters = site.chapters.map(id => JSON.parse(fs.readFileSync(path.join(RO
 /** 攻略模式畫章節標題（web/src/guide/Chapter.tsx 的 ChapterTitle）；三步不畫 */
 const guideChapters = chapters.filter(c => !isStep(c.id));
 
-/** 頂列與欄頭的三步名稱（web/src/shell/TopBar.tsx 的 STEP_LABEL） */
-function stepLabels() {
-  const m = readSrc('shell/TopBar.tsx').match(/export const STEP_LABEL[^=]*=\s*\{([^}]*)\}/);
-  if (!m) throw new Error('TopBar.tsx 找不到 STEP_LABEL');
-  return [...m[1].matchAll(/:\s*'([^']*)'/g)].map(x => x[1]);
-}
-
 /** JSX 裡用標題字型的運算式 → 它會顯示的字串 */
 const EXPR = {
   'ch.num': () => guideChapters.map(c => c.num),
   'ch.title': () => guideChapters.map(c => c.title),
-  'STEP_LABEL[id]': stepLabels,
 };
 
 /** 用 var(--disp) 的 CSS 選擇器 → 它會顯示的字串（.disp 本身由 JSX 掃描處理） */
@@ -127,8 +119,12 @@ const CSS_SOURCES = {
   '.disp': () => [],
   // 搜尋面板的群組標題：cmdk 把 <CommandGroup heading="…"> 畫成 [cmdk-group-heading]
   '.sp-panel [cmdk-group-heading]': () => [...readSrc('search/SearchPanel.tsx').matchAll(/<CommandGroup[^>]*\bheading="([^"]+)"/g)].map(m => m[1]),
-  // 首頁「現在」的中文頁標
-  '.h-title-zh': () => [...readSrc('home/index.tsx').matchAll(/className="h-title-zh">([^<]+)</g)].map(m => m[1]),
+  // 頁首的中文標題（shell/PageHead.tsx）：首頁、章節「編號、章名」（hideTitle 的章不畫）、三步的章名（short）
+  '.page-zh': () => [
+    ...[...readSrc('home/index.tsx').matchAll(/<PageHead[^>]* title="([^"]+)"/g)].map(m => m[1]),
+    ...chapters.filter(c => !c.hideTitle && !isStep(c.id)).map(c => (c.num ? `${c.num}、${c.title}` : c.title)),
+    ...chapters.filter(c => isStep(c.id)).map(c => c.short),
+  ],
 };
 
 function displayStrings() {
@@ -187,7 +183,7 @@ describe('D10 標題字型子集', () => {
     expect(problems).toEqual([]);
     const all = found.map(f => f.text).join('\n');
     // 已知的幾處都要被找到，掃描規則壞掉時不會靜悄悄地變成什麼都沒檢查
-    for (const t of ['原石鑄界', '攻略', '章節', '這章用到誰', '我有誰', '能配什麼', '怎麼穿', '結果', '原文片段', '十三', '深淵與挑戰深淵', '名詞對照']) {
+    for (const t of ['現在該做什麼', '這章用到誰', '我的陣容', '角色配裝', '結果', '原文片段', '十三、', '深淵與挑戰深淵', '名詞對照']) {
       expect(all, t).toContain(t);
     }
   });
