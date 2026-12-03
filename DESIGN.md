@@ -215,6 +215,7 @@ frontmatter 一個 key 只放一個值，所以兩套主題拆成 `-dark` / `-li
 | 光 light | `light-tx-dark` / `light-tx-light` | `light-fill` | `band-ink-on-light`（深褐） |
 | 暗 dark | `dark-tx-dark` / `dark-tx-light` | `dark-fill` | `band-ink`（白） |
 
+- **命名對照**：資料裡木屬性的值是 `wind`（`content/heroes.json` 的 `attr`、`web/src/content/derived.ts:10`），樣張的 token 叫 `wood`（`design/demos/src/shared/data.ts:51`）。階段 3 的 token 改用資料值 `wind` 命名，才能直接用屬性值組 token 名；否則 79 隻木屬性角色會拿不到顏色。
 - **文字色**：角色名、配裝標題（`build-h h4`）、隊伍格位名、晶片名。實測對比（本次重算）：深色在 ground / panel / panel-2 上 7.48–13.07:1，淺色 5.37–7.04:1。
 - **填色**：頭像外框（tile 2px、slot 3px 內距、cast 2px、chip 1.5px）與配裝欄整條色帶背景。
 - **色帶字**：白字在火、水、木、暗色帶上 4.94 / 5.14 / 4.98 / 6.24:1；光色帶改用 `#1f1600`，7.96:1。色帶頭像外圈用色帶字色的 86%（深字為 78%），只當非文字描邊。

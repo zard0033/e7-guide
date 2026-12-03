@@ -1,6 +1,6 @@
 // 方向 C 定案後的截圖＋檢查：node scripts/shots-c.mjs [輸出資料夾]
 // 先 `npm run demo`。檢查每張的橫向溢出與中文斜體，另驗分頁記憶、#gear 優先、跳配裝與返回、返回不蓋內容。
-import { chromium } from 'playwright'
+import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -204,3 +204,4 @@ for (const [w, theme] of [[1280, 'dark'], [390, 'light']]) {
 
 await browser.close()
 console.log('\n==== 問題 ====\n' + (fail.length ? fail.join('\n') : '無'))
+process.exitCode = fail.length ? 1 : 0

@@ -1,6 +1,6 @@
 """逆向檢查（docs/plan-react-migration.md 2.5）：證明 content/ 沒漏東西。
 
-用法：C:/Python314/python -I -B tools/roundtrip.py [--keep]
+用法（repo 根目錄）：npm run roundtrip，或 npm run roundtrip -- --keep
   --keep  保留暫存資料夾（印出路徑），方便自己再用 cmp 比
 
 (a) 逐條比對：用 content/ 的 JSON 渲染每個條目、每列關卡速查、每一章，和舊產生器在暫存副本裡跑出來的
@@ -306,7 +306,10 @@ def compare_page(what, got_path, want_path):
 
 
 def main():
-    keep = '--keep' in sys.argv[1:]
+    args = sys.argv[1:]
+    if set(args) - {'--keep'}:
+        raise SystemExit(f'看不懂的參數 {args}；只接受 --keep')
+    keep = '--keep' in args
     c = Content()
     tmp = Path(tempfile.mkdtemp(prefix='e7-roundtrip-'))
     try:

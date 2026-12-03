@@ -1,6 +1,6 @@
 // 樣張截圖＋檢查。先 `npm run demo`，再：node scripts/shots.mjs [輸出資料夾]
 // 檢查：橫向溢出、中文斜體、外部請求、跳配裝後「返回」與上一頁回到原位、非配裝角色不可點
-import { chromium } from 'playwright'
+import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -184,3 +184,4 @@ for (const dir of ['a', 'b', 'c']) {
 await browser.close()
 console.log('\n==== 問題 ====')
 console.log(fail.length ? fail.join('\n') : '無')
+process.exitCode = fail.length ? 1 : 0

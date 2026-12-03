@@ -1,7 +1,9 @@
 // 快速看一眼：node scripts/peek.mjs <url-query> <width> <out.png> [theme]
-import { chromium } from 'playwright'
+import { chromium } from '@playwright/test'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 
-const [, , query = 'd=a', width = '1280', out = 'peek.png', theme = 'dark', action = ''] = process.argv
+const [, , query = 'd=a', width = '1280', out = join(tmpdir(), 'peek.png'), theme = 'dark', action = ''] = process.argv
 const base = process.env.DEMO_URL ?? 'http://localhost:5178/'
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: Number(width), height: 900 }, deviceScaleFactor: 1 })

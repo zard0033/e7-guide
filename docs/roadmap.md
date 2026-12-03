@@ -40,11 +40,11 @@ python build/build.py
 
 遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。已核准階段 0–2（準備與記錄基準、樣張、資料轉換）；階段 3 起要另外核准。
 
-目前進度：階段 0–2 完成。下一步：push 前 review，再請你核准階段 3。
+目前進度：階段 0–2 完成，只剩 1.3 手機寬度等你回報。下一步：push，再請你核准階段 3。
 
 - 樣張選 C，四點修改已套上，設計規格在根目錄 `DESIGN.md`。樣張開法：`npm --prefix design/demos ci` 後 `npm --prefix design/demos run demo`（port 5178，網址加 `?d=c`）。
 - `npm run convert` 產生 `content/`（格式規格在 `content/README.md`）；`npm run roundtrip` 用 `content/` 重建 `build/source.html` 和 `index.html`，兩者都和 repo 逐位元相同。
-- `npm test`（從 PowerShell 跑）：基準格式、`content/` 的 TS 檢查（`web/src/content/validate.ts`，取代舊建置的中止條件）、衍生表格和 `tests/baseline/derived.json` 逐筆相同、重跑轉換＝已 commit 的 `content/`。`npm run typecheck` 跑 `tsc`。
+- `npm test`（從 PowerShell 跑）：基準格式、`content/` 的 TS 檢查（`web/src/content/validate.ts`，取代舊建置的中止條件）、衍生表格和 `tests/baseline/derived.json` 逐筆相同（角色名裝飾 `heroTitles` 屬於 D3，階段 3 才比）、重跑轉換＝已 commit 的 `content/`、基準的來源 commit 和目前的 `index.html` 相同。`npm run typecheck` 跑 `tsc`。
 - 還沒做：手機設計寬度（等你用手機開樣張回報右上角的數字）；主屬性 % 與固定值的內容修正（見許願）。
 - 檢查缺口：配裝用到的套裝名稱沒有檢查是否有圖示（舊建置也沒檢查，只查了神器），寫錯名字只會被衍生表格和轉換檢查間接抓到。做主屬性修正時順便補一條規則。
 
@@ -53,7 +53,7 @@ python build/build.py
 - JS 裡的介面文字（勾選牆、`render.js`、`plan.js` 的標籤）和執行時才產生的 id（9 個 `gear-<代碼>`、8 個 `plan-*`），階段 3 照原檔搬；基準的 `ids.json` 會抓漏。
 - Python 註解（`c2013`、反擊套裝的理由，`gear_data.py`、`plan_data.py` 的出處說明）沒有轉；要查原因看 `build/` 的原檔。
 
-遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。改了 `build/` 之後在 repo 根目錄跑 `npm run baseline` 重錄基準（預設取 `a4f2fad` 的 `index.html`，可傳別的 commit）；`npm test` 檢查基準檔格式。Node 版本鎖 26（`.nvmrc`、`package.json` engines），CI 那一處等階段 4 加。
+遷移期間（到階段 4 上線前）內容照舊改 `build/`，`content/` 的 JSON 由轉換程式產生、不手改（計畫第 4 節）。改了 `build/` 之後：兩步建置重建 `index.html`、`npm run convert`，先 commit，再在 repo 根目錄跑 `npm run baseline` 重錄基準（預設取最後一次改到 `index.html` 的 commit；`index.html` 有沒 commit 的改動會停下，可傳別的 commit），再 commit 基準。漏了重錄，`npm test` 會失敗。Node 版本鎖 26（`.nvmrc`、`package.json` engines），CI 那一處等階段 4 加。
 
 - 新電腦（例如家裡那台）第一次：`npm ci`，再 `npx playwright install chromium webkit`。
 - `meta.json` 會記 Chromium、WebKit 版本，瀏覽器升級後重錄，只有這兩個欄位變是正常的。

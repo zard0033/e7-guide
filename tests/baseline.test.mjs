@@ -1,12 +1,14 @@
 // 檢查 tests/baseline/ 的基準檔（由 npm run baseline 產生）形狀正確、不是空的、彼此對得上；
 // allowed-diffs.json 每一筆都要引用計畫第 2 節刻意不同的第 2–7 條。
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { z } from 'zod';
 
-const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'baseline');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIR = path.join(ROOT, 'tests', 'baseline');
 const readText = name => fs.readFileSync(path.join(DIR, name), 'utf8');
 const readJson = name => JSON.parse(readText(name));
 
@@ -180,8 +182,11 @@ describe('search.json', () => {
   });
   test('查詢集合：範例詞、每組同義詞、10 個關卡、10 個英文名', () => {
     const kinds = Object.groupBy(search.queries, q => q.kind);
-    expect(kinds.example.length).toBeGreaterThan(0);
-    expect(kinds.synonym.length).toBeGreaterThan(0);
+    const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'site.json'), 'utf8'));
+    const aliases = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'aliases.json'), 'utf8'));
+    expect(kinds.example.map(q => q.q)).toEqual(site.examples);
+    // 64 組都要在（名詞對照只顯示 62 組，計畫第 2 節第 7 條）
+    expect(kinds.synonym.map(q => q.q)).toEqual(aliases.synonyms.map(g => g.names[0]));
     expect(kinds.stage.map(q => q.q)).toEqual(meta.selected.stageQueries.map(s => s.q));
     expect(kinds['hero-en'].map(q => q.q)).toEqual(meta.selected.heroQueries.map(s => s.q));
   });
@@ -264,5 +269,13 @@ describe('allowed-diffs.json', () => {
     for (const ok of [2, 7]) expect(AllowedDiff.safeParse(entry(ok)).success).toBe(true);
     for (const bad of [1, 8, 2.5, '3']) expect(AllowedDiff.safeParse(entry(bad)).success).toBe(false);
     expect(AllowedDiff.safeParse({ file: 'ids.json', key: 'glossary', reason: '沒寫編號' }).success).toBe(false);
+  });
+});
+
+describe('基準的來源', () => {
+  test('meta.json 記的來源 commit，它的 index.html 和目前的 index.html 相同（改了 build/ 要先 commit 再 npm run baseline 重錄）', () => {
+    const recorded = execFileSync('git', ['-C', ROOT, 'show', `${meta.sourceCommit}:index.html`], { maxBuffer: 64 * 1024 * 1024 });
+    const current = fs.readFileSync(path.join(ROOT, 'index.html'));
+    expect(recorded.equals(current), `index.html 和基準來源 ${meta.sourceCommit.slice(0, 7)} 不同`).toBe(true);
   });
 });

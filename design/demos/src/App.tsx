@@ -8,14 +8,22 @@ import { DirC } from './dirC/DirC'
 type Theme = 'light' | 'dark'
 const DIRS: [Dir, string][] = [['a', 'A 貼近遊戲'], ['b', 'B 攻略站'], ['c', 'C 重想版']]
 
+/** 封鎖儲存的瀏覽器連讀取都會丟錯：讀不到當作沒存過，存不了就只留在這次 */
+function getPref(key: string): string | null {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+function setPref(key: string, val: string) {
+  try { localStorage.setItem(key, val) } catch { /* 存不了就只留在這次 */ }
+}
+
 function readDir(): Dir {
   const s = history.state as { dir?: Dir } | null
   const q = new URLSearchParams(location.search).get('d')
-  const d = s?.dir ?? q ?? localStorage.getItem('e7demo-dir')
+  const d = s?.dir ?? q ?? getPref('e7demo-dir')
   return d === 'b' || d === 'c' ? d : 'a'
 }
 function readTheme(): Theme {
-  const q = new URLSearchParams(location.search).get('theme') ?? localStorage.getItem('e7demo-theme')
+  const q = new URLSearchParams(location.search).get('theme') ?? getPref('e7demo-theme')
   if (q === 'light' || q === 'dark') return q
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
@@ -58,14 +66,14 @@ export default function App() {
   const pickDir = useCallback((d: Dir) => {
     if (d === dir) return
     replaceQuery('d', d)
-    localStorage.setItem('e7demo-dir', d)
+    setPref('e7demo-dir', d)
     window.scrollTo(0, 0)
     setDir(d)
   }, [dir])
   const flipTheme = useCallback(() => {
     const t = theme === 'dark' ? 'light' : 'dark'
     replaceQuery('theme', t)
-    localStorage.setItem('e7demo-theme', t)
+    setPref('e7demo-theme', t)
     setTheme(t)
   }, [theme])
 

@@ -1,7 +1,7 @@
 """把樣張要用的真實內容抽成一份 JSON，並把用到的圖示、字型複製進 public/。
 
 只讀 build/、tests/、index.html，不寫回去。執行：
-    python -B -X utf8 design/demos/scripts/extract.py
+    python -I -B -X utf8 design/demos/scripts/extract.py
 """
 import ast
 import json

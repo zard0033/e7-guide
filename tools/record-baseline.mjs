@@ -1,7 +1,8 @@
 // 記錄 React 遷移的等價基準（docs/plan-react-migration.md 第 2 節、階段 0 的 0.1–0.5、0.7）。
 //
-//   npm run baseline              → 用 a4f2fad 的 index.html
+//   npm run baseline              → 用最後一次改到 index.html 的 commit；index.html 有沒 commit 的改動就停下
 //   npm run baseline -- <commit>  → 用指定 commit 的 index.html
+//   改了 build/、重建 index.html 之後：先 commit index.html，再重錄基準（npm test 會檢查兩者對得上）
 //
 // 做法：git show <commit>:index.html 寫到暫存資料夾，用本機小型靜態伺服器（127.0.0.1、隨機埠）
 // 給 Playwright 開。每個情境開新的 browser context（localStorage 從空的開始），外部請求一律擋掉，
@@ -35,7 +36,6 @@ import { chromium, webkit } from '@playwright/test';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'tests', 'baseline');
-const DEFAULT_COMMIT = 'a4f2fad';
 const FIXED_TIME = '2026-12-02T12:00:00+08:00';
 const TIMEZONE = 'Asia/Taipei';
 const LOCALE = 'zh-TW';
@@ -64,6 +64,14 @@ const RULES = {
 
 function git(args, opts = {}) {
   return execFileSync('git', ['-C', ROOT, ...args], { maxBuffer: 64 * 1024 * 1024, ...opts });
+}
+
+/** 預設來源：最後一次改到 index.html 的 commit。工作目錄的 index.html 和它不同時停下，免得錄到舊版。 */
+function defaultRef() {
+  if (git(['status', '--porcelain', '--', 'index.html'], { encoding: 'utf8' }).trim()) {
+    throw new Error('index.html 有還沒 commit 的改動：先 commit 再重錄基準，或用 npm run baseline -- <commit> 指定來源');
+  }
+  return git(['log', '-1', '--format=%H', '--', 'index.html'], { encoding: 'utf8' }).trim();
 }
 
 function loadSource(ref) {
@@ -421,7 +429,7 @@ function writeJson(name, value) {
 }
 
 async function main() {
-  const ref = process.argv[2] || DEFAULT_COMMIT;
+  const ref = process.argv[2] || defaultRef();
   const { sha, html } = loadSource(ref);
   const chromeSelectors = JSON.parse(fs.readFileSync(path.join(OUT, 'chrome-selectors.json'), 'utf8')).map(c => c.selector);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e7-baseline-'));

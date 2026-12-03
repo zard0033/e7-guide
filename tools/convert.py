@@ -1,6 +1,6 @@
 """一次性轉換：舊 Python 產生器的內容 → content/ 的 JSON（docs/plan-react-migration.md 2.1、2.2）。
 
-用法（repo 根目錄或任何地方）：C:/Python314/python -I -B tools/convert.py [--check]
+用法（repo 根目錄）：npm run convert，或 npm run convert -- --check
   --check  不寫檔，只比對重跑的結果和已 commit 的 content/ 是否逐位元相同，不同就列出並以非零結束（npm test 用）
 
 做法：
@@ -75,6 +75,8 @@ def load_sources():
     if json.dumps(data, ensure_ascii=False) + '\n' != data_text:
         fail('build/content/data.json 不是 json.dumps(ensure_ascii=False) 的格式，逆向檢查無法逐位元重建')
     line = (SRC / 'index.orig.html').read_text(encoding='utf-8').split('\n')[2306]
+    if not line.startswith('const DATA = '):
+        fail('build/content/index.orig.html:2307 不是 const DATA = 那一行（行號位移了，要一起更新這裡和 tools/roundtrip.py）')
     if line != 'const DATA = ' + data_text.rstrip('\n') + ';':
         fail('build/content/index.orig.html:2307 的 DATA 和 data.json 不同，只能留一份前要先對齊')
 
