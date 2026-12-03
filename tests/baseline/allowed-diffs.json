@@ -4,5 +4,11 @@
     "key": "glossary",
     "deviation": 7,
     "reason": "名詞對照表顯示全部 64 組同義詞；舊頁只列 data.json、content.py 的 62 組，少了 build/build.py 加的木飛盾、柯柯兩組（搜尋本來就用 64 組）"
+  },
+  {
+    "file": "search.json",
+    "key": "keyboard",
+    "deviation": 6,
+    "reason": "搜尋改在面板裡（cmdk）：輸入後第一筆就預先選取，所以第一次按 ↑ 選到最後一筆；舊頁輸入後沒有選取，第一次按 ↑ 因 build/content/app.js:196 的算式選到倒數第二筆。沒動方向鍵就按 Enter 仍前往第一筆，結果相同。"
   }
 ]
