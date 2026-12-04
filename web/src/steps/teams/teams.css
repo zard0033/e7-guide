@@ -34,7 +34,7 @@
 
 /* 打法：底線文字鈕；展開時高度與透明度一起走（0.32s） */
 .tcard-toggle {
-  margin-top: 8px; padding: 4px 0; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 14px;
+  align-self: flex-start; margin-top: auto; padding: 12px 0 4px; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 14px;
   text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: var(--line-2);
 }
 .tcard-toggle[aria-expanded="true"] { color: var(--ink); }
