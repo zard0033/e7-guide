@@ -10,7 +10,7 @@
 //   .brand[data-nav="now"]               品牌，點了回首頁（≥1100 在左欄頂端，<1100 在黏頂列）
 //   [data-search-open]                   開搜尋面板的鈕
 //   .home                                首頁「現在」；第一次開（沒存過、沒有 #id）開這頁
-//   深淺色選單先拿掉（decisions-pending D-1），e7-guide-theme 照樣讀寫
+//   只有深色，沒有深淺色選單；舊頁的 e7-guide-theme 不讀不寫
 //   input[data-step="<條目 id>"]         步驟勾選框
 //   section#<章節 id>                    一次只掛目前這頁；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
 //   b.hn[title=官方名][data-hero=代碼]    內文角色名（web/src/ui/hero.tsx 的 NameTag）
@@ -101,13 +101,13 @@ export async function goHome(page) {
   await expectHome(page);
 }
 
-/** localStorage 三個舊 key 加新 key */
-export const KEYS = ['e7-guide-theme', 'e7-guide-done', 'e7-guide-roster'];
+/** localStorage 新站還在用的兩個舊 key，加新 key（舊頁的 e7-guide-theme 不用了，見 THEME_KEY） */
+export const KEYS = ['e7-guide-done', 'e7-guide-roster'];
+export const THEME_KEY = 'e7-guide-theme';
 export const VIEW_KEY = 'e7-guide-view';
 export const readStorage = page => page.evaluate(keys => ({
   values: Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)])),
   otherKeys: Object.keys(localStorage).filter(k => !keys.includes(k)).sort(),
-  htmlDataTheme: document.documentElement.dataset.theme ?? null,
 }), KEYS);
 
 /** 開頁前寫好 localStorage（每個 context 第一次載入時寫，重新整理不再覆蓋） */

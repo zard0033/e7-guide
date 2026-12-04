@@ -39,7 +39,7 @@
 }
 
 /* ---------- token：方向 F（深藍夜空＋金；合約 .impeccable/surfaces/web-src-app-tsx.md） ----------
-   目前全站只有這一套深色（decisions-pending D-1：淺色要不要做等使用者決定）；e7-guide-theme 照樣讀寫，只是不影響外觀。 */
+   全站只有這一套深色（2026-12-04 決定不做淺色）。 */
 :root {
   --cjk: "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
   --disp: "E7 Display TC", var(--cjk);

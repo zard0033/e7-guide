@@ -1,6 +1,6 @@
 // 外框（方向 F）：≥1100 左欄導覽（Rail）＋主區頂端黏頂搜尋列；<1100 黏頂精簡列（品牌回首頁、目錄、搜尋），目錄開抽屜放同一份導覽。
 // 視窗是唯一的捲動者（nav.tsx 的快照與還原都量 window）。<html data-view> 由 nav.tsx 設定，測試用它判斷目前頁。
-// 深淺色選單先拿掉（decisions-pending D-1：全站只有 F 深色）；e7-guide-theme 的讀寫照舊在 theme.ts 與 index.html。
+// 只有深色（2026-12-04 決定）：沒有深淺色選單，不讀也不寫舊頁的 e7-guide-theme。
 import { Dialog } from '@base-ui/react/dialog';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/ui/cn.ts';

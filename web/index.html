@@ -6,13 +6,6 @@
 <link rel="icon" href="data:,">
 <meta name="robots" content="%E7_ROBOTS%">
 <title>%E7_TITLE%</title>
-<script>
-// 3.3：手動選的深淺色在第一次繪製前就套上（舊站 index.html:9-12）；選「自動」時沒有這個 key
-try {
-  const savedTheme = localStorage.getItem('e7-guide-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
-} catch (e) { /* 讀不到儲存就跟系統 */ }
-</script>
 </head>
 <body>
 <div id="root"></div>
