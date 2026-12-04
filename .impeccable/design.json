@@ -1,324 +1,744 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T00:00:00+08:00",
+  "generatedAt": "2026-12-04T00:00:00+08:00",
   "title": "Design System: e7-guide 原石鑄界",
   "extensions": {
     "colorMeta": {
-      "ground-dark": {
-        "role": "neutral",
-        "displayName": "梅黑底"
-      },
-      "panel-dark": {
-        "role": "neutral",
-        "displayName": "梅黑卡片"
-      },
-      "panel-2-dark": {
-        "role": "neutral",
-        "displayName": "梅黑次層"
-      },
-      "panel-3-dark": {
-        "role": "neutral",
-        "displayName": "梅黑選取層"
-      },
-      "ink-dark": {
-        "role": "neutral",
-        "displayName": "淡紫白字"
-      },
-      "muted-dark": {
-        "role": "neutral",
-        "displayName": "灰紫輔助字"
-      },
-      "ground-light": {
-        "role": "neutral",
-        "displayName": "淡紫灰底"
-      },
-      "panel-light": {
-        "role": "neutral",
-        "displayName": "白卡片"
-      },
-      "ink-light": {
-        "role": "neutral",
-        "displayName": "深梅字"
-      },
-      "muted-light": {
-        "role": "neutral",
-        "displayName": "灰紫輔助字（淺）"
-      },
-      "fire-fill": {
+      "gold": {
         "role": "primary",
-        "displayName": "火屬性填色"
+        "displayName": "星圖金",
+        "tonalRamp": [
+          "#352c18",
+          "#5d4b23",
+          "#896c2a",
+          "#c8982d",
+          "#d3af5f",
+          "#dac595",
+          "#e6dcc7",
+          "#f6f4ee"
+        ]
       },
-      "ice-fill": {
+      "gold-ink": {
         "role": "primary",
-        "displayName": "水屬性填色"
+        "displayName": "亮金字",
+        "tonalRamp": [
+          "#372d16",
+          "#614d1f",
+          "#8f6f23",
+          "#d29e22",
+          "#dbb457",
+          "#dec791",
+          "#e8ddc4",
+          "#f7f4ee"
+        ]
       },
-      "wood-fill": {
+      "gold-wash": {
         "role": "primary",
-        "displayName": "木屬性填色"
+        "displayName": "最淡金底（0.08）"
       },
-      "light-fill": {
+      "gold-tint": {
         "role": "primary",
-        "displayName": "光屬性填色"
+        "displayName": "淡金底（0.14）"
       },
-      "dark-fill": {
+      "gold-tint-2": {
         "role": "primary",
-        "displayName": "暗屬性填色"
+        "displayName": "濃一階淡金（0.22）"
       },
-      "title-gold-dark": {
+      "gold-edge": {
+        "role": "primary",
+        "displayName": "細金框（0.5）"
+      },
+      "glow": {
+        "role": "primary",
+        "displayName": "星光暈"
+      },
+      "glow-soft": {
+        "role": "primary",
+        "displayName": "柔光"
+      },
+      "star-core": {
+        "role": "primary",
+        "displayName": "星芯",
+        "tonalRamp": [
+          "#3c3110",
+          "#6c5513",
+          "#a27d10",
+          "#f2b503",
+          "#f3c53f",
+          "#ecd183",
+          "#eee2be",
+          "#f8f5ec"
+        ]
+      },
+      "fire-tx": {
         "role": "secondary",
-        "displayName": "章節標題金"
+        "displayName": "火屬性字",
+        "tonalRamp": [
+          "#3c1810",
+          "#6c2313",
+          "#a22a10",
+          "#f22d03",
+          "#f35f3f",
+          "#ec9683",
+          "#eec7be",
+          "#f8eeec"
+        ]
       },
-      "title-gold-light": {
+      "ice-tx": {
         "role": "secondary",
-        "displayName": "章節標題金（淺）"
+        "displayName": "水屬性字",
+        "tonalRamp": [
+          "#10243c",
+          "#133c6c",
+          "#1053a2",
+          "#0370f2",
+          "#3f91f3",
+          "#83b3ec",
+          "#bed4ee",
+          "#ecf2f8"
+        ]
       },
-      "ok-dark": {
-        "role": "tertiary",
-        "displayName": "可組綠"
+      "wind-tx": {
+        "role": "secondary",
+        "displayName": "木屬性字",
+        "tonalRamp": [
+          "#1b321f",
+          "#295731",
+          "#347f41",
+          "#3db852",
+          "#6bc77b",
+          "#9dd3a6",
+          "#cae3ce",
+          "#eff5f0"
+        ]
       },
-      "miss-dark": {
+      "light-tx": {
+        "role": "secondary",
+        "displayName": "光屬性字",
+        "tonalRamp": [
+          "#393013",
+          "#66531a",
+          "#977a1b",
+          "#e0af15",
+          "#e5c14d",
+          "#e4cf8b",
+          "#ebe1c2",
+          "#f7f5ed"
+        ]
+      },
+      "dark-tx": {
+        "role": "secondary",
+        "displayName": "暗屬性字",
+        "tonalRamp": [
+          "#21103c",
+          "#35136c",
+          "#4810a2",
+          "#5e03f2",
+          "#833ff3",
+          "#ab83ec",
+          "#d0beee",
+          "#f1ecf8"
+        ]
+      },
+      "fire": {
+        "role": "secondary",
+        "displayName": "火屬性填色",
+        "tonalRamp": [
+          "#361b16",
+          "#60291f",
+          "#8e3424",
+          "#d13d24",
+          "#da6b58",
+          "#de9d91",
+          "#e8cac5",
+          "#f7efee"
+        ]
+      },
+      "ice": {
+        "role": "secondary",
+        "displayName": "水屬性填色",
+        "tonalRamp": [
+          "#152438",
+          "#1d3a63",
+          "#205093",
+          "#1c6cd8",
+          "#528ee0",
+          "#8eb1e1",
+          "#c3d3e9",
+          "#eef2f7"
+        ]
+      },
+      "wind": {
+        "role": "secondary",
+        "displayName": "木屬性填色",
+        "tonalRamp": [
+          "#1d3021",
+          "#2c5335",
+          "#397947",
+          "#46af5d",
+          "#72c083",
+          "#a1cfaa",
+          "#cce1d0",
+          "#f0f5f1"
+        ]
+      },
+      "light": {
+        "role": "secondary",
+        "displayName": "光屬性填色",
+        "tonalRamp": [
+          "#382f14",
+          "#64511c",
+          "#94761e",
+          "#dba91a",
+          "#e2bc50",
+          "#e2cc8d",
+          "#eae0c3",
+          "#f7f5ee"
+        ]
+      },
+      "dark": {
+        "role": "secondary",
+        "displayName": "暗屬性填色",
+        "tonalRamp": [
+          "#231735",
+          "#3a225e",
+          "#50288a",
+          "#6b2acb",
+          "#8d5dd5",
+          "#b194db",
+          "#d3c6e6",
+          "#f1eef6"
+        ]
+      },
+      "ok": {
         "role": "tertiary",
-        "displayName": "缺人橘"
+        "displayName": "可組綠",
+        "tonalRamp": [
+          "#1b3122",
+          "#2a5638",
+          "#357e4c",
+          "#3fb665",
+          "#6cc689",
+          "#9dd2ae",
+          "#cae2d2",
+          "#eff5f1"
+        ]
+      },
+      "ok-bg": {
+        "role": "tertiary",
+        "displayName": "可組底"
+      },
+      "miss": {
+        "role": "tertiary",
+        "displayName": "缺橘",
+        "tonalRamp": [
+          "#3c1e10",
+          "#6c3013",
+          "#a24010",
+          "#f25103",
+          "#f37a3f",
+          "#eca583",
+          "#eecebe",
+          "#f8f0ec"
+        ]
+      },
+      "miss-bg": {
+        "role": "tertiary",
+        "displayName": "缺底"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "夜空深藍",
+        "tonalRamp": [
+          "#1a1f32",
+          "#283257",
+          "#324280",
+          "#3b54ba",
+          "#697cc9",
+          "#9ca7d4",
+          "#c9cee3",
+          "#eff0f5"
+        ]
+      },
+      "rail-bg": {
+        "role": "neutral",
+        "displayName": "導覽深藍",
+        "tonalRamp": [
+          "#1a1e33",
+          "#263059",
+          "#304083",
+          "#3750be",
+          "#6679cc",
+          "#9aa5d5",
+          "#c8cee4",
+          "#eff0f6"
+        ]
+      },
+      "top-bg": {
+        "role": "neutral",
+        "displayName": "黏頂列半透明藍"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "面板藍",
+        "tonalRamp": [
+          "#1b1f32",
+          "#283257",
+          "#334280",
+          "#3c55b9",
+          "#6a7dc8",
+          "#9ca7d3",
+          "#c9cfe3",
+          "#eff0f5"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "次層藍",
+        "tonalRamp": [
+          "#1b1f32",
+          "#293156",
+          "#34407f",
+          "#3e52b7",
+          "#6b7bc7",
+          "#9da6d2",
+          "#cacee3",
+          "#eff0f5"
+        ]
+      },
+      "panel-3": {
+        "role": "neutral",
+        "displayName": "佔位藍",
+        "tonalRamp": [
+          "#1c2030",
+          "#2b3254",
+          "#38437b",
+          "#4356b1",
+          "#707ec2",
+          "#9fa8d0",
+          "#cbcfe1",
+          "#f0f0f5"
+        ]
+      },
+      "hover-bg": {
+        "role": "neutral",
+        "displayName": "導覽 hover 藍",
+        "tonalRamp": [
+          "#1b1f32",
+          "#283157",
+          "#334180",
+          "#3c53b9",
+          "#6a7bc8",
+          "#9ca6d3",
+          "#cacee3",
+          "#eff0f5"
+        ]
+      },
+      "control-bg": {
+        "role": "neutral",
+        "displayName": "控制項藍",
+        "tonalRamp": [
+          "#1a1e33",
+          "#262f59",
+          "#303e83",
+          "#374dbe",
+          "#6677cc",
+          "#9aa4d5",
+          "#c8cde4",
+          "#eff0f6"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "淡金細線（0.2）"
+      },
+      "line-2": {
+        "role": "neutral",
+        "displayName": "淡金框線（0.32）"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "星白字",
+        "tonalRamp": [
+          "#1a1e33",
+          "#272e59",
+          "#303d83",
+          "#374cbe",
+          "#6676cc",
+          "#9aa3d5",
+          "#c9cde4",
+          "#eff0f6"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "內文藍白",
+        "tonalRamp": [
+          "#1b1f31",
+          "#293156",
+          "#35427e",
+          "#3f54b6",
+          "#6c7cc6",
+          "#9da7d2",
+          "#cacee2",
+          "#eff0f5"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "霧藍輔助字",
+        "tonalRamp": [
+          "#1f222d",
+          "#32374e",
+          "#434a70",
+          "#5562a0",
+          "#7d87b5",
+          "#a7adc8",
+          "#cfd1de",
+          "#f0f1f4"
+        ]
+      },
+      "rail-ink": {
+        "role": "neutral",
+        "displayName": "導覽字",
+        "tonalRamp": [
+          "#191d34",
+          "#252e5b",
+          "#2d3c85",
+          "#334bc2",
+          "#6375cf",
+          "#98a3d7",
+          "#c8cde5",
+          "#eff0f6"
+        ]
+      },
+      "rail-mute": {
+        "role": "neutral",
+        "displayName": "導覽分組字",
+        "tonalRamp": [
+          "#20222c",
+          "#33384c",
+          "#454c6d",
+          "#59659b",
+          "#8089b2",
+          "#a9aec6",
+          "#d0d2dd",
+          "#f1f1f4"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "遮罩"
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display（E7 Display TC 子集）",
-        "purpose": "步驟、欄標題、章節標題、側欄標題；標題文字必須全在子集內。"
+      "page-word": {
+        "displayName": "頁標英文大字",
+        "purpose": "每頁一個，只在頁首；gold-ink 加 glow-soft 柔光，aria-hidden。<1100px 56px。不當小節標籤。"
       },
-      "chapter-title": {
-        "displayName": "章節標題",
-        "purpose": "每章一個，金色，窄螢幕 24px。"
+      "page-title": {
+        "displayName": "頁標中文",
+        "purpose": "頁首中文標題，與英文大字基線對齊；<1100px 24px。"
+      },
+      "brand": {
+        "displayName": "品牌字",
+        "purpose": "E7 GUIDE；窄螢幕黏頂列 26px。"
+      },
+      "step-number": {
+        "displayName": "星軌編號",
+        "purpose": "星軌每步的 01、02…，gold。"
+      },
+      "headline": {
+        "displayName": "條目標題",
+        "purpose": "章節條目 h3，前面是星點勾選框。"
+      },
+      "title": {
+        "displayName": "小節標題",
+        "purpose": "首頁小節、星軌步驟、隊伍名、卡片標題。"
       },
       "body": {
         "displayName": "內文",
-        "purpose": "全站基準 16px / 1.75。"
+        "purpose": "全站基準。"
+      },
+      "label": {
+        "displayName": "導覽分組",
+        "purpose": "只用在左側導覽的分組標題，rail-mute。"
       },
       "numeral": {
         "displayName": "數字",
-        "purpose": "關數、層數、上場關數、目標數值。"
+        "purpose": "關數、層數、進度、數值；tabular-nums。"
       }
     },
     "shadows": [
       {
-        "name": "sheet-edge",
+        "name": "star-current",
+        "value": "0 0 0 4px var(--gold-tint-2), 0 0 14px var(--glow)",
+        "purpose": "星軌目前點；速查下一關用 16px。整章只有一顆。"
+      },
+      {
+        "name": "here-tag-glow",
+        "value": "0 0 12px var(--glow-soft)",
+        "purpose": "「你在這」「下一關」膠囊的柔光。"
+      },
+      {
+        "name": "page-word-glow",
+        "value": "text-shadow: 0 0 28px var(--glow-soft)",
+        "purpose": "頁標英文大字。"
+      },
+      {
+        "name": "current-edge",
+        "value": "inset 0 0 0 1px var(--gold-edge)",
+        "purpose": "目前項細金框（搜尋選取 1.5px）。"
+      },
+      {
+        "name": "side-panel",
         "value": "-30px 0 60px -30px rgba(0, 0, 0, 0.6)",
-        "purpose": "搜尋面板從右側滑入時的左緣。"
+        "purpose": "搜尋面板左緣。唯一給浮層的陰影。"
       },
       {
-        "name": "menu-drop",
-        "value": "0 24px 50px -18px rgba(0, 0, 0, 0.6)",
-        "purpose": "章節下拉選單。"
+        "name": "avatar-ring",
+        "value": "0 0 0 2px var(--el-fill)",
+        "purpose": "頭像屬性色環（1.5–3px）。"
       },
       {
-        "name": "card-hairline",
-        "value": "inset 0 0 0 1px #2f2838 (light: #e3dde9)",
-        "purpose": "卡片內描邊；靜止內容唯一的邊界。"
-      },
-      {
-        "name": "column-active",
-        "value": "inset 0 -2px 0 #f3eff7 (light: #1c1622)",
-        "purpose": "三欄工作區目前步驟的欄頭底線。"
-      },
-      {
-        "name": "title-glow-dark",
-        "value": "0 0 18px rgba(240, 210, 140, 0.35), 0 2px 0 rgba(0, 0, 0, 0.35)",
-        "purpose": "章節標題文字（text-shadow），深色。"
-      },
-      {
-        "name": "title-glow-light",
-        "value": "0 1px 0 rgba(255, 255, 255, 0.9)",
-        "purpose": "章節標題文字（text-shadow），淺色。"
+        "name": "jump-flash",
+        "value": "inset 0 0 0 3px var(--ink) → 0，1400ms；配裝角色列用 gold-ink、1200ms",
+        "purpose": "跳轉落點閃一下。"
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "預設曲線；hover 位移、選單、返回鈕、跳轉閃框。"
+        "purpose": "全站預設曲線：抽屜、進度條、打法展開、閃框。"
       },
       {
-        "name": "step-spring",
-        "value": "spring bounce 0, duration 0.34s; enter x ±36px + fade, exit 0.12s x ∓18px",
-        "purpose": "窄螢幕換步驟；寬螢幕位移為 0。"
-      },
-      {
-        "name": "list-spring",
-        "value": "spring bounce 0, duration 0.3–0.34s",
-        "purpose": "tile 重排、隊伍卡重排、打法與關卡展開。"
-      },
-      {
-        "name": "back-in",
-        "value": "0.18s ease-out, x 8px → 0",
-        "purpose": "寬螢幕返回鈕進場。"
-      },
-      {
-        "name": "sheet-slide",
+        "name": "sheet",
         "value": "260ms cubic-bezier(0.32, 0.72, 0, 1)",
-        "purpose": "搜尋面板滑入。"
+        "purpose": "搜尋面板側滑與遮罩。"
       },
       {
-        "name": "menu-pop",
-        "value": "150ms opacity + scale(0.97), ease-out",
-        "purpose": "章節選單進出場。"
+        "name": "drawer",
+        "value": "260ms var(--ease-out)；scrim 200ms ease",
+        "purpose": "<1100 目錄抽屜從左滑入。"
       },
       {
-        "name": "jump-flash",
-        "value": "1200ms ease-out, inset 4px band-ink → 0",
-        "purpose": "跳轉目標色帶閃一次。"
+        "name": "hover",
+        "value": "150ms ease",
+        "purpose": "hover 底色。"
       },
       {
-        "name": "micro",
-        "value": "150–180ms ease; :active scale 0.95–0.97",
-        "purpose": "hover 底色、步驟高亮、tile 變灰、按下回饋。"
+        "name": "star-check",
+        "value": "200ms ease",
+        "purpose": "勾選星點的填色與光。"
+      },
+      {
+        "name": "team-expand",
+        "value": "grid-template-rows 0fr→1fr + opacity，320ms var(--ease-out)",
+        "purpose": "隊伍卡「打法」展開。刻意保留（原屬階段 5.1）。"
+      },
+      {
+        "name": "team-reorder",
+        "value": "Motion layout spring { bounce: 0, duration: 0.3 }",
+        "purpose": "隊伍卡依缺人數重排。刻意保留（原屬階段 5.1）。"
       },
       {
         "name": "reduced-motion",
-        "value": "CSS animation/transition 1ms + MotionConfig reducedMotion=\"user\"",
-        "purpose": "尊重系統減少動態設定。"
+        "value": "所有 animation/transition 1ms、scroll-behavior auto；MotionConfig reducedMotion=\"user\"",
+        "purpose": "減少動態時全部關掉。"
       }
     ],
     "breakpoints": [
       {
-        "name": "small-phone",
-        "value": "400px"
-      },
-      {
-        "name": "phone",
-        "value": "719px"
+        "name": "rail",
+        "value": "1280px",
+        "purpose": "≥ 章節頁「這章用到誰」右欄 250px；這章沒有隊伍就不畫。"
       },
       {
         "name": "wide",
-        "value": "1100px"
+        "value": "1100px",
+        "purpose": "≥ 左側導覽 244px＋黏頂搜尋列；< 黏頂精簡列＋目錄抽屜。"
       },
       {
-        "name": "toc-rail",
-        "value": "1280px"
+        "name": "compact",
+        "value": "719px",
+        "purpose": "≤ 速查、隊伍格位、優先序緊湊；搜尋面板全螢幕。"
+      },
+      {
+        "name": "table-stack",
+        "value": "560px",
+        "purpose": "≤ 三欄以上表格每列改兩行。"
+      },
+      {
+        "name": "phone",
+        "value": "440px",
+        "purpose": "手機設計寬度。"
+      },
+      {
+        "name": "tiny",
+        "value": "400px",
+        "purpose": "≤ 隊伍格位頭像 58px。"
+      },
+      {
+        "name": "phone-min",
+        "value": "375px",
+        "purpose": "保險檢查寬度。"
       }
     ]
   },
   "components": [
     {
-      "name": "步驟鏈",
+      "name": "導覽項（目前頁）",
       "kind": "nav",
-      "refersTo": "step-link-current",
-      "description": "頂列的查法導覽；目前步驟 ink 反白全圓，其餘 muted，箭頭分隔。",
-      "html": "<nav class=\"ds-chain\"><button class=\"ds-link\" aria-current=\"step\">我有誰</button><svg class=\"ds-arrow\" viewBox=\"0 0 24 12\"><path d=\"M1 6h20M16 1l5 5-5 5\"/></svg><button class=\"ds-link\">能配什麼</button><svg class=\"ds-arrow\" viewBox=\"0 0 24 12\"><path d=\"M1 6h20M16 1l5 5-5 5\"/></svg><button class=\"ds-link\">怎麼穿</button></nav>",
-      "css": ".ds-chain { display: flex; align-items: center; gap: 4px; background: #131017; padding: 12px 20px; } .ds-link { border: 0; background: none; cursor: pointer; color: #a499b1; font-family: 'E7 Display TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; font-weight: 900; font-size: 20px; padding: 4px 14px; border-radius: 999px; transition: background-color 180ms ease, color 180ms ease; } .ds-link:hover { color: #f3eff7; } .ds-link[aria-current='step'] { background: #f3eff7; color: #131017; } .ds-link:focus-visible { outline: 2px solid #f3eff7; outline-offset: 2px; } .ds-arrow { width: 24px; height: 12px; fill: none; stroke: #a499b1; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }"
+      "refersTo": "nav-item-current",
+      "description": "左側導覽；目前頁淡金底＋細金框。",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-r-item\" aria-current=\"page\" href=\"#\">現在</a><a class=\"ds-r-item\" href=\"#\"><span>深淵</span><b>3/9</b></a><a class=\"ds-r-item\" href=\"#\">主線</a></nav>",
+      "css": ".ds-rail { display: grid; gap: 2px; width: 220px; padding: 14px; background: var(--rail-bg); } .ds-r-item { display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 8px; color: var(--rail-ink); font-size: 15px; text-decoration: none; transition: background-color 150ms ease; } .ds-r-item span { flex: 1; } .ds-r-item b { font: 700 14px/1 var(--num); color: var(--muted); } .ds-r-item:hover:not([aria-current]) { background: var(--hover-bg); } .ds-r-item[aria-current=\"page\"] { background: var(--gold-tint); color: var(--gold-ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--gold-edge); } .ds-r-item:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "淡金鈕",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "主要動作與按下狀態；不用實心色塊。",
+      "html": "<button class=\"ds-btn-gold\">看深淵怎麼打</button>",
+      "css": ".ds-btn-gold { min-height: 34px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--gold-edge); background: var(--gold-tint); color: var(--gold-ink); font-size: 14px; font-weight: 800; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-gold:hover { background: var(--gold-tint-2); } .ds-btn-gold:active { scale: 0.97; } .ds-btn-gold:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "窄螢幕按鈕",
+      "kind": "button",
+      "refersTo": "button-control",
+      "description": "<1100 黏頂列的搜尋與目錄鈕，44px。",
+      "html": "<button class=\"ds-m-btn\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>目錄</button>",
+      "css": ".ds-m-btn { display: inline-flex; align-items: center; gap: 6px; height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--control-bg); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; } .ds-m-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; } .ds-m-btn:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "搜尋列",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "≥1100 黏頂列的搜尋入口，按 / 開面板。",
+      "html": "<button class=\"ds-search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><span>問關卡、角色或模式，例如：深淵 92</span><kbd>/</kbd></button>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 10px; width: min(560px, 100%); height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--control-bg); color: var(--muted); font-size: 16px; text-align: left; cursor: text; } .ds-search svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; } .ds-search span { flex: 1; } .ds-search kbd { font: 700 13px/1 var(--num); padding: 3px 7px; border: 1px solid var(--line-2); border-radius: 6px; } .ds-search:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "頁首",
+      "kind": "custom",
+      "refersTo": "page-word",
+      "description": "金色英文大字＋中文標題＋2px 金線；每頁一個。",
+      "html": "<header class=\"ds-page-head\"><h1><span class=\"ds-word\" aria-hidden=\"true\">ABYSS</span><span class=\"ds-zh\">七、深淵與挑戰深淵</span></h1><p>你在 <b>70</b> 層</p></header>",
+      "css": ".ds-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--gold); } .ds-page-head h1 { margin: 0; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; } .ds-word { font: 800 80px/0.82 var(--num); letter-spacing: -0.01em; color: var(--gold-ink); text-shadow: 0 0 28px var(--glow-soft); } .ds-zh { font: 900 32px/1.2 var(--disp); color: var(--ink); } .ds-page-head p { margin: 0; padding-bottom: 6px; color: var(--muted); font-size: 15px; } .ds-page-head b { font: 800 30px/1 var(--num); color: var(--gold-ink); }"
+    },
+    {
+      "name": "星軌",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "招牌：有先後的清單。做完實心、目前發光、未到空心。",
+      "html": "<ol class=\"ds-stars\"><li class=\"is-done\"><label><input type=\"checkbox\" checked><b>01</b><span>裝備，不是升等</span></label></li><li class=\"is-current\"><label><input type=\"checkbox\"><b>02</b><span>推深淵 70 → 90</span></label></li><li><label><input type=\"checkbox\"><b>03</b><span>騎士團防守</span></label></li></ol>",
+      "css": ".ds-stars { position: relative; list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); } .ds-stars::before { content: \"\"; position: absolute; left: 11px; top: 30px; bottom: 30px; width: 1px; background: linear-gradient(var(--gold), var(--line)); } .ds-stars li + li { border-top: 1px solid var(--line); } .ds-stars label { display: grid; grid-template-columns: 24px 44px 1fr; gap: 14px; align-items: start; padding: 16px 0; cursor: pointer; } .ds-stars input { appearance: none; position: relative; z-index: 1; width: 22px; height: 22px; margin: 4px 0 0; background: var(--ground); border: 1.5px solid var(--gold); border-radius: 50%; cursor: pointer; transition: background-color 200ms ease, box-shadow 200ms ease; } .ds-stars input:checked { background: var(--gold) radial-gradient(circle, var(--star-core) 0 22%, transparent 24%); } .ds-stars .is-current input { box-shadow: 0 0 0 4px var(--gold-tint-2), 0 0 14px var(--glow); } .ds-stars input:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; } .ds-stars b { font: 800 34px/0.9 var(--num); color: var(--gold); } .ds-stars span { font-size: 18px; font-weight: 800; color: var(--ink); } .ds-stars .is-done b, .ds-stars .is-done span { opacity: 0.5; } .ds-stars .is-done span { text-decoration: line-through 2px; } @media (prefers-reduced-motion: reduce) { .ds-stars input { transition: none; } }"
+    },
+    {
+      "name": "你在這標籤",
+      "kind": "chip",
+      "refersTo": "here-tag",
+      "description": "表格列「你在這」、速查「下一關」。",
+      "html": "<span class=\"ds-here\">你在這</span> <span class=\"ds-here\">下一關</span>",
+      "css": ".ds-here { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1.6; background: var(--gold-tint-2); color: var(--gold-ink); box-shadow: 0 0 12px var(--glow-soft); white-space: nowrap; }"
     },
     {
       "name": "狀態膠囊",
       "kind": "chip",
       "refersTo": "status-ok",
-      "description": "隊伍與關卡的可組／缺 N。",
-      "html": "<div class=\"ds-row\"><span class=\"ds-status ds-ok\">可組</span><span class=\"ds-status ds-miss\">缺 2</span></div>",
-      "css": ".ds-row { display: flex; gap: 8px; background: #1b1620; padding: 16px; font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; } .ds-status { font-size: 13px; font-weight: 800; padding: 1px 10px; border-radius: 999px; white-space: nowrap; } .ds-ok { color: #7fd49a; background: rgba(127, 212, 154, 0.14); } .ds-miss { color: #ffb08a; background: rgba(255, 176, 138, 0.13); }"
+      "description": "可組／缺 N。",
+      "html": "<span class=\"ds-status ds-ok\">可組</span> <span class=\"ds-status ds-miss\">缺 2</span>",
+      "css": ".ds-status { font-size: 13px; font-weight: 800; padding: 1px 10px; border-radius: 999px; white-space: nowrap; } .ds-ok { color: var(--ok); background: var(--ok-bg); } .ds-miss { color: var(--miss); background: var(--miss-bg); }"
     },
     {
-      "name": "隊伍卡",
+      "name": "模式卡",
       "kind": "card",
-      "refersTo": "team-card",
-      "description": "能配什麼的一隊：模式、隊名、狀態膠囊、四格頭像；缺的格位虛線框加灰頭像，名字照屬性色。",
-      "html": "<article class=\"ds-team\"><header class=\"ds-team-h\"><span class=\"ds-mode\">騎士團戰</span><h3>防守一</h3><span class=\"ds-status-miss\">缺 1</span></header><ol class=\"ds-slots\"><li class=\"ds-slot\" style=\"--fill:#c8412e;--tx:#ff9178\"><a class=\"ds-slot-in\" href=\"#\"><span class=\"ds-slot-av\"><span class=\"ds-av\"></span><span class=\"ds-front\">前</span></span><span class=\"ds-slot-name\">拉斯</span><span class=\"ds-go\">配裝</span></a></li><li class=\"ds-slot\" style=\"--fill:#2c6bcc;--tx:#86bcff\"><span class=\"ds-slot-in\"><span class=\"ds-slot-av\"><span class=\"ds-av\"></span></span><span class=\"ds-slot-name\">斐妮</span></span></li><li class=\"ds-slot is-lacking\" style=\"--fill:#7444c4;--tx:#cbaaff\"><a class=\"ds-slot-in\" href=\"#\"><span class=\"ds-slot-av\"><span class=\"ds-av\"></span></span><span class=\"ds-slot-name\">暗刺</span><span class=\"ds-go\">配裝</span></a></li><li class=\"ds-slot\" style=\"--fill:#2b7f41;--tx:#86d894\"><span class=\"ds-slot-in\"><span class=\"ds-slot-av\"><span class=\"ds-av\"></span></span><span class=\"ds-slot-name\">木刺</span></span></li></ol></article>",
-      "css": ".ds-team { background: #231d2a; border-radius: 14px; padding: 14px 16px; box-shadow: inset 0 0 0 1px #2f2838; color: #f3eff7; font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; max-width: 460px; } .ds-team-h { display: flex; align-items: center; gap: 10px; } .ds-mode { font-size: 13px; color: #a499b1; } .ds-team-h h3 { margin: 0; font-size: 18px; font-weight: 800; flex: 1; } .ds-status-miss { font-size: 13px; font-weight: 800; padding: 1px 10px; border-radius: 999px; color: #ffb08a; background: rgba(255, 176, 138, 0.13); } .ds-slots { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .ds-slot-in { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 8px 4px 10px; border-radius: 12px; color: #f3eff7; text-decoration: none; transition: background-color 150ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1); } a.ds-slot-in:hover { background: #2d2536; } a.ds-slot-in:active { transform: scale(0.97); } a.ds-slot-in:focus-visible { outline: 2px solid #f3eff7; outline-offset: 2px; } .ds-slot-av { position: relative; width: 100%; max-width: 72px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--fill); padding: 3px; box-sizing: border-box; } .ds-av { display: block; width: 100%; height: 100%; border-radius: 13px; background: #2d2536; } .ds-front { position: absolute; left: 4px; top: 4px; font-size: 11px; font-weight: 800; line-height: 1; padding: 3px 4px; border-radius: 5px; background: rgba(0, 0, 0, 0.62); color: #fff; } .ds-slot-name { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--tx); } .ds-go { font-size: 12px; font-weight: 800; color: var(--tx); border: 1px solid color-mix(in srgb, var(--tx) 50%, transparent); border-radius: 999px; padding: 0 8px; line-height: 1.6; } .is-lacking .ds-slot-av { background: none; outline: 1.5px dashed #a499b1; outline-offset: -1.5px; } .is-lacking .ds-av { filter: grayscale(1); opacity: 0.4; }"
+      "refersTo": "card",
+      "description": "首頁各模式推到哪；能點進章節的卡外框 gold-edge。",
+      "html": "<article class=\"ds-mode\"><span class=\"ds-mode-name\">深淵</span><b class=\"ds-mode-now\">70 層</b><p>67 層起木刺專武換成技能三</p><button class=\"ds-mode-go\">看深淵怎麼打</button></article>",
+      "css": ".ds-mode { display: grid; gap: 6px; width: 180px; padding: 12px 14px 14px; background: var(--panel); border: 1px solid var(--gold-edge); border-radius: 6px; } .ds-mode-name { font-size: 14px; font-weight: 700; color: var(--muted); } .ds-mode-now { font: 800 24px/1.25 var(--num); color: var(--gold-ink); } .ds-mode p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); } .ds-mode-go { justify-self: start; min-height: 34px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--gold-edge); background: var(--gold-tint); color: var(--gold-ink); font-size: 14px; font-weight: 800; cursor: pointer; } .ds-mode-go:hover { background: var(--gold-tint-2); } .ds-mode-go:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }"
     },
     {
-      "name": "角色晶片",
-      "kind": "chip",
-      "description": "攻略內文與關卡的隊伍成員；有配裝的可點（底線），沒有的只灰頭像。",
-      "html": "<p class=\"ds-line\"><a class=\"ds-chip\" href=\"#\" style=\"--fill:#7444c4;--tx:#cbaaff\"><span class=\"ds-chip-av\"></span><span class=\"ds-chip-tx\">暗刺</span></a><span class=\"ds-chip is-lacking\" style=\"--fill:#c8412e;--tx:#ff9178\"><span class=\"ds-chip-av\"></span><span class=\"ds-chip-tx\">偶像</span></span><span class=\"ds-chip\"><span class=\"ds-chip-av none\"></span><span class=\"ds-chip-tx\" style=\"color:#f3eff7\">隨便一隻</span></span></p>",
-      "css": ".ds-line { display: flex; flex-wrap: wrap; gap: 4px 10px; background: #131017; padding: 16px; margin: 0; font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; } .ds-chip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; text-decoration: none; } .ds-chip-av { display: inline-block; width: 24px; height: 24px; border-radius: 7px; background: #2d2536; box-shadow: 0 0 0 1.5px var(--fill); } .ds-chip-av.none { box-shadow: none; } .ds-chip-tx { font-weight: 700; font-size: 15px; color: var(--tx); } a.ds-chip .ds-chip-tx { text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); } a.ds-chip:focus-visible { outline: 2px solid #f3eff7; outline-offset: 2px; border-radius: 4px; } .is-lacking .ds-chip-av { filter: grayscale(1); opacity: 0.5; box-shadow: 0 0 0 1px #463c52; }"
-    },
-    {
-      "name": "配裝屬性色帶",
+      "name": "表格",
       "kind": "custom",
-      "refersTo": "gear-band-fire",
-      "description": "怎麼穿每個角色的頂端色帶；光屬性改深褐字。",
-      "html": "<header class=\"ds-band\"><span class=\"ds-band-av\"></span><div><h2>拉斯</h2><p><svg class=\"ds-sigil\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21c-3.9 0-6.5-2.6-6.5-6.1 0-3.4 2.6-5.4 3.9-8.6.6 1.9 1.6 3 2.7 3.6.3-2.6 1.6-4.8 3.6-6.4-.3 2.9.9 4.6 2.2 6.3 1.1 1.4 1.6 2.9 1.6 5.1 0 3.5-3.1 6.1-7.5 6.1zM12 21c-1.7 0-2.9-1.2-2.9-2.8 0-1.7 1.4-2.6 2.2-4.1.9 1.7 3.6 2.3 3.6 4.2 0 1.6-1.2 2.7-2.9 2.7z\"/></svg>火<span class=\"ds-notmine\">還沒有</span></p></div></header>",
-      "css": ".ds-band { display: flex; align-items: center; gap: 14px; padding: 18px 18px 16px; background: #c8412e; color: #ffffff; font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; } .ds-band-av { width: 76px; height: 76px; border-radius: 16px; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.86); background: rgba(0, 0, 0, 0.2); flex: none; } .ds-band h2 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 900; } .ds-band p { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 14px; } .ds-sigil { width: 17px; height: 17px; } .ds-notmine { margin-left: 6px; font-size: 12px; font-weight: 800; padding: 0 8px; border-radius: 999px; background: #ffffff; color: #c8412e; }"
-    },
-    {
-      "name": "章節標題",
-      "kind": "custom",
-      "refersTo": "chapter-title",
-      "description": "全站唯一的金色：國字編號圓環加章名。",
-      "html": "<h1 class=\"ds-ch\"><span class=\"ds-seal\"><svg viewBox=\"0 0 80 80\"><circle cx=\"40\" cy=\"40\" r=\"37\"/><circle cx=\"40\" cy=\"40\" r=\"31\" class=\"thin\"/><path d=\"M40 3v5\"/><path d=\"M40 3v5\" transform=\"rotate(30 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(60 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(90 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(120 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(150 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(180 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(210 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(240 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(270 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(300 40 40)\"/><path d=\"M40 3v5\" transform=\"rotate(330 40 40)\"/></svg><span>七</span></span>深淵與挑戰深淵</h1>",
-      "css": ".ds-ch { display: flex; align-items: center; gap: 16px; margin: 0; padding: 24px; background: #131017; color: #f0d79c; text-shadow: 0 0 18px rgba(240, 210, 140, 0.35), 0 2px 0 rgba(0, 0, 0, 0.35); letter-spacing: 0.04em; font-family: 'E7 Display TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; font-weight: 900; font-size: 32px; line-height: 1.25; } .ds-seal { position: relative; width: 64px; height: 64px; flex: none; display: grid; place-items: center; } .ds-seal svg { position: absolute; inset: 0; fill: none; stroke: #e3c37b; stroke-width: 1.2; } .ds-seal svg .thin { stroke-width: 0.8; opacity: 0.6; } .ds-seal span { position: relative; font-size: 28px; line-height: 1; }"
-    },
-    {
-      "name": "返回鈕",
-      "kind": "button",
-      "refersTo": "back-button",
-      "description": "跳轉後回原位；只長在頂列或欄頭，不浮在內容上。窄螢幕高 44px。",
-      "html": "<div class=\"ds-backrow\"><span class=\"ds-from\">騎士團戰・防守一</span><button class=\"ds-back\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg>返回</button></div>",
-      "css": ".ds-backrow { display: flex; align-items: center; gap: 10px; background: #131017; padding: 12px 18px; font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; } .ds-from { font-size: 13px; color: #a499b1; } .ds-back { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; background: #f3eff7; color: #131017; font-weight: 800; font-size: 15px; cursor: pointer; } .ds-back svg { width: 17px; height: 17px; } .ds-back:active { scale: 0.97; } .ds-back:focus-visible { outline: 2px solid #f3eff7; outline-offset: 2px; }"
-    },
-    {
-      "name": "章節選單項",
-      "kind": "nav",
-      "description": "≥1280 左欄目錄的項目：目前章 panel-3 加粗，沒內容的章 muted 0.62 透明。",
-      "html": "<ol class=\"ds-toc\"><li><span class=\"ds-toc-item is-off\"><span class=\"ds-num\">六</span>主線</span></li><li><span class=\"ds-toc-item is-here\"><span class=\"ds-num\">七</span>深淵</span></li><li><button class=\"ds-toc-item\"><span class=\"ds-num\">十二</span>PvP 與騎士團</button></li></ol>",
-      "css": ".ds-toc { list-style: none; margin: 0; padding: 16px; display: grid; gap: 1px; width: 210px; background: #131017; font-family: 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif; } .ds-toc-item { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: #d3cadd; font-size: 14px; line-height: 1.35; text-align: left; box-sizing: border-box; } button.ds-toc-item { cursor: pointer; } button.ds-toc-item:hover { background: #231d2a; color: #f3eff7; } button.ds-toc-item:focus-visible { outline: 2px solid #f3eff7; outline-offset: 2px; } .ds-toc-item.is-off { color: #a499b1; opacity: 0.62; } .ds-toc-item.is-here { background: #2d2536; color: #f3eff7; font-weight: 800; } .ds-num { width: 2.2em; flex: none; text-align: right; font-size: 15px; font-weight: 700; color: #a499b1; } .is-here .ds-num { color: #f3eff7; }"
+      "refersTo": "table-head",
+      "description": "金色表頭；「你在這」那列 gold-wash。≤560 三欄以上改兩行。",
+      "html": "<div class=\"ds-tw\"><table class=\"ds-t\"><thead><tr><th>樓層</th><th>隊伍</th></tr></thead><tbody><tr><th>47–66</th><td>暗刺、木刺</td></tr><tr class=\"is-here\"><th>67–90 <span class=\"ds-tag\">你在這</span></th><td>拉斯、暗刺、暗槍</td></tr></tbody></table></div>",
+      "css": ".ds-tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); } .ds-t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); } .ds-t th, .ds-t td { padding: 8px 12px; text-align: left; border-top: 1px solid var(--line); } .ds-t thead th { border-top: 0; background: var(--gold); color: var(--ground); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; } .ds-t tbody th { font: 700 17px/1.6 var(--num); color: var(--ink); } .ds-t tr.is-here > * { background: var(--gold-wash); } .ds-t tr.is-here > th { color: var(--gold-ink); } .ds-tag { display: block; width: fit-content; margin-top: 6px; padding: 2px 9px; border-radius: 999px; font: 800 12px/1.6 var(--cjk); background: var(--gold-tint-2); color: var(--gold-ink); box-shadow: 0 0 12px var(--glow-soft); }"
     }
   ],
   "narrative": {
-    "northStar": "梅黑底的安靜工作台，顏色交給屬性",
-    "overview": "梅黑底的安靜工作台：介面本身不用強調色，顏色整片交給五個屬性；例外只有「可組／缺」兩個狀態色和章節標題金。接近遊戲本身的手感，加上整理好的攻略站，屬性色是必要條件。紋章與星星是自己畫的 SVG；素材用自己的，不照抄遊戲 UI。查法就是導覽：頂列是「我有誰 → 能配什麼 → 怎麼穿」三步，加一個「攻略」閱讀模式。寬螢幕三步並排成三欄工作區；窄螢幕一次一步。密度中等偏高：卡片用 1px 內描邊分層，不靠陰影；頭像是畫面上最大的色塊來源。金色只出現在章節標題。",
+    "northStar": "夜空裡的金色航線",
+    "overview": "攻略站的第一屏回答「我現在在哪、下一步是什麼」：首頁是各模式推到哪的進度卡，接著是一條串在金線上的「下一步」；章節頁標出「你在這」與「下一關」。介面像一張深藍夜空的星圖：底色幾乎不出聲，金色只出現在需要被看見的地方（頁標大字、分段金線、星軌、目前位置），角色的顏色交給五個屬性。\n\n外框是左側導覽加黏頂搜尋列（≥1100px），窄螢幕換成精簡列加目錄抽屜。章節一次一章、三步（我的陣容／我的角色／角色配裝）每步一頁單欄，視窗是唯一的捲動者。密度中等偏高：面板靠深藍色階和 1px 淡金細線分層，不靠陰影；發光只給星軌的目前點與「你在這」標籤。",
     "keyCharacteristics": [
-      "中性梅色系四層底（ground → panel → panel-2 → panel-3）；介面色相只來自屬性，例外是狀態色與標題金。",
-      "屬性色分三種用法：文字色（-tx）、頭像框與色帶填色（fill）、色帶上的字色（band ink）。",
-      "「有／沒有」只改頭像，不改名字。",
-      "標題用自製子集字型 E7 Display TC（900），數字用 Big Shoulders Display，內文用系統正黑體。",
-      "跳轉走瀏覽器歷史紀錄，「返回」等於上一頁。"
+      "只有深色：深藍四層底（ground → panel → panel-2 → panel-3）加極淡星點底紋。",
+      "金色是記號，不是裝飾：頁標大字、2px 分段金線、星軌、目前位置、表頭。",
+      "目前項一律「淡金底＋細金框」，不用實心色塊。",
+      "星軌是招牌：有先後的清單都串成星軌，做完實心、目前發光、未到空心。",
+      "角色的顏色只來自屬性：名字用 `-tx`、頭像環用填色。",
+      "標題用 E7 Display TC（900），英文大字與數字用 Big Shoulders Display，內文用系統正黑體。"
     ],
     "rules": [
       {
-        "name": "屬性色規則",
-        "body": "介面不加品牌強調色；色相只來自角色屬性，例外只有狀態色（ok / miss）與章節標題金。按鈕、目前步驟、返回鈕都用 ink 反白，不用彩色。",
+        "name": "金色是記號規則",
+        "body": "金色只標「這裡是哪裡、這裡是下一步」：頁標大字、分段金線、星軌、目前位置、表頭。內文強調、一般按鈕、卡片背景都不用金。",
         "section": "colors"
       },
       {
-        "name": "金色只給章節標題",
-        "body": "title-gold / title-ring 只用在章節標題和它的編號圓環；其他地方不加這種金、不加裝飾性外框。光屬性的黃、頭像的屬性框、缺人格位的虛線框都是資訊，不算裝飾。",
+        "name": "目前項淡金規則",
+        "body": "導覽目前頁、搜尋選取項、按下的篩選鈕、主要按鈕，一律 `gold-tint` 底加 1px（搜尋選取 1.5px）`gold-edge` 框，字用 `gold-ink`。不用實心金或實心 ink 色塊表示目前。",
         "section": "colors"
       },
       {
-        "name": "淺色「可組」只放 panel 上",
-        "body": "淺色主題的「可組」在 panel-2 上只有 4.38:1；「缺 N」在 panel-2 上是 4.96:1，可以照用。可組要上 panel-2，先換色。",
+        "name": "屬性色只給角色",
+        "body": "介面元件不借屬性色；屬性的 `-tx` 給名字，填色只畫在頭像環與資料圖形上。",
         "section": "colors"
+      },
+      {
+        "name": "頁標只當頁標規則",
+        "body": "金色英文大字（`.page-word`）每頁一個、只在頁首；不拿來當小節標籤、卡片標頭或分組標題，也不縮小重複使用。",
+        "section": "typography"
       },
       {
         "name": "中文不用斜體",
-        "body": "i, em, cite, dfn, address, var 一律扶正；任何強調用粗細或顏色，不用 italic。",
+        "body": "`i, em, cite, dfn, address, var` 全部扶正（`web/src/index.css:79`）；強調用粗細或顏色。",
         "section": "typography"
       },
       {
         "name": "輸入框字級至少 16px",
-        "body": "index.css:44，搜尋框 17px。（理由推定是避免 iOS 聚焦自動放大，程式碼沒寫。）",
+        "body": "`max(16px, 1em)`（`web/src/index.css:98`），搜尋面板輸入框 17px，避免 iOS 聚焦放大。",
         "section": "typography"
       },
       {
+        "name": "光只給目前規則",
+        "body": "光暈只出現在「目前／下一關／你在這」與頁標；卡片、按鈕、hover 都不發光。",
+        "section": "elevation"
+      },
+      {
         "name": "靜止內容不打陰影",
-        "body": "卡片靠色階與內描邊分層，陰影只給搜尋面板和下拉選單。",
+        "body": "卡片靠色階與 1px 線分層，陰影只給搜尋面板。",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do 讓色相來自屬性（狀態色與標題金除外）：文字用 -tx，框與色帶用 fill，色帶上的字用 band ink。",
-      "Do 缺角色時只把頭像變灰，名字維持屬性色與粗細。",
-      "Do 只讓有配裝段落的角色可點，並且用 #gear-<code> 連結；其他角色是純文字外觀。",
-      "Do 把返回放在手機的黏頂列（取代品牌）或寬螢幕的「怎麼穿」欄頭。",
-      "Do 窄螢幕的觸控目標做到 44px。",
-      "Do 卡片用色階加 1px 內描邊分層。",
-      "Do 數字（關數、層數、數值）用數字字型加 tabular-nums。"
+      "**Do** 有先後的清單用星軌：做完實心、目前發光、未到空心，整章只有一個下一關。",
+      "**Do** 目前項用 `gold-tint` 底加 1px `gold-edge` 框、`gold-ink` 字。",
+      "**Do** 每頁一個金色英文大字頁標，配中文標題與 2px `gold` 底線。",
+      "**Do** 角色名用屬性 `-tx`，頭像環用屬性填色；沒有的角色只把頭像變灰。",
+      "**Do** 卡片用 panel 色階加 1px line 分層。",
+      "**Do** 數字（關數、層數、步驟編號、數值）用數字字型加 `tabular-nums`。",
+      "**Do** 窄螢幕的觸控目標做到 44px；在 440px 設計、375px 檢查。",
+      "**Do** 新動畫在減少動態時完全關掉。"
     ],
     "donts": [
-      "Don't 把 title-gold / title-ring 或裝飾性外框用在章節標題以外的地方。",
-      "Don't 用 italic 排中文。",
-      "Don't 讓返回鈕浮在內容上方。",
-      "Don't 在介面上加品牌強調色；目前步驟與主要按鈕用 ink 反白。",
-      "Don't 給靜止的卡片加陰影。",
-      "Don't 把淺色的「可組」膠囊放在 panel-2 上（4.38:1）。"
+      "**Don't** 加淺色主題或深淺色選單。",
+      "**Don't** 用實心金或實心 ink 色塊表示目前項或主要按鈕。",
+      "**Don't** 把金色英文大字當小節標籤、卡片標頭或分組標題。",
+      "**Don't** 讓卡片、按鈕或 hover 發光；光只給目前點、你在這、頁標。",
+      "**Don't** 給靜止的卡片加陰影。",
+      "**Don't** 用 italic 排中文。",
+      "**Don't** 在一章裡標兩個「下一關」。"
     ]
   }
 }
