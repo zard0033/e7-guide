@@ -30,7 +30,7 @@
 }
 @media (hover: hover) and (pointer: fine) { .gear-in a:hover { background: var(--line-2); } }
 .gear-in .off { color: var(--muted); }
-.gear-warn { margin: 0; padding: 10px 14px; border-radius: 6px; background: rgba(227, 195, 123, 0.07); border: 1px solid var(--line-2); font-size: 14.5px; color: var(--ink-2); }
+.gear-warn { margin: 0; padding: 10px 14px; border-radius: 6px; background: var(--gold-wash); border: 1px solid var(--line-2); font-size: 14.5px; color: var(--ink-2); }
 .gear-warn b { margin-right: 8px; color: var(--ink); font-weight: 800; }
 
 /* 配裝方案卡：欄位是 3.4em | 1fr 的定義列表 */

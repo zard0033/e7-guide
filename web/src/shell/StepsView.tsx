@@ -16,7 +16,7 @@ export function StepsView() {
     <main className="single">
       <PageHead view={id} title={ch.short} />
       <section id={id} className="chapter step" aria-label={ch.short}>
-        {Mount && <Mount wide={nav.wide} active />}
+        {Mount && <Mount />}
       </section>
       <SiteFooter />
     </main>

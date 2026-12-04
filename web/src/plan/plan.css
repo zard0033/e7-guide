@@ -1,18 +1,9 @@
 /* 養成順序（攻略模式的 ch-plan）：卡片用色階加 1px 內描邊分層，色相只來自屬性（DESIGN.md「Named Rules」） */
-.entry.plan > h3 .en {
-  margin-right: 10px; font-family: var(--num); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted);
-}
 .plan .tier-lead { margin: 0 0 12px; }
 .plan a.src-link { color: var(--muted); font-size: 13px; white-space: nowrap; }
 
-/* 接下來做什麼 */
-.plan ol.steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
-.plan ol.steps > li {
-  display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 14px; margin: 0; padding: 10px 14px;
-  border-radius: 12px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line);
-}
-.plan ol.steps > li > b { color: var(--ink); font-weight: 800; }
-@media (max-width: 719px) { .plan ol.steps > li { grid-template-columns: minmax(0, 1fr); } }
+/* 接下來做什麼：星軌（ui/star-steps.css） */
+.plan .body ol.star-steps { margin: 0 0 16px; padding: 0; list-style: none; } /* 蓋過內文 .body ol 的編號與縮排 */
 
 /* 依截圖的現況 */
 .plan .st-wrap { display: grid; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }

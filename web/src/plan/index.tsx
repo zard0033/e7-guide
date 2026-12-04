@@ -9,6 +9,7 @@ import type { MountModule } from '@/shell/mounts.ts';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Emph, HeroText } from '@/ui/hero.tsx';
+import { StarSteps } from '@/ui/StarSteps.tsx';
 import './plan.css';
 
 const P = DATA.plan;
@@ -84,13 +85,10 @@ function Steps() {
     ['還沒練', codes.filter(c => P.status[c]![0] !== 'Max')],
   ];
   return (
-    <Entry id="plan-steps" h3={<><span className="en">NEXT UP</span>接下來做什麼</>}>
+    <Entry id="plan-steps" h3="接下來做什麼">
       <p className="tier-lead"><HeroText text={`依你 ${P.statusDate} 的英雄清單排。等級照截圖，清單上的 +數字照原樣標。`} /></p>
-      <ol className="steps">
-        {P.steps.map(([k, t, s], i) => (
-          <li key={i}><b><HeroText text={k} /></b><span><HeroText text={t} />{' '}<SrcLink id={s} /></span></li>
-        ))}
-      </ol>
+      <StarSteps steps={P.steps} idBase="plan-step" title={k => <HeroText text={k} />} body={t => <HeroText text={t} />}
+        tail={([, , s]) => <>{' '}<SrcLink id={s} /></>} />
       <div className="st-wrap">
         {groups.map(([title, cs]) => (
           <div className="st-group" key={title}>

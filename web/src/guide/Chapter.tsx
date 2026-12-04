@@ -12,16 +12,11 @@ import { cn } from '@/ui/cn.ts';
 import { Emph } from '@/ui/hero.tsx';
 import { Article } from './Article.tsx';
 import { Stages } from './Stages.tsx';
-import { abyssNow, bandContains } from './floorMark.ts';
-
-/** 深淵目前層數（plan.progress）；深淵章的頁首與分段總表用 */
-const ABYSS_NOW = abyssNow(DATA.plan.progress);
-const abyssRowMark = (head: readonly string[], first: string) =>
-  ABYSS_NOW !== null && head[0] === '樓層' && bandContains(first, ABYSS_NOW) ? '你在這' : undefined;
+import { abyssRowMark, trackOf } from './here.tsx';
 
 /** 章節頁首（方向 F）：金色英文大字＋「編號、章名」；hideTitle 的章只留給報讀器的標題 */
 export function ChapterTitle({ ch, meta }: { ch: ChapterData; meta?: ReactNode }) {
-  if (ch.hideTitle) return <h2 className="vh">{ch.title}</h2>;
+  if (ch.hideTitle) return <h2 className="sr-only">{ch.title}</h2>;
   return <PageHead view={ch.id} title={<>{ch.num && <span className="page-num">{ch.num}、</span>}{ch.title}</>} meta={meta} />;
 }
 
@@ -48,16 +43,16 @@ function Progress({ chapterId }: { chapterId: string }) {
 /** afterHead：頁首正下方要放的東西（<1280 的「這章用到誰」橫列） */
 export function Chapter({ ch, afterHead }: { ch: ChapterData; afterHead?: ReactNode }) {
   const Mount = CHAPTER_MOUNTS[ch.id];
-  const isAbyss = ch.id === 'ch-abyss' && ABYSS_NOW !== null;
+  const track = trackOf(ch.id);
   return (
     <section className={cn('chapter', ch.wide && 'wide')} id={ch.id} data-short={ch.short} data-num={ch.num}>
-      <ChapterTitle ch={ch} meta={isAbyss ? <Chrome>你在 <b>{ABYSS_NOW}</b> 層</Chrome> : undefined} />
+      <ChapterTitle ch={ch} meta={track?.meta} />
       {afterHead}
       {ch.intro && <div className="intro"><Emph on><Blocks blocks={ch.intro} /></Emph></div>}
       {ch.kind === 'glossary' ? <Glossary /> : (
         <>
           <Progress chapterId={ch.id} />
-          <RowMarkCtx.Provider value={isAbyss ? abyssRowMark : null}>
+          <RowMarkCtx.Provider value={ch.id === 'ch-abyss' ? abyssRowMark : null}>
             {ch.items.map(it => (it.kind === 'article' ? <Article key={it.id} it={it} /> : <Stages key={it.id} it={it} />))}
           </RowMarkCtx.Provider>
           {Mount && <Mount />}

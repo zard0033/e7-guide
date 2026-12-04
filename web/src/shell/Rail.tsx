@@ -1,24 +1,14 @@
 // 左側導覽（方向 F）：品牌（回首頁）、「現在」、分組章節；目前這章底下展開本章條目（捲動定位）。
 // ≥1100 是左欄；<1100 放在抽屜裡（TopBar.tsx）。全站只畫一份。目前頁 aria-current="page"、章節 data-toc、首頁 data-nav="now"。
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CHAPTER, CHAPTERS } from '@/content/load.ts';
+import { CHAPTER } from '@/content/load.ts';
 import { cn } from '@/ui/cn.ts';
 import { HOME_VIEW } from './locate.ts';
+import { RAIL_GROUPS } from './pageWords.ts';
 import { useNav } from './nav.tsx';
 import { useChapterProgress } from './progress.ts';
 
-/** 分組：「我的」在前，章節依推進／日常與資源／對戰／入門；site.json 有、這裡沒列到的章節自動放進「其他」 */
-const GROUPS: { label: string; ids: string[] }[] = [
-  { label: '我的', ids: ['ch-teams', 'ch-roster', 'ch-wardrobe', 'ch-plan'] },
-  { label: '推進', ids: ['ch-story', 'ch-abyss', 'ch-modes', 'ch-day1', 'ch-guide'] },
-  { label: '日常與資源', ids: ['ch-daily', 'ch-res', 'ch-gear'] },
-  { label: '對戰', ids: ['ch-pvp'] },
-  { label: '入門', ids: ['ch-overview', 'ch-start', 'core-team', 'ch-faq'] },
-];
-const LISTED = new Set(GROUPS.flatMap(g => g.ids));
-export const RAIL_GROUPS = [...GROUPS, { label: '其他', ids: CHAPTERS.map(c => c.id).filter(id => !LISTED.has(id)) }]
-  .map(g => ({ label: g.label, chapters: g.ids.flatMap(id => CHAPTERS.filter(c => c.id === id)) }))
-  .filter(g => g.chapters.length);
+const GROUPS = RAIL_GROUPS.map(g => ({ label: g.label, chapters: g.ids.map(id => CHAPTER.get(id)!) }));
 
 /** 捲動定位：黏頂列底下 40px 那條線以上的最後一個條目（舊頁 app.js:170-182） */
 function useScrollSpy(ids: readonly string[]): string | null {
@@ -65,15 +55,15 @@ export function Rail({ go }: { go?: (id: string) => void }) {
   const ids = useMemo(() => entries.map(e => e.id), [entries]);
   const spy = useScrollSpy(ids);
   const box = useRef<HTMLElement>(null);
-  // 目前的條目捲進導覽的可見範圍
+  // 目前的條目（沒有就目前這頁）捲進導覽的可見範圍；換頁時也做，下半段的章節才看得到目前項
   useEffect(() => {
-    const on = box.current?.querySelector<HTMLElement>('[aria-current="location"]');
+    const on = box.current?.querySelector<HTMLElement>('[aria-current="location"]') ?? box.current?.querySelector<HTMLElement>('[aria-current="page"]');
     const rail = box.current;
     if (!on || !rail) return;
     const r = on.getBoundingClientRect();
     const rr = rail.getBoundingClientRect();
     if (r.top < rr.top || r.bottom > rr.bottom) on.scrollIntoView({ block: 'nearest' });
-  }, [spy]);
+  }, [spy, nav.view]);
   return (
     <nav className="h-rail" aria-label="導覽" ref={box} data-scroll-key="rail">
       <button type="button" className="brand" data-nav={HOME_VIEW} onClick={() => to(HOME_VIEW)} title="回首頁">
@@ -85,7 +75,7 @@ export function Rail({ go }: { go?: (id: string) => void }) {
             onClick={() => to(HOME_VIEW)}>現在</button>
         </li>
       </ul>
-      {RAIL_GROUPS.map(g => (
+      {GROUPS.map(g => (
         <div className="h-group" key={g.label}>
           <h2 className="h-group-h">{g.label}</h2>
           <ul>

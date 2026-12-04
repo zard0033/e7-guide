@@ -56,7 +56,7 @@ function boot(): { view: string; pending: Pending } {
   return { view: DEFAULT_VIEW, pending: { kind: 'top' } };
 }
 
-/** 各自捲動的區塊（寬螢幕三欄、側欄）標 data-scroll-key，上一頁回來時一起還原 */
+/** 各自捲動的區塊（左側導覽、這章用到誰）標 data-scroll-key，上一頁回來時一起還原 */
 function snapScroll(): Pick<Snap, 'y' | 'scrolls'> {
   const scrolls: Record<string, number> = {};
   document.querySelectorAll<HTMLElement>('[data-scroll-key]').forEach(el => {
@@ -190,7 +190,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
           flashed = true;
         }
       } else if (p.kind === 'top') {
-        document.querySelectorAll<HTMLElement>(`[data-scroll-key="col-${viewRef.current}"]`).forEach(el => { el.scrollTop = 0; });
         scrollTo({ top: 0, behavior: 'instant' });
       } else {
         for (const [k, v] of Object.entries(p.scrolls)) {

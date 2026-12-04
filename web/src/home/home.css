@@ -16,28 +16,9 @@
   justify-self: start; margin-top: 2px; padding: 6px 12px; min-height: 34px; border-radius: 10px; cursor: pointer;
   border: 1px solid var(--gold-edge); background: var(--gold-tint); color: var(--gold-ink); font: inherit; font-size: 14px; font-weight: 800;
 }
-@media (hover: hover) and (pointer: fine) { .h-mode-go:hover { background: rgba(227, 195, 123, 0.22); } }
+@media (hover: hover) and (pointer: fine) { .h-mode-go:hover { background: var(--gold-tint-2); } }
 
 .h-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
-
-/* 下一步：星軌（做完實心、目前發光、未到空心） */
-.h-steps { position: relative; list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); }
-.h-steps::before { content: ""; position: absolute; left: 11px; top: 30px; bottom: 30px; width: 1px; background: linear-gradient(var(--gold), rgba(227, 195, 123, 0.25)); }
-.h-steps li + li { border-top: 1px solid var(--line); }
-.h-step { display: grid; grid-template-columns: 24px 44px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 16px 0; cursor: pointer; }
-.h-step input {
-  appearance: none; position: relative; z-index: 1; width: 22px; height: 22px; margin: 4px 0 0; cursor: pointer;
-  background: var(--ground); border: 1.5px solid var(--gold); border-radius: 50%;
-  transition: background-color 200ms ease, box-shadow 200ms ease;
-}
-.h-step input:checked { background: var(--gold) radial-gradient(circle, #fff7df 0 22%, transparent 24%); }
-.is-current .h-step input { box-shadow: 0 0 0 4px rgba(227, 195, 123, 0.18), 0 0 14px rgba(240, 210, 140, 0.6); }
-.h-step-num { font: 800 34px/0.9 var(--num); font-variant-numeric: tabular-nums; color: var(--gold); }
-.h-step-body { display: grid; gap: 4px; min-width: 0; }
-.h-step-t { font-size: 18px; font-weight: 800; line-height: 1.45; }
-.h-step-d { color: var(--ink-2); font-size: 15px; line-height: 1.75; max-width: 70ch; }
-.is-done .h-step-t { text-decoration: line-through; text-decoration-thickness: 2px; }
-.is-done .h-step-t, .is-done .h-step-d, .is-done .h-step-num { opacity: 0.5; }
 
 /* 右欄：這階段練誰、我的陣容 */
 .h-side { display: grid; gap: 40px; }
@@ -66,7 +47,14 @@
   .h-cols { grid-template-columns: minmax(0, 1fr); }
   .h-mode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 手機：模式卡只留模式名與進度（下一步的說明在養成順序頁），讓「下一步」進第一屏 */
+@media (max-width: 719px) {
+  .h-modes { margin-bottom: 28px; }
+  .h-mode { gap: 4px; padding: 10px 12px 12px; }
+  .h-mode-next { display: none; }
+  .h-mode-now { font-size: 21px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .h-step input, .h-mode-go { transition: none; }
+  .h-mode-go { transition: none; }
 }

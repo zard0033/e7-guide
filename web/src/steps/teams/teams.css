@@ -1,9 +1,9 @@
 /* 能配什麼（DESIGN.md「隊伍卡」「頭像的四種狀態」；樣張 design/demos/src/dirC/c.css:110-136,271-281） */
 .teams-step { padding: 0 0 20px; }
-/* 方向 F：隊伍卡排成格（寬螢幕兩到三欄），卡片高度各自長 */
-.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); align-items: start; gap: 14px; margin-bottom: 36px; }
+/* 方向 F：隊伍卡排成格（寬螢幕兩到三欄），同一排等高，「打法」貼齊卡底 */
+.tcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; margin-bottom: 36px; }
 
-.tcard { padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
+.tcard { display: flex; flex-direction: column; padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
 .tcard.is-miss { background: var(--panel-2); }
 .tcard-h { display: flex; align-items: center; gap: 10px; }
 .tcard-mode { font-size: 13px; color: var(--muted); white-space: nowrap; }

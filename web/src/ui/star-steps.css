@@ -1,0 +1,20 @@
+/* 星軌（StarSteps.tsx）：做完實心、目前發光、未到空心 */
+.star-steps { position: relative; list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); }
+.star-steps::before { content: ""; position: absolute; left: 11px; top: 30px; bottom: 30px; width: 1px; background: linear-gradient(var(--gold), var(--line)); }
+.star-steps li + li { border-top: 1px solid var(--line); }
+.ss-step { display: grid; grid-template-columns: 24px 44px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 16px 0; cursor: pointer; }
+.ss-step input {
+  appearance: none; position: relative; z-index: 1; width: 22px; height: 22px; margin: 4px 0 0; cursor: pointer;
+  background: var(--ground); border: 1.5px solid var(--gold); border-radius: 50%;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.ss-step input:checked { background: var(--gold) radial-gradient(circle, var(--star-core) 0 22%, transparent 24%); }
+.is-current .ss-step input { box-shadow: 0 0 0 4px var(--gold-tint-2), 0 0 14px var(--glow); }
+.ss-num { font: 800 34px/0.9 var(--num); font-variant-numeric: tabular-nums; color: var(--gold); }
+.ss-body { display: grid; gap: 4px; min-width: 0; }
+.ss-t { font-size: 18px; font-weight: 800; line-height: 1.45; }
+.ss-d { color: var(--ink-2); font-size: 15px; line-height: 1.75; max-width: 70ch; }
+.is-done .ss-t { text-decoration: line-through; text-decoration-thickness: 2px; }
+.is-done .ss-t, .is-done .ss-d, .is-done .ss-num { opacity: 0.5; }
+
+@media (prefers-reduced-motion: reduce) { .ss-step input { transition: none; } }

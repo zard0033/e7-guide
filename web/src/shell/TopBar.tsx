@@ -42,7 +42,7 @@ function RailDrawer() {
 export function Frame({ onSearch, children }: { onSearch?: (() => void) | undefined; children: ReactNode }) {
   const nav = useNav();
   return (
-    <div className={cn('app frame', nav.wide ? 'is-wide' : 'is-narrow', `mode-${nav.mode}`)}>
+    <div className={cn('app frame', !nav.wide && 'is-narrow')}>
       {nav.wide && <Rail />}
       <div className="frame-main">
         <header className="h-top">
