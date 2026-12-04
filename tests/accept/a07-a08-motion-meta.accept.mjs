@@ -83,15 +83,18 @@ test('A8 noindex', async ({ page }) => {
   expect(readContent('site.json').robots).toContain('noindex');
 });
 
-test('A8 頁尾：原文出處與致謝（site.json footer）', async ({ page }) => {
-  const site = readContent('site.json');
-  const sources = readContent('sources.json');
-  await open(page, '#ch-teams');
-  const footer = page.locator('footer.site-footer');
-  await expect(footer).toBeAttached();
-  const text = squash(await footer.textContent());
-  const first = htmlText(site.footer.sourcesBefore) + sources.map(s => `${s.author}〈${s.title}〉`).join('、') + htmlText(site.footer.sourcesAfter);
-  expect(text).toContain(squash(first));
-  for (const p of site.footer.paragraphs) expect(text).toContain(squash(htmlText(p)));
-  for (const s of sources) await expect(footer.locator(`a[href="${s.url}"]`)).toHaveCount(1);
-});
+// 首頁（第一次開站的預設頁）、三步頁、章節頁都要有
+for (const [where, hash] of [['首頁', ''], ['我的陣容', '#ch-teams'], ['章節', '#ch-abyss']]) {
+  test(`A8 頁尾：原文出處與致謝（site.json footer）——${where}`, async ({ page }) => {
+    const site = readContent('site.json');
+    const sources = readContent('sources.json');
+    await open(page, hash || undefined);
+    const footer = page.locator('footer.site-footer');
+    await expect(footer).toBeAttached();
+    const text = squash(await footer.textContent());
+    const first = htmlText(site.footer.sourcesBefore) + sources.map(s => `${s.author}〈${s.title}〉`).join('、') + htmlText(site.footer.sourcesAfter);
+    expect(text).toContain(squash(first));
+    for (const p of site.footer.paragraphs) expect(text).toContain(squash(htmlText(p)));
+    for (const s of sources) await expect(footer.locator(`a[href="${s.url}"]`)).toHaveCount(1);
+  });
+}

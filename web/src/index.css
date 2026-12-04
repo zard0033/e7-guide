@@ -379,7 +379,7 @@ a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; tex
 
 /* ---------- 頁尾（3.8）：各版面主捲動區的最後 ---------- */
 .site-footer { margin: 40px 18px 0; padding: 16px 0 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); }
-.doc .site-footer, .single .site-footer { margin: 56px 0 0; }
+.doc .site-footer, .single .site-footer, .home .site-footer { margin: 56px 0 0; }
 .site-footer p { margin: 0 0 8px; }
 .site-footer a { color: var(--muted); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 @media (hover: hover) and (pointer: fine) { .site-footer a:hover { color: var(--ink); } }

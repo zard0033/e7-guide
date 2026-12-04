@@ -4,6 +4,7 @@
 // 下一步是星軌（ui/StarSteps.tsx），勾選存在 e7-guide-done，key 是「now:標題」（plan.steps 沒有 id；用標題不用順序，改順序也不會勾錯）。
 import { DATA, HERO, avatarSrc, bigAvatarSrc } from '@/content/load.ts';
 import type { MountModule } from '@/shell/mounts.ts';
+import { SiteFooter } from '@/shell/Footer.tsx';
 import { HOME_VIEW } from '@/shell/locate.ts';
 import { useNav } from '@/shell/nav.tsx';
 import { PageHead } from '@/shell/PageHead.tsx';
@@ -103,6 +104,7 @@ export function HomeView() {
         <NextSteps />
         <Side />
       </div>
+      <SiteFooter />
     </main>
   );
 }
