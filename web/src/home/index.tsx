@@ -1,5 +1,5 @@
 // 首頁「現在」（2026-12-03 重做，方向 F；合約在 .impeccable/surfaces/web-src-app-tsx.md）：第一屏回答「現在該做什麼」。
-// 左側導覽與搜尋列由外框（shell/TopBar.tsx）畫。各模式推到哪（plan.progress）、下一步（plan.steps，可勾）、這階段練誰（plan tier now）、我的陣容。
+// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（plan.progress）、下一步（plan.steps，可勾）、這階段練誰（plan tier now）、我的陣容。
 // 和養成順序章 ch-plan 用同一份資料，但是獨立的一頁（view「now」），不沿用 plan-* 的元素 id，深連結與搜尋照舊落在 ch-plan。
 // 下一步是星軌（ui/StarSteps.tsx），勾選存在 e7-guide-done，key 是「now:標題」（plan.steps 沒有 id；用標題不用順序，改順序也不會勾錯）。
 import { DATA, HERO, avatarSrc, bigAvatarSrc } from '@/content/load.ts';

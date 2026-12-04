@@ -2,7 +2,7 @@
 // 加上各區塊模組（mounts.ts）另外登記的 id。純 TypeScript，測試可直接 import。
 import type { Chapter, Gear, Teams } from '../content/schema.ts';
 
-/** 我的三步（計畫 3.2）：我有誰＝ch-roster、能配什麼＝ch-teams、怎麼穿＝ch-wardrobe */
+/** 我的三步（計畫 3.2）：我的角色＝ch-roster、我的陣容＝ch-teams、角色配裝＝ch-wardrobe */
 export const STEP_IDS = ['ch-roster', 'ch-teams', 'ch-wardrobe'] as const;
 export type StepId = (typeof STEP_IDS)[number];
 export const isStep = (id: string): id is StepId => (STEP_IDS as readonly string[]).includes(id);

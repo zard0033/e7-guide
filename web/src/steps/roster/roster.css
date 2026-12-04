@@ -1,7 +1,6 @@
-/* 我有誰（DESIGN.md「我有誰 tile」「頭像的四種狀態」；來源 design/demos/src/dirC/c.css:84-104）。
+/* 我的角色（DESIGN.md「我有誰 tile」「頭像的四種狀態」；來源 design/demos/src/dirC/c.css:84-104）。
    class 一律 who- 開頭，不和 index.css 撞名。窄螢幕（.is-narrow，<1100px）的觸控目標拉到 44px。 */
 .who-step { padding: 0 0 20px; }
-.is-narrow .who-step { padding: 0 0 20px; }
 
 .who-bar { display: grid; gap: 8px; }
 .who-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

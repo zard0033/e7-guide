@@ -1,6 +1,6 @@
 // 驗收測試共用的東西，以及網站對測試承諾的 DOM 約定（第二波照這些約定做，選擇器只寫在這裡）。
 //
-// 外框（2026-12-03 改方向 F，web/src/shell/TopBar.tsx、Rail.tsx）：
+// 外框（2026-12-03 改方向 F，web/src/shell/Frame.tsx、Rail.tsx）：
 //   html[data-ready="1"]                第一次導覽完成（目標已捲到、外層已展開）
 //   html[data-view="<view>"]            目前頁：章節 id、三步的章節 id，或首頁 now（導覽在抽屜裡沒掛上時也看得到）
 //   .h-rail                              左側導覽（≥1100 是左欄；<1100 在抽屜裡，按 [data-rail-open] 打開；全站只有一份）

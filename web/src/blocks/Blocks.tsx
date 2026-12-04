@@ -121,6 +121,9 @@ function CellBody({ c }: { c: Cell }) {
  */
 export const RowMarkCtx = createContext<((head: readonly string[], first: string) => string | undefined) | null>(null);
 
+/** 列標題是數字或範圍（「67–90」「1-46」），用數字字型 */
+const NUM_HEAD = /^[\d\s–-]+$/;
+
 /** 表頭的純文字（手機堆疊時當欄名） */
 const plainText = (html: string) => html.replace(/<[^>]*>/g, '');
 
@@ -140,7 +143,7 @@ export function Table({ cls, head, rows }: { cls: string; head: readonly string[
                 {r.map((c, j) => {
                   const cc = typeof c === 'object' && 'cls' in c ? c.cls : undefined;
                   return j === 0
-                    ? <th key={j} scope="row" className={cc}><Emph on={false}><CellBody c={c} /></Emph>{mark && <Chrome className="here-tag">{mark}</Chrome>}</th>
+                    ? <th key={j} scope="row" className={cn(cc, typeof c === 'string' && NUM_HEAD.test(c) && 'num-h')}><Emph on={false}><CellBody c={c} /></Emph>{mark && <Chrome className="here-tag">{mark}</Chrome>}</th>
                     : <td key={j} className={cc} data-h={j >= 2 ? plainText(head[j] ?? '') : undefined}><CellBody c={c} /></td>;
                 })}
               </tr>

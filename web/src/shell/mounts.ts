@@ -28,7 +28,7 @@ export interface MountModule {
   search?: ComponentType<SearchMountProps>;
   /** content/ 推不出來的元素 id → 所在章節 id，讓 #id 深連結認得（web/src/shell/locate.ts） */
   ids?: Record<string, string>;
-  /** 首頁「現在」（view HOME_VIEW）的主區；導覽與搜尋列由外框（TopBar.tsx 的 Frame）畫 */
+  /** 首頁「現在」（view HOME_VIEW）的主區；導覽與搜尋列由外框（Frame.tsx 的 Frame）畫 */
   home?: ComponentType;
 }
 

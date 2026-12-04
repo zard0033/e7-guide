@@ -68,11 +68,11 @@
   text-size-adjust: 100%;
 }
 
-.el-fire { --el-tx: var(--fire-tx); --el-fill: var(--fire); --band-ink: #ffffff; }
-.el-ice { --el-tx: var(--ice-tx); --el-fill: var(--ice); --band-ink: #ffffff; }
-.el-wind { --el-tx: var(--wind-tx); --el-fill: var(--wind); --band-ink: #ffffff; }
-.el-light { --el-tx: var(--light-tx); --el-fill: var(--light); --band-ink: #1f1600; }
-.el-dark { --el-tx: var(--dark-tx); --el-fill: var(--dark); --band-ink: #ffffff; }
+.el-fire { --el-tx: var(--fire-tx); --el-fill: var(--fire); }
+.el-ice { --el-tx: var(--ice-tx); --el-fill: var(--ice); }
+.el-wind { --el-tx: var(--wind-tx); --el-fill: var(--wind); }
+.el-light { --el-tx: var(--light-tx); --el-fill: var(--light); }
+.el-dark { --el-tx: var(--dark-tx); --el-fill: var(--dark); }
 
 /* ---------- 基底 ---------- */
 /* 中文沒有斜體：瀏覽器預設會斜的元素全部扶正 */
@@ -111,14 +111,14 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
   scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
 }
 .brand {
-  display: block; margin: 0; padding: 0 10px 22px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  display: block; margin: 0; padding: 0 10px 22px; color: inherit; text-decoration: none;
 }
 .brand-word { display: block; font: 800 34px/0.9 var(--num); letter-spacing: 0.01em; color: var(--gold-ink); }
 .brand-sub { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
 .h-rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .h-rail .r-item {
   width: 100%; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; box-sizing: border-box;
-  border: 0; border-radius: 8px; background: none; color: var(--rail-ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+  border-radius: 8px; color: var(--rail-ink); font-size: 15px; text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 .h-rail .r-item[aria-current="page"] { background: var(--gold-tint); color: var(--gold-ink); font-weight: 800; box-shadow: inset 0 0 0 1px var(--gold-edge); }
@@ -129,7 +129,7 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .r-label { flex: 1; min-width: 0; }
 .toc-p { font: 700 14px/1 var(--num); color: var(--muted); }
 .toc-p.is-done { color: var(--ok); }
-.toc-entries { list-style: none; display: grid; gap: 0; margin: 4px 0 8px !important; padding: 0 0 0 10px !important; }
+.toc-entries { list-style: none; display: grid; gap: 0; margin: 4px 0 8px; padding: 0 0 0 10px; }
 .toc-entries a {
   display: block; padding: 4px 10px; border-radius: 6px; font-size: 13px; line-height: 1.45; color: var(--muted); text-decoration: none;
 }
@@ -183,7 +183,6 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 /* ---------- 三步：每步一頁單欄 ---------- */
 .single { max-width: 1240px; padding: 34px 40px 96px; box-sizing: border-box; }
 .is-narrow .single { padding: 24px 16px 72px; }
-.single > .page-head + .chapter.step { margin-top: 0; }
 
 /* ---------- 攻略章節 ---------- */
 .read { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "doc"; max-width: 1240px; padding: 34px 40px 96px; box-sizing: border-box; }
@@ -191,7 +190,7 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .cast { min-width: 0; margin: 0 0 30px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .is-narrow .read { padding: 24px 16px 72px; }
 @media (min-width: 1280px) {
-  .read { grid-template-columns: minmax(0, 1fr) 250px; grid-template-areas: "doc cast"; column-gap: 36px; }
+  .read.has-cast { grid-template-columns: minmax(0, 1fr) 250px; grid-template-areas: "doc cast"; column-gap: 36px; }
   .cast {
     grid-area: cast; position: sticky; top: calc(var(--top-h) + 20px); align-self: start; max-height: calc(100dvh - var(--top-h) - 40px);
     overflow-y: auto; margin: 0; padding: 0; border-bottom: 0; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
@@ -273,8 +272,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height
 .t tr.is-here > th { color: var(--gold-ink); }
 .t tbody th .here-tag { display: block; width: fit-content; }
 .t tbody th { color: var(--ink); font-weight: 700; }
+.t tbody th.num-h { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 17px; } /* 列標題是數字或範圍（深淵「67–90」） */
 .t td.n { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 16px; white-space: nowrap; }
-.t tbody th { font-family: var(--num); font-variant-numeric: tabular-nums; font-size: 17px; }
 .t td.hi { color: var(--ink); font-weight: 700; }
 .t td.lo { color: var(--muted); }
 /* 手機：三欄以上的表格每列改兩行——列標題＋第二欄一行，第三欄起整寬、前面掛欄名（data-h） */
@@ -340,7 +339,7 @@ details.group.track .stage::before {
 }
 details.group.track .stage::after { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 1px; background: var(--line-2); }
 details.group.track .stage.is-past::before { background: var(--gold); }
-details.group.track .stage.is-past { opacity: 0.62; }
+details.group.track .stage.is-past .key { color: var(--muted); } /* 只淡化關卡號，內文對比照舊 */
 details.group.track .stage.is-next { background: var(--gold-wash); }
 details.group.track .stage.is-next::before { background: var(--star-core); box-shadow: 0 0 0 4px var(--gold-tint-2), 0 0 16px var(--glow); }
 details.group.track .stage.is-next .key { color: var(--gold-ink); }
@@ -380,8 +379,7 @@ a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; tex
 
 /* ---------- 頁尾（3.8）：各版面主捲動區的最後 ---------- */
 .site-footer { margin: 40px 18px 0; padding: 16px 0 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); }
-.single .site-footer { margin-inline: 14px; }
-.doc .site-footer { margin: 56px 0 0; }
+.doc .site-footer, .single .site-footer { margin: 56px 0 0; }
 .site-footer p { margin: 0 0 8px; }
 .site-footer a { color: var(--muted); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 @media (hover: hover) and (pointer: fine) { .site-footer a:hover { color: var(--ink); } }

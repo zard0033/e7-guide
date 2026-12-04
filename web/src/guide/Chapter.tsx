@@ -15,7 +15,7 @@ import { Stages } from './Stages.tsx';
 import { abyssRowMark, trackOf } from './here.tsx';
 
 /** 章節頁首（方向 F）：金色英文大字＋「編號、章名」；hideTitle 的章只留給報讀器的標題 */
-export function ChapterTitle({ ch, meta }: { ch: ChapterData; meta?: ReactNode }) {
+function ChapterTitle({ ch, meta }: { ch: ChapterData; meta?: ReactNode }) {
   if (ch.hideTitle) return <h2 className="sr-only">{ch.title}</h2>;
   return <PageHead view={ch.id} title={<>{ch.num && <span className="page-num">{ch.num}、</span>}{ch.title}</>} meta={meta} />;
 }

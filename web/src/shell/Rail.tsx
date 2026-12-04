@@ -1,6 +1,6 @@
 // 左側導覽（方向 F）：品牌（回首頁）、「現在」、分組章節；目前這章底下展開本章條目（捲動定位）。
-// ≥1100 是左欄；<1100 放在抽屜裡（TopBar.tsx）。全站只畫一份。目前頁 aria-current="page"、章節 data-toc、首頁 data-nav="now"。
-import { useEffect, useMemo, useRef, useState } from 'react';
+// ≥1100 是左欄；<1100 放在抽屜裡（Frame.tsx）。全站只畫一份。目前頁 aria-current="page"、章節 data-toc、首頁 data-nav="now"。
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { CHAPTER } from '@/content/load.ts';
 import { cn } from '@/ui/cn.ts';
 import { HOME_VIEW } from './locate.ts';
@@ -49,7 +49,15 @@ function ProgressTag({ id }: { id: string }) {
 /** go：點了要去哪裡。抽屜傳自己的版本（先關抽屜再前往） */
 export function Rail({ go }: { go?: (id: string) => void }) {
   const nav = useNav();
-  const to = go ?? nav.go;
+  // 都是 <a href="#id">：桌機可以中鍵、開新分頁。一般點擊由 nav.tsx 的站內連結處理走 go()；抽屜改走自己的 go（先關再前往）
+  const link = (id: string) => ({
+    href: `#${id}`,
+    onClick: (ev: MouseEvent<HTMLAnchorElement>) => {
+      if (!go || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      go(id);
+    },
+  });
   const current = CHAPTER.get(nav.view);
   const entries = useMemo(() => (current ? current.items.map(it => ({ id: it.id, label: it.title })) : []), [current]);
   const ids = useMemo(() => entries.map(e => e.id), [entries]);
@@ -66,13 +74,12 @@ export function Rail({ go }: { go?: (id: string) => void }) {
   }, [spy, nav.view]);
   return (
     <nav className="h-rail" aria-label="導覽" ref={box} data-scroll-key="rail">
-      <button type="button" className="brand" data-nav={HOME_VIEW} onClick={() => to(HOME_VIEW)} title="回首頁">
+      <a className="brand" data-nav={HOME_VIEW} {...link(HOME_VIEW)} title="回首頁">
         <span className="brand-word">E7 GUIDE</span><span className="brand-sub">第七史詩・原石鑄界</span>
-      </button>
+      </a>
       <ul className="h-primary">
         <li>
-          <button type="button" className="r-item" data-nav={HOME_VIEW} aria-current={nav.view === HOME_VIEW ? 'page' : undefined}
-            onClick={() => to(HOME_VIEW)}>現在</button>
+          <a className="r-item" data-nav={HOME_VIEW} aria-current={nav.view === HOME_VIEW ? 'page' : undefined} {...link(HOME_VIEW)}>現在</a>
         </li>
       </ul>
       {GROUPS.map(g => (
@@ -81,16 +88,14 @@ export function Rail({ go }: { go?: (id: string) => void }) {
           <ul>
             {g.chapters.map(c => (
               <li key={c.id}>
-                <button type="button" className="r-item" data-toc={c.id} aria-current={c.id === nav.view ? 'page' : undefined}
-                  title={c.title} onClick={() => to(c.id)}>
+                <a className="r-item" data-toc={c.id} aria-current={c.id === nav.view ? 'page' : undefined} title={c.title} {...link(c.id)}>
                   <span className="r-label">{c.short}</span><ProgressTag id={c.id} />
-                </button>
+                </a>
                 {c.id === nav.view && entries.length > 1 && (
                   <ol className="toc-entries" aria-label="本章條目">
                     {entries.map(e => (
                       <li key={e.id}>
-                        <a href={`#${e.id}`} data-toc-item={e.id} aria-current={spy === e.id ? 'location' : undefined}
-                          onClick={ev => { if (go) { ev.preventDefault(); go(e.id); } }}>{e.label}</a>
+                        <a data-toc-item={e.id} aria-current={spy === e.id ? 'location' : undefined} {...link(e.id)}>{e.label}</a>
                       </li>
                     ))}
                   </ol>

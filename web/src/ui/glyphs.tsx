@@ -33,13 +33,3 @@ export function Stars({ n, className }: { n: number; className?: string }) {
   );
 }
 
-/** 章節標題的紋環（只給章節標題，DESIGN.md「金色只給章節標題」） */
-export function Seal() {
-  return (
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <circle cx="40" cy="40" r="37" />
-      <circle cx="40" cy="40" r="31" className="thin" />
-      {Array.from({ length: 12 }, (_, i) => <path key={i} d="M40 3v5" transform={`rotate(${i * 30} 40 40)`} />)}
-    </svg>
-  );
-}

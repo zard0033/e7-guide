@@ -42,14 +42,14 @@ function RailDrawer() {
 export function Frame({ onSearch, children }: { onSearch?: (() => void) | undefined; children: ReactNode }) {
   const nav = useNav();
   return (
-    <div className={cn('app frame', !nav.wide && 'is-narrow')}>
+    <div className={cn('frame', !nav.wide && 'is-narrow')}>
       {nav.wide && <Rail />}
       <div className="frame-main">
         <header className="h-top">
           {!nav.wide && (
-            <button type="button" className="brand" data-nav={HOME_VIEW} onClick={() => nav.go(HOME_VIEW)} title="回首頁">
+            <a className="brand" data-nav={HOME_VIEW} href={`#${HOME_VIEW}`} title="回首頁">
               <span className="brand-word">E7 GUIDE</span><span className="brand-sub">第七史詩・原石鑄界</span>
-            </button>
+            </a>
           )}
           {onSearch && (nav.wide
             ? (
