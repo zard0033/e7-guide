@@ -14,9 +14,9 @@ export function useDetailsReveal(): void {
       const s = e.target instanceof Element ? e.target.closest('summary') : null;
       const d = s?.parentElement;
       clicked = d instanceof HTMLDetailsElement && !d.open ? d : null;
-      // 點擊被攔下（summary 裡的連結交給 nav.tsx）就不會 toggle；下一格清掉，免得之後程式打開它時誤播
-      if (clicked) requestAnimationFrame(() => { clicked = null; });
     };
+    // 點擊被攔下（summary 裡的連結交給 nav.tsx）就不會 toggle：冒泡到 window 時清掉，免得之後程式打開它時誤播
+    const onClickEnd = (e: MouseEvent) => { if (e.defaultPrevented) clicked = null; };
     const onToggle = (e: Event) => {
       const d = e.target;
       if (d !== clicked || !(d instanceof HTMLDetailsElement)) return;
@@ -27,7 +27,9 @@ export function useDetailsReveal(): void {
     // toggle 不會冒泡，要在捕獲階段收
     document.addEventListener('click', onClick, true);
     document.addEventListener('toggle', onToggle, true);
+    window.addEventListener('click', onClickEnd);
     return () => {
+      window.removeEventListener('click', onClickEnd);
       document.removeEventListener('click', onClick, true);
       document.removeEventListener('toggle', onToggle, true);
     };

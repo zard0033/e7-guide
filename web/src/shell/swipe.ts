@@ -20,7 +20,9 @@ function inHScroll(el: Element, stop: Element): boolean {
 
 const hasSelection = () => !!document.getSelection()?.toString();
 const FIELD = 'input, textarea, select, [contenteditable]';
-const typing = () => !!document.activeElement?.matches(FIELD);
+/** 正在打字：焦點在文字輸入（勾選框不算，Chromium 點了勾選框焦點會留在上面） */
+const TEXT = 'textarea, select, [contenteditable]:not([contenteditable="false"]), input:not([type=checkbox], [type=radio], [type=button], [type=submit], [type=reset], [type=range])';
+const typing = () => !!document.activeElement?.matches(TEXT);
 const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
 
 export function useChapterSwipe(): void {
