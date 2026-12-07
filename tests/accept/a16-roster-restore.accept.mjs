@@ -17,17 +17,18 @@ test.describe('A16 貼上還原', () => {
     await open(page, '#ch-roster');
     const text = await page.locator('.who-preview textarea').inputValue();
     expect(text).toContain('共 3 隻');
-    // 換成只勾一隻，模擬「儲存被清掉後又勾了一點」
-    await page.evaluate(c => { localStorage.setItem('e7-guide-roster', JSON.stringify([c])); dispatchEvent(new StorageEvent('storage', { key: 'e7-guide-roster' })); }, HEROES[1].code);
+    // 換成只勾一隻（存著的認不得代碼還在），模擬「儲存被清掉後又勾了一點」
+    await page.evaluate(c => { localStorage.setItem('e7-guide-roster', JSON.stringify(c)); dispatchEvent(new StorageEvent('storage', { key: 'e7-guide-roster' })); }, [HEROES[1].code, GHOST]);
     await expect(page.locator('.who-count b')).toHaveText('1');
     await act(page, 'restore').click();
+    await expect(page.locator('[data-roster-restore] textarea'), '打開面板時焦點在貼上框').toBeFocused();
     await page.locator('[data-roster-restore] textarea').fill(text);
     await act(page, 'restore-parse').click();
     await expect(page.locator('[data-roster-restore] .who-ask')).toContainText('認得 3 隻');
     await expect(page.locator('[data-roster-restore] .who-ask')).toContainText('取代目前勾的 1 隻');
     await act(page, 'restore-confirm').click();
     await expect(page.locator('.who-count b')).toHaveText('3');
-    expect(new Set(await stored(page))).toEqual(new Set(PICK));
+    expect(new Set(await stored(page)), '還原取代認得的、認不得的代碼照留').toEqual(new Set([...PICK, GHOST]));
     for (const c of PICK) await expect(page.locator(`[data-roster-code="${c}"] input`)).toBeChecked();
   });
 

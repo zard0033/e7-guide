@@ -1,6 +1,6 @@
 // <1100 觸控：在章節內容上左右滑切到導覽順序的上一章／下一章（判定在 swipeRule.ts）。
 // 只聽 passive 觸控事件、不擋捲動；下列情況整段手勢不算：多指、放大中、起手貼著螢幕左右邊、
-// 有選取的文字、在輸入框裡、抽屜／搜尋／神器說明開著、手指下面有能橫捲的東西（表格、角色列）。
+// 有選取的文字、在輸入框裡或輸入框有焦點（鍵盤開著、貼到一半）、抽屜／搜尋／神器說明開著、手指下面有能橫捲的東西（表格、角色列）。
 // 切章不帶 from（同導覽，不出返回鈕）。沒有動畫，換頁的進場由 index.css 的頁面進場負責（減少動態時本來就沒有）。
 import { useEffect, useRef } from 'react';
 import { useNav } from './nav.tsx';
@@ -19,6 +19,8 @@ function inHScroll(el: Element, stop: Element): boolean {
 }
 
 const hasSelection = () => !!document.getSelection()?.toString();
+const FIELD = 'input, textarea, select, [contenteditable]';
+const typing = () => !!document.activeElement?.matches(FIELD);
 const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
 
 export function useChapterSwipe(): void {
@@ -37,8 +39,8 @@ export function useChapterSwipe(): void {
       if (!t || !main) return;
       const p = e.touches[0]!;
       if (p.clientX < SWIPE.edge || p.clientX > window.innerWidth - SWIPE.edge) return;
-      if (zoomed() || hasSelection() || document.querySelector(LAYER)) return;
-      if (t.closest('input, textarea, select, [contenteditable]') || inHScroll(t, main)) return;
+      if (zoomed() || hasSelection() || typing() || document.querySelector(LAYER)) return;
+      if (t.closest(FIELD) || inHScroll(t, main)) return;
       g = { x: p.clientX, y: p.clientY, t: e.timeStamp, lx: p.clientX, ly: p.clientY };
     };
     const move = (e: TouchEvent) => {
@@ -51,7 +53,7 @@ export function useChapterSwipe(): void {
     const end = (e: TouchEvent) => {
       const s = g;
       g = null;
-      if (!s || e.touches.length || zoomed() || hasSelection() || document.querySelector(LAYER)) return;
+      if (!s || e.touches.length || zoomed() || hasSelection() || typing() || document.querySelector(LAYER)) return;
       const to = swipeTo(navRef.current.view, s.lx - s.x, s.ly - s.y, e.timeStamp - s.t);
       if (to) navRef.current.go(to);
     };

@@ -64,7 +64,7 @@ export function parseCopy(text: string, wall: readonly WallHero[], attrNames: re
   const byName = new Map(wall.map(h => [h.name.trim(), h.code]));
   const t = text.replace(/\r/g, '').replace(/\(/g, '（').replace(/\)/g, '）');
   const head = /共\s*(\d+)\s*隻/.exec(t);
-  const attrLine = new RegExp(`^\s*(?:${attrNames.join('|')})\s*[：:]\s*(.*)$`);
+  const attrLine = new RegExp(String.raw`^\s*(?:${attrNames.join('|')})\s*[：:]\s*(.*)$`);
   const codes: string[] = [];
   const unknown: string[] = [];
   for (const line of t.split('\n')) {

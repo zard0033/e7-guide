@@ -77,6 +77,57 @@ test('A7 對照組：沒開減少動態時重排取樣得到 Motion 的 transfor
   expect(new Set(frames.map(f => f.join())).size, '每格的位移要不一樣（真的在動）').toBeGreaterThanOrEqual(3);
 });
 
+// 階段 5 的互動（收合區點開、跳轉落點閃框、勾角色、篩選、神器說明）：每一步做完兩格後取樣。
+// 對照組不開減少動態，每一步都要取樣得到動畫，證明取樣時機抓得到；開了減少動態時每一步都要是空的。
+/** 兩格後還在跑、時長超過 1ms 的動畫（名字＋目標）。減少動態下全站 transition 壓成 1ms（index.css 檔尾），機器忙時兩格內不一定跑完，那些不算在動；
+ *  階段 5 最短的是 120ms，對照組仍抓得到 */
+const runningNow = page => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(
+  document.getAnimations().filter(a => a.playState === 'running' && Number(a.effect?.getComputedTiming().duration) > 1)
+    .map(a => `${a.id || a.animationName || a.transitionProperty || a.constructor.name}@${a.effect?.target?.className ?? ''}`))))));
+async function settled(page) {
+  await expect.poll(() => runningNow(page), { message: '頁面進場跑完' }).toEqual([]);
+}
+
+async function stage5Samples(page) {
+  const out = {};
+  await open(page, '#ch-abyss');
+  await settled(page);
+  await page.locator('main details.group:not([open]) > summary').first().click();
+  out.details = await runningNow(page);
+  await settled(page);
+  const entry = await page.locator('main article.entry[id]').first().getAttribute('id');
+  await page.evaluate(id => { const a = document.createElement('a'); a.href = `#${id}`; document.querySelector('main').append(a); a.click(); a.remove(); }, entry);
+  out.flash = await runningNow(page);
+
+  await open(page, '#ch-roster');
+  await settled(page);
+  await page.locator('[data-roster-code]').first().click();
+  out.tick = await runningNow(page);
+  await settled(page);
+  await page.locator('[data-roster-attr]').first().click();
+  out.filter = await runningNow(page);
+
+  await open(page, '#ch-wardrobe');
+  await settled(page);
+  await page.locator('.art-tr').first().click();
+  out.art = await runningNow(page);
+  return out;
+}
+
+test('A7 對照組：沒開減少動態時，階段 5 的每個互動都取樣得到動畫', async ({ page }) => {
+  const s = await stage5Samples(page);
+  for (const [k, v] of Object.entries(s)) expect(v.length, `${k}：${JSON.stringify(v)}`).toBeGreaterThan(0);
+  expect(s.flash, '跳到條目時落點閃框（不被換頁淡入蓋掉）').toContainEqual(expect.stringMatching(/^e7-flash@entry/));
+});
+
+test.describe('A7 減少動態：階段 5 的互動', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } });
+  test('A7 收合區點開、跳轉閃框、勾角色、篩選、神器說明都沒有動畫', async ({ page }) => {
+    const s = await stage5Samples(page);
+    expect(s).toEqual({ details: [], flash: [], tick: [], filter: [], art: [] });
+  });
+});
+
 test('A8 noindex', async ({ page }) => {
   await open(page);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', readContent('site.json').robots);

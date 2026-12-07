@@ -17,11 +17,6 @@
 .gband .stars { font-size: 12px; color: var(--gold); }
 .gband-notmine { margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--miss-bg); color: var(--miss); }
 .gband-en { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-/* 從頭像跳過來：角色列閃一次金色內框（取代 index.css 的通用閃框） */
-.gear-sec.flash { animation: none; }
-.gear-sec.flash > .gband { animation: gear-flash 1200ms var(--ease-out) 1; }
-@keyframes gear-flash { 0% { box-shadow: inset 0 0 0 3px var(--gold-ink); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
-
 .gear-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 0 0; }
 .gear-in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 13px; color: var(--muted); }
 .gear-in a {

@@ -147,7 +147,6 @@ export const asiaPeriod = (u: LastUpdate): string => `${u.value.week_start_date}
 export const bigAvatarCodes = (teams: Teams, gear: Gear): string[] =>
   [...new Set([...teams.flatMap(t => t.members), ...gear.gear.map(g => g.code)])].sort();
 
-/** 神器代碼 → 官方中文名（build/build.py:198-201） */
 /** 神器資訊（怎麼穿的神器名滑過／點一下）：星級、職業、效果。效果讀不乾淨（缺說明、缺數值、有沒代換的 {…}）時是 null */
 export interface ArtInfo { grade: number | null; job: string | null; text: string | null }
 
@@ -186,6 +185,7 @@ export function artifactInfo(list: ArtifactList, names: Iterable<string>): Recor
   return out;
 }
 
+/** 神器代碼 → 官方中文名（build/build.py:198-201） */
 export function artifactNames(list: ArtifactList): Map<string, string> {
   const out = new Map<string, string>();
   for (const page of list) for (const a of page.value.guide_list) out.set(a.artifact_code, a.artifact_name);

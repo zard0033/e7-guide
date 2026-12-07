@@ -27,6 +27,11 @@ describe('貼上還原', () => {
     expect(r.unknown).toEqual([]);
     expect(r.declared).toBe(SOME.length);
   });
+  test('轉貼時被縮排、冒號前多了空白也認得', () => {
+    const t = fmt(SOME).split('\n').map(l => (/^(火|水|木|光|暗)：/.test(l) ? '  ' + l.replace('：', ' ：') : l)).join('\n');
+    expect(t).toMatch(/^ {2}(火|水|木|光|暗) ：/m);
+    expect(new Set(parse(t).codes)).toEqual(new Set(SOME.map(h => h.code)));
+  });
   test('聊天軟體轉成半形括號、Windows 換行也認得；表頭和星級行不會被當成角色', () => {
     const t = fmt(SOME).replace(/（/g, '(').replace(/）/g, ')').replace(/\n/g, '\r\n');
     const r = parse(t);

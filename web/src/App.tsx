@@ -16,7 +16,7 @@ function useSlashKey(open: () => void, enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
     const on = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey) return;
+      if (e.defaultPrevented || e.altKey || typeof e.key !== 'string') return; // 自動填入時 Chrome 會發沒有 key 的 keydown
       if (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.shiftKey) {
         e.preventDefault();
         open();

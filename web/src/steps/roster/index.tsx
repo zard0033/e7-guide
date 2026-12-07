@@ -227,16 +227,16 @@ function Wall() {
             <Fragment key="idle">
               <span className="who-count">已勾 <b className="num">{count}</b> 隻</span>
               <button type="button" className="who-btn" data-roster-action="clear" onClick={onClear}>清除</button>
-              <button type="button" className="who-btn" aria-expanded={restoring} data-roster-action="restore"
+              <button type="button" className="who-btn" aria-expanded={restoring} aria-controls="who-restore" data-roster-action="restore"
                 onClick={() => (restoring ? closeRestore() : setRestoring(true))}>貼上還原</button>
               <button type="button" className="who-btn is-main" data-roster-action="copy" onClick={onCopy}>複製</button>
             </Fragment>
           )}
         </div>
         {restoring && (
-          <div className="who-restore" data-roster-restore="">
+          <div className="who-restore" id="who-restore" data-roster-restore="">
             <label className="who-restore-h" htmlFor="who-paste">貼上之前按「複製」得到的整段文字，就能把勾選找回來。</label>
-            <textarea id="who-paste" rows={5} value={pasted} spellCheck={false} placeholder="Epic Seven（第七史詩）原石鑄界（Foundry）伺服器　我的角色…"
+            <textarea id="who-paste" autoFocus rows={5} value={pasted} spellCheck={false} placeholder="Epic Seven（第七史詩）原石鑄界（Foundry）伺服器　我的角色…"
               onChange={e => { setPasted(e.target.value); setPlan(null); }} />
             {plan ? (
               <div className="who-row">

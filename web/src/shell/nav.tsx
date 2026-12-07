@@ -133,11 +133,21 @@ function openOuter(el: Element) {
   for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
 }
 
+const FLASH = 'e7-flash';
+
+/** 跳轉落點閃一下內框（舊頁 app.js:255）：條目 ink 1400ms；配裝角色列閃頂端那條 .gband、gold-ink 1200ms。
+ *  用 Web Animations 播，不用 class：換頁淡入（index.css「進場」）的選擇器比較具體，class 的 animation 會被蓋掉。
+ *  減少動態時不播。連續跳同一處時先停掉上一次再重播。 */
 function flash(el: Element) {
-  el.classList.remove('flash');
-  void (el as HTMLElement).offsetWidth; // 連續跳同一處時重新開始動畫
-  el.classList.add('flash');
-  setTimeout(() => el.classList.remove('flash'), 1400);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const gear = el.classList.contains('gear-sec') ? el.querySelector(':scope > .gband') : null;
+  const box = gear ?? el;
+  const color = getComputedStyle(document.documentElement).getPropertyValue(gear ? '--gold-ink' : '--ink').trim();
+  for (const a of box.getAnimations()) if (a.id === FLASH) a.cancel();
+  box.animate(
+    [{ boxShadow: `inset 0 0 0 3px ${color}` }, { boxShadow: 'inset 0 0 0 0 transparent' }],
+    { id: FLASH, duration: gear ? 1200 : 1400, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+  );
 }
 
 function useMedia(query: string): boolean {

@@ -162,14 +162,13 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 @media (max-width: 400px) { .back-btn span { display: none; } }
 
 /* 手機抽屜（Base UI Drawer，swipeDirection left）：從左側滑出同一份導覽；手指往左拖會跟著走，放開夠遠或甩得夠快就關。
-   拖動中 transition 歸零（跟手），放開後關閉的時間按甩動力道縮短（--drawer-swipe-strength 0.1–1）；離場比進場快。 */
+   拖動中 transition 歸零（跟手），放開後抽屜關閉的時間按甩動力道縮短（--drawer-swipe-strength 0.1–1，Base UI 只給 Popup，遮罩固定 200ms 淡出）；離場比進場快。 */
 .drawer-scrim {
   position: fixed; inset: 0; z-index: 90; background: var(--scrim);
   opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 200ms ease;
 }
 .drawer-scrim[data-starting-style], .drawer-scrim[data-ending-style] { opacity: 0; }
 .drawer-scrim[data-swiping] { transition-duration: 0ms; }
-.drawer-scrim[data-ending-style] { transition-duration: calc(var(--drawer-swipe-strength, 1) * 200ms); }
 .drawer-viewport { position: fixed; inset: 0; z-index: 91; }
 .drawer {
   position: absolute; top: 0; bottom: 0; left: 0; width: min(320px, 86vw); outline: none;
@@ -400,10 +399,6 @@ a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; tex
 .site-footer a { color: var(--muted); text-decoration: underline 1px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 @media (hover: hover) and (pointer: fine) { .site-footer a:hover { color: var(--ink); } }
 
-/* 跳轉落點閃一下（舊頁 app.js:255） */
-.flash { animation: flash 1400ms var(--ease-out) 1; }
-@keyframes flash { 0% { box-shadow: inset 0 0 0 3px var(--ink); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
-
 /* ---------- 進場（階段 5.1） ----------
    換頁：頁首金線由左畫出、英文大字淡入上移、內文與右欄跟著淡入；星軌上目前那顆星亮一次。
    章節與三步以 key 重掛（GuideView、StepsView），所以每次換頁都重播。只動 opacity／transform（星點的光暈除外，單一元素）。
@@ -417,7 +412,7 @@ a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; tex
   .page-head::after { animation: rule-draw 480ms var(--ease-out) backwards; }
   .page-word { animation: rise-in 360ms var(--ease-out) backwards; }
   .chapter > :not(.page-head), .h-page > :not(.page-head), .read > .cast { animation: fade-in 240ms var(--ease-out) 60ms backwards; }
-  /* 星點：章節星軌的下一關（速查組打開的那一刻才開始套用，所以點開時亮；預設打開的組隨頁面進場亮）、
+  /* 星點：章節星軌的下一關（速查組打開的那一刻才開始套用，所以點開時亮；深連結或上一頁還原時打開的組隨頁面進場亮）、
      星軌步驟的目前一步（勾掉一步、目前移到下一步時也會亮） */
   details.group.track[open] .stage.is-next::before { animation: star-ignite 600ms var(--ease-out) 200ms backwards; }
   .is-current .ss-step input { animation: star-ignite 600ms var(--ease-out) 100ms backwards; }

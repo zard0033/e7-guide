@@ -1,6 +1,6 @@
 // 收合區（<details>）被使用者點開時，內容淡入下移 200ms；收起不做動畫（要立刻收）。
-// 只認使用者的點擊（滑鼠或在 summary 上按 Enter／空白鍵都會發 click）：預設就打開的組在換章重掛時也會發 toggle，
-// 用 CSS 做的話每次換章都會再播一次，和頁面進場疊在一起。減少動態時不播（DESIGN.md「動態」）。
+// 只認使用者的點擊（滑鼠或在 summary 上按 Enter／空白鍵都會發 click）：程式打開的（深連結展開外層、上一頁還原開合）也會發 toggle，
+// 那些不播，免得和頁面進場疊在一起。減少動態時不播（DESIGN.md「動態」）。
 import { useEffect } from 'react';
 
 const REVEAL: Keyframe[] = [{ opacity: 0, transform: 'translateY(-4px)' }, {}];
@@ -14,6 +14,8 @@ export function useDetailsReveal(): void {
       const s = e.target instanceof Element ? e.target.closest('summary') : null;
       const d = s?.parentElement;
       clicked = d instanceof HTMLDetailsElement && !d.open ? d : null;
+      // 點擊被攔下（summary 裡的連結交給 nav.tsx）就不會 toggle；下一格清掉，免得之後程式打開它時誤播
+      if (clicked) requestAnimationFrame(() => { clicked = null; });
     };
     const onToggle = (e: Event) => {
       const d = e.target;

@@ -1,6 +1,6 @@
 // A18 手機手勢（階段 5.4，web/src/shell/Frame.tsx 的 RailDrawer、swipe.ts）：
 // - 抽屜打開後，手指往左拖夠遠就關；只拖一點點放開會彈回、抽屜還開著。
-// - 章節內容上往左滑到下一章、往右滑到上一章（導覽順序）；在能橫捲的角色列上、斜著捲、貼著螢幕邊起手都不切。
+// - 章節內容上往左滑到下一章、往右滑到上一章（導覽順序）；在能橫捲的角色列上、斜著捲、貼著螢幕邊起手、輸入框有焦點時都不切。
 // iPhone 實機（Safari 的邊緣上一頁手勢、慣性捲動中途起手）要另外手動看。
 // 觸控用 CDP Input.dispatchTouchEvent（只有 Chromium 有），context 開 hasTouch。
 import { expect, test } from '@playwright/test';
@@ -60,7 +60,7 @@ test.describe('A18 左右滑切章', () => {
 
   test('A18 甩一下（短而快）也切', async ({ page }) => {
     const [x, y] = await headPoint(page);
-    await drag(page, [x + 25, y], [x - 25, y], { steps: 2, stepMs: 0 }); // CDP 每步來回就要幾十 ms，不再另外等
+    await drag(page, [x + 30, y], [x - 30, y], { steps: 1, stepMs: 0 }); // 60px 不到拖滿門檻，只能靠甩；CDP 每步來回就要幾十 ms，一步拖完、不另外等
     await expect.poll(() => view(page)).toBe('ch-modes');
   });
 
@@ -69,12 +69,28 @@ test.describe('A18 左右滑切章', () => {
     expect(await cast.evaluate(el => el.scrollWidth > el.clientWidth), '前提：角色列能橫捲').toBe(true);
     const c = await cast.boundingBox();
     const cy = c.y + c.height / 2;
+    const stays = async why => { await page.waitForTimeout(300); expect(await view(page), why).toBe('ch-abyss'); };
     await drag(page, [c.x + c.width - 40, cy], [c.x + 40, cy]);
+    await stays('在能橫捲的角色列上');
     const [x, y] = await headPoint(page);
     await drag(page, [x + 60, y], [x - 60, y + 80]);
+    await stays('斜著捲');
     await drag(page, [20, y], [200, y]); // main 從 x=16 起，20 在內文裡、離螢幕邊 < 24
+    await stays('貼著螢幕邊起手');
     await drag(page, [x + 30, y], [x - 30, y], { steps: 10, stepMs: 40 });
-    await page.waitForTimeout(400);
-    expect(await view(page)).toBe('ch-abyss');
+    await stays('拖太短又慢');
   });
+});
+
+test('A18 貼上框有焦點時（鍵盤開著、貼到一半）滑動不切章', async ({ page }) => {
+  await open(page, '#ch-roster');
+  await page.locator('[data-roster-action="restore"]').click();
+  await expect(page.locator('[data-roster-restore] textarea')).toBeFocused();
+  await page.locator('[data-roster-restore] textarea').fill('貼到一半');
+  const b = await page.locator('main .page-head').boundingBox();
+  const y = b.y + b.height / 2;
+  await drag(page, [b.x + b.width / 2 + 70, y], [b.x + b.width / 2 - 70, y]);
+  await page.waitForTimeout(400);
+  expect(await page.locator('html').getAttribute('data-view')).toBe('ch-roster');
+  await expect(page.locator('[data-roster-restore] textarea')).toHaveValue('貼到一半');
 });

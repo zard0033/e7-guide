@@ -94,8 +94,8 @@ test('A5 面板：Ctrl+K 也開；用鍵盤開關沒有動畫、用滑鼠開有�
   await expect(input).toBeFocused();
   expect(await running(page), '鍵盤打開').toEqual([]);
   await page.keyboard.press('Escape');
+  expect(await running(page), 'Esc 關掉（按下後的下一格就取樣，面板還沒卸下）').toEqual([]);
   await expect(input).toBeHidden();
-  expect(await running(page), 'Esc 關掉').toEqual([]);
 
   // 對照組：滑鼠點開要看得到展開動畫，否則上面的空陣列沒有意義
   const trigger = page.locator('[data-search-open]');
@@ -105,4 +105,8 @@ test('A5 面板：Ctrl+K 也開；用鍵盤開關沒有動畫、用滑鼠開有�
   const i = await input.boundingBox();
   expect(Math.abs(i.x - t.x), `輸入框 x ${i.x} 對頂列搜尋框 x ${t.x}`).toBeLessThanOrEqual(2);
   expect(Math.abs(i.y - t.y), `輸入框 y ${i.y} 對頂列搜尋框 y ${t.y}`).toBeLessThanOrEqual(2);
+  // 對照組：滑鼠按「關閉」要看得到收起動畫，否則上面「Esc 關掉」的空陣列沒有意義
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: '關閉' }).click();
+  expect(await running(page), '滑鼠關掉').not.toEqual([]);
 });
