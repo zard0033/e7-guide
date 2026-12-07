@@ -1,8 +1,6 @@
 // 搜尋引擎（D7）：原樣移植舊頁 build/content/app.js 的斷詞器（:1-20）、同義詞展開（:22-29）、MiniSearch 參數（:91-96）、
 // 結果篩選（:210-219，0.2 截斷在 :218）與摘要、標示（:33-60）。MiniSearch 版本鎖 7.2.0：npm 上 7.1.3 和 7.2.0 的
 // dist/umd/index.js 都和舊頁內嵌那份逐位元相同（build/content/index.orig.html:292-2305）。純 TypeScript，Node 也能跑。
-// 和舊頁刻意不同的兩處（2026-12-07，舊基準退役後）：查詢的詞去重、同義詞被別組更長的詞蓋住的不算。
-// 都是為了讓同一組同義詞的名字搜出來一樣（tests/search.test.mjs）。
 import MiniSearch, { type SearchResult } from 'minisearch';
 import type { CorpusDoc } from './corpus.ts';
 
@@ -28,26 +26,13 @@ export function tokenize(text: string): string[] {
   return out;
 }
 
-/**
- * 查詢裡出現了哪幾組同義詞（組的索引，由小到大）。被別組更長的詞整個蓋住的不算：
- * 「月光書籤」不帶進「書籤」那組、「異界裝」不帶進「異界」那組。
- */
-export function matchedGroups(q: string, synonyms: readonly (readonly string[])[]): number[] {
-  const lq = q.normalize('NFKC').toLowerCase();
-  const spans: { g: number; s: number; e: number }[] = [];
-  synonyms.forEach((group, g) => {
-    for (const w of group) {
-      const lw = w.toLowerCase();
-      for (let i = lq.indexOf(lw); i !== -1; i = lq.indexOf(lw, i + 1)) spans.push({ g, s: i, e: i + lw.length });
-    }
-  });
-  const covered = (a: (typeof spans)[number]) => spans.some(b => b.g !== a.g && b.s <= a.s && b.e >= a.e && b.e - b.s > a.e - a.s);
-  return [...new Set(spans.filter(a => !covered(a)).map(a => a.g))].sort((a, b) => a - b);
-}
-
 /** 查詢裡出現同義詞組的任一個詞，就把整組加進查詢 */
 function expandQuery(q: string, synonyms: readonly (readonly string[])[]): string {
-  const extra = matchedGroups(q, synonyms).flatMap(g => synonyms[g]!);
+  const lq = q.normalize('NFKC').toLowerCase();
+  const extra: string[] = [];
+  for (const group of synonyms) {
+    if (group.some(w => lq.includes(w.toLowerCase()))) extra.push(...group);
+  }
   return extra.length ? q + ' ' + extra.join(' ') : q;
 }
 
@@ -75,12 +60,11 @@ export function createSearch(corpus: readonly CorpusDoc[], synonyms: readonly (r
   return q => {
     const query = q.trim();
     if (!query) return { query, terms: [], guide: [], raw: [] };
-    // 每個詞只算一次：舊頁把整組同義詞接在查詢後面，打的那個詞會算兩次，同一組的名字搜出來第一筆不同（tests/search.test.mjs）
-    const unique = [...new Set(tokenize(expandQuery(query, synonyms)))];
-    const terms = [...unique].sort((a, b) => b.length - a.length);
+    const expanded = expandQuery(query, synonyms);
+    const terms = [...new Set(tokenize(expanded))].sort((a, b) => b.length - a.length);
     // 問題裡有數字（3-4-9、深淵92）多半是在查某一關，關卡筆記優先
     const stageBoost = /\d/.test(query) ? 2 : 0.85;
-    const hits: SearchResult[] = index.search(unique.join(' '), {
+    const hits: SearchResult[] = index.search(expanded, {
       boostDocument: (_id, _term, stored) => (stored && stored.kind === 'raw' ? 0.5 : stored && stored.kind === 'stage' ? stageBoost : 1),
     });
     const top = hits.length ? hits[0]!.score : 0;

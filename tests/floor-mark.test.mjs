@@ -1,6 +1,7 @@
 // 章節「你在這」與星軌標示的推導（web/src/guide/floorMark.ts），以及它和真的 content/ 對得上。
 import { describe, expect, test } from 'vitest';
-import { TRACK_DEFS, bandContains, floorNumber, stagePos, storyPos, trackMarks } from '../web/src/guide/floorMark.ts';
+import { floorNumber, storyPos } from '../web/src/content/progress.ts';
+import { TRACK_DEFS, bandContains, stagePos, trackMarks } from '../web/src/guide/floorMark.ts';
 import { loadContent } from './content-load.mjs';
 
 describe('進度與關卡代碼的讀法', () => {

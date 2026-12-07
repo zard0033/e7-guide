@@ -19,10 +19,13 @@ describe('節點到了沒', () => {
   test('沒有 at 的節點永遠算還沒到', () => {
     expect(nextState('雙足飛龍', '異界', undefined)).toEqual({ reached: false, left: null });
   });
-  test('首頁顯示第一條還沒到的', () => {
-    const next = [{ k: 'a', at: '第 7 階' }, { k: 'b', at: '第 40 階' }, { k: 'c' }];
+  test('首頁顯示第一條寫了 at 且還沒到的；放在前面的附註（沒寫 at）不會卡住卡片', () => {
+    const next = [{ k: '附註' }, { k: 'a', at: '第 7 階' }, { k: 'b', at: '第 40 階' }];
     expect(firstPending('光輝的里程碑', '第 29 階', next)?.k).toBe('b');
-    expect(firstPending('光輝的里程碑', '第 40 階', next)?.k).toBe('c');
+    expect(firstPending('光輝的里程碑', '第 40 階', next)).toBeUndefined();
+  });
+  test('沒刻度的模式（討伐）顯示第一條', () => {
+    expect(firstPending('雙足飛龍', '異界', [{ k: '現在' }, { k: '之後' }])?.k).toBe('現在');
   });
 });
 
@@ -37,9 +40,13 @@ function problemsAfter(rule, edit) {
 const mode = (plan, m) => plan.progress.find(p => p.mode === m);
 
 describe('progress 規則抓得到錯', () => {
+  test('有刻度的模式，寫了 at 的都到了就要補，前面有沒寫 at 的附註也一樣（繼承者之路的「獎勵」）', () => {
+    const found = problemsAfter('progress', ({ plan }) => { mode(plan, '繼承者之路').now = '第 70 組'; });
+    expect(found).toEqual(['mine/plan.json progress 繼承者之路：寫了 at 的節點都已經到了（進度 第 70 組），補上新的節點']);
+  });
   test('進度推過所有有 at 的節點，又沒有不寫 at 的：要補新節點', () => {
     const found = problemsAfter('progress', ({ plan }) => { mode(plan, '深淵').now = '120 層'; });
-    expect(found).toEqual(['mine/plan.json progress 深淵：下一步都已經到了（進度 120 層），補上新的節點']);
+    expect(found).toEqual(['mine/plan.json progress 深淵：寫了 at 的節點都已經到了（進度 120 層），補上新的節點']);
   });
   test('at 讀不出數字、沒刻度的模式寫了 at', () => {
     const found = problemsAfter('progress', ({ plan }) => {
@@ -73,7 +80,7 @@ describe('expires 規則抓得到錯', () => {
       expires.splice(0, expires.length, at);
       mode(plan, '深淵').now = '90 層';
     });
-    expect(found).toEqual(['mine/expires.json「推深淵 70 → 90」：深淵已經到 90 層（條件是到 90 層 就過期）：重寫這句，再更新或刪掉這條']);
+    expect(found).toEqual(['mine/expires.json「推深淵 70 → 90」：深淵已經到 90 層（過期條件：到 90 層）：重寫這句，再更新或刪掉這條']);
   });
   test('句子已經改寫、找不到了：提醒刪掉這條', () => {
     const found = problemsAfter('expires', ({ expires }) => { expires.push({ text: '不存在的句子', until: [{ status: 'x' }] }); });

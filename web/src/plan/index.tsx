@@ -40,7 +40,6 @@ const nickOf = (code: string) => {
   return h.name.length <= 4 || !h.nick ? h.name : h.nick.split('、')[0]!;
 };
 
-/** 出處連結（plan.js:7-9）：條目 id 跳站內，http 開頭是粉絲站 */
 function Av({ code, size, big }: { code: string; size: number; big?: boolean }) {
   const src = big ? bigAvatarSrc(code) : avatarSrc(code);
   return src ? <img className="pav" src={src} width={size} height={size} alt="" loading="lazy" decoding="async" draggable={false} /> : null;

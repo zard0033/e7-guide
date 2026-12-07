@@ -4,9 +4,6 @@
 
 import { floorNumber, storyPos } from '../content/progress.ts';
 
-// 深淵層數、主線進度的讀法和首頁、建置檢查共用（content/progress.ts）
-export { floorNumber, storyPos };
-
 /** 主線關卡代碼「3-8-7」「3-2」→ 308、302（只看 Episode 與章）；認不得回傳 null */
 export function stagePos(key: string): number | null {
   const m = /^\s*(\d+)-(\d+)/.exec(key);

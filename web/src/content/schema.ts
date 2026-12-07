@@ -145,7 +145,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     })).min(1),
   });
   const Plan = obj({
-    // at：進度到了這裡就算「已到」，寫法同該模式的 now（content/progress.ts 的 SCALES）
+    // at：進度到了這裡就算「已到」，寫法同該模式的 now（web/src/content/progress.ts 的 SCALES）
     progress: z.array(obj({ mode: text, now: text, next: z.array(obj({ k: text, text, src: text, at: text.optional() })).min(1) })),
     plan: z.array(obj({
       tier: z.enum(['now', 'next', 'later']), code, alias: text, transit: z.boolean().optional(), why: text, target: text, gear: text, src: id,

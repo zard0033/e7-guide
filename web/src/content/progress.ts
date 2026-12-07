@@ -41,19 +41,29 @@ export interface NextState {
   left: string | null;
 }
 
-/** progress.next 一條的狀態。沒有 at 的條目永遠算「還沒到」。讀不懂時丟錯（建置時 validate.ts 的 progress 規則已擋下）。 */
-export function nextState(mode: string, now: string, at: string | undefined): NextState {
-  if (at === undefined) return { reached: false, left: null };
+/** 進度 now 到了 at 沒有（now ≥ at）。這個模式沒有刻度、或讀不出數字時回傳 null。建置檢查和畫面都用這一支。 */
+export function reached(mode: string, now: string, at: string): boolean | null {
   const scale = SCALES[mode];
-  if (!scale) throw new Error(`模式「${mode}」沒有刻度，不能寫 at`);
-  const n = scale.parse(now);
-  const a = scale.parse(at);
-  if (n === null || a === null) throw new Error(`「${mode}」讀不懂：now「${now}」、at「${at}」`);
-  if (n >= a) return { reached: true, left: null };
-  return { reached: false, left: scale.unit ? `再 ${a - n} ${scale.unit}` : null };
+  const n = scale?.parse(now) ?? null;
+  const a = scale?.parse(at) ?? null;
+  return n === null || a === null ? null : n >= a;
 }
 
-/** 首頁模式卡要顯示的那一條：第一條還沒到的 */
+/** progress.next 一條的狀態。沒有 at 的條目是附註，不算到不到。讀不懂時丟錯（建置時 validate.ts 的 progress 規則已擋下）。 */
+export function nextState(mode: string, now: string, at: string | undefined): NextState {
+  if (at === undefined) return { reached: false, left: null };
+  const r = reached(mode, now, at);
+  if (r === null) throw new Error(`「${mode}」讀不懂：now「${now}」、at「${at}」`);
+  if (r) return { reached: true, left: null };
+  const scale = SCALES[mode]!;
+  return { reached: false, left: scale.unit ? `再 ${scale.parse(at)! - scale.parse(now)!} ${scale.unit}` : null };
+}
+
+/**
+ * 首頁模式卡要顯示的那一條。有刻度的模式：第一條寫了 at 且還沒到的（沒寫 at 的是附註，放在前面也不會卡住卡片）；
+ * 沒刻度的模式（討伐）：第一條。
+ */
 export function firstPending<T extends { at?: string | undefined }>(mode: string, now: string, next: readonly T[]): T | undefined {
-  return next.find(x => !nextState(mode, now, x.at).reached);
+  if (!SCALES[mode]) return next[0];
+  return next.find(x => x.at !== undefined && !nextState(mode, now, x.at).reached);
 }

@@ -1,16 +1,14 @@
 // 搜尋結果對不對（舊頁基準在階段 4 退役後，A5 只測鍵盤）。期望值都從 content/ 推，改內容不必重錄。
-import path from 'node:path';
+// 同義詞「同一組搜出來一樣」沒有放進來：試過的寫法都會讓一般的名字搜尋變差，見 docs/roadmap.md「搜尋排序」。
 import { describe, expect, test } from 'vitest';
 import { buildSiteData } from '../web/src/content/sitedata.ts';
 import { validateContent } from '../web/src/content/validate.ts';
 import { buildCorpus } from '../web/src/search/corpus.ts';
-import { createSearch, matchedGroups } from '../web/src/search/engine.ts';
-import { fsAssets, readContent } from '../web/vite-content.ts';
-import { ROOT } from './content-load.mjs';
+import { createSearch } from '../web/src/search/engine.ts';
+import { iconAssets, loadContent } from './content-load.mjs';
 
-const assets = fsAssets(path.join(ROOT, 'web', 'public', 'assets', 'icons'));
-const { content } = validateContent(readContent(path.join(ROOT, 'content')).input, assets);
-const data = buildSiteData(content, assets);
+const { content } = validateContent(loadContent(), iconAssets);
+const data = buildSiteData(content, iconAssets);
 const groups = data.aliases.synonyms.map(g => g.names);
 const search = createSearch(buildCorpus(data), groups);
 const rows = data.chapters.flatMap(ch => ch.items.flatMap(it => (it.kind === 'stages' ? it.stages : [])));
@@ -26,28 +24,6 @@ describe('搜尋結果', () => {
     }
     expect(byKey.size).toBeGreaterThan(0);
     expect(wrong).toEqual([]);
-  });
-
-  test('同義詞：展開成同樣幾組的名字，第一筆結果相同（「龍討伐」同時屬於兩組，只和自己比）', () => {
-    const bucket = new Map();
-    for (const n of new Set(groups.flat())) {
-      const key = matchedGroups(n, groups).join(',');
-      bucket.set(key, [...(bucket.get(key) ?? []), n]);
-    }
-    const wrong = [];
-    for (const names of bucket.values()) {
-      const firsts = names.map(n => search(n).guide[0]?.id);
-      if (new Set(firsts).size !== 1) wrong.push(names.map((n, i) => `${n}→${firsts[i]}`).join('、'));
-    }
-    expect([...bucket.values()].filter(ns => ns.length > 1).length, '要有可以互相比的名字').toBeGreaterThan(groups.length / 2);
-    expect(wrong).toEqual([]);
-  });
-
-  test('被別組更長的詞蓋住的不算', () => {
-    const idx = names => groups.findIndex(g => g.includes(names));
-    expect(matchedGroups('月光書籤', groups)).toEqual([idx('月光書籤')]);
-    expect(matchedGroups('異界裝', groups)).toEqual([idx('異界裝')]);
-    expect(matchedGroups('龍討伐', groups)).toEqual([idx('打龍'), idx('飛龍')].sort((a, b) => a - b));
   });
 
   test('結果數：攻略最多 8 筆、原文最多 5 筆', () => {
