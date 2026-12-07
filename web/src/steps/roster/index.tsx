@@ -1,5 +1,7 @@
 // 我有誰（計畫 3.5、DESIGN.md「我有誰 tile」）：上方是角色勾選牆，下方是 roster 條目的說明。
 // 功能照舊頁 build/content/roster.js：屬性與星級篩選、名字搜尋、只看已勾、清除（先確認）、複製預覽與備援、複製（D8）。
+// 階段 5.3 加：貼上還原（手機 Safari 7 天沒點會清掉儲存，靠之前複製的文字還原）、勾上時那一格的勾彈一下、
+// 按篩選鈕時格子淡入（打字不做：每個鍵都會觸發）。動畫用 Web Animations，減少動態時不播。
 // 版面照樣張 C：分「有 N」「還沒有 N」兩組，有的頭像右下打勾，沒有的只把頭像變灰。
 // 整面牆包在 #roster-app 裡：它是操作介面，tests/baseline/chrome-selectors.json 把它排除在文字比對之外。
 // 勾選只經過 useRoster()（e7-guide-roster）；篩選留在畫面狀態，不存。
@@ -14,12 +16,15 @@ import { useRoster } from '@/shell/roster.ts';
 import { cn } from '@/ui/cn.ts';
 import { Sigil, Stars, elClass } from '@/ui/glyphs.tsx';
 import { Avatar } from '@/ui/hero.tsx';
-import { GRADES, WALL, copyText, type WallHero } from './copy.ts';
+import { GRADES, WALL, copyText, parseCopy, type Parsed, type WallHero } from './copy.ts';
 import './roster.css';
 
 /** 篩選（roster.js:19）：grade 0＝全部，attr -1＝全部 */
 interface Filter { grade: number; attr: number; q: string; mine: boolean }
 const NO_FILTER: Filter = { grade: 0, attr: -1, q: '', mine: false };
+
+const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'; // --ease-out
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** 狀態訊息：預設 2.5 秒後消失，keep 時留著（roster.js:49-53） */
 function useMessage() {
@@ -50,7 +55,7 @@ const Tile = memo(function Tile({ h, on, onToggle }: { h: WallHero; on: boolean;
 });
 
 function Wall() {
-  const { owned, toggle, replace, saveFailed } = useRoster();
+  const { codes, owned, toggle, replace, saveFailed } = useRoster();
   const [f, setF] = useState<Filter>(NO_FILTER);
   const [confirming, setConfirming] = useState(false);
   const [msg, say] = useMessage();
@@ -58,7 +63,12 @@ function Wall() {
   const previewRef = useRef<HTMLDetailsElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const refocus = useRef<string | null>(null);
+  /** 剛勾上的那一隻：換組重掛後，只有它的勾彈一下（進頁、篩選時重掛的勾不彈） */
+  const popped = useRef<string | null>(null);
   const set = (p: Partial<Filter>) => setF(x => ({ ...x, ...p }));
+  const [restoring, setRestoring] = useState(false);
+  const [pasted, setPasted] = useState('');
+  const [plan, setPlan] = useState<Parsed | null>(null);
 
   // 認得的勾選（WALL 的順序）。存著的認不得的代碼不算數、不顯示，但照存（刻意不同 4）
   const mine = useMemo(() => WALL.filter(h => owned.has(h.code)), [owned]);
@@ -71,14 +81,58 @@ function Wall() {
   // 切換後格子會換到另一組（重新掛上）；用鍵盤切換的，把焦點帶到新位置
   const onToggle = useCallback((code: string, keyboard: boolean) => {
     if (keyboard) refocus.current = code;
+    popped.current = code;
     toggle(code);
   }, [toggle]);
   useEffect(() => {
+    const pop = popped.current;
+    popped.current = null;
+    if (pop && !reduced()) {
+      rootRef.current?.querySelector(`[data-roster-code="${pop}"] .who-tick`)
+        ?.animate([{ opacity: 0, transform: 'scale(0.6)' }, {}], { duration: 160, easing: EASE });
+    }
     const code = refocus.current;
     if (!code) return;
     refocus.current = null;
     rootRef.current?.querySelector<HTMLInputElement>(`[data-roster-code="${code}"] input`)?.focus();
   }, [owned]);
+
+  // 按篩選鈕（屬性、星級、只看已勾）時格子區淡入；第一次畫不播
+  const firstFilter = useRef(true);
+  useEffect(() => {
+    if (firstFilter.current) {
+      firstFilter.current = false;
+      return;
+    }
+    if (reduced()) return;
+    rootRef.current?.querySelectorAll('.who-tiles').forEach(el => el.animate([{ opacity: 0 }, {}], { duration: 120, easing: EASE }));
+  }, [f.attr, f.grade, f.mine]);
+
+  // 貼上還原：先解析、顯示認得幾隻，按「確定還原」才整份取代。一隻都不認得時不能還原（亂貼不會清掉勾選）。
+  // 存著的認不得的代碼照留（刻意不同 4）。
+  const onParse = () => {
+    const r = parseCopy(pasted);
+    if (!r.codes.length) {
+      setPlan(null);
+      say('認不得任何角色。請貼上「複製」產生的整段文字。', true);
+      return;
+    }
+    setPlan(r);
+    say('');
+  };
+  const doRestore = () => {
+    if (!plan) return;
+    const known = new Set(WALL.map(h => h.code));
+    replace([...plan.codes, ...codes.filter(c => !known.has(c))]);
+    say(`已還原 ${plan.codes.length} 隻。`);
+    setPlan(null);
+    setPasted('');
+    setRestoring(false);
+  };
+  const closeRestore = () => {
+    setRestoring(false);
+    setPlan(null);
+  };
 
   // clipboard API 不能用（file://、舊瀏覽器）：打開預覽、選取後用 execCommand（roster.js:117-124）
   const fallback = (t: string) => {
@@ -173,10 +227,35 @@ function Wall() {
             <Fragment key="idle">
               <span className="who-count">已勾 <b className="num">{count}</b> 隻</span>
               <button type="button" className="who-btn" data-roster-action="clear" onClick={onClear}>清除</button>
+              <button type="button" className="who-btn" aria-expanded={restoring} data-roster-action="restore"
+                onClick={() => (restoring ? closeRestore() : setRestoring(true))}>貼上還原</button>
               <button type="button" className="who-btn is-main" data-roster-action="copy" onClick={onCopy}>複製</button>
             </Fragment>
           )}
         </div>
+        {restoring && (
+          <div className="who-restore" data-roster-restore="">
+            <label className="who-restore-h" htmlFor="who-paste">貼上之前按「複製」得到的整段文字，就能把勾選找回來。</label>
+            <textarea id="who-paste" rows={5} value={pasted} spellCheck={false} placeholder="Epic Seven（第七史詩）原石鑄界（Foundry）伺服器　我的角色…"
+              onChange={e => { setPasted(e.target.value); setPlan(null); }} />
+            {plan ? (
+              <div className="who-row">
+                <span className="who-ask">
+                  認得 {plan.codes.length} 隻
+                  {plan.unknown.length > 0 && `，認不得 ${plan.unknown.length} 個：${plan.unknown.join('、')}`}
+                  {plan.declared !== null && plan.declared !== plan.codes.length && `；原文寫共 ${plan.declared} 隻，可能沒貼完整`}
+                  {count > 0 ? `。會取代目前勾的 ${count} 隻。` : '。'}
+                </span>
+                <button type="button" className="who-btn" data-roster-action="restore-cancel" onClick={() => setPlan(null)}>取消</button>
+                <button type="button" className="who-btn is-main" data-roster-action="restore-confirm" onClick={doRestore}>確定還原</button>
+              </div>
+            ) : (
+              <div className="who-row">
+                <button type="button" className="who-btn is-main" data-roster-action="restore-parse" disabled={!pasted.trim()} onClick={onParse}>還原</button>
+              </div>
+            )}
+          </div>
+        )}
         <p className="who-msg" role="status">{msg}</p>
         {saveFailed && <p className="who-msg is-warn" role="alert">這個瀏覽器存不了勾選，重新整理後會消失。複製前別關頁面。</p>}
         <details className="who-preview" ref={previewRef}>
