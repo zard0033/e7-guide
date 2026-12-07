@@ -181,7 +181,12 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const EquipStats = guideList(loose({ equip_name: text, specific_gravity: z.number() }));
   // 排名後段有沒名字的神器（ar_c2007.json 的 eff1w），只取前幾名，所以名字可以沒有
   const ArtifactStats = guideList(loose({ artifact_name: text.optional(), specific_gravity: z.number() }));
-  const ArtifactList = z.array(guideList(loose({ artifact_code: id, artifact_name: id })));
+  // 神器資訊（階段 5.3）：效果說明 info_text 的 @、@@ 對 level_list 第 1、2 組數值；有的神器沒有說明（暴君的血統）
+  const ArtLevel = loose({ lv01: text, lv_max: text });
+  const ArtifactList = z.array(guideList(loose({
+    artifact_code: id, artifact_name: id,
+    grade: z.number().optional(), job_code: text.optional(), info_text: text.optional(), level_list: z.array(ArtLevel).optional(),
+  })));
   const LastUpdate = loose({ value: loose({ week_start_date: text, week_end_date: text }) });
 
   return {

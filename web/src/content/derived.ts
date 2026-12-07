@@ -148,6 +148,44 @@ export const bigAvatarCodes = (teams: Teams, gear: Gear): string[] =>
   [...new Set([...teams.flatMap(t => t.members), ...gear.gear.map(g => g.code)])].sort();
 
 /** 神器代碼 → 官方中文名（build/build.py:198-201） */
+/** 神器資訊（怎麼穿的神器名滑過／點一下）：星級、職業、效果。效果讀不乾淨（缺說明、缺數值、有沒代換的 {…}）時是 null */
+export interface ArtInfo { grade: number | null; job: string | null; text: string | null }
+
+/** 官方職業代碼 → 中文；NN（不限職業）不顯示 */
+const JOB: Readonly<Record<string, string>> = { knight: '騎士', warrior: '戰士', assassin: '盜賊', ranger: '射手', mage: '魔導士', manauser: '精靈師' };
+const trimZero = (v: string) => v.replace(/\.0(?=%?$)/, '');
+
+/**
+ * 效果說明：連續 k 個 @ 換成 levels 第 k 組的「1 級～滿級」數值（兩者相同只寫一個，去掉 .0）；字面的 \n（兩個字元）換成換行。
+ * 官方 269 件全照這條規則（@ 對第 1 組、@@ 對第 2 組…）。
+ */
+export function artEffect(info: string | undefined, levels: readonly { lv01: string; lv_max: string }[] | undefined): string | null {
+  if (!info) return null;
+  let bad = false;
+  const t = info.replace(/\\n/g, '\n').replace(/@+/g, run => {
+    const l = levels?.[run.length - 1];
+    if (!l) {
+      bad = true;
+      return run;
+    }
+    const [a, b] = [trimZero(l.lv01), trimZero(l.lv_max)];
+    return a === b ? b : `${a}～${b}`;
+  });
+  return bad || /[@{}]/.test(t) ? null : t;
+}
+
+/** 這些神器名的資訊（官方清單裡找不到的名字不收） */
+export function artifactInfo(list: ArtifactList, names: Iterable<string>): Record<string, ArtInfo> {
+  const byName = new Map(list.flatMap(page => page.value.guide_list).map(a => [a.artifact_name, a]));
+  const out: Record<string, ArtInfo> = {};
+  for (const n of names) {
+    const a = byName.get(n);
+    if (!a) continue;
+    out[n] = { grade: a.grade ?? null, job: (a.job_code && JOB[a.job_code]) || null, text: artEffect(a.info_text, a.level_list) };
+  }
+  return out;
+}
+
 export function artifactNames(list: ArtifactList): Map<string, string> {
   const out = new Map<string, string>();
   for (const page of list) for (const a of page.value.guide_list) out.set(a.artifact_code, a.artifact_name);

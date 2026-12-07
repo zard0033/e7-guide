@@ -12,6 +12,7 @@ import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
 import { Sigil, Stars, elClass } from '@/ui/glyphs.tsx';
 import { Emph, HeroText, useLacking } from '@/ui/hero.tsx';
+import { ArtName } from './ArtName.tsx';
 import './gear.css';
 
 type GearHero = Gear['gear'][number];
@@ -84,7 +85,7 @@ function BuildCard({ g, b, i }: { g: GearHero; b: Build; i: number }) {
         <a className="build-g8" href={g.page} target="_blank" rel="noopener" title={`Game8 ${b.name}`}>G8</a>
       </header>
       <dl className="brows">
-        <Row k="神器" className="art"><ArtIcon name={b.art} />{b.art}</Row>
+        <Row k="神器" className="art"><ArtName name={b.art} icon={<ArtIcon name={b.art} />} /></Row>
         <Row k="套裝" className="sets">
           {b.sets.map(([n, names, note], j) => (
             <span className="set" key={j}>
@@ -149,7 +150,7 @@ function Mains({ g }: { g: GearHero }) {
 function Bar({ name, pct, art }: { name: string; pct: number; art?: boolean }) {
   return (
     <li>
-      <span className="ubar-name">{art ? <ArtIcon name={name} /> : <SetIcon name={name} />}{name}</span>
+      <span className="ubar-name">{art ? <ArtName name={name} icon={<ArtIcon name={name} />} /> : <><SetIcon name={name} />{name}</>}</span>
       <span className="ubar"><i style={{ width: `${Math.min(100, pct)}%` }} /></span>
       <span className="ubar-pct num">{pct.toFixed(1)}%</span>
     </li>

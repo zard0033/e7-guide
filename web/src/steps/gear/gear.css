@@ -87,3 +87,29 @@ table.mtab tr.mtab-note td { border-top: 0; padding-top: 0; font-size: 12.5px; c
 .gear-sec .ubar-pct { text-align: right; font-size: 15px; font-weight: 700; }
 .gear-sec .author p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
 .gear-sec .author p > b { margin-right: 6px; color: var(--ink); font-weight: 800; }
+
+/* 神器資訊（ArtName.tsx，階段 5.3）：神器名是觸發鈕（虛線底線表示能看資訊），彈出卡從名字長出來 */
+.art-tr {
+  display: inline-flex; align-items: center; gap: inherit; min-width: 0; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: help;
+}
+.art-tr-n { text-decoration: underline dotted var(--line-2); text-underline-offset: 4px; overflow: hidden; text-overflow: ellipsis; }
+.art-tr:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .art-tr:hover .art-tr-n { text-decoration-color: var(--ink-2); } }
+.art-pos { z-index: 80; }
+.art-pop {
+  box-sizing: border-box; width: min(320px, calc(100vw - 24px)); padding: 12px 14px; border-radius: 10px;
+  background: var(--panel-2); border: 1px solid var(--line-2); box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  color: var(--ink); font-size: 14px; line-height: 1.6; outline: none;
+  transform-origin: var(--transform-origin);
+}
+.art-pop-h { margin: 0; font-size: 16px; font-weight: 800; }
+.art-pop-meta { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; font-size: 13px; color: var(--muted); }
+.art-pop-grade svg { width: 12px; height: 12px; }
+.art-pop-t { margin: 0; white-space: pre-line; color: var(--ink-2); }
+.art-pop-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .art-pop { transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out); }
+  .art-pop[data-starting-style], .art-pop[data-ending-style] { opacity: 0; transform: scale(0.97); }
+  .art-pop[data-ending-style] { transition-duration: 100ms; }
+}
