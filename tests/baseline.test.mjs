@@ -36,9 +36,7 @@ const Meta = z.object({
   }).strict(),
   counts: z.object({
     ids: positive, queries: positive, corpus: positive,
-    copyChromiumChars: positive, copyWebkitChars: positive, copyChromiumBytes: positive, copyWebkitBytes: positive,
   }).strict(),
-  copyTextsIdentical: z.boolean(),
 }).strict();
 
 const ChromeSelectors = z.array(z.object({ selector: str, reason: str, newSiteOnly: z.literal(true).optional() }).strict()).min(1);

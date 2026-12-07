@@ -143,11 +143,6 @@
   "counts": {
     "ids": 205,
     "queries": 90,
-    "corpus": 984,
-    "copyChromiumChars": 531,
-    "copyWebkitChars": 531,
-    "copyChromiumBytes": 997,
-    "copyWebkitBytes": 997
-  },
-  "copyTextsIdentical": true
+    "corpus": 984
+  }
 }
