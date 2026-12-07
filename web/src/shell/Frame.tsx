@@ -53,7 +53,7 @@ export function Frame({ onSearch, children }: { onSearch?: (() => void) | undefi
           )}
           {onSearch && (nav.wide
             ? (
-              <button type="button" className="h-search" onClick={onSearch} aria-keyshortcuts="/" data-search-open="">
+              <button type="button" className="h-search" onClick={onSearch} aria-keyshortcuts="/ Control+K Meta+K" data-search-open="">
                 <SearchIcon /><span>問關卡、角色或模式，例如：深淵 92</span><kbd>/</kbd>
               </button>
             )

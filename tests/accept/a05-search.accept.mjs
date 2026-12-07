@@ -78,3 +78,31 @@ test('A5 鍵盤：/ 開面板、方向鍵循環、Enter 前往、收合的關卡
   await expect(page.locator('.sp-empty')).toBeVisible();
   await expect(page).toHaveURL(new RegExp(`#${third}$`));
 });
+
+// 階段 5.2：面板從觸發的搜尋框往下展開；用鍵盤開關不做動畫（search.css、shell/inputMode.ts）。
+/** 搜尋面板與遮罩上正在跑的動畫（頁面進場的動畫不算） */
+const running = page => page.evaluate(() => new Promise(r => requestAnimationFrame(() => r(
+  document.getAnimations().filter(a => a.playState === 'running' && a.effect?.target?.closest?.('.sp-panel, .sp-scrim'))
+    .map(a => `${a.transitionProperty ?? a.animationName}@${a.effect.target.className}`)))));
+
+test('A5 面板：Ctrl+K 也開；用鍵盤開關沒有動畫、用滑鼠開有展開動畫；寬螢幕輸入框疊在頂列搜尋框原位', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, '#ch-abyss');
+  const input = page.locator('[data-search-input]');
+
+  await page.keyboard.press('Control+k');
+  await expect(input).toBeFocused();
+  expect(await running(page), '鍵盤打開').toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(input).toBeHidden();
+  expect(await running(page), 'Esc 關掉').toEqual([]);
+
+  // 對照組：滑鼠點開要看得到展開動畫，否則上面的空陣列沒有意義
+  const trigger = page.locator('[data-search-open]');
+  const t = await trigger.boundingBox();
+  await trigger.click();
+  expect(await running(page), '滑鼠打開').toContainEqual(expect.stringMatching(/^clip-path@.*sp-panel/));
+  const i = await input.boundingBox();
+  expect(Math.abs(i.x - t.x), `輸入框 x ${i.x} 對頂列搜尋框 x ${t.x}`).toBeLessThanOrEqual(2);
+  expect(Math.abs(i.y - t.y), `輸入框 y ${i.y} 對頂列搜尋框 y ${t.y}`).toBeLessThanOrEqual(2);
+});

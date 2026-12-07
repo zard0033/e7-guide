@@ -513,9 +513,9 @@
         "purpose": "全站預設曲線：抽屜、進度條、打法展開、閃框。"
       },
       {
-        "name": "sheet",
-        "value": "260ms cubic-bezier(0.32, 0.72, 0, 1)",
-        "purpose": "搜尋面板側滑與遮罩。"
+        "name": "search-panel",
+        "value": "clip-path 從輸入列往下揭開＋opacity，開 200ms、收 120ms var(--ease-out)；html[data-input=\"key\"] 時 0ms",
+        "purpose": "搜尋面板從觸發的搜尋框／搜尋鈕往下展開；用鍵盤開關不做動畫。"
       },
       {
         "name": "drawer",

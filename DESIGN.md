@@ -416,7 +416,7 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 
 ### 搜尋面板
 
-`/` 開啟。Base UI Dialog + cmdk。寬螢幕從右側滑入（`min(460px, 100vw)`、panel 底、左緣 line-2、側滑陰影、260ms `cubic-bezier(0.32, 0.72, 0, 1)`）；≤719px 全螢幕、只淡入。頂部 44px 輸入框（17px、panel-2 底、圓角 10）+「關閉」。群組標頭 Display 900 15px muted。結果項圓角 10，**選取項 `gold-tint` 底加 1.5px `gold-edge` 框**；圖示是 32px 頭像加右下 15px 紋章，關卡是數字字型的關數方塊。命中字 800 粗加 line-2 底線。
+`/` 或 Ctrl+K／⌘K 開啟。Base UI Dialog + cmdk。從觸發的地方往下展開：≥1100px 疊在頂列搜尋框上，輸入框落在原本假輸入框的位置（寬 640px）；720–1099px 貼右上角搜尋鈕（`min(560px, 100vw - 24px)`）。panel 底、1px line-2 框、圓角 12、下方陰影。展開是 clip-path 從輸入列往下揭開＋淡入，開 200ms、收 120ms `--ease-out`；**用鍵盤開關（`/`、Ctrl+K、Esc、Enter 前往）不做動畫**（`html[data-input="key"]`，`web/src/shell/inputMode.ts`）。≤719px 全螢幕、只淡入，輸入列與清單底部讓出安全區；手指捲結果時收起手機鍵盤。頂部 44px 輸入框（17px、panel-2 底、圓角 10）+「關閉」。群組標頭 Display 900 15px muted。結果項圓角 10，**選取項 `gold-tint` 底加 1.5px `gold-edge` 框**；圖示是 32px 頭像加右下 15px 紋章，關卡是數字字型的關數方塊。命中字 800 粗加 line-2 底線。
 
 ### 頁尾
 
@@ -424,9 +424,10 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 
 ### 動態
 
-- **曲線**：`--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`；搜尋面板另用 `cubic-bezier(0.32, 0.72, 0, 1)`。
+- **曲線**：全站只用 `--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`。
 - **小互動**：hover 底色 150ms；勾選星點 200ms；進度條 200ms；頭像變灰 160ms。
 - **抽屜**：260ms 側滑、scrim 200ms。
+- **搜尋面板**：從觸發處往下展開 200ms、收 120ms；用鍵盤開關不做動畫（見元件「搜尋面板」）。
 - **刻意保留：隊伍卡的「打法」展開動畫與重排彈簧。** 展開 320ms（`web/src/steps/teams/teams.css:41`）；依缺人數重排用 Motion layout spring（`bounce 0、0.3s`，`web/src/steps/teams/index.tsx:22`）。這兩個原本排在階段 5.1，提前做了，是刻意保留，不是遺留。
 - **換頁進場**：章節、三步、首頁換頁時重播（章節與三步用 `key` 重掛）。頁首 2px 金線由左畫出 480ms（`.page-head::after` 的 `scaleX`），英文大字淡入上移 6px 360ms，內文與右欄「這章用到誰」淡入 240ms、晚 60ms。只動 opacity／transform。
 - **星點亮起**：星軌上目前那顆星亮一次，600ms、峰值在 40%，收尾落回原本的光暈。章節速查的「下一關」在速查組被打開時亮（選擇器帶 `[open]`）；星軌步驟的目前一步在進場和勾掉前一步時亮。光仍然只給目前點。
@@ -466,7 +467,7 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 - **hover 底色四種**：導覽 `hover-bg`（`web/src/index.css:125`）、這章用到誰 panel-2（`:209`）、首頁陣容 panel（`web/src/home/home.css:32`）、隊伍格位 panel-3（`web/src/steps/teams/teams.css:29`），配裝來源連結拿線色 `line-2` 當底（`web/src/steps/gear/gear.css:31`）。
 - **焦點色兩種**：全站 `gold-ink`（`web/src/index.css:94`），搜尋輸入框改 ink 框（`web/src/search/search.css:28`）、我的角色頭像 ink 外框（`web/src/steps/roster/roster.css:68`）。
 - **頭像形狀混用**：這章用到誰圓角 9（`web/src/index.css:204`）、晶片 7（`:361`）、養成順序 11／14（`web/src/plan/plan.css:13,38`），其他頭像是圓形（`web/src/steps/teams/teams.css:17`、`web/src/steps/roster/roster.css:54`、`web/src/home/home.css:36`）。
-- **未 token 化的字面值**：搜尋面板陰影 `rgba(0,0,0,0.6)` 與曲線 `cubic-bezier(0.32, 0.72, 0, 1)`（`web/src/search/search.css:5,13,15`）。
+- **未 token 化的字面值**：搜尋面板陰影 `rgba(0,0,0,0.6)`（`web/src/search/search.css`）。
 - **動畫 width**：章節進度條轉場的是 `width`（`web/src/index.css:231`）。
 - **過期註解**：CSS 檔頭還指向方向 C 的 DESIGN.md 章節（`web/src/index.css:3`、`web/src/plan/plan.css:1`、`web/src/steps/teams/teams.css:1`、`web/src/steps/roster/roster.css:1`、`web/src/steps/gear/gear.css:1`、`web/src/search/search.css:1`）。
 

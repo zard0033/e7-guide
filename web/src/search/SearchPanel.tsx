@@ -4,6 +4,7 @@
 // - 刻意不同 6：結果在面板裡、Esc 關面板，範例詞在空白狀態。
 // - 鍵盤交給 cmdk（關掉它自帶的篩選）：方向鍵循環、Enter 前往選中的那筆；打字後第一筆預先選取，所以沒動過方向鍵按 Enter
 //   就是前往第一筆（同舊頁 app.js:287）。關卡前往時展開外層 details（nav.go 處理）。
+// - 位置與動態（階段 5.2）在 search.css：從觸發的搜尋框／搜尋鈕往下展開，鍵盤開關不做動畫。
 // - 前往時先關面板、等關完再 go()：Base UI 的捲動鎖解開時會把頁面捲回打開前的位置，在那之前捲動會被蓋掉。
 import { BookOpen, ListOrdered, Quote, UserCheck, Users } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -204,7 +205,8 @@ export function SearchPanel({ open, onOpenChange }: SearchMountProps) {
             aria-label="搜尋攻略" data-search-input="" enterKeyHint="search" />
           <DialogClose className="sp-close">關閉</DialogClose>
         </div>
-        <CommandList className="sp-list">
+        {/* 手指捲結果時收起手機鍵盤（iOS 不會自己收），多看幾筆；鍵盤選取的 scrollIntoView 不是觸控，不受影響 */}
+        <CommandList className="sp-list" onTouchMove={() => { if (document.activeElement === inputRef.current) inputRef.current?.blur(); }}>
           <div data-search-results="" data-search-query={q}>{body}</div>
         </CommandList>
         <p className="sp-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> 選擇　<kbd>Enter</kbd> 前往　<kbd>Esc</kbd> 關閉</p>

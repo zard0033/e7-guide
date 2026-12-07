@@ -6,15 +6,22 @@ import { GuideView } from '@/shell/GuideView.tsx';
 import { HOME_MOUNT, SEARCH_MOUNT } from '@/shell/mounts.ts';
 import { NavProvider, useNav } from '@/shell/nav.tsx';
 import { StepsView } from '@/shell/StepsView.tsx';
+import { useInputMode } from '@/shell/inputMode.ts';
 import { useDetailsReveal } from '@/shell/reveal.ts';
 import { Frame } from '@/shell/Frame.tsx';
 
-/** 「/」開搜尋（輸入中不搶鍵，舊頁 app.js:292-298） */
+/** 「/」開搜尋（輸入中不搶鍵，舊頁 app.js:292-298）；Ctrl+K／⌘K 也開（常見的指令面板鍵，輸入中也可以） */
 function useSlashKey(open: () => void, enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
     const on = (e: KeyboardEvent) => {
-      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      if (e.defaultPrevented || e.altKey) return;
+      if (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.shiftKey) {
+        e.preventDefault();
+        open();
+        return;
+      }
+      if (e.key !== '/' || e.ctrlKey || e.metaKey) return;
       const a = document.activeElement as HTMLElement | null;
       if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
       e.preventDefault();
@@ -31,6 +38,7 @@ function Shell() {
   const openSearch = useCallback(() => setSearchOpen(true), []);
   useSlashKey(openSearch, !!SEARCH_MOUNT);
   useDetailsReveal();
+  useInputMode();
   const Search = SEARCH_MOUNT;
   const Home = HOME_MOUNT;
   return (
