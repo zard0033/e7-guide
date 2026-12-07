@@ -8,6 +8,7 @@ import { NavProvider, useNav } from '@/shell/nav.tsx';
 import { StepsView } from '@/shell/StepsView.tsx';
 import { useInputMode } from '@/shell/inputMode.ts';
 import { useDetailsReveal } from '@/shell/reveal.ts';
+import { useChapterSwipe } from '@/shell/swipe.ts';
 import { Frame } from '@/shell/Frame.tsx';
 
 /** 「/」開搜尋（輸入中不搶鍵，舊頁 app.js:292-298）；Ctrl+K／⌘K 也開（常見的指令面板鍵，輸入中也可以） */
@@ -39,6 +40,7 @@ function Shell() {
   useSlashKey(openSearch, !!SEARCH_MOUNT);
   useDetailsReveal();
   useInputMode();
+  useChapterSwipe();
   const Search = SEARCH_MOUNT;
   const Home = HOME_MOUNT;
   return (

@@ -1,5 +1,7 @@
-// A18 手機手勢（階段 5.4，web/src/shell/Frame.tsx 的 RailDrawer）：
+// A18 手機手勢（階段 5.4，web/src/shell/Frame.tsx 的 RailDrawer、swipe.ts）：
 // - 抽屜打開後，手指往左拖夠遠就關；只拖一點點放開會彈回、抽屜還開著。
+// - 章節內容上往左滑到下一章、往右滑到上一章（導覽順序）；在能橫捲的角色列上、斜著捲、貼著螢幕邊起手都不切。
+// iPhone 實機（Safari 的邊緣上一頁手勢、慣性捲動中途起手）要另外手動看。
 // 觸控用 CDP Input.dispatchTouchEvent（只有 Chromium 有），context 開 hasTouch。
 import { expect, test } from '@playwright/test';
 import { drag, open } from './helpers.mjs';
@@ -28,5 +30,51 @@ test.describe('A18 抽屜滑動', () => {
     await expect(page.locator('.drawer')).toBeVisible();
     const x = await page.locator('.drawer').evaluate(el => el.getBoundingClientRect().left);
     expect(x, '彈回原位').toBe(0);
+  });
+});
+
+const view = page => page.locator('html').getAttribute('data-view');
+
+/** 深淵頁頁首的中心（章節內容、不在能橫捲的東西裡） */
+async function headPoint(page) {
+  const b = await page.locator('main .page-head').boundingBox();
+  return [b.x + b.width / 2, b.y + b.height / 2];
+}
+
+test.describe('A18 左右滑切章', () => {
+  test.beforeEach(async ({ page }) => {
+    await open(page, '#ch-abyss');
+    await page.waitForTimeout(300);
+  });
+
+  test('A18 往左滑到下一章、往右滑到上一章', async ({ page }) => {
+    let [x, y] = await headPoint(page);
+    await drag(page, [x + 70, y], [x - 70, y + 6]);
+    await expect.poll(() => view(page)).toBe('ch-modes');
+    await expect(page.locator('[data-back]'), '切章不出返回鈕').toHaveCount(0);
+    await page.waitForTimeout(300);
+    [x, y] = await headPoint(page);
+    await drag(page, [x - 70, y], [x + 70, y]);
+    await expect.poll(() => view(page)).toBe('ch-abyss');
+  });
+
+  test('A18 甩一下（短而快）也切', async ({ page }) => {
+    const [x, y] = await headPoint(page);
+    await drag(page, [x + 25, y], [x - 25, y], { steps: 2, stepMs: 0 }); // CDP 每步來回就要幾十 ms，不再另外等
+    await expect.poll(() => view(page)).toBe('ch-modes');
+  });
+
+  test('A18 在能橫捲的角色列、斜著捲、貼邊起手、拖太短：都不切', async ({ page }) => {
+    const cast = page.locator('main .cast ol').first();
+    expect(await cast.evaluate(el => el.scrollWidth > el.clientWidth), '前提：角色列能橫捲').toBe(true);
+    const c = await cast.boundingBox();
+    const cy = c.y + c.height / 2;
+    await drag(page, [c.x + c.width - 40, cy], [c.x + 40, cy]);
+    const [x, y] = await headPoint(page);
+    await drag(page, [x + 60, y], [x - 60, y + 80]);
+    await drag(page, [20, y], [200, y]); // main 從 x=16 起，20 在內文裡、離螢幕邊 < 24
+    await drag(page, [x + 30, y], [x - 30, y], { steps: 10, stepMs: 40 });
+    await page.waitForTimeout(400);
+    expect(await view(page)).toBe('ch-abyss');
   });
 });
