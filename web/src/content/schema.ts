@@ -145,7 +145,8 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     })).min(1),
   });
   const Plan = obj({
-    progress: z.array(obj({ mode: text, now: text, next: z.array(triple).min(1) })),
+    // at：進度到了這裡就算「已到」，寫法同該模式的 now（content/progress.ts 的 SCALES）
+    progress: z.array(obj({ mode: text, now: text, next: z.array(obj({ k: text, text, src: text, at: text.optional() })).min(1) })),
     plan: z.array(obj({
       tier: z.enum(['now', 'next', 'later']), code, alias: text, transit: z.boolean().optional(), why: text, target: text, gear: text, src: id,
     })),
@@ -159,6 +160,9 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     notShown: z.array(code),
     steps: z.array(triple),
   });
+  // 會隨進度變錯的句子（content/README.md「會過期的句子」）：text 是句子片段，until 任一條成立就算過期
+  const Until = z.union([obj({ mode: text, at: text }), obj({ mode: text, now: text }), obj({ status: text })]);
+  const Expires = z.array(obj({ text: z.string().min(1), until: z.array(Until).min(1) }));
   const Site = obj({
     title: text, robots: text, brand: obj({ name: text, tagline: html() }), searchPlaceholder: text, examples: z.array(text),
     footer: obj({ sourcesBefore: html(), sourcesAfter: html(), paragraphs: z.array(html()) }),
@@ -181,7 +185,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const LastUpdate = loose({ value: loose({ week_start_date: text, week_end_date: text }) });
 
   return {
-    Block, StageRow, Item, Chapter, Entry, Entries, Raw, Sources, Aliases, TeamNames, Heroes, Derived, Icons, Teams, Gear, Plan, Site, Legacy,
+    Block, StageRow, Item, Chapter, Entry, Entries, Raw, Sources, Aliases, TeamNames, Heroes, Derived, Icons, Teams, Gear, Plan, Expires, Site, Legacy,
     Stats, EquipStats, ArtifactStats, ArtifactList, LastUpdate,
   };
 }
@@ -205,6 +209,7 @@ export type Icons = z.infer<S['Icons']>;
 export type Teams = z.infer<S['Teams']>;
 export type Gear = z.infer<S['Gear']>;
 export type Plan = z.infer<S['Plan']>;
+export type Expires = z.infer<S['Expires']>;
 export type Site = z.infer<S['Site']>;
 export type Legacy = z.infer<S['Legacy']>;
 export type Stats = z.infer<S['Stats']>;

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = path.join(ROOT, 'content');
-const ICONS = path.join(ROOT, 'build', 'assets', 'icons'); // 圖示資料夾，階段 3 搬家後改這裡
+const ICONS = path.join(ROOT, 'web', 'public', 'assets', 'icons'); // 網站發布的圖示資料夾（正本）
 
 const readJson = rel => JSON.parse(fs.readFileSync(path.join(CONTENT, rel), 'utf8'));
 const jsonFiles = dir => fs.readdirSync(path.join(CONTENT, dir)).filter(f => f.endsWith('.json'));
@@ -24,6 +24,7 @@ export function loadContent() {
     teams: readJson('mine/teams.json'),
     gear: readJson('mine/gear.json'),
     plan: readJson('mine/plan.json'),
+    expires: readJson('mine/expires.json'),
     legacy: readJson('legacy.json'),
     official: Object.fromEntries(jsonFiles('official').map(f => [f, readJson(`official/${f}`)])),
   };

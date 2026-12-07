@@ -4,116 +4,132 @@
       "mode": "主線",
       "now": "EP3 第 8 章",
       "next": [
-        [
-          "3-9 打完",
-          "到「緣分」解任務免費拿卡蜜拉",
-          "team-cards"
-        ],
-        [
-          "第三世界打完",
-          "回 3-10 會多出 3-10-11，打了拿神器",
-          "story-general"
-        ],
-        [
-          "Episode 5 起",
-          "布里克常上場",
-          "story-general"
-        ]
+        {
+          "k": "3-9 打完",
+          "at": "EP3 第 10 章",
+          "text": "到「緣分」解任務免費拿卡蜜拉",
+          "src": "team-cards"
+        },
+        {
+          "k": "第三世界打完",
+          "text": "回 3-10 會多出 3-10-11，打了拿神器",
+          "src": "story-general"
+        },
+        {
+          "k": "Episode 5 起",
+          "at": "EP5 第 1 章",
+          "text": "布里克常上場",
+          "src": "story-general"
+        }
       ]
     },
     {
       "mode": "深淵",
       "now": "70 層",
       "next": [
-        [
-          "67 層起",
-          "木刺專武換成技能三（你已經過了）",
-          "abyss-general"
-        ],
-        [
-          "80 層",
-          "打贏後開放挑戰深淵",
-          "challenge-general"
-        ],
-        [
-          "91 層起",
-          "暗刺穿專武（你已經拿到）",
-          "team-cards"
-        ],
-        [
-          "92 層起",
-          "偶像、布里克、神獸杰翁輪流上場",
-          "abyss-general"
-        ]
+        {
+          "k": "67 層起",
+          "at": "67 層",
+          "text": "木刺專武換成技能三",
+          "src": "abyss-general"
+        },
+        {
+          "k": "80 層",
+          "at": "81 層",
+          "text": "打贏後開放挑戰深淵",
+          "src": "challenge-general"
+        },
+        {
+          "k": "91 層起",
+          "at": "91 層",
+          "text": "暗刺穿專武（你已經拿到）",
+          "src": "team-cards"
+        },
+        {
+          "k": "92 層起",
+          "at": "92 層",
+          "text": "偶像、布里克、神獸杰翁輪流上場",
+          "src": "abyss-general"
+        }
       ]
     },
     {
       "mode": "雙足飛龍",
       "now": "異界",
       "next": [
-        [
-          "現在",
-          "用光譜核心刷討伐異界；速度套最通用，一個地方能把很多角色穿起來",
-          "hunts"
-        ]
+        {
+          "k": "現在",
+          "text": "用光譜核心刷討伐異界；速度套最通用，一個地方能把很多角色穿起來",
+          "src": "hunts"
+        }
       ]
     },
     {
       "mode": "魔像、報喪妖",
       "now": "地獄級",
       "next": [
-        [
-          "打過地獄級",
-          "就開放討伐異界，用光譜核心刷更好的裝備",
-          "hunts"
-        ],
-        [
-          "報喪妖",
-          "作者說地獄級較麻煩，優先序最低",
-          "hunts"
-        ]
+        {
+          "k": "打過地獄級",
+          "text": "就開放討伐異界，用光譜核心刷更好的裝備",
+          "src": "hunts"
+        },
+        {
+          "k": "報喪妖",
+          "text": "作者說地獄級較麻煩，優先序最低",
+          "src": "hunts"
+        }
       ]
     },
     {
       "mode": "光輝的里程碑",
       "now": "第 29 階",
       "next": [
-        [
-          "已拿到",
-          "第 7 階蘭蒂、第 25 階火芙蘭（都連同神器）",
-          "https://epic7tools.dev/guides/free-pvp-heroes/"
-        ],
-        [
-          "第 40 階",
-          "利納柯（柯柯）＋神器，再 11 階",
-          "https://epic7tools.dev/guides/free-pvp-heroes/"
-        ],
-        [
-          "之後",
-          "第 55 階魔勒、第 70 階小小賽娜、第 85 階雅咪德；神聖犧牲在第 57、72、87 階其中一階",
-          "https://epic7tools.dev/guides/free-pvp-heroes/"
-        ]
+        {
+          "k": "第 7 階",
+          "at": "第 7 階",
+          "text": "蘭蒂（連同神器）",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        },
+        {
+          "k": "第 25 階",
+          "at": "第 25 階",
+          "text": "火芙蘭（連同神器）",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        },
+        {
+          "k": "第 40 階",
+          "at": "第 40 階",
+          "text": "利納柯（柯柯）＋神器",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        },
+        {
+          "k": "之後",
+          "text": "第 55 階魔勒、第 70 階小小賽娜、第 85 階雅咪德；神聖犧牲在第 57、72、87 階其中一階",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        }
       ]
     },
     {
       "mode": "繼承者之路",
       "now": "第 40 組",
       "next": [
-        [
-          "獎勵",
-          "這條送的是召喚券、選擇券，不直接送角色",
-          "https://epic7tools.dev/trackers/orbis-guide/"
-        ],
-        [
-          "第 44 組",
-          "Episode 3 英雄選擇券＋神器選擇券，再 4 組",
-          "https://epic7tools.dev/trackers/orbis-guide/"
-        ],
-        [
-          "第 64 組",
-          "5★月光召喚券（任務是深淵 100 層、寵物 4★）",
-          "https://epic7tools.dev/trackers/orbis-guide/"
-        ]
+        {
+          "k": "獎勵",
+          "text": "這條送的是召喚券、選擇券，不直接送角色",
+          "src": "https://epic7tools.dev/trackers/orbis-guide/"
+        },
+        {
+          "k": "第 44 組",
+          "at": "第 44 組",
+          "text": "Episode 3 英雄選擇券＋神器選擇券",
+          "src": "https://epic7tools.dev/trackers/orbis-guide/"
+        },
+        {
+          "k": "第 64 組",
+          "at": "第 64 組",
+          "text": "5★月光召喚券（任務是深淵 100 層、寵物 4★）",
+          "src": "https://epic7tools.dev/trackers/orbis-guide/"
+        }
       ]
     }
   ],

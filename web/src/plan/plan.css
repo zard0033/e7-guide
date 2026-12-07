@@ -25,7 +25,11 @@
 .plan .prog-now { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: var(--ink); }
 .plan .prog ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .plan .prog li { margin: 0; font-size: 14.5px; line-height: 1.65; }
-.plan .prog li > b { display: block; color: var(--ink); font-weight: 800; font-size: 13.5px; }
+.plan .prog-k { display: block; color: var(--ink); font-weight: 800; font-size: 13.5px; }
+.plan .prog-tag { margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--gold-ink); }
+.plan .prog li.is-reached { color: var(--muted); }
+.plan .prog li.is-reached .prog-k { color: var(--muted); }
+.plan .prog li.is-reached .prog-tag { color: var(--muted); }
 
 /* 三段優先序 */
 .plan .prows { display: grid; gap: 12px; }

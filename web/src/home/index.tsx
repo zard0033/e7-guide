@@ -3,6 +3,7 @@
 // 和養成順序章 ch-plan 用同一份資料，但是獨立的一頁（view「now」），不沿用 plan-* 的元素 id，深連結與搜尋照舊落在 ch-plan。
 // 下一步是星軌（ui/StarSteps.tsx），勾選存在 e7-guide-done，key 是「now:標題」（plan.steps 沒有 id；用標題不用順序，改順序也不會勾錯）。
 import { DATA, HERO, avatarSrc, bigAvatarSrc } from '@/content/load.ts';
+import { firstPending, nextState } from '@/content/progress.ts';
 import type { MountModule } from '@/shell/mounts.ts';
 import { SiteFooter } from '@/shell/Footer.tsx';
 import { HOME_VIEW } from '@/shell/locate.ts';
@@ -36,12 +37,13 @@ function Modes() {
       <ul className="h-mode-list">
         {PLAN.progress.map(p => {
           const ch = MODE_CHAPTER[p.mode];
-          const first = p.next[0];
+          const first = firstPending(p.mode, p.now, p.next); // 已到的節點不再當「下一步」
+          const left = first && nextState(p.mode, p.now, first.at).left;
           return (
             <li key={p.mode} className={cn('h-mode', ch && 'is-link')}>
               <span className="h-mode-name">{p.mode}</span>
               <span className="h-mode-now">{p.now}</span>
-              {first && <p className="h-mode-next"><b>{first[0]}</b><Emph on><HeroText text={first[1]} /></Emph></p>}
+              {first && <p className="h-mode-next"><b>{first.k}</b>{left && <span className="h-mode-left">{left}</span>}<Emph on><HeroText text={first.text} /></Emph></p>}
               {ch && <button type="button" className="h-mode-go" onClick={() => nav.go(ch)}>看{p.mode}怎麼打</button>}
             </li>
           );

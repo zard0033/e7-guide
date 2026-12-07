@@ -2,17 +2,10 @@
 // 進度取自 content/mine/plan.json 的 progress：深淵「70 層」、主線「EP3 第 8 章」，解讀成「目前推到這裡」：
 //   比它低的速查關卡＝打過；整章速查裡第一個不低於它的那一關＝下一關（整章只有一個）；分段總表裡範圍含它的那一段＝你在這。
 
-/** 「70 層」「第 70 層」→ 70；沒有數字回傳 null */
-export function floorNumber(text: string): number | null {
-  const m = /(\d+)\s*層/.exec(text);
-  return m ? Number(m[1]) : null;
-}
+import { floorNumber, storyPos } from '../content/progress.ts';
 
-/** 主線進度「EP3 第 8 章」→ 308（Episode×100＋章）；認不得回傳 null */
-export function storyPos(text: string): number | null {
-  const m = /EP\s*(\d+)\s*第\s*(\d+)\s*章/.exec(text);
-  return m ? Number(m[1]) * 100 + Number(m[2]) : null;
-}
+// 深淵層數、主線進度的讀法和首頁、建置檢查共用（content/progress.ts）
+export { floorNumber, storyPos };
 
 /** 主線關卡代碼「3-8-7」「3-2」→ 308、302（只看 Episode 與章）；認不得回傳 null */
 export function stagePos(key: string): number | null {

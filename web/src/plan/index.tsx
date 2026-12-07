@@ -4,8 +4,10 @@
 import { Fragment, type ReactNode } from 'react';
 import { DATA, GEAR_CODES, HERO, avatarSrc, bigAvatarSrc, icon } from '@/content/load.ts';
 import { farm, heroLabel, matrixRows, modeMatrix } from '@/content/derived.ts';
+import { nextState } from '@/content/progress.ts';
 import type { Plan } from '@/content/schema.ts';
 import type { MountModule } from '@/shell/mounts.ts';
+import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Emph, HeroText } from '@/ui/hero.tsx';
@@ -105,7 +107,7 @@ function Steps() {
   );
 }
 
-/** 你的進度（plan.js:40-44） */
+/** 你的進度（plan.js:40-44）。有 at 的節點標「已到」或「再 N 階」，由目前進度算（content/progress.ts），推進時只改 now */
 function Progress() {
   return (
     <Entry id="plan-progress" h3="你的進度：下一個節點在哪">
@@ -115,7 +117,15 @@ function Progress() {
             <p className="prog-mode"><HeroText text={p.mode} /></p>
             <p className="prog-now">{p.now}</p>
             <ul>
-              {p.next.map(([k, t, s], j) => <li key={j}><b><HeroText text={k} /></b><HeroText text={t} />{' '}<SrcLink id={s} /></li>)}
+              {p.next.map((x, j) => {
+                const st = nextState(p.mode, p.now, x.at);
+                return (
+                  <li key={j} className={cn(st.reached && 'is-reached')}>
+                    <b className="prog-k"><HeroText text={x.k} />{(st.reached || st.left) && <Chrome className="prog-tag">{st.reached ? '已到' : st.left}</Chrome>}</b>
+                    <HeroText text={x.text} />{' '}<SrcLink id={x.src} />
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}

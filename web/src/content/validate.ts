@@ -4,10 +4,11 @@ import { z } from 'zod';
 import {
   ATTRS, artifactNames, asia, bigAvatarCodes, heroNicknames, rosterHeroes, type AsiaStats,
 } from './derived.ts';
+import { SCALES } from './progress.ts';
 import { WS } from './py.ts';
 import {
   makeSchemas, type Aliases, type ArtifactList, type ArtifactStats, type Block, type Chapter, type DerivedConfig, type Entries,
-  type EquipStats, type Gear, type Heroes, type Icons, type LastUpdate, type Legacy, type Plan, type Raw, type Site, type Sources,
+  type EquipStats, type Expires, type Gear, type Heroes, type Icons, type LastUpdate, type Legacy, type Plan, type Raw, type Site, type Sources,
   type Stats, type Teams,
 } from './schema.ts';
 import { STAGE_DUP, parseStage, stageNames } from './stage.ts';
@@ -27,12 +28,14 @@ export const RULES = {
   'id-ref': '所有參照都對得到：站內連結、refs、webrefs、速查列 entry、rawQuotes、plan.json 的 src、角色代碼、官方資料'
     + '（refs 找不到原條目是 build/content/build.py:24-25；其他是舊程式執行時才會壞，例如 build/plan.js:50 的 throw）',
   'stage-parse': '凍結的速查列和用 aliases.json 的 teamNames 重拆的結果相同（D4，build/content/build.py:112-133）',
+  progress: 'plan.json 的進度讀得懂：有刻度的模式 now 與 next 的 at 讀得出數字、沒刻度的模式不寫 at、每個模式至少留一條還沒到的下一步（content/progress.ts）',
+  expires: 'mine/expires.json 列的句子還在 content/ 裡，而且條件都還沒成立；成立就是那句話過時了，要重寫（content/README.md「會過期的句子」）',
 } as const;
 export type Rule = keyof typeof RULES;
 
 export interface Problem { rule: Rule; where: string; message: string }
 
-/** 圖示資料夾（現在是 build/assets/icons/）。路徑一律用 / 分隔。 */
+/** 圖示資料夾（現在是 web/public/assets/icons/）。路徑一律用 / 分隔。 */
 export interface Assets {
   /** 檔案開頭的位元組（至少 4 個）；沒有這個檔回傳 undefined */
   head(path: string): Uint8Array | undefined;
@@ -43,13 +46,13 @@ export interface Assets {
 /** 從 content/ 讀進來、還沒驗證的 JSON。chapters 以檔名（不含 .json）為鍵，official 以檔名為鍵。 */
 export interface ContentInput {
   site: unknown; chapters: Record<string, unknown>; entries: unknown; raw: unknown; sources: unknown; aliases: unknown;
-  heroes: unknown; derived: unknown; icons: unknown; teams: unknown; gear: unknown; plan: unknown; legacy: unknown;
+  heroes: unknown; derived: unknown; icons: unknown; teams: unknown; gear: unknown; plan: unknown; expires: unknown; legacy: unknown;
   official: Record<string, unknown>;
 }
 
 export interface Content {
   site: Site; chapters: Chapter[]; entries: Entries; raw: Raw; sources: Sources; aliases: Aliases; heroes: Heroes;
-  derived: DerivedConfig; icons: Icons; teams: Teams; gear: Gear; plan: Plan; legacy: Legacy;
+  derived: DerivedConfig; icons: Icons; teams: Teams; gear: Gear; plan: Plan; expires: Expires; legacy: Legacy;
   official: { stats: Stats; eq: Record<string, EquipStats>; ar: Record<string, ArtifactStats>; artlist: ArtifactList; lastUpdate: LastUpdate };
 }
 
@@ -118,7 +121,8 @@ function parseAll(input: ContentInput, ids?: ReadonlySet<string>): Parsed {
     sources: one('sources.json', s.Sources, input.sources), aliases: one('aliases.json', s.Aliases, input.aliases),
     heroes: one('heroes.json', s.Heroes, input.heroes), derived: one('derived.json', s.Derived, input.derived),
     icons: one('icons.json', s.Icons, input.icons), teams: one('mine/teams.json', s.Teams, input.teams),
-    gear: one('mine/gear.json', s.Gear, input.gear), plan: one('mine/plan.json', s.Plan, input.plan), legacy: one('legacy.json', s.Legacy, input.legacy),
+    gear: one('mine/gear.json', s.Gear, input.gear), plan: one('mine/plan.json', s.Plan, input.plan),
+    expires: one('mine/expires.json', s.Expires, input.expires), legacy: one('legacy.json', s.Legacy, input.legacy),
   };
   for (const k of ['stats', 'artlist', 'lastUpdate'] as const) {
     if (!(k in official) && !ids) problems.push({ rule: 'schema', where: 'official/', message: `少了 ${k}` });
@@ -298,7 +302,7 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
   }
   const P = c.plan;
   const srcs = [
-    ...P.progress.flatMap(p => p.next.map(x => ['progress', x[2]])), ...P.plan.map(r => ['plan', r.src]),
+    ...P.progress.flatMap(p => p.next.map(x => ['progress', x.src])), ...P.plan.map(r => ['plan', r.src]),
     ...P.resources.map(x => ['resources', x[2]]), ...P.farm.map(f => ['farm', f.src]), ...P.steps.map(x => ['steps', x[2]]),
   ];
   for (const [k, s] of srcs) {
@@ -339,5 +343,67 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
       if (got !== want) add('stage-parse', `chapters/${ch.id}.json ${it.id} ${row.entry}`, `凍結的速查列和重拆的結果不同\n  凍結：${want}\n  重拆：${got}`);
     }
   }
+
+  // ---- progress：每個 at 都讀得懂，而且每個模式還有一條沒到的（全到了＝下一步該補新的了）
+  for (const p of P.progress) {
+    const where = `mine/plan.json progress ${p.mode}`;
+    const scale = SCALES[p.mode];
+    const ats = p.next.filter(x => x.at !== undefined);
+    if (!scale) {
+      if (ats.length) add('progress', where, `「${p.mode}」沒有刻度（content/progress.ts 的 SCALES），不能寫 at`);
+      continue;
+    }
+    const now = scale.parse(p.now);
+    if (now === null) {
+      add('progress', where, `now「${p.now}」讀不出數字`);
+      continue;
+    }
+    let pending = p.next.length - ats.length;
+    for (const x of ats) {
+      const a = scale.parse(x.at!);
+      if (a === null) add('progress', `${where}「${x.k}」`, `at「${x.at}」讀不出數字`);
+      else if (a > now) pending++;
+    }
+    if (!pending) add('progress', where, `下一步都已經到了（進度 ${p.now}），補上新的節點`);
+  }
+
+  // ---- expires：句子還在、條件沒成立
+  const texts = allStrings([c.chapters, c.plan, c.teams, c.gear]);
+  const progressOf = new Map(P.progress.map(p => [p.mode, p.now]));
+  for (const e of c.expires) {
+    const where = `mine/expires.json「${e.text}」`;
+    if (!texts.some(t => t.includes(e.text))) {
+      add('expires', where, '內容裡找不到這段文字：已經改寫的話，刪掉這條（還會過期就照新的寫法更新 text）');
+      continue;
+    }
+    for (const u of e.until) {
+      if ('status' in u) {
+        if (P.statusDate !== u.status) add('expires', where, `寫的時候英雄清單是「${u.status}」，現在是「${P.statusDate}」：照新清單重寫這句，再更新或刪掉這條`);
+        continue;
+      }
+      const now = progressOf.get(u.mode);
+      if (now === undefined) {
+        add('expires', where, `plan.json progress 沒有「${u.mode}」`);
+        continue;
+      }
+      if ('now' in u) {
+        if (now !== u.now) add('expires', where, `寫的時候${u.mode}是「${u.now}」，現在是「${now}」：重寫這句，再更新或刪掉這條`);
+        continue;
+      }
+      const scale = SCALES[u.mode];
+      const n = scale?.parse(now) ?? null;
+      const a = scale?.parse(u.at) ?? null;
+      if (n === null || a === null) add('expires', where, `「${u.mode}」沒有刻度或讀不懂 at「${u.at}」`);
+      else if (n >= a) add('expires', where, `${u.mode}已經到 ${now}（條件是到 ${u.at} 就過期）：重寫這句，再更新或刪掉這條`);
+    }
+  }
   return { content: c, problems };
+}
+
+/** 物件裡所有的字串值（深入陣列與物件） */
+function allStrings(x: unknown): string[] {
+  if (typeof x === 'string') return [x];
+  if (Array.isArray(x)) return x.flatMap(allStrings);
+  if (x && typeof x === 'object') return Object.values(x).flatMap(allStrings);
+  return [];
 }

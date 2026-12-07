@@ -53,6 +53,7 @@ export function readContent(contentDir: string): { input: ContentInput; files: s
     teams: read('mine/teams.json'),
     gear: read('mine/gear.json'),
     plan: read('mine/plan.json'),
+    expires: read('mine/expires.json'),
     legacy: read('legacy.json'),
     official: Object.fromEntries(dir('official').map(f => [f, read(`official/${f}`)])),
   };

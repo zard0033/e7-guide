@@ -21,6 +21,7 @@
 | `mine/teams.json` | 7 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
 | `mine/gear.json` | 9 隻角色的配裝與主屬性來源 | `build/gear_data.py` 的 `GEAR`（`MAINS` 已併入） |
 | `mine/plan.json` | 養成順序頁的資料 | `build/plan_data.py` |
+| `mine/expires.json` | 會隨進度變錯的句子與過期條件 | 見「會過期的句子」 |
 | `icons.json` | 套裝、部位名稱 → 圖檔路徑 | `build/build.py:186-197` 的 `SET_FILES` 與部位對照，見「圖示」 |
 | `official/*.json` | 官方 API 原始資料（只換成 `\n` 換行，其他位元組不動） | `build/content/official/stats.json`、`build/data/official/` |
 | `legacy.json` | 只給逆向檢查重建 `build/source.html` 用，新網站不讀 | 見「legacy.json」 |
@@ -277,12 +278,25 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
   - `plan_data.py` 的對照：`progress`=`PROGRESS`、`plan`=`PLAN`、`modes`=`MATRIX_MODES`、`matrix`=`MATRIX`、`resources`=`RESOURCES`、`farm`=`FARM`、`pveSets`=`PVE_SETS`、`statusDate`=`STATUS_DATE`、`status`=`STATUS`、`notShown`=`NOT_SHOWN`、`steps`=`NEXT_STEPS`。
   - 字串都是【文字】。
   - `src` 類欄位是條目 id（站內跳轉）或 `http` 開頭的網址（`build/plan.js:7-9`）。
+  - `progress` 每個模式 `{mode, now, next}`；`next` 每條 `{k, at?, text, src}`。`at` 是「進度到這裡就算已到」，寫法同該模式的 `now`（`第 40 階`、`81 層`、`EP3 第 10 章`）；只有 `web/src/content/progress.ts` 的 `SCALES` 列的模式能寫。網站用 `now` 算「已到」或「再 N 階」，所以 `text` 不寫「再 11 階」「你已經過了」這類相對說法，推進時只改 `now`。「打贏 80 層才開放」這種寫 `81 層`。每個模式至少要留一條還沒到的（或不寫 `at` 的），全部到了建置會失敗，提醒補新節點。
+
+## 會過期的句子：`mine/expires.json`
+
+寫著「現在的你」的句子（「天秤之主目前 1 等」「你在第 29 階」）推進後會變錯。每條是 `{text, until}`：
+
+- `text`：句子的一段原文，要能在 `chapters/`、`mine/plan.json`、`mine/teams.json`、`mine/gear.json` 的某個字串裡找到；找不到（已經改寫）建置會失敗，提醒刪掉這條。
+- `until`：條件陣列，任一條成立就算過期，建置失敗並列出要重寫的句子。
+  - `{"mode", "now"}`：寫的時候這個模式是 `now`，`plan.json` 的進度改了就過期。
+  - `{"mode", "at"}`：這個模式推到 `at`（同上一節的寫法）就過期。
+  - `{"status"}`：照這份英雄清單截圖寫的，`plan.json` 的 `statusDate` 換了就過期。
+
+推進後永遠成立的句子（「你已經拿到專武」）不用列。重寫句子後，照新的寫法更新這條的 `text` 與條件，或不再會變錯就刪掉。
 
 ## 圖示：`icons.json`
 
 `{"set": {套裝名: 路徑}, "slot": {部位名: 路徑}}`，順序照 `build/build.py`。
 
-- 路徑相對於圖示資料夾，現在是 `build/assets/icons/`，例如 `"速度": "sets/setspeed.png"`、`"項鍊": "sets/gearnecklace.png"`。
+- 路徑相對於圖示資料夾，現在是 `web/public/assets/icons/`，例如 `"速度": "sets/setspeed.png"`、`"項鍊": "sets/gearnecklace.png"`。
 - `convert.py` 從 `build/build.py` 讀出對照，再拿每張圖和舊程式嵌進頁面的 data: 網址比對，同一個檔才寫出。
 - 下面這些圖不在 `icons.json`，由規則找檔：
   - 神器：`arts/<artifact_code>.webp`，名字用 `official/artlist_zh-TW.json` 對（`build/build.py:198-206`）。
@@ -324,7 +338,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 - `schema.ts`：各檔的 zod 格式。【HTML】欄位在格式檢查時一起過白名單。
 - `validate.ts`：`validateContent(內容, 圖示)` 回傳問題清單。
   - 檔案由呼叫端讀好傳進來（`tests/content-load.mjs`）。
-  - 圖示只透過 `Assets` 介面問「有沒有這個檔、開頭幾個位元組」，圖示資料夾現在是 `build/assets/icons/`。
+  - 圖示只透過 `Assets` 介面問「有沒有這個檔、開頭幾個位元組」，圖示資料夾現在是 `web/public/assets/icons/`。
   - 任何一檔格式或白名單沒過，就不跑後面的規則。
 - `derived.ts`：衍生表格。`stage.ts`：關卡筆記拆解。`inline.ts`：白名單。`py.ts`：Python 相容的小工具。
 

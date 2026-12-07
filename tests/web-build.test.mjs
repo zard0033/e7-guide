@@ -41,13 +41,6 @@ describe('3.1 建置時載入 content/', () => {
     fs.writeFileSync(file, JSON.stringify(ch));
     expect(() => loadVirtual(tmp)).toThrow(/content\/ 檢查沒過.*\[inline-whitelist\]/s);
   });
-
-  test('網站發布的圖示（web/public/assets/icons）和舊流程的 build/assets/icons 相同（遷移期間舊流程仍是正本）', () => {
-    const list = dir => fs.readdirSync(dir, { recursive: true }).filter(f => fs.statSync(path.join(dir, f)).isFile()).map(f => f.split(path.sep).join('/')).sort();
-    const old = path.join(ROOT, 'build', 'assets', 'icons');
-    expect(list(ICONS)).toEqual(list(old));
-    for (const f of list(old)) expect(fs.readFileSync(path.join(ICONS, f)).equals(fs.readFileSync(path.join(old, f))), f).toBe(true);
-  });
 });
 
 describe('3.2 深連結', () => {

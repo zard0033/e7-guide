@@ -411,7 +411,7 @@ function planDocs(c: Ctx): CorpusDoc[] {
     h('div', 'st-wrap', status)));
   out.push(doc('plan-progress', '你的進度', '進度 下一步 深淵 主線 討伐 里程碑',
     h('div', 'prog-grid', P.progress.map(p => h('section', 'prog', h('p', 'prog-mode', p.mode), h('p', 'prog-now', p.now),
-      h('ul', '', p.next.map(([k, t, s]) => h('li', '', h('b', '', k), `${t} `, srcLink(s)))))))));
+      h('ul', '', p.next.map(x => h('li', '', h('b', '', x.k), `${x.text} `, srcLink(x.src)))))))));
   for (const tier of ['now', 'next', 'later'] as const) {
     const [zh, lead] = TIER_INFO[tier];
     const rows = P.plan.filter(r => r.tier === tier).map(r => {
