@@ -133,7 +133,7 @@
 
 ### 階段 5：效果（依序，各自一個小里程碑）
 
-- 5.1 轉場與進場：章節切換、卡片展開、清單進場。impeccable animate＋emil-design-eng。
+- 5.1 轉場與進場：章節切換、卡片展開、清單進場。impeccable animate＋emil-design-eng。（2026-12-07 完成，5.1–5.4 的做法記在 `docs/roadmap.md`「階段 5」。）
 - 5.2 搜尋面板打磨：彈出方向、鍵盤手感、手機全螢幕。emil-design-eng。
 - 5.3 角色互動：勾選回饋、篩選動畫、隊伍卡展開看配裝；另加「從複製文字還原勾選」（新功能，防手機清掉儲存）。emil-design-eng、impeccable delight。
 - 5.4 手機手勢：側欄抽屜、左右滑切章節。先實測 Base UI Drawer 能否滑動關閉，不行改用 Motion 拖曳；排除和橫向捲動表格（`build/new.css:201`）、Safari 返回手勢的衝突。apple-design。
@@ -178,7 +178,7 @@
 - Safari 會清掉 7 天沒造訪網站的儲存 → 已查（2026-12-03）：屬實，而且不限追蹤網站。WebKit 寫「ITP deletes all cookies created in JavaScript and all other script-writeable storage after 7 days of no user interaction with the website」（[Tracking Prevention](https://webkit.org/tracking-prevention/)「7-Day Cap on All Script-Writeable Storage」），天數算的是「seven days of Safari use」，不是日曆天（[Full Third-Party Cookie Blocking and More](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)）。「互動」是點、按、鍵盤輸入，捲動不算。加到主畫面的網頁 App 不受這條限制（同頁「Home Screen Web Application Domain Exempt From ITP」）。所以在 iPhone Safari 裡，連續 7 個有開 Safari 的日子沒點過這個網站，勾的角色會被清掉。5.3「從複製文字還原勾選」照原計畫放階段 5，不提前（你 2026-12-03 決定）。
 - Pages 部署後舊分頁會因舊程式碼塊 404 → 3.1 決定不拆塊，所以目前不必驗；之後要拆再驗。
 - shadcn/ui Command 預設會自己篩選、輸入框字級小於 16px → 3.7 實作時確認。
-- Base UI Drawer 能否滑動關閉 → 5.4 先測。
+- Base UI Drawer 能否滑動關閉 → 已測（2026-12-07）：可以，`swipeDirection="left"` 加 `--drawer-swipe-movement-x`，A18 用 CDP 觸控驗過。
 - Node 26 跑 vitest 需要 localStorage shim → 0.0 確認。
 - 手機寬度 → 1.3 已實測：你的手機 `innerWidth` 是 440px（2026-12-03）。
 

@@ -519,8 +519,8 @@
       },
       {
         "name": "drawer",
-        "value": "260ms var(--ease-out)；scrim 200ms ease",
-        "purpose": "<1100 目錄抽屜從左滑入。"
+        "value": "260ms var(--ease-out)；scrim 200ms ease；拖動中 0ms 跟手（Base UI Drawer --drawer-swipe-movement-x），放開 calc(var(--drawer-swipe-strength) * 200ms)",
+        "purpose": "<1100 目錄抽屜從左滑入，往左拖可關。"
       },
       {
         "name": "hover",
@@ -561,6 +561,21 @@
         "name": "details-reveal",
         "value": "opacity+translateY(-4px) 200ms var(--ease-out)（Web Animations，web/src/shell/reveal.ts）",
         "purpose": "使用者點開收合區時內容進場；收起不做動畫。"
+      },
+      {
+        "name": "tick-pop",
+        "value": "勾 opacity 0 + scale(0.6) → 原樣，160ms var(--ease-out)（Web Animations，只對剛切換那一格）；頭像按下 scale 0.95、120ms",
+        "purpose": "我有誰勾選回饋。"
+      },
+      {
+        "name": "filter-fade",
+        "value": "格子區 opacity 0 → 1，120ms var(--ease-out)（Web Animations）",
+        "purpose": "我有誰篩選鈕切換時；打字與第一次畫不觸發。"
+      },
+      {
+        "name": "art-popover",
+        "value": "opacity + scale(0.97)，開 150ms、收 100ms var(--ease-out)，transform-origin var(--transform-origin)",
+        "purpose": "神器說明從神器名展開。"
       },
       {
         "name": "reduced-motion",
