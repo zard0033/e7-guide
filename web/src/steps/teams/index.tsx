@@ -2,12 +2,12 @@
 // 下面是陣容說明 my-teams。刻意不同 8：舊隊伍卡裡每位成員的配裝摘要（build/render.js:134-162）不放這裡，配裝集中在「怎麼穿」。
 // 名字裝飾的範圍同舊頁：只有打法、出處，以這隊成員優先（render.js:181）；my-teams 照一般條目，不給 prefer。
 import { motion } from 'motion/react';
-import { useState } from 'react';
 import { DATA, GEAR_CODES, HERO, bigAvatarSrc, itemsOf } from '@/content/load.ts';
 import type { Article as ArticleItem, Teams } from '@/content/schema.ts';
 import { Html } from '@/blocks/Html.tsx';
 import { Article } from '@/guide/Article.tsx';
 import type { MountModule } from '@/shell/mounts.ts';
+import { useKeepOpen } from '@/shell/keepOpen.ts';
 import { useRoster } from '@/shell/roster.ts';
 import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
@@ -45,7 +45,7 @@ function Slot({ code, front, lacking }: { code: string; front: boolean; lacking:
  * 展開的高度與透明度用 CSS 轉場（減少動態時 teams.css 直接開合）。收合區不放 id：A9 用最近的 id 判斷名字出現在哪一隊。
  */
 function TeamCard({ t, owned }: { t: Team; owned: ReadonlySet<string> }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useKeepOpen(`team:${t.id}`); // 跳去配裝再上一頁回來時，打法維持展開（nav.tsx）
   const lacking = (c: string) => owned.size > 0 && !owned.has(c);
   const miss = t.members.filter(lacking).length;
   return (

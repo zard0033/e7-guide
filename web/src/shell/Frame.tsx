@@ -4,6 +4,7 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/ui/cn.ts';
+import { BackButton } from './BackButton.tsx';
 import { HOME_VIEW } from './locate.ts';
 import { useNav } from './nav.tsx';
 import { Rail } from './Rail.tsx';
@@ -51,6 +52,7 @@ export function Frame({ onSearch, children }: { onSearch?: (() => void) | undefi
               <span className="brand-word">E7 GUIDE</span><span className="brand-sub">第七史詩・原石鑄界</span>
             </a>
           )}
+          {!nav.wide && <BackButton />}
           {onSearch && (nav.wide
             ? (
               <button type="button" className="h-search" onClick={onSearch} aria-keyshortcuts="/ Control+K Meta+K" data-search-open="">
@@ -58,6 +60,7 @@ export function Frame({ onSearch, children }: { onSearch?: (() => void) | undefi
               </button>
             )
             : <button type="button" className="m-btn" onClick={onSearch} aria-label="搜尋" data-search-open=""><SearchIcon /></button>)}
+          {nav.wide && <BackButton />}
           {!nav.wide && <RailDrawer />}
         </header>
         {children}

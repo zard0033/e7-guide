@@ -189,7 +189,7 @@ export function SearchPanel({ open, onOpenChange }: SearchMountProps) {
         setQ('');
         const id = goAfterClose.current;
         goAfterClose.current = null;
-        if (id) nav.go(id);
+        if (id) nav.go(id, { from: true }); // 跳過去的頁顯示返回鈕
       }}
       title="搜尋"
       description="輸入問題、角色名、模式名或關卡編號"

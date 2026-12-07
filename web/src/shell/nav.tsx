@@ -2,10 +2,16 @@
 //
 // 開啟順序：history.state 的快照（重新整理、上一頁回來）→ 網址裡合法的 #id → localStorage 的 e7-guide-view → 能配什麼。
 // 歷史紀錄（刻意不同 3）：換步驟、換章節、跳到別頁的元素都 pushState；同一頁裡的跳轉 replaceState。
-// 每筆紀錄的 state 存 { e7: 1, view, y, scrolls }，上一頁回來時還原畫面與捲動位置。
+// 每筆紀錄的 state 存 { e7: 1, view, y, scrolls, open, anchor?, from? }，上一頁回來時還原畫面、開合與捲動位置：
+// - open：頁內開著的東西。<details> 用「自己的 id#self」或「最近有 id 的祖先#序號」當鍵；React 管的開合（隊伍卡打法）
+//   經過 keepOpen.ts，鍵加 k: 前綴。一開一關就記（同一畫格合併成一次）；回來時在第一次畫之前套上，再捲。
+// - anchor：點內文連結跳到別頁時，連結所在、最近有 id 的元素與它當時離視窗頂端多遠。回來時讓它回到同一處
+//   （頁高因開合變了也對）；元素不在就用 y。只在離開那一下寫，之後的寫入都不帶。
+// - from：從內文連結、搜尋、首頁按鈕跳過來時記出發頁，頂列顯示返回鈕（BackButton.tsx）。導覽、抽屜換頁不記。
 // #id：切到它所在的頁、展開外層 <details>、捲到那裡並閃一下；章節本身的 id 捲到頁首。不合法的值忽略。
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CHAPTER, CHAPTERS, DATA } from '@/content/load.ts';
+import { keepClear, keepRestore, keepSnapshot, keepSubscribe } from './keepOpen.ts';
 import { HOME_VIEW, buildLocator, isStep } from './locate.ts';
 import { EXTRA_IDS } from './mounts.ts';
 import { readKey, writeKey } from './storage.ts';
@@ -24,14 +30,50 @@ let LOCATOR: Map<string, string> | undefined;
 /** 元素 id 在哪一頁（章節 id）；不認得回傳 undefined */
 export const locate = (id: string): string | undefined => (LOCATOR ??= buildLocator(CHAPTERS, DATA.teams, DATA.gear, EXTRA_IDS)).get(id);
 
-interface Snap { e7: 1; view: string; y: number; scrolls: Record<string, number> }
+interface Anchor { id: string; top: number }
+interface Snap { e7: 1; view: string; y: number; scrolls: Record<string, number>; open?: string[]; anchor?: Anchor; from?: string }
 type Pending =
   | { kind: 'target'; id: string; flash: boolean }
   | { kind: 'top' }
-  | { kind: 'restore'; y: number; scrolls: Record<string, number> };
+  | { kind: 'restore'; y: number; scrolls: Record<string, number>; open: readonly string[] | undefined; anchor: Anchor | undefined };
 
 const isSnap = (s: unknown): s is Snap =>
   !!s && typeof s === 'object' && (s as Snap).e7 === 1 && typeof (s as Snap).view === 'string' && isView((s as Snap).view);
+/** 快照裡的欄位是別人（舊版、手動）寫的也不會壞：型別不對當作沒有 */
+const openOf = (s: Snap): string[] | undefined => (Array.isArray(s.open) ? s.open.filter((k): k is string => typeof k === 'string') : undefined);
+const fromOf = (s: Snap): string | undefined => (typeof s.from === 'string' && isView(s.from) ? s.from : undefined);
+const anchorOf = (s: Snap): Anchor | undefined =>
+  s.anchor && typeof s.anchor.id === 'string' && typeof s.anchor.top === 'number' ? s.anchor : undefined;
+const restoreOf = (s: Snap): Pending => ({ kind: 'restore', y: s.y, scrolls: s.scrolls, open: openOf(s), anchor: anchorOf(s) });
+
+const KEEP = 'k:';
+const keepKeys = (open: readonly string[] | undefined) => (open ?? []).filter(k => k.startsWith(KEEP)).map(k => k.slice(KEEP.length));
+/** 內容區的 <details>（導覽、搜尋面板不算） */
+const contentDetails = () => document.querySelectorAll<HTMLDetailsElement>('main details');
+/** <details> 的鍵：自己有 id 用「id#self」，否則「最近有 id 的祖先 id#它在祖先底下第幾個 details」；祖先不在 main 裡就不記 */
+function detailsKey(d: HTMLDetailsElement): string | null {
+  if (d.id) return `${d.id}#self`;
+  const host = d.parentElement?.closest<HTMLElement>('[id]');
+  if (!host?.closest('main')) return null;
+  return `${host.id}#${[...host.querySelectorAll('details')].indexOf(d)}`;
+}
+/** 目前開著的鍵：React 管的（k: 前綴）＋ <details> */
+function openKeys(): string[] {
+  const out = keepSnapshot().map(k => KEEP + k);
+  contentDetails().forEach(d => {
+    const k = d.open ? detailsKey(d) : null;
+    if (k) out.push(k);
+  });
+  return out;
+}
+/** 照快照開合 <details>（都是非受控、預設收起，所以不在清單裡的就收起） */
+function applyOpen(keys: readonly string[]) {
+  const on = new Set(keys);
+  contentDetails().forEach(d => {
+    const k = detailsKey(d);
+    if (k && d.open !== on.has(k)) d.open = on.has(k);
+  });
+}
 
 function hashId(): string | null {
   if (location.hash.length < 2) return null;
@@ -45,15 +87,18 @@ function hashId(): string | null {
 /** #id 對到的待辦：章節本身捲到頁首，其他元素捲過去並閃一下 */
 const toPending = (id: string, view: string, flash = true): Pending => (id === view ? { kind: 'top' } : { kind: 'target', id, flash });
 
-function boot(): { view: string; pending: Pending } {
+function boot(): { view: string; from: string | undefined; pending: Pending } {
   const s: unknown = history.state;
-  if (isSnap(s)) return { view: s.view, pending: { kind: 'restore', y: s.y, scrolls: s.scrolls } };
+  if (isSnap(s)) {
+    keepRestore(keepKeys(openOf(s))); // 頁面掛上之前就要在，隊伍卡第一次畫就是展開的
+    return { view: s.view, from: fromOf(s), pending: restoreOf(s) };
+  }
   const id = hashId();
   const v = id === null ? undefined : locate(id);
-  if (id !== null && v) return { view: v, pending: toPending(id, v) };
+  if (id !== null && v) return { view: v, from: undefined, pending: toPending(id, v) };
   const saved = readKey(VIEW_KEY);
-  if (saved && isView(saved)) return { view: saved, pending: { kind: 'top' } };
-  return { view: DEFAULT_VIEW, pending: { kind: 'top' } };
+  if (saved && isView(saved)) return { view: saved, from: undefined, pending: { kind: 'top' } };
+  return { view: DEFAULT_VIEW, from: undefined, pending: { kind: 'top' } };
 }
 
 /** 各自捲動的區塊（左側導覽、這章用到誰）標 data-scroll-key，上一頁回來時一起還原 */
@@ -65,10 +110,21 @@ function snapScroll(): Pick<Snap, 'y' | 'scrolls'> {
   return { y: Math.round(scrollY), scrolls };
 }
 
-/** 把目前畫面記進目前這筆紀錄（不新增紀錄） */
-function writeSnap(view: string, url?: string) {
-  history.replaceState({ e7: 1, view, ...snapScroll() } satisfies Snap, '', url ?? location.href);
+/** 把目前畫面記進目前這筆紀錄（不新增紀錄）。from 沿用這筆紀錄原本的；anchor 只有離開時（go 跨頁）才給 */
+function writeSnap(view: string, url?: string, anchor?: Anchor) {
+  const prev: unknown = history.state;
+  const from = isSnap(prev) && prev.view === view ? fromOf(prev) : undefined;
+  const s: Snap = { e7: 1, view, ...snapScroll(), open: openKeys(), ...(from ? { from } : {}), ...(anchor ? { anchor } : {}) };
+  history.replaceState(s, '', url ?? location.href);
 }
+
+/** 離開時的錨點：元素要有 id，記它離視窗頂端多遠 */
+function anchorAt(el: Element | null | undefined): Anchor | undefined {
+  return el?.id ? { id: el.id, top: Math.round(el.getBoundingClientRect().top) } : undefined;
+}
+
+/** 返回鈕上的出發頁名稱 */
+const viewLabel = (v: string) => (v === HOME_VIEW ? '現在' : CHAPTER.get(v)?.short ?? v);
 
 const stylesReady = () => [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(l => l.sheet);
 
@@ -102,8 +158,12 @@ export interface Nav {
   /**
    * 前往任何元素 id（含章節 id）。跨頁 pushState，同頁 replaceState；網址改成 #id。
    * 章節 id 捲到頁首；其他元素展開外層 details、捲過去，flash 預設 true。不認得的 id 回傳 false、什麼都不做。
+   * from：跨頁時記出發頁，新頁顯示返回鈕（內文連結、搜尋、首頁按鈕給；導覽、抽屜不給）。
+   * anchorEl：出發的元素（要有 id），上一頁回來時讓它回到同一處；只有站內連結的點擊處理會給。
    */
-  go(id: string, opts?: { flash?: boolean }): boolean;
+  go(id: string, opts?: { flash?: boolean; from?: boolean; anchorEl?: Element | null }): boolean;
+  /** 從別頁跳進來（go 的 from）時是出發頁，否則 null。返回鈕按了等於上一頁 */
+  back: { view: string; label: string } | null;
   /** ≥1100px：左欄導覽與黏頂搜尋列（以下是精簡列＋抽屜） */
   wide: boolean;
   /** ≥1280px：攻略的「這章用到誰」是右欄（以下在頁首下方橫列） */
@@ -120,7 +180,7 @@ export function useNav(): Nav {
 
 export function NavProvider({ children }: { children: ReactNode }) {
   const [init] = useState(boot);
-  const [state, setState] = useState({ view: init.view, seq: 0 });
+  const [state, setState] = useState<{ view: string; seq: number; from: string | undefined }>({ view: init.view, seq: 0, from: init.from });
   const pending = useRef<Pending | null>(init.pending);
   const viewRef = useRef(init.view);
   viewRef.current = state.view;
@@ -132,18 +192,22 @@ export function NavProvider({ children }: { children: ReactNode }) {
       const v = locate(id);
       if (!v) return false;
       const cur = viewRef.current;
+      pending.current = toPending(id, v, opts?.flash ?? true);
       if (v !== cur) {
-        writeSnap(cur); // 先把目前這頁的捲動位置記進目前這筆紀錄
-        history.pushState({ e7: 1, view: v, y: 0, scrolls: {} } satisfies Snap, '', '#' + id);
+        writeSnap(cur, undefined, anchorAt(opts?.anchorEl)); // 先把目前這頁的捲動、開合、錨點記進目前這筆紀錄
+        keepClear(); // 新的一頁：開合從預設開始
+        const from = opts?.from ? cur : undefined;
+        history.pushState({ e7: 1, view: v, y: 0, scrolls: {}, ...(from ? { from } : {}) } satisfies Snap, '', '#' + id);
+        setState(s => ({ view: v, seq: s.seq + 1, from }));
       } else {
         writeSnap(v, '#' + id);
+        setState(s => ({ ...s, seq: s.seq + 1 }));
       }
-      pending.current = toPending(id, v, opts?.flash ?? true);
-      setState(s => ({ view: v, seq: s.seq + 1 }));
       return true;
     };
-    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', go, wide, rail };
-  }, [state.view, wide, rail]);
+    const back = state.from ? { view: state.from, label: viewLabel(state.from) } : null;
+    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', go, back, wide, rail };
+  }, [state.view, state.from, wide, rail]);
 
   // 第一次進來：這筆紀錄標上快照（不新增紀錄），捲動自己管
   useLayoutEffect(() => {
@@ -156,6 +220,12 @@ export function NavProvider({ children }: { children: ReactNode }) {
     // 目前頁：給 CSS 與驗收測試用（導覽在抽屜裡沒掛上時也看得到）
     document.documentElement.dataset.view = state.view;
   }, [state.view]);
+
+  // 上一頁回來：開合在第一次畫之前套上（頁面剛掛上、還沒畫），捲動才量得到對的位置
+  useLayoutEffect(() => {
+    const p = pending.current;
+    if (p?.kind === 'restore' && p.open) applyOpen(p.open);
+  }, [state.seq]);
 
   // 畫好之後才捲：目標可能要等這一頁掛上去，版面也可能因字型、圖片晚到而位移，所以連套三個畫格
   useEffect(() => {
@@ -196,7 +266,9 @@ export function NavProvider({ children }: { children: ReactNode }) {
           const box = document.querySelector<HTMLElement>(`[data-scroll-key="${k}"]`);
           if (box) box.scrollTop = v;
         }
-        scrollTo({ top: p.y, behavior: 'instant' });
+        const a = p.anchor && document.getElementById(p.anchor.id);
+        if (a && p.anchor) scrollTo({ top: a.getBoundingClientRect().top + scrollY - p.anchor.top, behavior: 'instant' });
+        else scrollTo({ top: p.y, behavior: 'instant' });
       }
       if (++applied < 3) raf = requestAnimationFrame(step);
       else finish();
@@ -211,15 +283,17 @@ export function NavProvider({ children }: { children: ReactNode }) {
       const id = hashId();
       const v = id === null ? undefined : locate(id);
       if (id === null || !v) return;
+      keepClear();
       history.replaceState({ e7: 1, view: v, y: 0, scrolls: {} } satisfies Snap, '', location.href);
       pending.current = toPending(id, v);
-      setState(s => ({ view: v, seq: s.seq + 1 }));
+      setState(s => ({ view: v, seq: s.seq + 1, from: undefined }));
     };
     const onPop = (e: PopStateEvent) => {
       const s: unknown = e.state;
       if (isSnap(s)) {
-        pending.current = { kind: 'restore', y: s.y, scrolls: s.scrolls };
-        setState(st => ({ view: s.view, seq: st.seq + 1 }));
+        keepRestore(keepKeys(openOf(s))); // 在畫之前（setState 之前）放好，頁面掛上時就讀得到
+        pending.current = restoreOf(s);
+        setState(st => ({ view: s.view, seq: st.seq + 1, from: fromOf(s) }));
       } else fromHash();
     };
     const onHash = () => {
@@ -247,7 +321,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       }
       if (!locate(id)) return;
       e.preventDefault();
-      nav.go(id);
+      // 內文（含右欄「這章用到誰」）的連結記出發頁與錨點；導覽、品牌不記
+      nav.go(id, { from: !!a.closest('main, .cast'), anchorEl: a.closest('main [id]') });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
@@ -266,6 +341,28 @@ export function NavProvider({ children }: { children: ReactNode }) {
     return () => {
       removeEventListener('scroll', onScroll, { capture: true });
       clearTimeout(t);
+    };
+  }, []);
+
+  // 開合一變就記進目前這筆紀錄（按瀏覽器上一頁離開時不會經過 go()）；同一畫格合併，導覽途中不記
+  useEffect(() => {
+    let raf = 0;
+    const later = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!pending.current && isSnap(history.state)) writeSnap(viewRef.current);
+      });
+    };
+    const onToggle = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest('main')) later();
+    };
+    document.addEventListener('toggle', onToggle, true); // toggle 不冒泡，要在捕獲階段收
+    const unsub = keepSubscribe(later);
+    return () => {
+      document.removeEventListener('toggle', onToggle, true);
+      unsub();
+      cancelAnimationFrame(raf);
     };
   }, []);
 

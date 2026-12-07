@@ -46,7 +46,7 @@ function Modes() {
               <span className="h-mode-now">{p.now}</span>
               {first && <p className="h-mode-next"><b>{first.k}</b>{left && <span className="h-mode-left">{left}</span>}<Emph on><HeroText text={first.text} /></Emph></p>}
               {first && <SrcLink id={first.src} />}{/* 在三行截斷的外面，才不會被切掉 */}
-              {ch && <button type="button" className="h-mode-go" onClick={() => nav.go(ch)}>看{p.mode}怎麼打</button>}
+              {ch && <button type="button" className="h-mode-go" onClick={() => nav.go(ch, { from: true })}>看{p.mode}怎麼打</button>}
             </li>
           );
         })}

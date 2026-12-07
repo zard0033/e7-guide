@@ -156,6 +156,10 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
   border: 1px solid var(--line-2); border-radius: 10px; background: var(--control-bg); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
 }
 .m-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+/* 返回鈕（shell/BackButton.tsx）：從別頁跳進來時才有；窄螢幕只留「返回」，≤400 只留箭頭（375 塞得下品牌＋三顆鈕） */
+.back-btn { flex: none; white-space: nowrap; }
+.back-btn span { max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 400px) { .back-btn span { display: none; } }
 
 /* 手機抽屜（Base UI Dialog）：從左側滑出同一份導覽 */
 .drawer-scrim { position: fixed; inset: 0; z-index: 90; background: var(--scrim); transition: opacity 200ms ease; }
