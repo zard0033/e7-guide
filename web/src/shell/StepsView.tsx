@@ -13,7 +13,7 @@ export function StepsView() {
   const Mount = STEP_MOUNTS[id];
   const ch = CHAPTER.get(id)!;
   return (
-    <main className="single">
+    <main className="single" key={id}>{/* 換步時重掛，頁面進場動畫才會重播（index.css「進場」） */}
       <PageHead view={id} title={ch.short} />
       <section id={id} className="chapter step" aria-label={ch.short}>
         {Mount && <Mount />}

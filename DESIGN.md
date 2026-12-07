@@ -428,7 +428,12 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 - **小互動**：hover 底色 150ms；勾選星點 200ms；進度條 200ms；頭像變灰 160ms。
 - **抽屜**：260ms 側滑、scrim 200ms。
 - **刻意保留：隊伍卡的「打法」展開動畫與重排彈簧。** 展開 320ms（`web/src/steps/teams/teams.css:41`）；依缺人數重排用 Motion layout spring（`bounce 0、0.3s`，`web/src/steps/teams/index.tsx:22`）。這兩個原本排在階段 5.1，提前做了，是刻意保留，不是遺留。
-- **減少動態**：CSS 把所有 animation／transition 壓到 1ms、關掉平滑捲動（`web/src/index.css:392-394`）；Motion 外層 `MotionConfig reducedMotion="user"`（`web/src/App.tsx:52`）關掉重排；打法展開與星點另外寫 `transition: none`。全部關掉。
+- **換頁進場**：章節、三步、首頁換頁時重播（章節與三步用 `key` 重掛）。頁首 2px 金線由左畫出 480ms（`.page-head::after` 的 `scaleX`），英文大字淡入上移 6px 360ms，內文與右欄「這章用到誰」淡入 240ms、晚 60ms。只動 opacity／transform。
+- **星點亮起**：星軌上目前那顆星亮一次，600ms、峰值在 40%，收尾落回原本的光暈。章節速查的「下一關」在速查組被打開時亮（選擇器帶 `[open]`）；星軌步驟的目前一步在進場和勾掉前一步時亮。光仍然只給目前點。
+- **清單進場**：首頁模式卡、星軌步驟淡入上移 320ms，每項錯開 40ms，最多錯開 200ms。
+- **收合區展開**：使用者點開 `details` 時內容淡入下移 4px、200ms；收起不做動畫。只認使用者點擊，預設打開的組換頁時不重播（`web/src/shell/reveal.ts`）。
+- 進場動畫一律 `fill: backwards`，播完就不在 `getAnimations()` 裡；整塊寫在 `@media (prefers-reduced-motion: no-preference)` 裡（`web/src/index.css`「進場（階段 5.1）」）。
+- **減少動態**：上面的進場與展開整塊不套用；其餘 CSS animation／transition 壓到 1ms、關掉平滑捲動（`web/src/index.css` 檔尾）；Motion 外層 `MotionConfig reducedMotion="user"`（`web/src/App.tsx`）關掉重排；打法展開與星點勾選另外寫 `transition: none`。全部關掉。
 
 ## Do's and Don'ts
 

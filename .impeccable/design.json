@@ -543,8 +543,28 @@
         "purpose": "隊伍卡依缺人數重排。刻意保留（原屬階段 5.1）。"
       },
       {
+        "name": "page-arrival",
+        "value": "金線 scaleX 480ms；英文大字 opacity+translateY(6px) 360ms；內文與右欄 opacity 240ms、延遲 60ms；全部 var(--ease-out)、fill backwards",
+        "purpose": "換頁進場（章節、三步、首頁）。"
+      },
+      {
+        "name": "star-ignite",
+        "value": "box-shadow 光暈 600ms var(--ease-out)、峰值 40%，速查組打開時延遲 200ms、星軌步驟延遲 100ms",
+        "purpose": "星軌上目前那顆星亮一次。"
+      },
+      {
+        "name": "list-stagger",
+        "value": "opacity+translateY(6px) 320ms，每項錯開 40ms、最多 200ms",
+        "purpose": "首頁模式卡、星軌步驟進場。"
+      },
+      {
+        "name": "details-reveal",
+        "value": "opacity+translateY(-4px) 200ms var(--ease-out)（Web Animations，web/src/shell/reveal.ts）",
+        "purpose": "使用者點開收合區時內容進場；收起不做動畫。"
+      },
+      {
         "name": "reduced-motion",
-        "value": "所有 animation/transition 1ms、scroll-behavior auto；MotionConfig reducedMotion=\"user\"",
+        "value": "進場與展開整塊不套用（@media no-preference）；其餘 animation/transition 1ms、scroll-behavior auto；MotionConfig reducedMotion=\"user\"",
         "purpose": "減少動態時全部關掉。"
       }
     ],

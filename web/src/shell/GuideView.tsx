@@ -46,7 +46,7 @@ export function GuideView() {
   const nav = useNav();
   const ch = CHAPTER.get(nav.view)!;
   const cast = useMemo(() => chapterCast(ch).filter(([c]) => HERO.has(c)), [ch]);
-  const panel = cast.length > 0 ? <CastPanel cast={cast} /> : null;
+  const panel = cast.length > 0 ? <CastPanel key={ch.id} cast={cast} /> : null; // key：換章重掛，右欄跟內文一起淡入
   return (
     <div className={cn('read', panel && 'has-cast')}>
       <main className="doc">

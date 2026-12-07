@@ -6,6 +6,7 @@ import { GuideView } from '@/shell/GuideView.tsx';
 import { HOME_MOUNT, SEARCH_MOUNT } from '@/shell/mounts.ts';
 import { NavProvider, useNav } from '@/shell/nav.tsx';
 import { StepsView } from '@/shell/StepsView.tsx';
+import { useDetailsReveal } from '@/shell/reveal.ts';
 import { Frame } from '@/shell/Frame.tsx';
 
 /** 「/」開搜尋（輸入中不搶鍵，舊頁 app.js:292-298） */
@@ -29,6 +30,7 @@ function Shell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const openSearch = useCallback(() => setSearchOpen(true), []);
   useSlashKey(openSearch, !!SEARCH_MOUNT);
+  useDetailsReveal();
   const Search = SEARCH_MOUNT;
   const Home = HOME_MOUNT;
   return (
