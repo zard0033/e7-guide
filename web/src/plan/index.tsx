@@ -11,6 +11,7 @@ import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Emph, HeroText } from '@/ui/hero.tsx';
+import { SrcLink } from '@/ui/SrcLink.tsx';
 import { StarSteps } from '@/ui/StarSteps.tsx';
 import './plan.css';
 
@@ -40,12 +41,6 @@ const nickOf = (code: string) => {
 };
 
 /** 出處連結（plan.js:7-9）：條目 id 跳站內，http 開頭是粉絲站 */
-function SrcLink({ id, label = '出處' }: { id: string; label?: string }) {
-  return /^https?:/.test(id)
-    ? <a className="src-link" href={id} target="_blank" rel="noopener" title="粉絲站資料，官方只公布截圖">epic7tools</a>
-    : <a className="src-link" href={`#${id}`}>{label}</a>;
-}
-
 function Av({ code, size, big }: { code: string; size: number; big?: boolean }) {
   const src = big ? bigAvatarSrc(code) : avatarSrc(code);
   return src ? <img className="pav" src={src} width={size} height={size} alt="" loading="lazy" decoding="async" draggable={false} /> : null;

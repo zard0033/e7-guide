@@ -12,6 +12,7 @@ import { PageHead } from '@/shell/PageHead.tsx';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Emph, HeroText } from '@/ui/hero.tsx';
+import { SrcLink } from '@/ui/SrcLink.tsx';
 import { StarSteps } from '@/ui/StarSteps.tsx';
 import { MODE_CHAPTER } from '@/guide/here.tsx';
 import './home.css';
@@ -44,6 +45,7 @@ function Modes() {
               <span className="h-mode-name">{p.mode}</span>
               <span className="h-mode-now">{p.now}</span>
               {first && <p className="h-mode-next"><b>{first.k}</b>{left && <span className="h-mode-left">{left}</span>}<Emph on><HeroText text={first.text} /></Emph></p>}
+              {first && <SrcLink id={first.src} />}{/* 在三行截斷的外面，才不會被切掉 */}
               {ch && <button type="button" className="h-mode-go" onClick={() => nav.go(ch)}>看{p.mode}怎麼打</button>}
             </li>
           );
@@ -57,7 +59,8 @@ function NextSteps() {
   return (
     <section className="h-next" aria-labelledby="h-next-h">
       <h2 id="h-next-h" className="h-h2">下一步</h2>
-      <StarSteps steps={PLAN.steps} idBase="h-step" title={t => t} body={b => <Emph on><HeroText text={b} /></Emph>} />
+      <StarSteps steps={PLAN.steps} idBase="h-step" title={t => t} body={b => <Emph on><HeroText text={b} /></Emph>}
+        tail={([, , s]) => <>{' '}<SrcLink id={s} /></>} />
     </section>
   );
 }

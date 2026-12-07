@@ -50,9 +50,7 @@ content/（JSON，正本）
 
 5.3「從複製文字還原勾選」照原計畫放階段 5，不提前（你 2026-12-03 決定）。Safari 的 7 天清除已查證屬實（計畫第 8 節）：iPhone Safari 裡連續 7 個有開 Safari 的日子沒點過這個網站，勾的角色會被清掉；加到主畫面的不受影響。
 
-上線前補審（2026-12-04，`origin/main..38569ca`）留下的，排進下一輪：
-- 首頁「下一步」和模式卡沒有出處連結（養成順序頁有）。
-- pages.yml：可拆成 build／deploy 兩個 job 並 `persist-credentials: false`；actions 升到新大版本。
+上線前補審（2026-12-04，`origin/main..38569ca`）留下的五項，2026-12-07 都做完了（搜尋與 `derived.ts` 補測試、A4 改成從 heroes.json 組期望值、圖示改讀 `web/public`、首頁補出處連結、`pages.yml` 拆 build／deploy 並升級 actions）。`pages.yml` 要等第一次 push 跑過才算驗證。
 
 之後的小問題（不擋上線）：瀏覽器封鎖儲存時步驟勾選不提示（`web/src/shell/progress.ts:15-19`，角色勾選會提示）；每隻有＊的配裝段落重複的＊說明被包在 data-chrome 裡（`web/src/steps/gear/index.tsx:209`）；`ch-wardrobe` 開頭說明不在 A12 檢查範圍；render 中寫 ref（`nav.tsx:125`、`SearchPanel.tsx:139`）；勾選框都叫「標記完成」（舊頁相同）。
 
