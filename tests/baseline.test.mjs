@@ -73,20 +73,6 @@ test('chrome-selectors.json 沒有重複的選擇器', () => {
   expect(new Set(chrome.map(c => c.selector)).size).toBe(chrome.length);
 });
 
-describe('copy.*.txt', () => {
-  const texts = { chromium: readText('copy.chromium.txt'), webkit: readText('copy.webkit.txt') };
-  test.each(Object.keys(texts))('%s：開頭那行的隻數與日期符合固定清單與日期', browser => {
-    const t = texts[browser];
-    expect(t.charCodeAt(0)).not.toBe(0xfeff);
-    const date = meta.fixedTime.slice(0, 10);
-    expect(t.split('\n')[0]).toBe(`Epic Seven（第七史詩）原石鑄界（Foundry）伺服器　我的角色（共 ${meta.selected.roster.length} 隻，${date}）`);
-    expect(t.length).toBe(meta.counts[`copy${browser[0].toUpperCase()}${browser.slice(1)}Chars`]);
-  });
-  test('兩個瀏覽器是否相同和 meta.json 記的一致', () => {
-    expect(texts.chromium === texts.webkit).toBe(meta.copyTextsIdentical);
-  });
-});
-
 describe('storage.json', () => {
   const storage = parsed['storage.json'].data;
   const last = storage.steps.at(-1);

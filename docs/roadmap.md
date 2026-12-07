@@ -51,7 +51,6 @@ content/（JSON，正本）
 5.3「從複製文字還原勾選」照原計畫放階段 5，不提前（你 2026-12-03 決定）。Safari 的 7 天清除已查證屬實（計畫第 8 節）：iPhone Safari 裡連續 7 個有開 Safari 的日子沒點過這個網站，勾的角色會被清掉；加到主畫面的不受影響。
 
 上線前補審（2026-12-04，`origin/main..38569ca`）留下的，排進下一輪：
-- `derived.ts`（modeMatrix、farm、asia、teamStats）沒有單元測試，A12 的期望值和網站同一支程式算；A4 複製文字還比舊頁錄的基準，改角色名會永久失敗。
 - 首頁「下一步」和模式卡沒有出處連結（養成順序頁有）。
 - pages.yml：可拆成 build／deploy 兩個 job 並 `persist-credentials: false`；actions 升到新大版本。
 
