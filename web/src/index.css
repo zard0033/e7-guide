@@ -161,14 +161,25 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .back-btn span { max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 400px) { .back-btn span { display: none; } }
 
-/* 手機抽屜（Base UI Dialog）：從左側滑出同一份導覽 */
-.drawer-scrim { position: fixed; inset: 0; z-index: 90; background: var(--scrim); transition: opacity 200ms ease; }
+/* 手機抽屜（Base UI Drawer，swipeDirection left）：從左側滑出同一份導覽；手指往左拖會跟著走，放開夠遠或甩得夠快就關。
+   拖動中 transition 歸零（跟手），放開後關閉的時間按甩動力道縮短（--drawer-swipe-strength 0.1–1）；離場比進場快。 */
+.drawer-scrim {
+  position: fixed; inset: 0; z-index: 90; background: var(--scrim);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0)); transition: opacity 200ms ease;
+}
 .drawer-scrim[data-starting-style], .drawer-scrim[data-ending-style] { opacity: 0; }
+.drawer-scrim[data-swiping] { transition-duration: 0ms; }
+.drawer-scrim[data-ending-style] { transition-duration: calc(var(--drawer-swipe-strength, 1) * 200ms); }
+.drawer-viewport { position: fixed; inset: 0; z-index: 91; }
 .drawer {
-  position: fixed; top: 0; bottom: 0; left: 0; z-index: 91; width: min(320px, 86vw); outline: none;
+  position: absolute; top: 0; bottom: 0; left: 0; width: min(320px, 86vw); outline: none;
+  transform: translateX(var(--drawer-swipe-movement-x, 0px));
   transition: transform 260ms var(--ease-out);
 }
 .drawer[data-starting-style], .drawer[data-ending-style] { transform: translateX(-100%); }
+.drawer[data-ending-style] { transition-duration: calc(var(--drawer-swipe-strength, 1) * 200ms); }
+.drawer[data-swiping] { transition-duration: 0ms; user-select: none; }
+.drawer-content { height: 100%; }
 .drawer .h-rail { height: 100%; position: static; }
 
 /* 頁首：金色巨大英文頁標＋中文標題，2px 金線收底（首頁、章節、三步共用） */

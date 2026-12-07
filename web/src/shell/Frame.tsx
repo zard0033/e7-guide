@@ -1,7 +1,7 @@
 // 外框（方向 F）：≥1100 左欄導覽（Rail）＋主區頂端黏頂搜尋列；<1100 黏頂精簡列（品牌回首頁、目錄、搜尋），目錄開抽屜放同一份導覽。
 // 視窗是唯一的捲動者（nav.tsx 的快照與還原都量 window）。<html data-view> 由 nav.tsx 設定，測試用它判斷目前頁。
 // 只有深色（2026-12-04 決定）：沒有深淺色選單，不讀也不寫舊頁的 e7-guide-theme。
-import { Dialog } from '@base-ui/react/dialog';
+import { Drawer } from '@base-ui/react/drawer';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/ui/cn.ts';
 import { BackButton } from './BackButton.tsx';
@@ -11,7 +11,7 @@ import { Rail } from './Rail.tsx';
 
 const SearchIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>;
 
-/** <1100 的目錄抽屜：點了先關抽屜，關完才前往（同搜尋面板；Base UI 解除捲動鎖時會還原捲動位置，前往要在那之後） */
+/** <1100 的目錄抽屜：往左滑可關；點了先關抽屜，關完才前往（同搜尋面板；Base UI 解除捲動鎖時會還原捲動位置，前往要在那之後） */
 function RailDrawer() {
   const nav = useNav();
   const [open, setOpen] = useState(false);
@@ -19,24 +19,28 @@ function RailDrawer() {
   // 換頁（例如從搜尋前往）時抽屜跟著關
   useEffect(() => setOpen(false), [nav.view]);
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}
+    <Drawer.Root swipeDirection="left" open={open} onOpenChange={setOpen}
       onOpenChangeComplete={o => {
         if (o) return;
         const id = target.current;
         target.current = null;
         if (id) nav.go(id);
       }}>
-      <Dialog.Trigger className="m-btn" data-rail-open="">
+      <Drawer.Trigger className="m-btn" data-rail-open="">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>目錄
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="drawer-scrim" />
-        <Dialog.Popup className="drawer" finalFocus={() => target.current === null}>
-          <Dialog.Title className="sr-only">目錄</Dialog.Title>
-          <Rail go={id => { target.current = id; setOpen(false); }} />
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+      </Drawer.Trigger>
+      <Drawer.Portal>
+        <Drawer.Backdrop className="drawer-scrim" />
+        <Drawer.Viewport className="drawer-viewport">
+          <Drawer.Popup className="drawer" finalFocus={() => target.current === null}>
+            <Drawer.Title className="sr-only">目錄</Drawer.Title>
+            <Drawer.Content className="drawer-content">
+              <Rail go={id => { target.current = id; setOpen(false); }} />
+            </Drawer.Content>
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.Root>
   );
 }
 

@@ -132,3 +132,17 @@ export async function pickChapter(page, id) {
   await expect(page.locator(`section#${id}`)).toBeAttached();
   await expectCurrentNav(page, id);
 }
+
+/** 觸控（context 要 hasTouch，只有 Chromium）：一指從 from 拖到 to（各 [x, y]），分 steps 步，每步間隔 stepMs */
+export async function drag(page, from, to, { steps = 10, stepMs = 16 } = {}) {
+  const cdp = await page.context().newCDPSession(page);
+  const at = ([x, y]) => [{ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(from) });
+  for (let i = 1; i <= steps; i++) {
+    const p = [from[0] + (to[0] - from[0]) * i / steps, from[1] + (to[1] - from[1]) * i / steps];
+    await page.waitForTimeout(stepMs);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(p) });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+}
