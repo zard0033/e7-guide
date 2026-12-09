@@ -379,6 +379,7 @@ const srcLink = (id: string, label = '出處') => h('a', 'src-link', /^https?:/.
 
 function planDocs(c: Ctx): CorpusDoc[] {
   const P = c.data.plan;
+  const S = c.data.snapshot;
   const hero = (code: string) => {
     const x = c.hero.get(code);
     if (!x) throw new Error('plan.json 有不存在的角色代碼：' + code);
@@ -387,9 +388,10 @@ function planDocs(c: Ctx): CorpusDoc[] {
   const matrix = modeMatrix(P, c.data.teams, c.data.derived.modeMatrix);
   const gearCodes = new Set(c.data.gear.gear.map(g => g.code));
   const lvBadge = (code: string) => {
-    const st = P.status[code];
+    const st = S.heroes[code];
     if (!st) return P.notShown.includes(code) ? h('span', 'lv lv-unk', '截圖沒拍到') : null;
-    const [lv, plus] = st;
+    const { lv, plus } = st;
+    if (lv === null) return h('span', 'lv lv-unk', '等級看不清');
     const txt = lv === 'Max' ? 'Max' : /^\d+$/.test(lv) ? lv + ' 等' : lv;
     return h('span', 'lv', `${txt}${plus ? ` +${plus}` : ''}`);
   };
@@ -399,18 +401,21 @@ function planDocs(c: Ctx): CorpusDoc[] {
   });
   const out: CorpusDoc[] = [];
   // 依截圖的下一步＋現況（plan.js:31-39）。「截圖沒拍到」那組沒有人時是 hidden，文字仍在
-  const groups: [string, (code: string) => boolean][] = [['已練到 Max', x => P.status[x]![0] === 'Max'], ['還沒練', x => P.status[x]![0] !== 'Max']];
+  const lv = (x: string) => S.heroes[x]!.lv;
+  const groups: [string, (code: string) => boolean][] = [
+    ['已練到 Max', x => lv(x) === 'Max'], ['還沒練', x => lv(x) !== null && lv(x) !== 'Max'], ['等級看不清', x => lv(x) === null],
+  ];
   const status = [
     ...groups.map(([t, f]) => h('div', 'st-group', h('p', 'st-h', t), h('div', 'st-heroes',
-      Object.keys(P.status).filter(f).map(x => h('span', 'st-hero', h('small', '', nickOf(hero(x))), lvBadge(x)))))),
+      Object.keys(S.heroes).filter(f).map(x => h('span', 'st-hero', h('small', '', nickOf(hero(x))), lvBadge(x)))))),
     h('div', 'st-group', h('p', 'st-h', '你說有、截圖沒拍到'), h('div', 'st-heroes', P.notShown.map(x => h('span', 'st-hero', h('small', '', nickOf(hero(x))))))),
   ];
   out.push(doc('plan-steps', '接下來做什麼', '接下來 做什麼 現況 等級 練到哪',
-    h('p', 'tier-lead', `依你 ${P.statusDate} 的英雄清單排。等級照截圖，清單上的 +數字照原樣標。`),
+    h('p', 'tier-lead', `依你 ${S.date} 截圖的英雄清單排。等級照截圖，清單上的 +數字照原樣標。`),
     h('ol', 'steps', P.steps.map(([k, t, s]) => h('li', '', h('b', '', k), h('span', '', `${t} `, srcLink(s))))),
     h('div', 'st-wrap', status)));
   out.push(doc('plan-progress', '你的進度', '進度 下一步 深淵 主線 討伐 里程碑',
-    h('div', 'prog-grid', P.progress.map(p => h('section', 'prog', h('p', 'prog-mode', p.mode), h('p', 'prog-now', p.now),
+    h('div', 'prog-grid', P.progress.map(p => h('section', 'prog', h('p', 'prog-mode', p.mode), h('p', 'prog-now', S.progress[p.mode]!.now),
       h('ul', '', p.next.map(x => h('li', '', h('b', '', x.k), `${x.text} `, srcLink(x.src)))))))));
   for (const tier of ['now', 'next', 'later'] as const) {
     const [zh, lead] = TIER_INFO[tier];

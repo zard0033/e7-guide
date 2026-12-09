@@ -1,8 +1,10 @@
 // 首頁「現在」（2026-12-03 重做，方向 F；合約在 .impeccable/surfaces/web-src-app-tsx.md）：第一屏回答「現在該做什麼」。
-// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（plan.progress）、下一步（plan.steps，可勾）、這階段練誰（plan tier now）、我的陣容。
+// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（snapshot.json 的進度）、先搞誰（content/priority.ts）、下一步（plan.steps，可勾）、這階段練誰（plan tier now）、我的陣容。
 // 和養成順序章 ch-plan 用同一份資料，但是獨立的一頁（view「now」），不沿用 plan-* 的元素 id，深連結與搜尋照舊落在 ch-plan。
 // 下一步是星軌（ui/StarSteps.tsx），勾選存在 e7-guide-done，key 是「now:標題」（plan.steps 沒有 id；用標題不用順序，改順序也不會勾錯）。
+import { Fragment } from 'react';
 import { DATA, HERO, avatarSrc, bigAvatarSrc } from '@/content/load.ts';
+import { priority, reasons } from '@/content/priority.ts';
 import { firstPending, nextState } from '@/content/progress.ts';
 import type { MountModule } from '@/shell/mounts.ts';
 import { SiteFooter } from '@/shell/Footer.tsx';
@@ -11,13 +13,17 @@ import { useNav } from '@/shell/nav.tsx';
 import { PageHead } from '@/shell/PageHead.tsx';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
-import { Emph, HeroText } from '@/ui/hero.tsx';
+import { Emph, HeroText, NAMES } from '@/ui/hero.tsx';
 import { SrcLink } from '@/ui/SrcLink.tsx';
 import { StarSteps } from '@/ui/StarSteps.tsx';
 import { MODE_CHAPTER } from '@/guide/here.tsx';
 import './home.css';
 
 const PLAN = DATA.plan;
+const SNAP = DATA.snapshot;
+const PRIORITY = priority({ snapshot: SNAP, plan: PLAN, teams: DATA.teams, gear: DATA.gear, chapters: DATA.chapters, names: NAMES });
+/** 「2026-12-02」→「12/2」 */
+const monthDay = (d: string) => d.slice(5).split('-').map(Number).join('/');
 const MODE_LABEL: Record<string, string> = { gvg: '騎士團戰', arena: '競技場' };
 
 
@@ -38,12 +44,14 @@ function Modes() {
       <ul className="h-mode-list">
         {PLAN.progress.map(p => {
           const ch = MODE_CHAPTER[p.mode];
-          const first = firstPending(p.mode, p.now, p.next); // 已到的節點不再當「下一步」
-          const left = first && nextState(p.mode, p.now, first.at).left;
+          const { now, date } = SNAP.progress[p.mode]!;
+          const first = firstPending(p.mode, now, p.next); // 已到的節點不再當「下一步」
+          const left = first && nextState(p.mode, now, first.at).left;
           return (
             <li key={p.mode} className={cn('h-mode', ch && 'is-link')}>
               <span className="h-mode-name">{p.mode}</span>
-              <span className="h-mode-now">{p.now}</span>
+              <span className="h-mode-now">{now}</span>
+              {date < SNAP.date && <span className="h-mode-date">{monthDay(date)} 的資料</span>}
               {first && <p className="h-mode-next"><b>{first.k}</b>{left && <span className="h-mode-left">{left}</span>}<Emph on><HeroText text={first.text} /></Emph></p>}
               {first && <SrcLink id={first.src} />}{/* 在三行截斷的外面，才不會被切掉 */}
               {ch && <button type="button" className="h-mode-go" onClick={() => nav.go(ch, { from: true })}>看{p.mode}怎麼打</button>}
@@ -51,6 +59,32 @@ function Modes() {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+const nameOf = (code: string) => <span className={cn('h-pri-name', elClass(HERO.get(code)?.attr))}>{HERO.get(code)?.name ?? code}</span>;
+
+function Priority() {
+  const { rows, unseen } = PRIORITY;
+  return (
+    <section className="h-pri" aria-labelledby="h-pri-h">
+      <h2 id="h-pri-h" className="h-h2">先搞誰</h2>
+      <p className="h-pri-lead">照攻略的階段、有沒有缺、往後用到幾次排；只算速查表有列的關卡。</p>
+      {rows.length ? (
+        <ol className="h-pri-list">
+          {rows.slice(0, 5).map(r => (
+            <li key={r.code}>
+              <Av code={r.code} size={44} big />
+              <span className="h-pri-tx">
+                {nameOf(r.code)}
+                {reasons(r).map((t, i) => <span key={i} className="h-pri-why">{t}</span>)}
+              </span>
+            </li>
+          ))}
+        </ol>
+      ) : <p className="h-pri-none">看過的角色都沒有缺。</p>}
+      {unseen.length > 0 && <p className="h-pri-unseen">沒看過裝備：{unseen.map((c, i) => <Fragment key={c}>{i > 0 && '、'}{nameOf(c)}</Fragment>)}</p>}
     </section>
   );
 }
@@ -103,10 +137,13 @@ function Side() {
 export function HomeView() {
   return (
     <main className="h-page home" id={HOME_VIEW}>
-      <PageHead view={HOME_VIEW} as="h1" title="現在該做什麼" meta={`進度照你 ${PLAN.statusDate}`} />
+      <PageHead view={HOME_VIEW} as="h1" title="現在該做什麼" meta={`進度照你 ${SNAP.date} 截圖`} />
       <Modes />
       <div className="h-cols">
-        <NextSteps />
+        <div className="h-main">
+          <Priority />
+          <NextSteps />
+        </div>
         <Side />
       </div>
       <SiteFooter />

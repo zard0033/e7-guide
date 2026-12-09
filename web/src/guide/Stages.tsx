@@ -2,6 +2,7 @@
 // 樣張 C 另加的「湊得齊 N」「可組／缺 N」包在 <Chrome> 裡，不算進文字比對。
 import { Fragment } from 'react';
 import { ENTRY } from '@/content/load.ts';
+import { teamCodes } from '@/content/names.ts';
 import type { StageRow, StagesItem } from '@/content/schema.ts';
 import { Blocks } from '@/blocks/Blocks.tsx';
 import { useRoster } from '@/shell/roster.ts';
@@ -15,11 +16,7 @@ import { GROUP_MARKS } from './here.tsx';
 const noteOf = (m: NonNullable<StageRow['team']>['members'][number]) => [m.extra, m.note].filter(Boolean).join('，');
 
 /** 這一列的隊伍裡，認得的角色代碼 */
-export const rowCodes = (row: StageRow): string[] =>
-  (row.team?.members ?? []).flatMap(m => {
-    const c = NAMES.chipCode(m.shown);
-    return c ? [c] : [];
-  });
+export const rowCodes = (row: StageRow): string[] => teamCodes(row, NAMES);
 
 function StageRowView({ row, mark }: { row: StageRow; mark?: FloorMark }) {
   const e = ENTRY.get(row.entry)!;

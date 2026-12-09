@@ -1,5 +1,5 @@
 // 進度的讀法與「到了沒」。純函式：validate.ts（建置時檢查）、首頁、養成順序、章節星軌（guide/floorMark.ts）共用。
-// 有數字刻度的模式各有一個讀法；plan.progress 的 now、progress.next 的 at、mine/expires.json 的條件都用同一個讀法，
+// 有數字刻度的模式各有一個讀法；snapshot.json progress 的 now、plan.progress.next 的 at、mine/expires.json 的條件都用同一個讀法，
 // 所以「到了沒」＝讀出來的數 now ≥ at。主線是 Episode×100＋章，跨 Episode 算不出距離，所以沒有單位、不顯示「再幾章」。
 
 /** 「70 層」「第 70 層」→ 70；沒有數字回傳 null */

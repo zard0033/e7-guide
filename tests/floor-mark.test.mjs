@@ -42,9 +42,9 @@ describe('星軌：整章一起標', () => {
 describe('和 content/ 對得上（對不上時頁面會默默不標，所以在部署前擋下）', () => {
   const c = loadContent();
   for (const [chId, d] of Object.entries(TRACK_DEFS)) {
-    test(`${chId}：plan.progress 的「${d.mode}」讀得出進度，群組都在章裡、關卡代碼都讀得懂`, () => {
-      const p = c.plan.progress.find(x => x.mode === d.mode);
-      expect(p, `plan.progress 沒有「${d.mode}」`).toBeTruthy();
+    test(`${chId}：snapshot.json 的「${d.mode}」讀得出進度，群組都在章裡、關卡代碼都讀得懂`, () => {
+      const p = c.snapshot.progress[d.mode];
+      expect(p, `snapshot.json progress 沒有「${d.mode}」`).toBeTruthy();
       expect(d.now(p.now), `讀不出「${p.now}」`).not.toBeNull();
       const stages = c.chapters[chId].items.filter(it => it.kind === 'stages');
       for (const g of d.groups) {
@@ -60,7 +60,7 @@ describe('和 content/ 對得上（對不上時頁面會默默不標，所以在
     expect(unmarked.sort()).toEqual(['stages-challenge', 'stages-kayron']);
   });
   test('深淵分段總表（表頭「樓層」）有一段包含目前層數', () => {
-    const now = TRACK_DEFS['ch-abyss'].now(c.plan.progress.find(x => x.mode === '深淵').now);
+    const now = TRACK_DEFS['ch-abyss'].now(c.snapshot.progress['深淵'].now);
     const tables = [];
     const walk = x => {
       if (Array.isArray(x)) x.forEach(walk);

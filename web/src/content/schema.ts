@@ -146,7 +146,8 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   });
   const Plan = obj({
     // at：進度到了這裡就算「已到」，寫法同該模式的 now（web/src/content/progress.ts 的 SCALES）
-    progress: z.array(obj({ mode: text, now: text, next: z.array(obj({ k: text, text, src: text, at: text.optional() })).min(1) })),
+    // 目前進度 now 在 mine/snapshot.json
+    progress: z.array(obj({ mode: text, next: z.array(obj({ k: text, text, src: text, at: text.optional() })).min(1) })),
     plan: z.array(obj({
       tier: z.enum(['now', 'next', 'later']), code, alias: text, transit: z.boolean().optional(), why: text, target: text, gear: text, src: id,
     })),
@@ -155,10 +156,22 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     resources: z.array(triple),
     farm: z.array(obj({ where: text, sets: z.array(id).min(1), src: id })),
     pveSets: z.record(code, z.array(id).min(1)),
-    statusDate: text,
-    status: z.record(code, z.tuple([text, z.number().int()])),
     notShown: z.array(code),
     steps: z.array(triple),
+  });
+  // 遊戲裡看到的現況（content/README.md「進度快照」）：沒列的模式、角色、gear 欄＝這次沒看，不能當成「沒有」
+  const date = z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/, '日期寫成 2026-12-09');
+  const has = z.boolean();
+  const Snapshot = obj({
+    date,
+    progress: z.record(text, obj({ now: text, date })),
+    heroes: z.record(code, obj({
+      lv: text.nullable(), plus: z.number().int().nullable(),
+      gear: obj({
+        slots: obj({ weapon: has, helmet: has, armor: has, neck: has, ring: has, boots: has }),
+        artifact: has, spd: z.number().int().nullable(), sets: z.array(id),
+      }).optional(),
+    })),
   });
   // 會隨進度變錯的句子（content/README.md「會過期的句子」）：text 是句子片段，until 任一條成立就算過期
   const Until = z.union([obj({ mode: text, at: text }), obj({ mode: text, now: text }), obj({ status: text })]);
@@ -190,7 +203,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const LastUpdate = loose({ value: loose({ week_start_date: text, week_end_date: text }) });
 
   return {
-    Block, StageRow, Item, Chapter, Entry, Entries, Raw, Sources, Aliases, TeamNames, Heroes, Derived, Icons, Teams, Gear, Plan, Expires, Site, Legacy,
+    Block, StageRow, Item, Chapter, Entry, Entries, Raw, Sources, Aliases, TeamNames, Heroes, Derived, Icons, Teams, Gear, Plan, Snapshot, Expires, Site, Legacy,
     Stats, EquipStats, ArtifactStats, ArtifactList, LastUpdate,
   };
 }
@@ -214,6 +227,7 @@ export type Icons = z.infer<S['Icons']>;
 export type Teams = z.infer<S['Teams']>;
 export type Gear = z.infer<S['Gear']>;
 export type Plan = z.infer<S['Plan']>;
+export type Snapshot = z.infer<S['Snapshot']>;
 export type Expires = z.infer<S['Expires']>;
 export type Site = z.infer<S['Site']>;
 export type Legacy = z.infer<S['Legacy']>;

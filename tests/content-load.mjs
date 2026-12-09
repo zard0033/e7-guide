@@ -24,6 +24,7 @@ export function loadContent() {
     teams: readJson('mine/teams.json'),
     gear: readJson('mine/gear.json'),
     plan: readJson('mine/plan.json'),
+    snapshot: readJson('mine/snapshot.json'),
     expires: readJson('mine/expires.json'),
     legacy: readJson('legacy.json'),
     official: Object.fromEntries(jsonFiles('official').map(f => [f, readJson(`official/${f}`)])),

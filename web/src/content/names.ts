@@ -2,7 +2,7 @@
 // React 元件在 web/src/ui/hero.tsx；這裡只回答「這段字裡哪些是角色名、對到哪隻」。
 // 兩者的對照表不同（照舊程式）：內文名字多了 nameCodes 的強制對照（暗槍→c4035 指揮官蘿里娜），而且只收 2 字以上；
 // 隊伍晶片沒有強制對照，所以晶片上的「暗槍」對到 c1003 蘿里娜。
-import type { Aliases } from './schema.ts';
+import type { Aliases, StageRow } from './schema.ts';
 import type { SiteHero } from './sitedata.ts';
 
 export type NameSeg = string | { kind: 'hero'; text: string; code: string } | { kind: 'num'; text: string };
@@ -13,6 +13,13 @@ export interface NameIndex {
   /** 隊伍晶片（.team 裡每一格的字）對到的角色代碼；認不得回傳 undefined */
   chipCode(text: string): string | undefined;
 }
+
+/** 速查列的隊伍裡，認得的角色代碼（同隊伍晶片的對照） */
+export const teamCodes = (row: StageRow, names: Pick<NameIndex, 'chipCode'>): string[] =>
+  (row.team?.members ?? []).flatMap(m => {
+    const c = names.chipCode(m.shown);
+    return c ? [c] : [];
+  });
 
 const reEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // render.js:94
 

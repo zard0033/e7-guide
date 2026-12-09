@@ -36,7 +36,7 @@ content/（JSON，正本）
 
 - 外框：≥1100 左側導覽（現在、我的、推進、日常與資源、對戰、入門；目前這章底下列本章條目）＋黏頂搜尋列；<1100 黏頂精簡列（品牌回首頁、搜尋、目錄抽屜）。第一次開到首頁「現在」。
 - 三步改成每步一頁單欄；章節頁「這章用到誰」≥1280 在右欄。
-- 你在這：深淵頁首「你在 70 層」、分段總表「你在這」、67–120 層速查星軌；主線頁首「你在 EP3 第 8 章」、EP3–6 速查星軌（打過實心、整章只有一個下一關發光；挑戰深淵、外傳不標）。進度取自 `content/mine/plan.json` 的 progress，改進度就改那裡；寫法改到讀不懂時 `npm test` 會失敗（`tests/floor-mark.test.mjs`）。哪章對哪個模式在 `web/src/guide/floorMark.ts` 的 `TRACK_DEFS`。
+- 你在這：深淵頁首「你在 70 層」、分段總表「你在這」、67–120 層速查星軌；主線頁首「你在 EP3 第 8 章」、EP3–6 速查星軌（打過實心、整章只有一個下一關發光；挑戰深淵、外傳不標）。進度取自 `content/mine/snapshot.json`（進度快照，格式見 `content/README.md`），改進度只改那裡；首頁「先搞誰」也照它排（`web/src/content/priority.ts`）；寫法改到讀不懂時 `npm test` 會失敗（`tests/floor-mark.test.mjs`）。哪章對哪個模式在 `web/src/guide/floorMark.ts` 的 `TRACK_DEFS`。
 - 外框手寫的章節表（導覽分組、英文頁標）在 `web/src/shell/pageWords.ts`；新增章節要一起補，漏了 `npm test` 會失敗（`tests/page-tables.test.mjs`）。
 - 全站只有 F 深色（2026-12-04 你決定不做淺色）：沒有深淺色選單，舊頁的 `e7-guide-theme` 不讀不寫，A3 只比對步驟與角色兩個 key。
 - 搜尋結果的「我的」標籤改用章名（我的陣容、我的角色、角色配裝）。

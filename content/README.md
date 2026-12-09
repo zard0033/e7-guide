@@ -21,6 +21,7 @@
 | `mine/teams.json` | 7 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
 | `mine/gear.json` | 9 隻角色的配裝與主屬性來源 | `build/gear_data.py` 的 `GEAR`（`MAINS` 已併入） |
 | `mine/plan.json` | 養成順序頁的資料 | `build/plan_data.py` |
+| `mine/snapshot.json` | 進度快照：在遊戲裡看到的進度、等級、裝備 | 見「進度快照」 |
 | `mine/expires.json` | 會隨進度變錯的句子與過期條件 | 見「會過期的句子」 |
 | `icons.json` | 套裝、部位名稱 → 圖檔路徑 | `build/build.py:186-197` 的 `SET_FILES` 與部位對照，見「圖示」 |
 | `official/*.json` | 官方 API 原始資料（只換成 `\n` 換行，其他位元組不動） | `build/content/official/stats.json`、`build/data/official/` |
@@ -275,22 +276,62 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
   - 字串都是【文字】，`render.js` 會跳脫。
   - `asia` 不存，用上一節的規則算。
 - `plan.json`：
-  - `plan_data.py` 的對照：`progress`=`PROGRESS`、`plan`=`PLAN`、`modes`=`MATRIX_MODES`、`matrix`=`MATRIX`、`resources`=`RESOURCES`、`farm`=`FARM`、`pveSets`=`PVE_SETS`、`statusDate`=`STATUS_DATE`、`status`=`STATUS`、`notShown`=`NOT_SHOWN`、`steps`=`NEXT_STEPS`。
+  - `plan_data.py` 的對照：`progress`=`PROGRESS`、`plan`=`PLAN`、`modes`=`MATRIX_MODES`、`matrix`=`MATRIX`、`resources`=`RESOURCES`、`farm`=`FARM`、`pveSets`=`PVE_SETS`、`notShown`=`NOT_SHOWN`、`steps`=`NEXT_STEPS`。`STATUS_DATE`、`STATUS` 和每個模式的 `now` 搬到 `snapshot.json` 了。
   - 字串都是【文字】。
   - `src` 類欄位是條目 id（站內跳轉）或 `http` 開頭的網址（`build/plan.js:7-9`）。
-  - `progress` 每個模式 `{mode, now, next}`；`next` 每條 `{k, at?, text, src}`。`at` 是「進度到這裡就算已到」，寫法同該模式的 `now`（`第 40 階`、`81 層`、`EP3 第 10 章`）；只有 `web/src/content/progress.ts` 的 `SCALES` 列的模式能寫。網站用 `now` 算「已到」或「再 N 階」，所以 `text` 不寫「再 11 階」「你已經過了」這類相對說法，推進時只改 `now`。「打贏 80 層才開放」這種寫 `81 層`。每個模式至少要留一條還沒到的（或不寫 `at` 的），全部到了建置會失敗，提醒補新節點。
+  - `progress` 每個模式 `{mode, next}`；目前進度在 `snapshot.json`。`next` 每條 `{k, at?, text, src}`。`at` 是「進度到這裡就算已到」，寫法同快照裡該模式的 `now`（`第 40 階`、`81 層`、`EP3 第 10 章`）；只有 `web/src/content/progress.ts` 的 `SCALES` 列的模式能寫。網站用 `now` 算「已到」或「再 N 階」，所以 `text` 不寫「再 11 階」「你已經過了」這類相對說法，推進時只改快照。「打贏 80 層才開放」這種寫 `81 層`。有刻度的模式至少要留一條寫了 `at` 還沒到的，全部到了建置會失敗，提醒補新節點。
+  - `steps`、`plan` 的說明文字不寫現況（等級、裝備、進度數字）：那些在快照裡，首頁的「先搞誰」和進度卡會自己算。
+
+## 進度快照：`mine/snapshot.json`
+
+在遊戲裡截圖讀到的現況，一個事實只放這裡。更新進度只改這個檔，`npm test` 過了，首頁的進度卡、「先搞誰」、養成順序頁的等級、章節的「你在這」都跟著變。
+
+```json
+{
+  "date": "2026-12-09",
+  "progress": { "繼承者之路": { "now": "第 40 組", "date": "2026-12-02" } },
+  "heroes": {
+    "c1170": {
+      "lv": "Max",
+      "plus": 15,
+      "gear": {
+        "slots": { "weapon": true, "helmet": true, "armor": true, "neck": true, "ring": true, "boots": false },
+        "artifact": false,
+        "spd": 140,
+        "sets": ["貫穿"]
+      }
+    }
+  }
+}
+```
+
+- `date`：這次截圖的日期（`YYYY-MM-DD`）。首頁頁首寫「進度照你 … 截圖」。
+- `progress`：`plan.json` 的每個模式都要有，也不能多；`now` 寫法見上面 `progress`，有刻度的模式要讀得出數字。`date` 是讀到這個值的日期，這次沒看的模式留舊值和舊日期；早於 `date` 時首頁進度卡標「M/D 的資料」。
+- `heroes`：角色代碼（要在 `heroes.json`）→ 現況，只列看過的角色。
+  - `lv`：`"Max"`、`"5"`、`"1"`…；讀不清楚寫 `null`。`plus`：清單上的 +N；讀不清楚寫 `null`。
+  - `gear`：有開角色詳情頁才寫。`slots` 六格（武器、頭盔、鎧甲、項鍊、戒指、鞋子）有穿 `true`、空的 `false`；`artifact` 有沒有帶神器；`spd` 速度（讀不清楚 `null`）；`sets` 看到的套裝名。
+- 三態不能混：沒列的角色、沒有 `gear` 欄＝這次沒看，不能當成「全空」，也不能當成「沒缺」。
+
+首頁「先搞誰」（`web/src/content/priority.ts`）照這份排，`plan.json` 的 `plan` 有列的角色才排：
+
+1. `tier`：now → next → later。
+2. 有缺的在前：缺＝裝備格 `false`、`artifact: false`、`lv` 不是 Max（`null` 不算）。
+3. 往後用到次數多的在前：往後看的速查關卡數＋`teams.json` 有她的隊數。往後看：深淵是分段總表裡含目前層那一段不低於目前層的速查關卡，加下一段全部；主線是目前 Episode 不低於目前進度的速查關卡，加下一個 Episode 全部。速查表沒列的樓層（預設隊）不算。關卡隊伍的名字用隊伍晶片那套對照（`names.ts` 的 `teamCodes`）。
+4. 缺得多的在前：`false` 格數＋沒神器＋沒 Max。
+
+沒有已知的缺、裝備又沒看的角色不排，另列「沒看過裝備」；沒缺的不列。每列寫理由不寫分數：哪幾關／哪幾隊用到、哪幾格空的、速度（`gear.json` 該角色第一套 `tgt` 有速度目標才寫目標）。
 
 ## 會過期的句子：`mine/expires.json`
 
 寫著「現在的你」的句子（「天秤之主目前 1 等」「你在第 29 階」）推進後會變錯。每條是 `{text, until}`：
 
 - `text`：句子的一段原文，要能在 `chapters/`、`mine/plan.json`、`mine/teams.json`、`mine/gear.json` 的某個字串裡找到；找不到（已經改寫）建置會失敗，提醒刪掉這條。
-- `until`：條件陣列，任一條成立就算過期，建置失敗並列出要重寫的句子。
-  - `{"mode", "now"}`：寫的時候這個模式是 `now`，`plan.json` 的進度改了就過期。
+- `until`：條件陣列，任一條成立就算過期，建置失敗並列出要重寫的句子。條件都比 `snapshot.json`。
+  - `{"mode", "now"}`：寫的時候這個模式是 `now`，快照的進度改了就過期。
   - `{"mode", "at"}`：這個模式推到 `at`（同上一節的寫法）就過期。
-  - `{"status"}`：照這份英雄清單截圖寫的，`plan.json` 的 `statusDate` 換了就過期。
+  - `{"status"}`：照這次截圖寫的（值是快照的 `date`），快照的 `date` 換了就過期。
 
-推進後永遠成立的句子（「你已經拿到專武」）不用列。重寫句子後，照新的寫法更新這條的 `text` 與條件，或不再會變錯就刪掉。
+推進後永遠成立的句子（「你已經拿到專武」）不用列。能從快照算出來的（等級、空格、還差幾階）不要寫成句子，讓頁面算；這裡應該只剩很少幾條。重寫句子後，照新的寫法更新這條的 `text` 與條件，或不再會變錯就刪掉。
 
 ## 圖示：`icons.json`
 

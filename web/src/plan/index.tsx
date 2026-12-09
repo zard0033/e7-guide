@@ -16,6 +16,7 @@ import { StarSteps } from '@/ui/StarSteps.tsx';
 import './plan.css';
 
 const P = DATA.plan;
+const SNAP = DATA.snapshot;
 /** 模式對照表要把陣容加進騎士團戰／競技場欄（build/build.py:210-217）；「用在 N 種模式」也照這張算 */
 const MATRIX = modeMatrix(P, DATA.teams, DATA.derived.modeMatrix);
 const MATRIX_ROWS = matrixRows(P, MATRIX, HERO);
@@ -45,11 +46,12 @@ function Av({ code, size, big }: { code: string; size: number; big?: boolean }) 
   return src ? <img className="pav" src={src} width={size} height={size} alt="" loading="lazy" decoding="async" draggable={false} /> : null;
 }
 
-/** 等級標籤（plan.js:20-26） */
+/** 等級標籤（plan.js:20-26），讀進度快照 */
 function Lv({ code }: { code: string }) {
-  const st = P.status[code];
+  const st = SNAP.heroes[code];
   if (!st) return P.notShown.includes(code) ? <span className="lv lv-unk">截圖沒拍到</span> : null;
-  const [lv, plus] = st;
+  const { lv, plus } = st;
+  if (lv === null) return <span className="lv lv-unk">等級看不清</span>;
   const txt = lv === 'Max' ? 'Max' : /^[0-9]+$/.test(lv) ? lv + ' 等' : lv;
   return <span className={cn('lv', lv === 'Max' ? 'lv-max' : 'lv-low')}>{txt}{plus ? ` +${plus}` : ''}</span>;
 }
@@ -75,19 +77,21 @@ function StHero({ code, lv }: { code: string; lv?: boolean }) {
 
 /** 接下來做什麼＋依截圖的現況（plan.js:30-39） */
 function Steps() {
-  const codes = Object.keys(P.status);
+  const codes = Object.keys(SNAP.heroes);
+  const lv = (c: string) => SNAP.heroes[c]!.lv;
   const groups: [string, string[]][] = [
-    ['已練到 Max', codes.filter(c => P.status[c]![0] === 'Max')],
-    ['還沒練', codes.filter(c => P.status[c]![0] !== 'Max')],
+    ['已練到 Max', codes.filter(c => lv(c) === 'Max')],
+    ['還沒練', codes.filter(c => lv(c) !== null && lv(c) !== 'Max')],
+    ['等級看不清', codes.filter(c => lv(c) === null)],
   ];
   return (
     <Entry id="plan-steps" h3="接下來做什麼">
-      <p className="tier-lead"><HeroText text={`依你 ${P.statusDate} 的英雄清單排。等級照截圖，清單上的 +數字照原樣標。`} /></p>
+      <p className="tier-lead"><HeroText text={`依你 ${SNAP.date} 截圖的英雄清單排。等級照截圖，清單上的 +數字照原樣標。`} /></p>
       <StarSteps steps={P.steps} idBase="plan-step" title={k => <HeroText text={k} />} body={t => <HeroText text={t} />}
         tail={([, , s]) => <>{' '}<SrcLink id={s} /></>} />
       <div className="st-wrap">
         {groups.map(([title, cs]) => (
-          <div className="st-group" key={title}>
+          <div className="st-group" key={title} hidden={!cs.length}>
             <p className="st-h">{title}</p>
             <div className="st-heroes">{cs.map(c => <StHero key={c} code={c} lv />)}</div>
           </div>
@@ -106,23 +110,26 @@ function Progress() {
   return (
     <Entry id="plan-progress" h3="你的進度：下一個節點在哪">
       <div className="prog-grid">
-        {P.progress.map((p, i) => (
-          <section className="prog" key={i}>
-            <p className="prog-mode"><HeroText text={p.mode} /></p>
-            <p className="prog-now">{p.now}</p>
-            <ul>
-              {p.next.map((x, j) => {
-                const st = nextState(p.mode, p.now, x.at);
-                return (
-                  <li key={j} className={cn(st.reached && 'is-reached')}>
-                    <b className="prog-k"><HeroText text={x.k} />{(st.reached || st.left) && <Chrome className="prog-tag">{st.reached ? '已到' : st.left}</Chrome>}</b>
-                    <HeroText text={x.text} />{' '}<SrcLink id={x.src} />
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+        {P.progress.map((p, i) => {
+          const now = SNAP.progress[p.mode]!.now;
+          return (
+            <section className="prog" key={i}>
+              <p className="prog-mode"><HeroText text={p.mode} /></p>
+              <p className="prog-now">{now}</p>
+              <ul>
+                {p.next.map((x, j) => {
+                  const st = nextState(p.mode, now, x.at);
+                  return (
+                    <li key={j} className={cn(st.reached && 'is-reached')}>
+                      <b className="prog-k"><HeroText text={x.k} />{(st.reached || st.left) && <Chrome className="prog-tag">{st.reached ? '已到' : st.left}</Chrome>}</b>
+                      <HeroText text={x.text} />{' '}<SrcLink id={x.src} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </Entry>
   );

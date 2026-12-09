@@ -1,5 +1,5 @@
 // 章節「你在這」與星軌標示（方向 F）的推導，純函式（tests/floor-mark.test.mjs）。資料接線在 here.tsx。
-// 進度取自 content/mine/plan.json 的 progress：深淵「70 層」、主線「EP3 第 8 章」，解讀成「目前推到這裡」：
+// 進度取自 content/mine/snapshot.json 的 progress：深淵「70 層」、主線「EP3 第 8 章」，解讀成「目前推到這裡」：
 //   比它低的速查關卡＝打過；整章速查裡第一個不低於它的那一關＝下一關（整章只有一個）；分段總表裡範圍含它的那一段＝你在這。
 
 import { floorNumber, storyPos } from '../content/progress.ts';
@@ -33,7 +33,7 @@ export function trackMarks(groups: readonly (readonly (number | null)[])[], now:
 }
 
 export interface TrackDef {
-  /** plan.progress 的模式名 */
+  /** plan.progress（也是 snapshot.json progress）的模式名 */
   mode: string;
   /** 進度文字 → 可比較的數 */
   now: (text: string) => number | null;

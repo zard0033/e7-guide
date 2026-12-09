@@ -13,6 +13,7 @@
 .h-mode-next { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .h-mode-next b { margin-right: 6px; color: var(--ink); }
 .h-mode > a.src-link { justify-self: start; }
+.h-mode-date { margin-top: -4px; font-size: 12px; color: var(--muted); }
 .h-mode-left { margin-right: 6px; font-size: 12px; font-weight: 700; color: var(--gold-ink); }
 .h-mode-go {
   justify-self: start; margin-top: 2px; padding: 6px 12px; min-height: 34px; border-radius: 10px; cursor: pointer;
@@ -21,6 +22,20 @@
 @media (hover: hover) and (pointer: fine) { .h-mode-go:hover { background: var(--gold-tint-2); } }
 
 .h-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+
+/* 左欄：先搞誰、下一步 */
+.h-main { display: grid; gap: 40px; min-width: 0; }
+.h-pri-lead, .h-pri-none, .h-pri-unseen { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.h-pri-lead { margin: -6px 0 12px; }
+.h-pri-unseen { margin-top: 12px; }
+.h-pri-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); }
+.h-pri-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
+.h-pri-list li + li { border-top: 1px solid var(--line); }
+.h-pri-tx { display: grid; gap: 2px; min-width: 0; }
+.h-pri-name { font-weight: 800; color: var(--el-tx, var(--ink)); }
+.h-pri-list .h-pri-name { font-size: 17px; line-height: 1.4; }
+.h-pri-why { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.h-pri .h-av { margin-top: 2px; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
 
 /* 右欄：這階段練誰、我的陣容 */
 .h-side { display: grid; gap: 40px; }
@@ -52,6 +67,7 @@
 /* 手機：模式卡只留模式名與進度（下一步的說明在養成順序頁），讓「下一步」進第一屏 */
 @media (max-width: 719px) {
   .h-modes { margin-bottom: 28px; }
+  .h-main { gap: 28px; }
   .h-mode { gap: 4px; padding: 10px 12px 12px; }
   .h-mode-next, .h-mode > a.src-link { display: none; }
   .h-mode-now { font-size: 21px; }

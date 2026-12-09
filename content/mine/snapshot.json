@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-09",
+  "progress": {
+    "主線": {
+      "now": "EP4 第 6 章",
+      "date": "2026-12-09"
+    },
+    "深淵": {
+      "now": "84 層",
+      "date": "2026-12-09"
+    },
+    "雙足飛龍": {
+      "now": "異界",
+      "date": "2026-12-09"
+    },
+    "魔像、報喪妖": {
+      "now": "異界",
+      "date": "2026-12-09"
+    },
+    "光輝的里程碑": {
+      "now": "第 31 階",
+      "date": "2026-12-09"
+    },
+    "繼承者之路": {
+      "now": "第 40 組",
+      "date": "2026-12-02"
+    }
+  },
+  "heroes": {
+    "c1007": {
+      "lv": "Max",
+      "plus": 7,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 229,
+        "sets": [
+          "速度",
+          "暴擊"
+        ]
+      }
+    },
+    "c2007": {
+      "lv": "Max",
+      "plus": 8,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 246,
+        "sets": [
+          "速度",
+          "激流"
+        ]
+      }
+    },
+    "c6024": {
+      "lv": "Max",
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 143,
+        "sets": [
+          "免疫",
+          "反擊"
+        ]
+      }
+    },
+    "c1079": {
+      "lv": "Max",
+      "plus": 1
+    },
+    "c5001": {
+      "lv": "Max",
+      "plus": 9,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 208,
+        "sets": [
+          "速度",
+          "生命力"
+        ]
+      }
+    },
+    "c1176": {
+      "lv": "Max",
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
+        },
+        "artifact": true,
+        "spd": 113,
+        "sets": []
+      }
+    },
+    "c1141": {
+      "lv": "Max",
+      "plus": 15
+    },
+    "c1067": {
+      "lv": "Max",
+      "plus": 8,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": false
+        },
+        "artifact": true,
+        "spd": 133,
+        "sets": [
+          "生命力"
+        ]
+      }
+    },
+    "c5112": {
+      "lv": "Max",
+      "plus": 5,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 254,
+        "sets": [
+          "生命力",
+          "速度"
+        ]
+      }
+    },
+    "c1170": {
+      "lv": "Max",
+      "plus": 15,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": false
+        },
+        "artifact": false,
+        "spd": 140,
+        "sets": [
+          "貫穿"
+        ]
+      }
+    },
+    "c1183": {
+      "lv": "Max",
+      "plus": 6,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 162,
+        "sets": [
+          "免疫",
+          "反擊"
+        ]
+      }
+    },
+    "c1088": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c6005": {
+      "lv": "Max",
+      "plus": 5,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 224,
+        "sets": [
+          "速度",
+          "生命力"
+        ]
+      }
+    },
+    "c2128": {
+      "lv": "Max",
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
+        },
+        "artifact": true,
+        "spd": 102,
+        "sets": []
+      }
+    },
+    "c4035": {
+      "lv": "Max",
+      "plus": 15,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 185,
+        "sets": [
+          "破滅",
+          "貫穿"
+        ]
+      }
+    },
+    "c1072": {
+      "lv": "Max",
+      "plus": 3
+    },
+    "c1145": {
+      "lv": "Max",
+      "plus": 3,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 218,
+        "sets": [
+          "速度",
+          "生命力"
+        ]
+      }
+    },
+    "c1060": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c1027": {
+      "lv": "Max",
+      "plus": 3
+    },
+    "c3132": {
+      "lv": "Max",
+      "plus": 10
+    },
+    "c5070": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c4051": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c1087": {
+      "lv": "Max",
+      "plus": 4
+    },
+    "c1024": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c3026": {
+      "lv": "Max",
+      "plus": 15
+    },
+    "c1073": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c1102": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c5110": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c3143": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c1071": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c1132": {
+      "lv": "Max",
+      "plus": 0
+    },
+    "c1152": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1128": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1144": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1097": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1180": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1042": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1147": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1082": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1160": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1091": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1103": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1099": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1177": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c5002": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c2046": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c2049": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c2024": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c2106": {
+      "lv": "1",
+      "plus": 0
+    }
+  }
+}

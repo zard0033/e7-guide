@@ -8,8 +8,8 @@ import { SCALES, reached } from './progress.ts';
 import { WS } from './py.ts';
 import {
   makeSchemas, type Aliases, type ArtifactList, type ArtifactStats, type Block, type Chapter, type DerivedConfig, type Entries,
-  type EquipStats, type Expires, type Gear, type Heroes, type Icons, type LastUpdate, type Legacy, type Plan, type Raw, type Site, type Sources,
-  type Stats, type Teams,
+  type EquipStats, type Expires, type Gear, type Heroes, type Icons, type LastUpdate, type Legacy, type Plan, type Raw, type Site, type Snapshot,
+  type Sources, type Stats, type Teams,
 } from './schema.ts';
 import { STAGE_DUP, parseStage, stageNames } from './stage.ts';
 
@@ -28,8 +28,9 @@ export const RULES = {
   'id-ref': '所有參照都對得到：站內連結、refs、webrefs、速查列 entry、rawQuotes、plan.json 的 src、角色代碼、官方資料'
     + '（refs 找不到原條目是 build/content/build.py:24-25；其他是舊程式執行時才會壞，例如 build/plan.js:50 的 throw）',
   'stage-parse': '凍結的速查列和用 aliases.json 的 teamNames 重拆的結果相同（D4，build/content/build.py:112-133）',
-  progress: 'plan.json 的進度讀得懂：有刻度的模式 now 與 next 的 at 讀得出數字、沒刻度的模式不寫 at、有刻度的模式至少留一條寫了 at 且還沒到的節點（web/src/content/progress.ts）',
-  expires: 'mine/expires.json 列的句子還在 content/ 裡，而且條件都還沒成立；成立就是那句話過時了，要重寫（content/README.md「會過期的句子」）',
+  snapshot: 'mine/snapshot.json 的模式和 plan.json 的 progress 一一對應（content/README.md「進度快照」）',
+  progress: 'snapshot.json 的進度讀得懂：有刻度的模式 now 與 next 的 at 讀得出數字、沒刻度的模式不寫 at、有刻度的模式至少留一條寫了 at 且還沒到的節點（web/src/content/progress.ts）',
+  expires: 'mine/expires.json 列的句子還在 content/ 裡，而且條件（比的是 snapshot.json）都還沒成立；成立就是那句話過時了，要重寫（content/README.md「會過期的句子」）',
 } as const;
 export type Rule = keyof typeof RULES;
 
@@ -46,13 +47,13 @@ export interface Assets {
 /** 從 content/ 讀進來、還沒驗證的 JSON。chapters 以檔名（不含 .json）為鍵，official 以檔名為鍵。 */
 export interface ContentInput {
   site: unknown; chapters: Record<string, unknown>; entries: unknown; raw: unknown; sources: unknown; aliases: unknown;
-  heroes: unknown; derived: unknown; icons: unknown; teams: unknown; gear: unknown; plan: unknown; expires: unknown; legacy: unknown;
+  heroes: unknown; derived: unknown; icons: unknown; teams: unknown; gear: unknown; plan: unknown; snapshot: unknown; expires: unknown; legacy: unknown;
   official: Record<string, unknown>;
 }
 
 export interface Content {
   site: Site; chapters: Chapter[]; entries: Entries; raw: Raw; sources: Sources; aliases: Aliases; heroes: Heroes;
-  derived: DerivedConfig; icons: Icons; teams: Teams; gear: Gear; plan: Plan; expires: Expires; legacy: Legacy;
+  derived: DerivedConfig; icons: Icons; teams: Teams; gear: Gear; plan: Plan; snapshot: Snapshot; expires: Expires; legacy: Legacy;
   official: { stats: Stats; eq: Record<string, EquipStats>; ar: Record<string, ArtifactStats>; artlist: ArtifactList; lastUpdate: LastUpdate };
 }
 
@@ -122,6 +123,7 @@ function parseAll(input: ContentInput, ids?: ReadonlySet<string>): Parsed {
     heroes: one('heroes.json', s.Heroes, input.heroes), derived: one('derived.json', s.Derived, input.derived),
     icons: one('icons.json', s.Icons, input.icons), teams: one('mine/teams.json', s.Teams, input.teams),
     gear: one('mine/gear.json', s.Gear, input.gear), plan: one('mine/plan.json', s.Plan, input.plan),
+    snapshot: one('mine/snapshot.json', s.Snapshot, input.snapshot),
     expires: one('mine/expires.json', s.Expires, input.expires), legacy: one('legacy.json', s.Legacy, input.legacy),
   };
   for (const k of ['stats', 'artlist', 'lastUpdate'] as const) {
@@ -312,7 +314,8 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
     ...c.teams.flatMap(t => t.members.map(m => [`mine/teams.json ${t.id}`, m] as [string, string])),
     ...c.gear.gear.map(g => ['mine/gear.json', g.code] as [string, string]),
     ...P.plan.map(r => ['mine/plan.json plan', r.code] as [string, string]),
-    ...[P.matrix, P.status, P.pveSets].flatMap((o, i) => Object.keys(o).map(k => [`mine/plan.json ${['matrix', 'status', 'pveSets'][i]}`, k] as [string, string])),
+    ...[P.matrix, P.pveSets].flatMap((o, i) => Object.keys(o).map(k => [`mine/plan.json ${['matrix', 'pveSets'][i]}`, k] as [string, string])),
+    ...Object.keys(c.snapshot.heroes).map(k => ['mine/snapshot.json heroes', k] as [string, string]),
     ...P.notShown.map(k => ['mine/plan.json notShown', k] as [string, string]),
     ...c.derived.modeMatrix.skip.map(k => ['derived.json modeMatrix.skip', k] as [string, string]),
     ...Object.keys(c.derived.farm.extraSets).map(k => ['derived.json farm.extraSets', k] as [string, string]),
@@ -344,32 +347,39 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
     }
   }
 
+  // ---- snapshot：快照的模式和 plan.progress 一一對應
+  const S = c.snapshot;
+  const modes = new Set(P.progress.map(p => p.mode));
+  for (const m of Object.keys(S.progress)) if (!modes.has(m)) add('snapshot', `mine/snapshot.json progress ${m}`, `plan.json 的 progress 沒有「${m}」`);
+  for (const m of modes) if (!Object.hasOwn(S.progress, m)) add('snapshot', 'mine/snapshot.json progress', `少了「${m}」的進度（這次沒看就留上次的值和日期）`);
+
   // ---- progress：每個 at 都讀得懂，而且有刻度的模式還有一條寫了 at 的沒到（全到了＝該補新節點了；沒寫 at 的是附註，不算）
   for (const p of P.progress) {
     const where = `mine/plan.json progress ${p.mode}`;
+    const pnow = S.progress[p.mode]?.now;
+    if (pnow === undefined) continue; // snapshot 規則回報
     const scale = SCALES[p.mode];
     const ats = p.next.filter(x => x.at !== undefined);
     if (!scale) {
       if (ats.length) add('progress', where, `「${p.mode}」沒有刻度（web/src/content/progress.ts 的 SCALES），不能寫 at`);
       continue;
     }
-    const now = scale.parse(p.now);
+    const now = scale.parse(pnow);
     if (now === null) {
-      add('progress', where, `now「${p.now}」讀不出數字`);
+      add('progress', `mine/snapshot.json progress ${p.mode}`, `now「${pnow}」讀不出數字`);
       continue;
     }
     let pending = 0;
     for (const x of ats) {
-      const r = reached(p.mode, p.now, x.at!);
+      const r = reached(p.mode, pnow, x.at!);
       if (r === null) add('progress', `${where}「${x.k}」`, `at「${x.at}」讀不出數字`);
       else if (!r) pending++;
     }
-    if (!pending) add('progress', where, `寫了 at 的節點都已經到了（進度 ${p.now}），補上新的節點`);
+    if (!pending) add('progress', where, `寫了 at 的節點都已經到了（進度 ${pnow}），補上新的節點`);
   }
 
   // ---- expires：句子還在、條件沒成立
   const texts = allStrings([c.chapters, c.plan, c.teams, c.gear]);
-  const progressOf = new Map(P.progress.map(p => [p.mode, p.now]));
   for (const e of c.expires) {
     const where = `mine/expires.json「${e.text}」`;
     if (!texts.some(t => t.includes(e.text))) {
@@ -378,12 +388,12 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
     }
     for (const u of e.until) {
       if ('status' in u) {
-        if (P.statusDate !== u.status) add('expires', where, `寫的時候英雄清單是「${u.status}」，現在是「${P.statusDate}」：照新清單重寫這句，再更新或刪掉這條`);
+        if (S.date !== u.status) add('expires', where, `寫的時候快照是「${u.status}」，現在是「${S.date}」：照新快照重寫這句，再更新或刪掉這條`);
         continue;
       }
-      const now = progressOf.get(u.mode);
+      const now = S.progress[u.mode]?.now;
       if (now === undefined) {
-        add('expires', where, `plan.json progress 沒有「${u.mode}」`);
+        add('expires', where, `snapshot.json progress 沒有「${u.mode}」`);
         continue;
       }
       if ('now' in u) {
