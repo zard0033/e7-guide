@@ -106,7 +106,10 @@ export function stagesAhead(snapshot: Snapshot, chapters: readonly Chapter[], na
 
 /** 排序結果與「沒看過裝備」的角色（只列沒有任何已知缺口的；都照 plan 的順序） */
 export function priority({ snapshot, plan, teams, gear, chapters, names }: PriorityInput): { rows: PriorityRow[]; unseen: string[] } {
-  const ahead = stagesAhead(snapshot, chapters, names);
+  // 速查表的簡稱照 plan 的 alias 對（拉斯→c5001、暗槍→c4035）；晶片對照沿用舊程式，會把這兩個對到同名的別隻
+  const byAlias = new Map(plan.plan.map(p => [p.alias, p.code]));
+  const chip = (t: string) => byAlias.get(t.replace(/[＊*]/g, '').split(/[／/]|或/)[0]!.trim()) ?? names.chipCode(t);
+  const ahead = stagesAhead(snapshot, chapters, { chipCode: chip });
   const rows: PriorityRow[] = [];
   const unseen: string[] = [];
   for (const p of plan.plan) {

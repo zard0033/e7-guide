@@ -41,6 +41,14 @@ describe('往後看哪些關（只算速查表有列的）', () => {
 });
 
 describe('先搞誰', () => {
+  test('速查表的簡稱照 plan 的 alias 對：拉斯、暗槍缺裝時也算得到用到的關卡', () => {
+    const C = structuredClone(A);
+    C.heroes.c5001.gear.slots.boots = false;
+    C.heroes.c4035.gear.slots.ring = false;
+    const { rows } = rank(C);
+    expect(rows.find(r => r.code === 'c5001').stages.length).toBeGreaterThan(0);
+    expect(rows.find(r => r.code === 'c4035').stages.length).toBeGreaterThan(0);
+  });
   test('fixture A：斐妮 → 偶像 → 雪花（3 隊）→ 旁觀者和英（2 隊、缺 6）→ 暗伊賽麗亞（2 隊、缺 1）', () => {
     const { rows } = rank(A);
     expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2128', 'c2024']);
