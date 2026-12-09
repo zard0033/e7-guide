@@ -63,6 +63,9 @@ function Modes() {
   );
 }
 
+/** 關卡代碼（4-10-5）不在連字號斷行 */
+const noBreakCodes = (t: string) => t.split(/([0-9]+(?:-[0-9]+)+)/).map((x, i) => (i % 2 ? <span key={i} className="h-pri-code">{x}</span> : x));
+
 const nameOf = (code: string) => <span className={cn('h-pri-name', elClass(HERO.get(code)?.attr))}>{HERO.get(code)?.name ?? code}</span>;
 
 function Priority() {
@@ -78,7 +81,7 @@ function Priority() {
               <Av code={r.code} size={44} big />
               <span className="h-pri-tx">
                 {nameOf(r.code)}
-                {reasons(r).map((t, i) => <span key={i} className="h-pri-why">{t}</span>)}
+                {reasons(r).map((t, i) => <span key={i} className="h-pri-why">{noBreakCodes(t)}</span>)}
               </span>
             </li>
           ))}

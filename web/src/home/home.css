@@ -35,6 +35,7 @@
 .h-pri-name { font-weight: 800; color: var(--el-tx, var(--ink)); }
 .h-pri-list .h-pri-name { font-size: 17px; line-height: 1.4; }
 .h-pri-why { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.h-pri-code { white-space: nowrap; }
 .h-pri .h-av { margin-top: 2px; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
 
 /* 右欄：這階段練誰、我的陣容 */
