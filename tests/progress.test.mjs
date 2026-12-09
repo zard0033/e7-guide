@@ -64,8 +64,9 @@ describe('expires 規則抓得到錯', () => {
     expect(problemsAfter('expires', () => {})).toEqual([]);
   });
   test('進度變了：寫著舊進度的句子過期', () => {
-    const found = problemsAfter('expires', ({ plan }) => { mode(plan, '光輝的里程碑').now = '第 31 階'; });
-    expect(found).toEqual(['mine/expires.json「你在第 29 階，再 11 階就有」：寫的時候光輝的里程碑是「第 29 階」，現在是「第 31 階」：重寫這句，再更新或刪掉這條']);
+    const found = problemsAfter('expires', ({ plan }) => { mode(plan, '光輝的里程碑').now = '第 33 階'; });
+    expect(found).toContain('mine/expires.json「你在第 31 階，再 9 階就有」：寫的時候光輝的里程碑是「第 31 階」，現在是「第 33 階」：重寫這句，再更新或刪掉這條');
+    expect(found.every(f => f.includes('現在是「第 33 階」'))).toBe(true);
   });
   test('換了新的英雄清單截圖：照舊清單寫的句子都過期', () => {
     const found = problemsAfter('expires', ({ plan }) => { plan.statusDate = '2026-12-20 截圖'; });
@@ -74,13 +75,13 @@ describe('expires 規則抓得到錯', () => {
     expect(found.every(f => f.includes('現在是「2026-12-20 截圖」'))).toBe(true);
   });
   test('{mode, at}：進度到了就過期，還沒到不算', () => {
-    const at = { text: '推深淵 70 → 90', until: [{ mode: '深淵', at: '90 層' }] };
+    const at = { text: '先推深淵 84 → 92', until: [{ mode: '深淵', at: '92 層' }] };
     expect(problemsAfter('expires', ({ expires }) => { expires.splice(0, expires.length, at); })).toEqual([]);
     const found = problemsAfter('expires', ({ plan, expires }) => {
       expires.splice(0, expires.length, at);
-      mode(plan, '深淵').now = '90 層';
+      mode(plan, '深淵').now = '92 層';
     });
-    expect(found).toEqual(['mine/expires.json「推深淵 70 → 90」：深淵已經到 90 層（過期條件：到 90 層）：重寫這句，再更新或刪掉這條']);
+    expect(found).toEqual(['mine/expires.json「先推深淵 84 → 92」：深淵已經到 92 層（過期條件：到 92 層）：重寫這句，再更新或刪掉這條']);
   });
   test('句子已經改寫、找不到了：提醒刪掉這條', () => {
     const found = problemsAfter('expires', ({ expires }) => { expires.push({ text: '不存在的句子', until: [{ status: 'x' }] }); });
