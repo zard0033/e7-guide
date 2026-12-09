@@ -66,6 +66,7 @@ describe('expires 規則抓得到錯', () => {
   test('進度變了：寫著舊進度的句子過期', () => {
     const found = problemsAfter('expires', ({ plan }) => { mode(plan, '光輝的里程碑').now = '第 33 階'; });
     expect(found).toContain('mine/expires.json「你在第 31 階，再 9 階就有」：寫的時候光輝的里程碑是「第 31 階」，現在是「第 33 階」：重寫這句，再更新或刪掉這條');
+    expect(found).toHaveLength(2);
     expect(found.every(f => f.includes('現在是「第 33 階」'))).toBe(true);
   });
   test('換了新的英雄清單截圖：照舊清單寫的句子都過期', () => {
