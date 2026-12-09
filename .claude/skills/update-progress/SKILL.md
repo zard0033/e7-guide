@@ -13,6 +13,7 @@ description: 從遊戲畫面更新攻略站的進度快照（content/mine/snapsh
 - 整條路線：`.\capture.ps1` → `runtime\snap\yyyyMMdd\`：`episode-*`（主線，從上次玩的章往後翻）、`battle-2`（深淵層數、挑戰深淵）、`hunt`、`milestone`、`heir`（繼承者之路，標題的數字）、`grid-*`（英雄清單，等級與 +N）。
 - 裝備：讀完 `grid-*` 再拍詳情頁 `.\capture.ps1 -Detail '頁:x:y:代碼',…`。頁＝第幾張 grid（1＝最上面），x、y 是那張 grid 上的格子中心。要拍哪幾隻：`plan.json` 的 `plan` 全部（快照裡已有裝備、但這次可能換過的也要重拍）。
 - 最後一行不是 `END:ok` 就停下來看 `runtime\cap-tmp.png`，不要重跑整條。
+- 開頭就 `END:notlobby`：先截圖看畫面。停在英雄頁或選單多半是上一輪中斷留下的，用 `cu.ps1` 點左上返回（28,24）回大廳再跑；在劇情或戰鬥才問他。
 
 ## 2. 讀圖寫快照
 
