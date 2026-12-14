@@ -10,7 +10,7 @@ content/（JSON，正本）
 
 改內容：直接改 `content/` 的 JSON（格式見 `content/README.md`），`npm test` 跑規則檢查，`npm run dev` 看畫面。改了什麼看 `content/` 的 git diff。
 
-`build/`、根目錄 `index.html`、`tools/convert.py`、`tools/roundtrip.py`、`tools/record-baseline.mjs` 是舊流程，凍結不改，階段 6 刪。**不要跑 `tools/convert.py`**：它會用 `build/` 蓋掉 `content/` 的修改。
+舊流程（`build/`、根目錄 `index.html`、`tools/convert.py`、`tools/roundtrip.py`、`tools/e7blocks.py`、`tools/oldpipe.py`、`tools/record-baseline.mjs`）在階段 6（2026-12-14）刪除，原檔在 git 歷史 `bbf9cd2` 以前。留下的工具：`tools/fetch_official.py`（官方穿戴統計寫進 `content/official/`，套裝與神器的日文名稱表寫進 `tools/official-names/`）、`tools/subset_font.py`（重切中文標題字型，要 fonttools、brotli 和 Noto Sans CJK TC Black）。
 
 ## 技術棧（2026-12-03 決定）
 
@@ -24,7 +24,7 @@ content/（JSON，正本）
 
 ## 待辦
 
-遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。階段 0–5 完成並上線（階段 4 在 2026-12-04、階段 5 在 2026-12-07）。下一個是階段 6（刪舊流程）。
+遷移照 [`docs/plan-react-migration.md`](plan-react-migration.md) 做。階段 0–6 全部完成（階段 4 在 2026-12-04 上線、階段 5 在 2026-12-07、階段 6 刪舊流程在 2026-12-14）。驗收 A15「收合區上一頁→下一頁仍開著」在階段 6 之前的版本（`98ceb8d`）就會失敗（4 次掛 2 次），不是這輪造成的，待查。
 
 目前進度：
 
@@ -82,7 +82,7 @@ content/（JSON，正本）
   - 數字字型改成靜態字重，是因為 Playwright 的 Windows WebKit 畫可變字型會變細線；真的 iPhone Safari 還沒確認過；用手機開線上站時看一下數字有沒有變細線。
   - 單一 JS 檔 1.27 MB（gzip 370 KB），其中約 580 KB 是內嵌的 `content/`。要瘦身就把內容改成另外載入的 JSON（不算拆程式塊），另外把 cmdk 帶進來但沒用到的 Radix dialog 換掉約省 34 KB。都留到階段 5 之後。
 - 待查：巴哈兩篇（`snA=14583` 旁觀者和英的鞋子與註記、`snA=12870` 灰光森林的伊賽麗亞的項鍊與戒指），主屬性先標＊（頁面寫「＊原文沒寫是 % 還是固定值」，對這 4 格其實是「沒查到」）。2026-12-14 起用 Playwright 開巴哈、請你登入就讀得到；查到後直接改 `content/mine/gear.json`。
-- Python 註解（`c2013`、反擊套裝的理由，`gear_data.py`、`plan_data.py` 的出處說明）沒有轉進 `content/`；要查原因看 `build/` 的原檔（階段 6 刪之前）。
+- Python 註解（`c2013`、反擊套裝的理由，`gear_data.py`、`plan_data.py` 的出處說明）沒有轉進 `content/`；要查原因看 git 歷史 `bbf9cd2` 以前的 `build/` 原檔。
 - Node 26.3.0 的 `localStorage`：node 環境的測試不需要 shim（實測有 setter、直接賦值會生效）。
 
 **對齊巴哈原文（2026-12-14）：** 兩位作者建站後都改過文（橘雪莉 12 月改寫 1、2 樓並新增 14、15 樓；艾爾 11/28 新增 15 樓敲裝邏輯），這輪全部補進 `content/`，另把溫溫、treedy、新新手百問、艾爾〈繼承者之路〉當外部資料並列。分析與計畫在本機 `.omc/research/`、`.omc/plans/autopilot-impl-part2.md`（不在 repo）。留給你決定的：
@@ -107,7 +107,7 @@ content/（JSON，正本）
 
 許願（2026-12-03）：
 
-- **神器滑過顯示資訊**（手機改成點一下）：**已做（階段 5.3）**，星級、職業、效果；取得方式官方資料沒有，沒做。原本的想法：效果說明＋取得方式。官方 `build/data/official/artlist_zh-TW.json` 有 `info_text`（數值用 `@` 佔位，配 `level_list` 的 1 級／滿級數值）、星級、職業限制，效果可以做。取得方式官方資料沒有，要另找出處（例如 Game8 神器頁），查不到的不寫。預定放在階段 5.3（角色互動），資料可以先準備。
+- **神器滑過顯示資訊**（手機改成點一下）：**已做（階段 5.3）**，星級、職業、效果；取得方式官方資料沒有，沒做。原本的想法：效果說明＋取得方式。官方 `content/official/artlist_zh-TW.json` 有 `info_text`（數值用 `@` 佔位，配 `level_list` 的 1 級／滿級數值）、星級、職業限制，效果可以做。取得方式官方資料沒有，要另找出處（例如 Game8 神器頁），查不到的不寫。預定放在階段 5.3（角色互動），資料可以先準備。
 - **主屬性寫清楚 % 還是固定值**：已做（`5293d45`）。之後新增或改配裝照同一規則：攻擊力、生命力、防禦力逐格回原文，原文寫 % 標 `生命力%`、寫固定值標 `生命力（固定值）`、沒寫標 `生命力＊`，不自己補；速度、暴擊、效果命中／抵抗不標。原文存檔在本機（不在 repo）：社群來源在 `~/.claude/scratch/e7/mainstat/`，Game8 在 `~/.claude/scratch/e7/g8/`。
 
 - **點角色頭像跳到該角色的配裝，並能返回原位**：**已做（階段 5.3 前的跨頁返回＋返回鈕）**。原本的想法：跳過去後要有明顯的「返回」鈕回到剛才的捲動位置（手機不一定會用瀏覽器上一頁），也接上計畫刻意不同第 3 條（上一頁回到前一處）。目前有配裝區塊的只有 9 隻（`build/gear_data.py` 的 `GEAR`，執行時產生 `gear-<代碼>` 區塊）；沒有配裝的角色（例如殺手卡爾圖哈 `c2013`）頭像不做成可點，或改顯示簡短資訊，避免點了沒反應。預定放在階段 5.3，樣張先示範。**開工前先處理（架構審查 2026-12-04）：** 三步改成每步一頁後，從陣容跳配裝變成跨頁；上一頁回來時只還原捲動位置，隊伍卡「打法」的展開（`steps/teams/index.tsx` 的 useState）和速查群組的 `<details>` 都回到收起，頁高變了，捲動位置會落到別處；`nav.tsx` 的快照也沒記「從哪個元素出發」。要在 `nav.tsx` 一處解決，不要分散到各頁。

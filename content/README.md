@@ -2,7 +2,9 @@
 
 **這裡的 JSON 是正本**（階段 4 上線起）：要改內容就直接改這些檔，`npm test` 會跑 `web/src/content/validate.ts` 的規則檢查，`npm run build` 建置時也會再檢查一次，有問題就失敗並列出。改了什麼看 `content/` 的 git diff。
 
-這些檔最初由 `tools/convert.py` 從舊的 `build/` 流程一次轉出，`tools/roundtrip.py` 曾用它們重建舊頁、證明轉換沒漏東西（最後一次全過在 `1e40ac3`）。兩支程式留到階段 6 跟 `build/` 一起刪，**不要再跑 `tools/convert.py`**：它會用 `build/` 蓋掉這裡的修改。
+這些檔最初由 `tools/convert.py` 從舊的 `build/` 流程一次轉出，`tools/roundtrip.py` 曾用它們重建舊頁、證明轉換沒漏東西（最後一次全過在 `1e40ac3`）。舊流程（`build/`、根目錄 `index.html`、`tools/convert.py` 等）在階段 6（2026-12-14）刪除，要看原檔查 git 歷史 `bbf9cd2` 以前的版本。下文的「`build/…:行號`」是當初移植的出處，指的就是那些已刪的檔。
+
+留下來的工具：`tools/fetch_official.py` 抓官方穿戴統計寫進 `official/`；`tools/subset_font.py` 重切中文標題字型子集（缺字時 `tests/display-font.test.mjs` 會列出來）。
 
 這份說明是給之後 TypeScript（zod 檢查、衍生表格、React 元件）照著寫的格式規格。
 
@@ -25,7 +27,7 @@
 | `mine/expires.json` | 會隨進度變錯的句子與過期條件 | 見「會過期的句子」 |
 | `icons.json` | 套裝、部位名稱 → 圖檔路徑 | `build/build.py:186-197` 的 `SET_FILES` 與部位對照，見「圖示」 |
 | `official/*.json` | 官方 API 原始資料（只換成 `\n` 換行，其他位元組不動） | `build/content/official/stats.json`、`build/data/official/` |
-| `legacy.json` | 只給逆向檢查重建 `build/source.html` 用，新網站不讀 | 見「legacy.json」 |
+| `legacy.json` | 舊頁的標題、章節與條目資料；`validate.ts` 用它的 `dataChapters` 檢查原條目的 `chapter` | 見「legacy.json」 |
 
 格式：UTF-8、`\n` 換行、縮排 2、`ensure_ascii=False`。物件的鍵照原始資料的順序，不排序（`raw`、`entries` 會原樣進 `build/source.html`，順序要對）。連跑兩次 `convert.py` 結果逐位元相同。
 
@@ -355,7 +357,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 
 ## `legacy.json`
 
-只給 `tools/roundtrip.py` 重建 `build/source.html` 用：舊內容裡被 `build/build.py` 換掉或拿掉、網站不再顯示的東西。新網站不讀它，階段 6 刪舊流程時一起刪。
+原本給 `tools/roundtrip.py` 重建 `build/source.html` 用：舊內容裡被 `build/build.py` 換掉或拿掉、網站不再顯示的東西。網站不顯示它，但 `validate.ts` 用 `dataChapters` 檢查原條目的 `chapter`，所以階段 6 刪舊流程時留下來。
 
 - `title`、`h1`、`sub`【文字】：`build/source.html` 的網頁標題、大標、副標。
 - `footerParagraphs`：`build/source.html` 的頁尾只有 `site.json` 頁尾段落的前幾段。
@@ -372,8 +374,6 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 | --- | --- |
 | `tests/content-checks.test.mjs` | 2.3：zod 格式加上取代舊建置中止條件的規則，一條規則一個測試，規則清單與對應的舊程式行號在 `validate.ts` 的 `RULES` |
 | `tests/content-derived.test.mjs` | 2.4：衍生表格和 `tests/baseline/derived.json` 逐筆相同（`tables` 四張表、`mine`、`avatars`；`heroTitles` 是 D3 的名字裝飾，階段 3 做） |
-| `tests/convert-drift.test.mjs` | 2.6：`python -I -B tools/convert.py --check` 重跑轉換只比對不寫檔，要和 `content/` 逐位元相同 |
-
 程式在 `web/src/content/`，是純 TypeScript，不讀檔、不碰 React，階段 3 的網站直接 import：
 
 - `schema.ts`：各檔的 zod 格式。【HTML】欄位在格式檢查時一起過白名單。

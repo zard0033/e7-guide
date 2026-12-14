@@ -1,5 +1,8 @@
 """把樣張要用的真實內容抽成一份 JSON，並把用到的圖示、字型複製進 public/。
 
+注意：build/ 和根目錄 index.html 在階段 6（2026-12-14）刪了，這支現在跑不起來；樣張的資料當時已抽好放在 src/shared/data/。
+要重抽得先從 git 歷史 bbf9cd2 取回那兩樣。
+
 只讀 build/、tests/、index.html，不寫回去。執行：
     python -I -B -X utf8 design/demos/scripts/extract.py
 """

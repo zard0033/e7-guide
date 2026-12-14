@@ -47,7 +47,7 @@ web
 
 - `content/`：攻略 13 章、167 個條目、805 段作者原文、7 隊陣容、9 隻角色配裝、養成順序、官方亞服穿戴統計。
 - `web/public/assets/icons/`：官方角色頭像（小／大）、神器與套裝圖示。
-- 舊頁（根目錄 `index.html`，12-02 lookbook 版）與樣張 A／B／C（`design/demos/`）是視覺參考與反例：C 做成新站後，使用者判定結構不順、太像工具、太擠、配色字型不對。
+- 舊頁（原根目錄 `index.html`，12-02 lookbook 版，階段 6 已刪，git 歷史 `bbf9cd2` 以前可看）與樣張 A／B／C（`design/demos/`）是視覺參考與反例：C 做成新站後，使用者判定結構不順、太像工具、太擠、配色字型不對。
 
 ## Product Principles
 
