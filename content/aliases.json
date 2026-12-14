@@ -49,7 +49,8 @@
       "names": [
         "暗蝶",
         "暗雙胞胎",
-        "暗雙子"
+        "暗雙子",
+        "暗雙"
       ],
       "from": "build/content/data.json"
     },
@@ -457,6 +458,27 @@
         "5★月光英雄選擇券",
         "光暗自選",
         "五星自選"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "迪彩",
+        "黎潔特"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "木飛劍",
+        "伊賽麗亞"
+      ],
+      "from": "build/content/content.py"
+    },
+    {
+      "names": [
+        "水和英",
+        "銀光海嘯和英"
       ],
       "from": "build/content/content.py"
     },
