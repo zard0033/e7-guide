@@ -64,9 +64,7 @@
       "gvg": "騎士團戰",
       "arena": "競技場"
     },
-    "skip": [
-      "c2013"
-    ]
+    "skip": []
   },
   "farm": {
     "extraSets": {

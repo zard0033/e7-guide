@@ -197,7 +197,7 @@ D4 列的衍生表格都在建置時重算，不凍結。輸入是 `content/` �
 - `modeMatrix`：模式對照表（`build/build.py:210-217`）。
   - 起點是 `mine/plan.json` 的 `matrix`。
   - 對每隊（`mine/teams.json`）的每個成員，在 `columns[team.mode]` 欄附加隊名 `short`，已有內容就用「、」接。
-  - `skip` 裡的角色不加，目前是 `c2013` 殺手卡爾圖哈，原因是還沒有這隻。
+  - `skip` 裡的角色不加（隊伍裡放了還沒拿到的角色時用）；目前是空的。
 - `farm.extraSets`：刷裝表（`build/build.py:218-222`）。
   - 每隻角色的套裝集合由三個來源合起來：`mine/gear.json` 每隻第一套配裝 `builds[0].sets` 的所有套裝名、`mine/plan.json` 的 `pveSets`、這裡的 `extraSets`（橘雪莉：木飛盾穿競技場商店的反擊套）。
   - `farm` 每個地點的 `who` 是套裝有交集的角色，順序照集合建立的順序：先 `gear` 的順序，再補 `pveSets`、`extraSets` 裡新出現的。
