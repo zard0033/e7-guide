@@ -79,7 +79,7 @@ describe('先搞誰', () => {
   });
   test('沒看過裝備又沒有已知缺口的不進排序，另外列出；Max 但裝備沒看的也一樣', () => {
     const { rows, unseen } = rank(A);
-    expect(unseen).toEqual(['c5110', 'c1087', 'c1079', 'c2185', 'c6037', 'c2165', 'c2126', 'c1168', 'c3124']);
+    expect(unseen).toEqual(['c5110', 'c1087', 'c1079', 'c2185', 'c1153', 'c6037', 'c2165', 'c2126', 'c1168', 'c3124']);
     expect(rows.some(r => unseen.includes(r.code))).toBe(false);
     const noGear = structuredClone(A);
     delete noGear.heroes.c1176.gear;
