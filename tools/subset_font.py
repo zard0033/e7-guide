@@ -35,4 +35,8 @@ try:
                     f"--output-file={args.out}", "--layout-features=*", "--no-hinting"], check=True)
 finally:
     os.unlink(f.name)
-print("chars", len(chars), "（新增", len(set(chars) - have), "）bytes", pathlib.Path(args.out).stat().st_size)
+got = {chr(c) for c in TTFont(args.out).getBestCmap()}
+skipped = "".join(sorted(set(chars) - got))
+print("chars", len(got), "（新增", len(got - have), "）bytes", pathlib.Path(args.out).stat().st_size)
+if skipped:
+    print("Noto 沒有這些字，沒切進去：", skipped)

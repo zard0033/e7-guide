@@ -1,5 +1,5 @@
 {
-  "about": "只給 tools/roundtrip.py 重建 build/source.html 用：舊內容裡被 build/build.py 換掉或拿掉、網站不再顯示的部分。新網站不讀這個檔；階段 6 刪舊流程時一起刪。",
+  "about": "原本給 tools/roundtrip.py 重建 build/source.html 用：舊內容裡被 build/build.py 換掉或拿掉、網站不再顯示的部分。網站不顯示；讀取與驗證仍要這個檔存在，階段 6 刪舊流程時留下（見 content/README.md）。",
   "title": "第七史詩 新手 PVE 攻略（原石鑄界）",
   "h1": "第七史詩 新手 PVE 攻略",
   "sub": "原石鑄界・單人 PVE 為主",

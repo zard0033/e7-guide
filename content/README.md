@@ -27,7 +27,7 @@
 | `mine/expires.json` | 會隨進度變錯的句子與過期條件 | 見「會過期的句子」 |
 | `icons.json` | 套裝、部位名稱 → 圖檔路徑 | `build/build.py:186-197` 的 `SET_FILES` 與部位對照，見「圖示」 |
 | `official/*.json` | 官方 API 原始資料（只換成 `\n` 換行，其他位元組不動） | `build/content/official/stats.json`、`build/data/official/` |
-| `legacy.json` | 舊頁的標題、章節與條目資料；`validate.ts` 用它的 `dataChapters` 檢查原條目的 `chapter` | 見「legacy.json」 |
+| `legacy.json` | 舊頁的標題、章節與條目資料；網站不顯示，但讀取（`web/vite-content.ts`、`tests/content-load.mjs`）和驗證（`validate.ts`）都要這個檔存在 | 見「legacy.json」 |
 
 格式：UTF-8、`\n` 換行、縮排 2、`ensure_ascii=False`。物件的鍵照原始資料的順序，不排序（`raw`、`entries` 會原樣進 `build/source.html`，順序要對）。連跑兩次 `convert.py` 結果逐位元相同。
 
@@ -357,14 +357,14 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 
 ## `legacy.json`
 
-原本給 `tools/roundtrip.py` 重建 `build/source.html` 用：舊內容裡被 `build/build.py` 換掉或拿掉、網站不再顯示的東西。網站不顯示它，但 `validate.ts` 用 `dataChapters` 檢查原條目的 `chapter`，所以階段 6 刪舊流程時留下來。
+原本給 `tools/roundtrip.py` 重建 `build/source.html` 用：舊內容裡被 `build/build.py` 換掉或拿掉、網站不再顯示的東西。網站不顯示它，但 `web/vite-content.ts`、`tests/content-load.mjs` 會讀、`validate.ts` 會檢查它的格式，刪了建置就失敗，所以階段 6 刪舊流程時留下來。要刪得連這三處一起改。
 
 - `title`、`h1`、`sub`【文字】：`build/source.html` 的網頁標題、大標、副標。
 - `footerParagraphs`：`build/source.html` 的頁尾只有 `site.json` 頁尾段落的前幾段。
 - `chapters`：`build/source.html` 的章節順序。
 - `chapterItems`：`build/source.html` 裡條目和網站不同的章節。字串是沿用網站同一章同 id 的條目，物件是只在舊頁面的條目。
   - 目前只有 `ch-roster`：舊頁面的 `my-teams` 是原本的陣容卡版本，含 7 張陣容卡、「裝備方向」一段、舊的柯柯那一條。網站版在 `chapters/ch-teams.json`。
-- `dataChapters`：`data.json` 的 `chapters`。這是舊版攻略的章節清單，沒有東西會顯示它，存著是為了逐位元重建 `data.json`。
+- `dataChapters`：`data.json` 的 `chapters`。這是舊版攻略的章節清單，沒有東西會顯示它；原本存著是為了逐位元重建 `data.json`，現在沒有程式比對它（原條目的 `chapter` 照慣例仍填這份清單裡的 id）。
 
 ## TypeScript 檢查（計畫 2.3、2.4、2.6）
 
@@ -374,6 +374,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 | --- | --- |
 | `tests/content-checks.test.mjs` | 2.3：zod 格式加上取代舊建置中止條件的規則，一條規則一個測試，規則清單與對應的舊程式行號在 `validate.ts` 的 `RULES` |
 | `tests/content-derived.test.mjs` | 2.4：衍生表格和 `tests/baseline/derived.json` 逐筆相同（`tables` 四張表、`mine`、`avatars`；`heroTitles` 是 D3 的名字裝飾，階段 3 做） |
+
 程式在 `web/src/content/`，是純 TypeScript，不讀檔、不碰 React，階段 3 的網站直接 import：
 
 - `schema.ts`：各檔的 zod 格式。【HTML】欄位在格式檢查時一起過白名單。
