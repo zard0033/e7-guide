@@ -17,7 +17,13 @@ export default defineConfig({
     e7Content({ contentDir: path.join(ROOT, 'content'), iconsDir: path.join(WEB, 'public', 'assets', 'icons') }),
     singleChunk(),
   ],
-  resolve: { alias: { '@': path.join(WEB, 'src') } },
+  resolve: {
+    alias: {
+      '@': path.join(WEB, 'src'),
+      // cmdk 整包引入、但這個站從不畫的 Radix dialog 換成替身（理由見替身檔頭）
+      '@radix-ui/react-dialog': path.join(WEB, 'src', 'search', 'radix-dialog-stub.ts'),
+    },
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
