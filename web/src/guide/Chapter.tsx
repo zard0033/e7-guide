@@ -5,7 +5,7 @@ import { DATA } from '@/content/load.ts';
 import type { Chapter as ChapterData } from '@/content/schema.ts';
 import { Blocks, RowMarkCtx } from '@/blocks/Blocks.tsx';
 import { CHAPTER_MOUNTS } from '@/shell/mounts.ts';
-import { useChapterProgress } from '@/shell/progress.ts';
+import { DONE_SAVE_WARN, useChapterProgress, useDoneSaveFailed } from '@/shell/progress.ts';
 import { PageHead } from '@/shell/PageHead.tsx';
 import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
@@ -31,12 +31,16 @@ function Glossary() {
 
 function Progress({ chapterId }: { chapterId: string }) {
   const p = useChapterProgress(chapterId);
+  const failed = useDoneSaveFailed();
   if (!p) return null;
   return (
-    <Chrome as="div" className="progress">
-      <span className="bar"><i style={{ width: `${(p.n / p.total) * 100}%` }} /></span>
-      已完成 <b className="num">{p.n}</b> / <b className="num">{p.total}</b> 步
-    </Chrome>
+    <>
+      <Chrome as="div" className="progress">
+        <span className="bar"><i style={{ width: `${(p.n / p.total) * 100}%` }} /></span>
+        已完成 <b className="num">{p.n}</b> / <b className="num">{p.total}</b> 步
+      </Chrome>
+      {failed && <Chrome as="p" className="save-warn" role="alert">{DONE_SAVE_WARN}</Chrome>}
+    </>
   );
 }
 

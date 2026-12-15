@@ -18,6 +18,14 @@ export function setDone(id: string, checked: boolean) {
   store.set(checked ? [...cur, id] : cur.filter(x => x !== id));
 }
 
+/** 上一次寫入 localStorage 失敗（瀏覽器封鎖儲存）；介面要提示「重新整理後會消失」（同 roster.ts 的 saveFailed） */
+export function useDoneSaveFailed(): boolean {
+  return useSyncExternalStore(store.subscribe, store.failed);
+}
+
+/** 存不了勾選時的提示文字（步驟章節的進度列、星軌共用） */
+export const DONE_SAVE_WARN = '這個瀏覽器存不了步驟勾選，重新整理後會消失。';
+
 export function useDone(): ReadonlySet<string> {
   const list = useSyncExternalStore(store.subscribe, store.get);
   return useMemo(() => new Set(list), [list]);

@@ -245,6 +245,9 @@ a.cast-in .cast-name { text-decoration: underline 1px; text-underline-offset: 4p
 .progress .bar { flex: 0 1 220px; height: 6px; margin-right: 10px; border-radius: 999px; background: var(--panel-3); overflow: hidden; }
 .progress .bar i { display: block; height: 100%; background: var(--gold); border-radius: inherit; transition: width 200ms var(--ease-out); }
 .progress b { color: var(--ink); font-size: 17px; }
+/* 瀏覽器存不了勾選（步驟章節的進度列下、星軌下）；同「我有誰」的 .who-msg.is-warn */
+.save-warn { margin: -10px 0 18px; font-size: 14px; line-height: 1.5; color: var(--miss); font-weight: 700; }
+.star-steps + .save-warn { margin: 10px 0 0; }
 
 /* 條目 */
 .entry { margin: 0 0 36px; }

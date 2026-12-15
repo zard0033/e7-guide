@@ -48,7 +48,7 @@ export function Article({ it, prefer }: { it: ArticleItem; prefer?: readonly str
     <article className={cn('entry', it.step && 'step', checked && 'done')} id={it.id}>
       <h3>
         {it.step && (
-          <input type="checkbox" data-step={it.id} aria-label="標記完成" checked={checked} onChange={e => setDone(it.id, e.target.checked)} />
+          <input type="checkbox" data-step={it.id} aria-label={`標記完成：${it.title}`} checked={checked} onChange={e => setDone(it.id, e.target.checked)} />
         )}
         <span>{it.title}</span>
       </h3>

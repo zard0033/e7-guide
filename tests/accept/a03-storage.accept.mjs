@@ -65,3 +65,27 @@ test('A3 操作後兩個 key 的值和 storage.json 相同', async ({ page }) =>
   }
   expect(got).toEqual(want);
 });
+
+// 瀏覽器封鎖儲存（關掉網站資料、某些無痕模式）：勾得起來，但要提示重新整理後會消失（角色勾選的提示在「我有誰」，見 roster）
+const blockStorage = page => page.addInitScript(() => {
+  Storage.prototype.setItem = function () { throw new DOMException('blocked', 'SecurityError'); };
+});
+
+test('A3 存不了時：章節裡勾步驟照樣勾得起來，進度列下提示重新整理後會消失', async ({ page }) => {
+  await blockStorage(page);
+  await open(page, '#ch-day1');
+  await expect(page.locator('.save-warn'), '還沒勾就不提示').toHaveCount(0);
+  const box = page.locator('input[data-step]').first();
+  await box.check();
+  await expect(box).toBeChecked();
+  await expect(page.locator('.save-warn')).toHaveText(/存不了步驟勾選/);
+});
+
+test('A3 存不了時：首頁星軌勾了也提示', async ({ page }) => {
+  await blockStorage(page);
+  await open(page);
+  await expectHome(page);
+  await expect(page.locator('.save-warn')).toHaveCount(0);
+  await page.locator('.star-steps input[type="checkbox"]').first().check();
+  await expect(page.locator('.star-steps + .save-warn')).toHaveText(/存不了步驟勾選/);
+});

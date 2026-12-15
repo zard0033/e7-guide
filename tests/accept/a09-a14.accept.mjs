@@ -144,6 +144,12 @@ for (const ch of ['ch-teams', 'ch-roster']) {
   }
 }
 
+// 「角色配裝」頁首的說明（含＊的意思）：配裝段落裡重複的＊說明是 chrome，這裡比的是頁首那一份
+test('A12 ch-wardrobe 開頭說明', async ({ page }) => {
+  const text = await textAt(page, 'ch-wardrobe');
+  expectAll(text, blockTexts(readContent('chapters/ch-wardrobe.json').intro), 'ch-wardrobe');
+});
+
 const GEAR = readContent('mine/gear.json');
 const SITE = await loadSiteData();
 for (const g of GEAR.gear) {

@@ -7,7 +7,7 @@
 // - 位置與動態（階段 5.2）在 search.css：從觸發的搜尋框／搜尋鈕往下展開，鍵盤開關不做動畫。
 // - 前往時先關面板、等關完再 go()：Base UI 的捲動鎖解開時會把頁面捲回打開前的位置，在那之前捲動會被蓋掉。
 import { BookOpen, ListOrdered, Quote, UserCheck, Users } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CHAPTERS, DATA, GEAR_CODES, HERO, RAW, SITE } from '@/content/load.ts';
 import { PLAN_IDS, isStep } from '@/shell/locate.ts';
 import type { SearchMountProps } from '@/shell/mounts.ts';
@@ -135,10 +135,11 @@ export function SearchPanel({ open, onOpenChange }: SearchMountProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   /** 選了攻略結果：面板關完才前往 */
   const goAfterClose = useRef<string | null>(null);
+  /** 關的動畫結束時讀：期間又被打開就不清查詢（在 layout effect 更新，不在 render 裡寫） */
   const openRef = useRef(open);
-  openRef.current = open;
   // 選了結果、關的動畫還沒完又打開時，上一次的前往作廢
-  useEffect(() => {
+  useLayoutEffect(() => {
+    openRef.current = open;
     if (open) goAfterClose.current = null;
   }, [open]);
   // 建索引要幾百毫秒：頁面閒下來時先建好，打開面板才不會卡；還沒建好就在打開時當場建

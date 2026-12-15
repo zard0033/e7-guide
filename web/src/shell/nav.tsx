@@ -192,8 +192,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
   const [init] = useState(boot);
   const [state, setState] = useState<{ view: string; seq: number; from: string | undefined }>({ view: init.view, seq: 0, from: init.from });
   const pending = useRef<Pending | null>(init.pending);
+  /** 目前（或剛切過去、還沒畫出來）的頁：每個 setState 換頁的地方同步更新，不在 render 裡寫 */
   const viewRef = useRef(init.view);
-  viewRef.current = state.view;
   const wide = useMedia('(min-width: 1100px)');
   const rail = useMedia('(min-width: 1280px)');
 
@@ -208,6 +208,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
         keepClear(); // 新的一頁：開合從預設開始
         const from = opts?.from ? cur : undefined;
         history.pushState({ e7: 1, view: v, y: 0, scrolls: {}, ...(from ? { from } : {}) } satisfies Snap, '', '#' + id);
+        viewRef.current = v;
         setState(s => ({ view: v, seq: s.seq + 1, from }));
       } else {
         writeSnap(v, '#' + id);
@@ -296,6 +297,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       keepClear();
       history.replaceState({ e7: 1, view: v, y: 0, scrolls: {} } satisfies Snap, '', location.href);
       pending.current = toPending(id, v);
+      viewRef.current = v;
       setState(s => ({ view: v, seq: s.seq + 1, from: undefined }));
     };
     const onPop = (e: PopStateEvent) => {
@@ -303,6 +305,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       if (isSnap(s)) {
         keepRestore(keepKeys(openOf(s))); // 在畫之前（setState 之前）放好，頁面掛上時就讀得到
         pending.current = restoreOf(s);
+        viewRef.current = s.view;
         setState(st => ({ view: s.view, seq: st.seq + 1, from: fromOf(s) }));
       } else fromHash();
     };
