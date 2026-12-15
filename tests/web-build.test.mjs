@@ -1,5 +1,5 @@
 // 階段 3 的建置與殼（不開瀏覽器的部分）：
-// - 3.1 內容載入：web/vite-content.ts 在建置時驗證 content/，任何問題都讓建置失敗。
+// - 3.1 內容載入：web/vite-content.ts 在建置時驗證 content/，任何問題都讓建置失敗；網站資料輸出成另一個 JSON 檔。
 // - 3.2 深連結：content/ 推得出的每個 id 都對到它所在的章節（web/src/shell/locate.ts）。
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,24 +13,34 @@ import { ROOT } from './content-load.mjs';
 const ICONS = path.join(ROOT, 'web', 'public', 'assets', 'icons');
 const CONTENT = path.join(ROOT, 'content');
 
-/** 呼叫外掛的 load 鉤子，this.error 照 Rollup 的行為丟錯 */
+/** 照 build 呼叫外掛的 load 鉤子：this.error 照 Rollup 的行為丟錯，emitFile 收下輸出的檔 */
 function loadVirtual(contentDir) {
   const plugin = e7Content({ contentDir, iconsDir: ICONS });
+  plugin.configResolved({ command: 'build', base: '/e7-guide/' });
   const id = plugin.resolveId('virtual:e7-content');
-  const ctx = { addWatchFile() {}, error(msg) { throw new Error(msg); } };
-  return plugin.load.call(ctx, id);
+  const emitted = [];
+  const ctx = { addWatchFile() {}, emitFile(f) { emitted.push(f); }, error(msg) { throw new Error(msg); } };
+  return { code: plugin.load.call(ctx, id), emitted };
 }
 
 describe('3.1 建置時載入 content/', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e7-content-'));
   afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
-  test('目前的 content/ 通過檢查，產生網站資料', () => {
-    const code = loadVirtual(CONTENT);
-    expect(code).toMatch(/^export default JSON\.parse\(/);
-    const data = JSON.parse(JSON.parse(code.slice('export default JSON.parse('.length, -2)));
+  test('目前的 content/ 通過檢查，網站資料輸出成 assets/content-<hash>.json，虛擬模組只給檔名', () => {
+    const { code, emitted } = loadVirtual(CONTENT);
+    expect(emitted).toHaveLength(1);
+    const [f] = emitted;
+    expect(f.type).toBe('asset');
+    expect(f.fileName).toMatch(/^assets\/content-[0-9a-f]{10}\.json$/);
+    expect(code).toBe(`export default ${JSON.stringify(f.fileName)};`);
+    const data = JSON.parse(f.source);
     expect(data.chapters.map(c => c.id)).toEqual(JSON.parse(fs.readFileSync(path.join(CONTENT, 'site.json'), 'utf8')).chapters);
     expect(data.heroes.length).toBeGreaterThan(0);
+  });
+
+  test('檔名跟著內容走：同樣的內容同一個檔名（快取才用得上）', () => {
+    expect(loadVirtual(CONTENT).emitted[0].fileName).toBe(loadVirtual(CONTENT).emitted[0].fileName);
   });
 
   test('內容有任何問題（例如白名單以外的行內 HTML），建置失敗並列出問題', () => {

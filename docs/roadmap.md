@@ -80,7 +80,7 @@ content/（JSON，正本）
 - 新電腦（例如家裡那台）第一次：`npm ci`，再 `npx playwright install chromium webkit`。Node 版本鎖 26（`.nvmrc`、`package.json` engines、CI 的 setup-node 讀 `.nvmrc`）。
 - 階段 3 留下的事：
   - 數字字型改成靜態字重，是因為 Playwright 的 Windows WebKit 畫可變字型會變細線；真的 iPhone Safari 還沒確認過；用手機開線上站時看一下數字有沒有變細線。
-  - 單一 JS 檔 1.40 MB（gzip 411 KB，2026-12-15 量），其中約 580 KB 是內嵌的 `content/`（階段 3 時量的）。要瘦身就把內容改成另外載入的 JSON（不算拆程式塊），另外把 cmdk 帶進來但沒用到的 Radix dialog 換掉約省 34 KB。都留到階段 5 之後。
+  - 檔案大小（2026-12-15 瘦身後）：程式 JS 671 KB（gzip 220 KB）＋內容 `assets/content-<hash>.json` 700 KB（gzip 177 KB），瘦身前是單一 JS 1.41 MB（gzip 410 KB）。開站要下載的總量幾乎沒變（gzip 合計 398 KB），好處是內容和程式分開快取：改 `content/` 只換 JSON，改程式只換 JS。內容由 `web/vite-content.ts` 輸出、`index.html` 先 preload，`load.ts` 用 top-level await 抓。cmdk 整包引入、但從不畫的 Radix dialog 用替身換掉（`web/src/search/radix-dialog-stub.ts`，省 34 KB）。
 - 已查（2026-12-14，Playwright 登入巴哈）：`snA=12870` 原文寫「戒指項鍊都用『攻擊%』」，灰光森林的伊賽麗亞那兩格改成攻擊力%；`snA=14583` 的留言只寫「鞋子主屬改生命或速度」，真的沒寫 % 還是固定值，旁觀者和英那格維持＊（＊的意思現在名副其實）。
 - Python 註解（`c2013`、反擊套裝的理由，`gear_data.py`、`plan_data.py` 的出處說明）沒有轉進 `content/`；要查原因看 git 歷史 `bbf9cd2` 以前的 `build/` 原檔。
 - Node 26.3.0 的 `localStorage`：node 環境的測試不需要 shim（實測有 setter、直接賦值會生效）。

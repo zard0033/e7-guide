@@ -27,8 +27,8 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    // 不拆塊（計畫 3.1）：React、Base UI、Motion 和整份內容都在同一個 JS 檔
-    chunkSizeWarningLimit: 2000,
+    // 程式碼不拆塊（計畫 3.1）：React、Base UI、Motion 都在同一個 JS 檔；內容另外是一個 JSON 檔（vite-content.ts）
+    chunkSizeWarningLimit: 1000,
     // 3.9：圖片、字型一律是獨立檔案，再小也不內嵌成 base64
     assetsInlineLimit: 0,
   },

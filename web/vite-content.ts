@@ -1,9 +1,12 @@
-// 建置時載入 content/（計畫 3.1、D1）：讀 JSON → validateContent → 有任何問題就讓建置失敗 → 組成 SiteData，
-// 以虛擬模組 virtual:e7-content 交給網站（web/src/content/load.ts）。網站本身不讀檔、不在執行時驗證。
+// 建置時載入 content/（計畫 3.1、D1）：讀 JSON → validateContent → 有任何問題就讓建置失敗 → 組成 SiteData。
+// SiteData 不進 JS：build 時輸出成 assets/content-<hash>.json，虛擬模組 virtual:e7-content 只給這個檔名，
+// web/src/content/load.ts 用 top-level await 抓回來（內容和程式分開快取；index.html 先 preload，不必等 JS 跑起來才開始抓）。
+// dev 時改由 middleware 每次請求重新組一份（檔名帶 hash 當版本，content/ 一改就整頁重新載入）。網站本身不在執行時驗證。
 // 另外把 site.json 的網頁標題、robots 填進 index.html 的 %E7_TITLE%、%E7_ROBOTS%。
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Plugin } from 'vite';
+import type { Plugin, ResolvedConfig } from 'vite';
 import { buildSiteData } from './src/content/sitedata.ts';
 import { validateContent, type Assets, type ContentInput } from './src/content/validate.ts';
 
@@ -61,32 +64,83 @@ export function readContent(contentDir: string): { input: ContentInput; files: s
   return { input, files };
 }
 
+/** 組好的網站資料：JSON 字串與它的檔名（hash 取自內容，內容沒變檔名就不變） */
+interface Built { json: string; file: string; site: { title: string; robots: string } }
+
+/** dev 時 middleware 回應的路徑（相對於 base）；?v= 是內容 hash */
+export const DEV_FILE = '__e7-content.json';
+
 export function e7Content(opts: { contentDir: string; iconsDir: string }): Plugin {
   const assets = fsAssets(opts.iconsDir);
-  let site: { title: string; robots: string } | undefined;
+  let command: ResolvedConfig['command'] = 'serve';
+  let base = '/';
+  /** build 只組一次：index.html（preload）和虛擬模組要同一個檔名 */
+  let once: Built | undefined;
+  /** 上一次讀到的 content/ 檔案（驗證失敗也要 watch，改好才會重新載入） */
+  let watched: string[] = [];
+
+  /** 讀、驗證、組資料；有問題就丟錯（建置失敗、dev 顯示錯誤畫面） */
+  function build(): Built {
+    const { input, files } = readContent(opts.contentDir);
+    watched = files;
+    const { content, problems } = validateContent(input, assets);
+    if (!content || problems.length) {
+      const list = problems.map(p => `  [${p.rule}] ${p.where}：${p.message}`).join('\n');
+      throw new Error(`content/ 檢查沒過（${problems.length} 個問題），建置中止：\n${list || '  （格式錯誤，沒有解析出內容）'}`);
+    }
+    const json = JSON.stringify(buildSiteData(content, assets));
+    const hash = createHash('sha256').update(json).digest('hex').slice(0, 10);
+    const file = command === 'build' ? `assets/content-${hash}.json` : `${DEV_FILE}?v=${hash}`;
+    return { json, file, site: content.site };
+  }
+  const built = () => (command === 'build' ? (once ??= build()) : build());
+
   return {
     name: 'e7-content',
+    configResolved(config) {
+      command = config.command;
+      base = config.base;
+    },
     resolveId(id) {
       return id === ID ? RESOLVED : undefined;
     },
     load(id) {
       if (id !== RESOLVED) return undefined;
-      const { input, files } = readContent(opts.contentDir);
-      for (const f of files) this.addWatchFile(f);
-      const { content, problems } = validateContent(input, assets);
-      if (!content || problems.length) {
-        const list = problems.map(p => `  [${p.rule}] ${p.where}：${p.message}`).join('\n');
-        this.error(`content/ 檢查沒過（${problems.length} 個問題），建置中止：\n${list || '  （格式錯誤，沒有解析出內容）'}`);
+      let b: Built;
+      try {
+        b = built();
+      } catch (e) {
+        return this.error((e as Error).message);
+      } finally {
+        for (const f of watched) this.addWatchFile(f);
       }
-      site = content.site;
-      const data = buildSiteData(content, assets);
-      return `export default JSON.parse(${JSON.stringify(JSON.stringify(data))});`;
+      if (command === 'build') this.emitFile({ type: 'asset', fileName: b.file, source: b.json });
+      return `export default ${JSON.stringify(b.file)};`;
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (!req.url?.startsWith(base + DEV_FILE)) return next();
+        try {
+          const b = build();
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.setHeader('Cache-Control', 'no-store');
+          res.end(b.json);
+        } catch (e) {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+          res.end((e as Error).message);
+        }
+      });
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const s = site ?? (JSON.parse(fs.readFileSync(path.join(opts.contentDir, 'site.json'), 'utf8')) as { title: string; robots: string });
-        return html.replace('%E7_TITLE%', esc(s.title)).replace('%E7_ROBOTS%', esc(s.robots));
+        const b = command === 'build' ? built() : undefined;
+        const s = b?.site ?? (JSON.parse(fs.readFileSync(path.join(opts.contentDir, 'site.json'), 'utf8')) as { title: string; robots: string });
+        const out = html.replace('%E7_TITLE%', esc(s.title)).replace('%E7_ROBOTS%', esc(s.robots));
+        if (!b) return out;
+        // fetch() 預設 credentials 是 same-origin，對應 crossorigin（anonymous）；不一致的話 preload 會白抓一次
+        return { html: out, tags: [{ tag: 'link', attrs: { rel: 'preload', href: base + b.file, as: 'fetch', crossorigin: '' }, injectTo: 'head' }] };
       },
     },
   };

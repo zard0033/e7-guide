@@ -1,9 +1,18 @@
-// 網站取用內容的唯一入口。資料在建置時由 web/vite-content.ts 讀 content/、驗證、組成 SiteData（sitedata.ts）。
-// 這裡只做查表，不再驗證。
-import data from 'virtual:e7-content';
+// 網站取用內容的唯一入口。資料在建置時由 web/vite-content.ts 讀 content/、驗證、組成 SiteData（sitedata.ts），
+// 存成另一個 JSON 檔；這裡用 top-level await 抓回來，import 這支的模組都等它抓完才執行，所以下面照舊是同步的查表。
+// 不再驗證（建置時驗過了）；抓不到就丟錯，畫面不會靜靜地空白。
+import file from 'virtual:e7-content';
 import type { Chapter, Item } from './schema.ts';
-import type { SiteEntry, SiteHero } from './sitedata.ts';
+import type { SiteData, SiteEntry, SiteHero } from './sitedata.ts';
 
+async function fetchData(): Promise<SiteData> {
+  const url = import.meta.env.BASE_URL + file;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`攻略內容載入失敗：${url} 回 ${res.status}`);
+  return (await res.json()) as SiteData;
+}
+
+const data = await fetchData();
 export const DATA = data;
 export const SITE = data.site;
 export const CHAPTERS: readonly Chapter[] = data.chapters;
