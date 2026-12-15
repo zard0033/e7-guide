@@ -71,7 +71,7 @@
 | `items` | 條目陣列 | |
 
 - 有任何 `step` 條目的章節，舊頁面會在條目前放進度條（`<div class="progress" data-chapter="…">`）。這是由資料算的，JSON 不存。
-- 名詞對照：舊頁面只列 `from` 是 `build/content/data.json` 和 `build/content/content.py` 的 62 組。`build/build.py` 加的 2 組（木飛盾、柯柯）只進搜尋，不上表。新網站要顯示全部 64 組，這是計畫第 2 節的刻意不同 7。
+- 名詞對照：舊頁面只列 `from` 是 `build/content/data.json` 和 `build/content/content.py` 的 62 組。`build/build.py` 加的 2 組（木飛盾、柯柯）只進搜尋，不上表。新網站顯示全部的組，這是計畫第 2 節的刻意不同 7。
 
 ## 條目（item）
 
@@ -215,9 +215,9 @@ D4 列的衍生表格都在建置時重算，不凍結。輸入是 `content/` �
 
 D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在兩個階段各用一部分，重建時要分得開。
 
-- `synonyms`：64 組同義詞，`names[0]` 是代表名。
-  - 順序：`build/content/data.json` 31 組、`build/content/content.py` 31 組、`build/build.py` 2 組。
-  - 搜尋用全部 64 組。舊的名詞對照表只列前 62 組。
+- `synonyms`：同義詞（目前 68 組），`names[0]` 是代表名。
+  - 轉換時的順序：`build/content/data.json` 31 組、`build/content/content.py` 31 組、`build/build.py` 2 組。上線後新增的組沿用 `from: "build/content/content.py"`，放在 content.py 那段，這樣第 2 步的暱稱也會算到它們。
+  - 搜尋和名詞對照表都用全部的組（舊的名詞對照表只列前 62 組）。
 - `nicknames`：角色暱稱的額外規則。舊頁面英雄陣列的第 6 欄（暱稱）照下面三步算：
   1. `{"name", "nick"}`（`build/content/build.py:231`）：先放這些官方名 → 暱稱。
   2. 依 `synonyms` 順序（只看 `from` 是 data.json、content.py 的組）：組裡有官方名、而且 `names[0]` 不是官方名時，組裡每個官方名的暱稱設成 `names[0]`。會蓋掉第 1 步。
@@ -244,7 +244,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 - `title`【文字】。
 - `questions`、`tags`【文字】。
 - `prose`【文字】陣列：舊版的改寫文，兩支舊程式都沒用到。
-- `quotes`：引文陣列，`url`、`thread`、`floor`、`who`、`date`、`where`、`src`、`text` 都是【文字】。
+- `quotes`：引文陣列，`url`、`floor`、`who`、`date`、`where`、`src`、`text` 都是【文字】。
 - `web`：`{text【文字】, url}` 陣列。
 - `imgs`：`{url, cap【文字】}` 陣列。
 - `step`：布林。

@@ -83,7 +83,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     hideTitle: z.literal(true).optional(), kind: z.literal('glossary').optional(), intro: z.array(Block).optional(), items: z.array(Item),
   });
 
-  const Quote = obj({ url: text, thread: text, floor: z.number().int(), who: text, date: text, where: text, src: text, text });
+  const Quote = obj({ url: text, floor: z.number().int(), who: text, date: text, where: text, src: text, text });
   const Entry = obj({
     id, chapter: text, title: text, questions: z.array(text), tags: text, prose: z.array(text), quotes: z.array(Quote),
     web: z.array(obj({ text, url: text })), imgs: z.array(obj({ url: text, cap: text })), step: z.boolean(), stage: z.literal(true).optional(),

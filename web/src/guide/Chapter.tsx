@@ -20,7 +20,7 @@ function ChapterTitle({ ch, meta }: { ch: ChapterData; meta?: ReactNode }) {
   return <PageHead view={ch.id} title={<>{ch.num && <span className="page-num">{ch.num}、</span>}{ch.title}</>} meta={meta} />;
 }
 
-/** 刻意不同 7：名詞對照顯示全部 64 組（舊頁只有前 62 組） */
+/** 刻意不同 7：名詞對照顯示全部的同義詞（舊頁只有前 62 組） */
 function Glossary() {
   return (
     <dl className="gloss">
