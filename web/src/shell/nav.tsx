@@ -4,7 +4,7 @@
 // 歷史紀錄（刻意不同 3）：換步驟、換章節、跳到別頁的元素都 pushState；同一頁裡的跳轉 replaceState。
 // 每筆紀錄的 state 存 { e7: 1, view, y, scrolls, open, anchor?, from? }，上一頁回來時還原畫面、開合與捲動位置：
 // - open：頁內開著的東西。<details> 用「自己的 id#self」或「最近有 id 的祖先#序號」當鍵；React 管的開合（隊伍卡打法）
-//   經過 keepOpen.ts，鍵加 k: 前綴。一開一關就記（同一畫格合併成一次）；回來時在第一次畫之前套上，再捲。
+//   經過 keepOpen.ts，鍵加 k: 前綴。一開一關就記（在點擊那個 task 結束前記好，見檔尾）；回來時在第一次畫之前套上，再捲。
 // - anchor：點內文連結跳到別頁時，連結所在、最近有 id 的元素與它當時離視窗頂端多遠。回來時讓它回到同一處
 //   （頁高因開合變了也對）；元素不在就用 y。只在離開那一下寫，之後的寫入都不帶。
 // - from：從內文連結、搜尋、首頁按鈕跳過來時記出發頁，頂列顯示返回鈕（BackButton.tsx）。導覽、抽屜換頁不記。
@@ -354,25 +354,29 @@ export function NavProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // 開合一變就記進目前這筆紀錄（按瀏覽器上一頁離開時不會經過 go()）；同一畫格合併，導覽途中不記
+  // 開合一變就記進目前這筆紀錄（按瀏覽器上一頁離開時不會經過 go()）；同一段同步程式裡的多次通知合併成一次，導覽途中不記。
+  // 要在點擊那個 task 結束前就記好，緊接著的上一頁（popstate）才不會搶先：<details> 用 MutationObserver 盯 open 屬性
+  // （回呼是 microtask）；不用 toggle 事件，它另排一個 task，和 popstate 誰先跑沒有保證。也不用 rAF，等下一個畫格更晚。
   useEffect(() => {
-    let raf = 0;
+    let queued = false;
+    let alive = true;
     const later = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!pending.current && isSnap(history.state)) writeSnap(viewRef.current);
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => {
+        queued = false;
+        if (alive && !pending.current && isSnap(history.state)) writeSnap(viewRef.current);
       });
     };
-    const onToggle = (e: Event) => {
-      if (e.target instanceof Element && e.target.closest('main')) later();
-    };
-    document.addEventListener('toggle', onToggle, true); // toggle 不冒泡，要在捕獲階段收
+    const mo = new MutationObserver(records => {
+      if (records.some(r => r.target instanceof HTMLDetailsElement && r.target.closest('main'))) later();
+    });
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
     const unsub = keepSubscribe(later);
     return () => {
-      document.removeEventListener('toggle', onToggle, true);
+      mo.disconnect();
       unsub();
-      cancelAnimationFrame(raf);
+      alive = false;
     };
   }, []);
 

@@ -84,6 +84,25 @@ test.describe('A15 跨頁返回', () => {
     await expect.poll(() => view(page)).toBe('ch-abyss');
     await expect(page.locator(`[id="${id}"]`)).toHaveAttribute('open', '');
   });
+
+  // 開合原本等下一個畫格（後來改 toggle 事件）才記，上一頁搶在那之前就漏記。這裡在同一段腳本裡點開、馬上上一頁，
+  // 讓 popstate 一定比下一個畫格早到（舊寫法 40/40 失敗）。上一個測試的偶發失敗是不是這個原因沒能重現確認。
+  test('A15 收合區點開後馬上上一頁（不等下一個畫格），下一頁回來仍開著', async ({ page }) => {
+    await open(page, '#ch-overview');
+    await pickChapter(page, 'ch-abyss');
+    // 換頁的捲動做完（nav.tsx 的 finish）才寫出帶 open 的快照；在那之前的開合本來就交給 finish 記
+    await page.waitForFunction(() => Array.isArray(history.state?.open));
+    const id = await page.locator('details.group:not([open])').first().getAttribute('id');
+    expect(id, '前提：深淵頁要有預設收起、有 id 的速查組').toBeTruthy();
+    await page.evaluate(sel => {
+      document.querySelector(sel).querySelector('summary').click();
+      history.back();
+    }, `[id="${id}"]`);
+    await expect.poll(() => view(page)).toBe('ch-overview');
+    await page.goForward();
+    await expect.poll(() => view(page)).toBe('ch-abyss');
+    await expect(page.locator(`[id="${id}"]`)).toHaveAttribute('open', '');
+  });
 });
 
 test('A15 375px：頂列放得下返回鈕 @webkit', async ({ page }) => {
