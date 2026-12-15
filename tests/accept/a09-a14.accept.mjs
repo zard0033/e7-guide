@@ -113,6 +113,13 @@ function expectAll(text, parts, label) {
   expect(missing, `${label} 找不到這些內容`).toEqual([]);
 }
 
+// 內容是另外的 JSON 檔（web/src/content/load.ts）：抓不到時畫面寫出原因，不是一片空白
+test('A9 內容 JSON 抓不到：畫面寫出載入失敗與網址', async ({ page }) => {
+  await page.route('**/assets/content-*.json', r => r.fulfill({ status: 404, body: '' }));
+  await page.goto('');
+  await expect(page.locator('#root')).toHaveText(/攻略內容載入失敗：\/e7-guide\/assets\/content-[0-9a-f]+\.json 回 404。重新整理再試一次。/);
+});
+
 test('A12 「我的」三頁的每個 id 都能用 #id 開到', async ({ page }) => {
   for (const id of MINE_IDS) {
     await open(page, '#' + id);

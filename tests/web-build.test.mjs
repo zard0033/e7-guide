@@ -14,13 +14,16 @@ const ICONS = path.join(ROOT, 'web', 'public', 'assets', 'icons');
 const CONTENT = path.join(ROOT, 'content');
 
 /** 照 build 呼叫外掛的 load 鉤子：this.error 照 Rollup 的行為丟錯，emitFile 收下輸出的檔 */
-function loadVirtual(contentDir) {
-  const plugin = e7Content({ contentDir, iconsDir: ICONS });
-  plugin.configResolved({ command: 'build', base: '/e7-guide/' });
+function loadVirtual(contentDir, plugin = buildPlugin(contentDir)) {
   const id = plugin.resolveId('virtual:e7-content');
   const emitted = [];
   const ctx = { addWatchFile() {}, emitFile(f) { emitted.push(f); }, error(msg) { throw new Error(msg); } };
-  return { code: plugin.load.call(ctx, id), emitted };
+  return { code: plugin.load.call(ctx, id), emitted, plugin };
+}
+function buildPlugin(contentDir) {
+  const plugin = e7Content({ contentDir, iconsDir: ICONS });
+  plugin.configResolved({ command: 'build', base: '/e7-guide/' });
+  return plugin;
 }
 
 describe('3.1 建置時載入 content/', () => {
@@ -41,6 +44,30 @@ describe('3.1 建置時載入 content/', () => {
 
   test('檔名跟著內容走：同樣的內容同一個檔名（快取才用得上）', () => {
     expect(loadVirtual(CONTENT).emitted[0].fileName).toBe(loadVirtual(CONTENT).emitted[0].fileName);
+  });
+
+  test('index.html 的 preload 指到同一個檔（base＋檔名），crossorigin 對上 fetch 的預設', () => {
+    const { emitted, plugin } = loadVirtual(CONTENT);
+    const out = plugin.transformIndexHtml.handler('<title>%E7_TITLE%</title><meta content="%E7_ROBOTS%">');
+    expect(out.html).not.toMatch(/%E7_/);
+    expect(out.tags).toEqual([{ tag: 'link', attrs: { rel: 'preload', href: '/e7-guide/' + emitted[0].fileName, as: 'fetch', crossorigin: '' }, injectTo: 'head' }]);
+  });
+
+  test('vite build --watch：重建時重讀 content/，內容改了檔名就跟著換', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'e7-watch-'));
+    try {
+      fs.cpSync(CONTENT, dir, { recursive: true });
+      const plugin = buildPlugin(dir);
+      const first = loadVirtual(dir, plugin).emitted[0].fileName;
+      const file = path.join(dir, 'chapters', 'ch-faq.json');
+      const ch = JSON.parse(fs.readFileSync(file, 'utf8'));
+      ch.items[0].title += '（改）';
+      fs.writeFileSync(file, JSON.stringify(ch));
+      plugin.buildStart();
+      expect(loadVirtual(dir, plugin).emitted[0].fileName).not.toBe(first);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   test('內容有任何問題（例如白名單以外的行內 HTML），建置失敗並列出問題', () => {

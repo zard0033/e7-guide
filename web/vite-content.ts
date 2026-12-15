@@ -101,6 +101,9 @@ export function e7Content(opts: { contentDir: string; iconsDir: string }): Plugi
       command = config.command;
       base = config.base;
     },
+    buildStart() {
+      once = undefined; // vite build --watch 每次重建都重讀 content/
+    },
     resolveId(id) {
       return id === ID ? RESOLVED : undefined;
     },
