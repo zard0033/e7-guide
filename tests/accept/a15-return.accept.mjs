@@ -85,7 +85,7 @@ test.describe('A15 跨頁返回', () => {
     await expect(page.locator(`[id="${id}"]`)).toHaveAttribute('open', '');
   });
 
-  // 開合原本等下一個畫格（後來改 toggle 事件）才記，上一頁搶在那之前就漏記。這裡在同一段腳本裡點開、馬上上一頁，
+  // 開合原本是 toggle 事件加 rAF、等下一個畫格才記，上一頁搶在那之前就漏記。這裡在同一段腳本裡點開、馬上上一頁，
   // 讓 popstate 一定比下一個畫格早到（舊寫法 40/40 失敗）。上一個測試的偶發失敗是不是這個原因沒能重現確認。
   test('A15 收合區點開後馬上上一頁（不等下一個畫格），下一頁回來仍開著', async ({ page }) => {
     await open(page, '#ch-overview');

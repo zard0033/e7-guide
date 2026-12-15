@@ -219,6 +219,7 @@ components:
 ### Tertiary：可組／缺
 
 - **可組**（`ok` 字配 `ok-bg` 底）與**缺 N**（`miss` 配 `miss-bg`）：狀態膠囊、「湊得齊」數字、導覽的章節完成數（`toc-p.is-done`）、「還沒有」小標、確認清除鈕。對 panel-3 以上都在 7.4:1 以上。
+- **存不了勾選的警告字**（14px／700 `miss`，無底色）：「我有誰」的 `.who-msg.is-warn`、步驟進度列與星軌下的 `.save-warn`。
 
 ### Neutral
 

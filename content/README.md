@@ -215,7 +215,7 @@ D4 列的衍生表格都在建置時重算，不凍結。輸入是 `content/` �
 
 D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在兩個階段各用一部分，重建時要分得開。
 
-- `synonyms`：同義詞（目前 68 組），`names[0]` 是代表名。
+- `synonyms`：同義詞，`names[0]` 是代表名。
   - 轉換時的順序：`build/content/data.json` 31 組、`build/content/content.py` 31 組、`build/build.py` 2 組。上線後新增的組沿用 `from: "build/content/content.py"`，放在 content.py 那段，這樣第 2 步的暱稱也會算到它們。
   - 搜尋和名詞對照表都用全部的組（舊的名詞對照表只列前 62 組）。
 - `nicknames`：角色暱稱的額外規則。舊頁面英雄陣列的第 6 欄（暱稱）照下面三步算：
