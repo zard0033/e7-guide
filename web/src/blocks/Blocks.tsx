@@ -130,6 +130,8 @@ const plainText = (html: string) => html.replace(/<[^>]*>/g, '');
 /** 表格（e7blocks.py:317-330）：每列第一格是列標題 */
 export function Table({ cls, head, rows }: { cls: string; head: readonly string[]; rows: readonly (readonly Cell[])[] }) {
   const markOf = useContext(RowMarkCtx);
+  // cls 含 plain：內容格不裝飾角色名（神器名常含角色名，例如「紅丸之刀」「雪花石膏瓶」）
+  const plain = cls.split(' ').includes('plain');
   return (
     <div className="tw">
       <table className={cn('t', cls, head.length >= 3 && 'stack')}>
@@ -144,7 +146,7 @@ export function Table({ cls, head, rows }: { cls: string; head: readonly string[
                   const cc = typeof c === 'object' && 'cls' in c ? c.cls : undefined;
                   return j === 0
                     ? <th key={j} scope="row" className={cn(cc, typeof c === 'string' && NUM_HEAD.test(c) && 'num-h')}><Emph on={false}><CellBody c={c} /></Emph>{mark && <Chrome className="here-tag">{mark}</Chrome>}</th>
-                    : <td key={j} className={cc} data-h={j >= 2 ? plainText(head[j] ?? '') : undefined}><CellBody c={c} /></td>;
+                    : <td key={j} className={cc} data-h={j >= 2 ? plainText(head[j] ?? '') : undefined}>{plain ? <Emph on={false}><CellBody c={c} /></Emph> : <CellBody c={c} />}</td>;
                 })}
               </tr>
             );

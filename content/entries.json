@@ -7515,6 +7515,147 @@
         }
       ],
       "step": false
+    },
+    {
+      "id": "artifacts-keep",
+      "chapter": "gacha",
+      "title": "神器去留表",
+      "questions": [
+        "神器要留幾張",
+        "神器去留"
+      ],
+      "tags": "神器 去留 疊滿",
+      "prose": [],
+      "quotes": [
+        {
+          "url": "https://forum.gamer.com.tw/Co.php?bsn=34880&sn=98634",
+          "floor": 1,
+          "who": "艾爾-ALMephi",
+          "date": "2026-05-02",
+          "where": "1樓",
+          "src": "B1",
+          "text": "12.神器去留表"
+        }
+      ],
+      "web": [],
+      "imgs": [
+        {
+          "url": "https://r2.uploads.tw/2026/11/KloBnjhHSc.webp",
+          "cap": "艾爾的神器去留表（11/08，只有圖示）"
+        }
+      ],
+      "step": false
+    },
+    {
+      "id": "pvp-panels",
+      "chapter": "pvp",
+      "title": "面板參考",
+      "questions": [
+        "面板要多少",
+        "面板參考"
+      ],
+      "tags": "面板 數值",
+      "prose": [],
+      "quotes": [
+        {
+          "url": "https://forum.gamer.com.tw/Co.php?bsn=34880&sn=98634",
+          "floor": 1,
+          "who": "艾爾-ALMephi",
+          "date": "2026-05-02",
+          "where": "1樓",
+          "src": "B1",
+          "text": "這是正常面板 也沒有曬不曬的問題"
+        },
+        {
+          "url": "https://forum.gamer.com.tw/Co.php?bsn=34880&sn=98634",
+          "floor": 1,
+          "who": "艾爾-ALMephi",
+          "date": "2026-05-02",
+          "where": "1樓",
+          "src": "B1",
+          "text": "本質上還是為了給不清楚面板要怎麼弄的人有點頭緒在"
+        }
+      ],
+      "web": [],
+      "imgs": [
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202607/forum/34880/fed099b82160285295a55fbc638bcd9e.JPG",
+          "cap": "艾爾的繼承人太悟面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202607/forum/34880/77f60f7730423bf55da1646f651219fc.JPG",
+          "cap": "艾爾的智武面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202607/forum/34880/88c52a2fa1c340d4bdd14e5ac708651a.JPG",
+          "cap": "艾爾的賽茲面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/d8985e7b6839490757a2a3fc8ba93630.JPG",
+          "cap": "艾爾的灰光森林的伊賽麗亞面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/1a8217f784470a72aaaad6fa2dbcff0b.JPG",
+          "cap": "艾爾的黑暗牧者迪埃妮面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/fdaac4832d812cbf178eb475153aeb0d.JPG",
+          "cap": "艾爾的注視者修里面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/16d05ab37cd8e2aabf1947e54f2bbd03.JPG",
+          "cap": "艾爾的司令官帕貝爾面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/5de4436b33968e9c0605bb554d206b6e.JPG",
+          "cap": "艾爾的光之瑞兒面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/0f3a4b1cf747e82e547cde51a1d43ce2.JPG",
+          "cap": "艾爾的諾托斯面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/8fe4d2a47eaca2c9b3173bb9ab6ce8f9.JPG",
+          "cap": "艾爾的起源拉斯面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/05f66da1d479bf30a2d4da59517d8f8d.JPG",
+          "cap": "艾爾的蒼穹伊莉娜芙面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/5b1e77db1cc1bbe8e12db88831b95d2a.JPG",
+          "cap": "艾爾的雪花面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/c83e88ff4caca2e76e41ab71cf2fb20d.JPG",
+          "cap": "艾爾的一輪孤月維爾蘿娜面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/a5b3a2bbcea92471a4241b7320a858e4.JPG",
+          "cap": "艾爾的銀光海嘯和英面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/2f0e111768036addd5cb3545da7906e8.JPG",
+          "cap": "艾爾的赫卡特面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/d6d59dd3b5aa00107f14055b0c2f6f2e.JPG",
+          "cap": "艾爾的殺手卡爾圖哈面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/b14ad30a975da0c9376628700c59ce5e.JPG",
+          "cap": "艾爾的布里克面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/59eec6b73faf580623602c461fd841ad.JPG",
+          "cap": "艾爾的斐妮面板"
+        },
+        {
+          "url": "https://truth.bahamut.com.tw/s01/202605/forum/34880/5ad0de9eb0edf5a845cf2ecff8f00af6.JPG",
+          "cap": "艾爾的塔瑪林爾面板"
+        }
+      ],
+      "step": false
     }
   ]
 }
