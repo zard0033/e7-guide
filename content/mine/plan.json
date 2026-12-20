@@ -128,8 +128,26 @@
           "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
         },
         {
-          "k": "之後",
-          "text": "第 55 階魔勒、第 70 階小小賽娜、第 85 階雅咪德；神聖犧牲在第 57、72、87 階其中一階",
+          "k": "第 55 階",
+          "at": "第 55 階",
+          "text": "魔勒",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        },
+        {
+          "k": "第 70 階",
+          "at": "第 70 階",
+          "text": "小小賽娜",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        },
+        {
+          "k": "第 85 階",
+          "at": "第 85 階",
+          "text": "雅咪德",
+          "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
+        },
+        {
+          "k": "神聖犧牲",
+          "text": "在第 57、72、87 階其中一階",
           "src": "https://epic7tools.dev/guides/free-pvp-heroes/"
         }
       ]
