@@ -389,7 +389,7 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 
 外框 1px line、圓角 8、panel 底，橫向可捲。表頭 `gold` 底、`ground` 字、13px／800、字距 0.04em。列間 1px line。數字欄與數字列標題用數字字型。
 
-**手機兩行**（≤560px，三欄以上的表格加 `.stack`，`web/src/blocks/Blocks.tsx:135`）：每列改成兩行，第一行是列標題 6.5em ＋ 第二欄，第三欄起整寬排在下面，前面用 `data-h` 掛欄名（12.5px／700 muted）；表頭第三欄起隱藏。
+**手機兩行**（≤560px，三欄以上的表格加 `.stack`，`web/src/blocks/Blocks.tsx:137`）：每列改成兩行，第一行是列標題 6.5em ＋ 第二欄，第三欄起整寬排在下面，前面用 `data-h` 掛欄名（12.5px／700 muted）；表頭第三欄起隱藏。
 
 ### 這章用到誰
 
@@ -509,7 +509,7 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 | 章節版面與這章用到誰 | `web/src/index.css:187-220`、`web/src/shell/GuideView.tsx` |
 | 你在這、速查星軌 | `web/src/index.css:224-227,334-345`、`web/src/guide/floorMark.ts`、`web/src/guide/here.tsx`、`web/src/guide/Stages.tsx` |
 | 星軌元件 | `web/src/ui/star-steps.css`、`web/src/ui/StarSteps.tsx` |
-| 表格與手機兩行 | `web/src/index.css:266-288`、`web/src/blocks/Blocks.tsx:135-147` |
+| 表格與手機兩行 | `web/src/index.css:266-288`、`web/src/blocks/Blocks.tsx:137-149` |
 | 首頁 | `web/src/home/home.css`、`web/src/home/index.tsx` |
 | 三步 | `web/src/steps/teams/teams.css`、`web/src/steps/roster/roster.css`、`web/src/steps/gear/gear.css`、`web/src/shell/StepsView.tsx` |
 | 養成順序 | `web/src/plan/plan.css` |
