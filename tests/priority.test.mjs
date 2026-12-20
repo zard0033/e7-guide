@@ -49,10 +49,10 @@ describe('先搞誰', () => {
     expect(rows.find(r => r.code === 'c5001').stages.length).toBeGreaterThan(0);
     expect(rows.find(r => r.code === 'c4035').stages.length).toBeGreaterThan(0);
   });
-  test('fixture A：斐妮 → 偶像 → 雪花（3 隊）→ 旁觀者和英（3 隊、缺 6，plan 順序在後）→ 暗伊賽麗亞（2 隊、缺 1）', () => {
+  test('fixture A：斐妮 → 偶像 → 旁觀者和英（4 隊、缺 6）→ 雪花（2 隊、缺 6）→ 暗伊賽麗亞（2 隊、缺 1）', () => {
     const { rows } = rank(A);
-    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2128', 'c2024']);
-    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 2], [0, 3], [3, 6], [3, 6], [2, 1]]);
+    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c2128', 'c1176', 'c2024']);
+    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 2], [0, 3], [4, 6], [2, 6], [2, 1]]);
   });
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
@@ -61,18 +61,18 @@ describe('先搞誰', () => {
       '空的：鞋子、神器；速度 140',
     ]);
     expect(reasons(rows[2])).toEqual([
-      '隊伍：騎士團防守二、競技場防守、競技場進攻二',
-      '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 113，目標 120–170',
+      '隊伍：騎士團防守二、騎士團進攻三、競技場防守、競技場進攻三',
+      '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 102，目標 150',
     ]);
     expect(reasons(rows[3])).toEqual([
-      '隊伍：騎士團進攻三、競技場防守、競技場進攻三',
-      '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 102，目標 150',
+      '隊伍：競技場防守、競技場進攻二',
+      '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 113，目標 120–170',
     ]);
     expect(reasons(rows[4])).toEqual(['隊伍：騎士團進攻一、競技場進攻一', '還沒 Max（5 等）；裝備沒看過']);
   });
   test('fixture B：只改快照，斐妮補齊就不再出現，偶像第一', () => {
     const { rows } = rank(B);
-    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1176', 'c2128', 'c2024']);
+    expect(rows.map(r => r.code)).toEqual(['c1067', 'c2128', 'c1176', 'c2024']);
   });
   test('fixture B 換進 content/ 也過得了檢查（不用改其他檔）', () => {
     expect(validateContent({ ...input, snapshot: B }, iconAssets).problems).toEqual([]);
@@ -92,7 +92,7 @@ describe('先搞誰', () => {
     s.heroes.c2024.lv = null;
     s.heroes.c1141.gear = { slots: { weapon: false, helmet: false, armor: false, neck: false, ring: false, boots: false }, artifact: false, spd: null, sets: [] };
     const { rows, unseen } = rank(s);
-    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2128']);
+    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c2128', 'c1176']);
     expect(unseen).toContain('c2024');
   });
 });
