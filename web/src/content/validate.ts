@@ -18,7 +18,7 @@ export const RULES = {
   'inline-whitelist': '【HTML】欄位只用白名單（content/README.md「行內 HTML 白名單」，tools/e7blocks.py:81-132）',
   'entries-used': '每個原條目都被條目的 refs 或速查列用到，或列在 dropped（build/content/build.py:19-29）',
   'stage-dup': '關卡原條目只放進一個條目（build/content/build.py:30-32）',
-  'hero-fields': '英雄欄位：星級 3–5、五種屬性之一、有中文名和英文名（build/content/build.py:225-227）',
+  'hero-fields': '英雄欄位：星級 3–5、六種屬性之一、有中文名和英文名（build/content/build.py:225-227）',
   'hero-names': '英雄名不重複，否則暱稱會對錯人（build/content/build.py:228-230）',
   nicknames: '依代碼補的暱稱不能蓋掉已有的暱稱（build/build.py:56-60）',
   'big-avatars': '陣容成員與配裝角色都有大頭像 w112/<代碼>.webp（build/build.py:72-76）',

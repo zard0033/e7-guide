@@ -10,7 +10,7 @@ export interface WallHero {
   name: string;
   en: string;
   grade: number;
-  /** heroes.json 的屬性值（fire…dark） */
+  /** heroes.json 的屬性值（fire…aether） */
   attrKey: string;
   /** attrs 的索引（舊頁英雄陣列的屬性欄） */
   attr: number;
@@ -34,7 +34,7 @@ export function buildWall(heroes: readonly HeroLike[], attrs: readonly string[])
 const pad = (n: number) => String(n).padStart(2, '0');
 const day = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-/** 複製的文字。mine：勾了的英雄（牆的順序）；now：取當地日期；attrName：屬性值 → 中文（火水木光暗） */
+/** 複製的文字。mine：勾了的英雄（牆的順序）；now：取當地日期；attrName：屬性值 → 中文（火水木光暗、以太） */
 export function copyText(mine: readonly WallHero[], now: Date, attrs: readonly string[], attrName: Readonly<Record<string, string>>): string {
   let t = `Epic Seven（第七史詩）原石鑄界（Foundry）伺服器　我的角色（共 ${mine.length} 隻，${day(now)}）\n`;
   for (const [g, label] of GRADES) {

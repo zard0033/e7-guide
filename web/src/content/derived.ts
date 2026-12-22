@@ -156,7 +156,7 @@ const trimZero = (v: string) => v.replace(/\.0(?=%?$)/, '');
 
 /**
  * 效果說明：連續 k 個 @ 換成 levels 第 k 組的「1 級～滿級」數值（兩者相同只寫一個，去掉 .0）；字面的 \n（兩個字元）換成換行。
- * 官方 269 件全照這條規則（@ 對第 1 組、@@ 對第 2 組…）。另有 3 件寫成 {ps_refer2}，也對第 2 組（三件的第 2 組都剛好是那個數值）。
+ * 官方 270 件裡帶 @ 的 251 件全照這條規則（@ 對第 1 組、@@ 對第 2 組…）；其中 3 件另把第 2 組寫成 {ps_refer2}，數值都對得上。
  */
 export function artEffect(info: string | undefined, levels: readonly { lv01: string; lv_max: string }[] | undefined): string | null {
   if (!info) return null;

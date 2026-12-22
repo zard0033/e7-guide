@@ -8,7 +8,7 @@ import { iconAssets, loadContent } from './content-load.mjs';
 
 const { content } = validateContent(loadContent(), iconAssets);
 const wall = buildWall(buildSiteData(content, iconAssets).heroes, ATTRS);
-const NAME = { fire: '火', ice: '水', wind: '木', light: '光', dark: '暗' };
+const NAME = { fire: '火', ice: '水', wind: '木', light: '光', dark: '暗', aether: '以太' };
 const names = ATTRS.map(a => NAME[a]);
 const fmt = mine => copyText(mine, new Date(2026, 11, 7), ATTRS, NAME);
 const parse = t => parseCopy(t, wall, names);

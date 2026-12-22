@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
 import { META, open, presetStorage, readContent } from './helpers.mjs';
 
 const HEROES = new Map(readContent('heroes.json').heroes.map(h => [h.code, h]));
-const ATTR = [['fire', '火'], ['ice', '水'], ['wind', '木'], ['light', '光'], ['dark', '暗']];
+const ATTR = [['fire', '火'], ['ice', '水'], ['wind', '木'], ['light', '光'], ['dark', '暗'], ['aether', '以太']];
 
 function stubClipboard() {
   window.__copied = [];
