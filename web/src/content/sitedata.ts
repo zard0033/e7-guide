@@ -8,7 +8,7 @@ import type {
 import { stageNames } from './stage.ts';
 import type { Assets, Content } from './validate.ts';
 
-/** 勾選牆用的英雄（392 隻，build/content/build.py:222-237）加上暱稱（舊頁英雄陣列第 6 欄） */
+/** 勾選牆用的英雄（394 隻，build/content/build.py:222-237）加上暱稱（舊頁英雄陣列第 6 欄） */
 export interface SiteHero extends Hero { nick: string }
 
 /** entries.json 的原條目；prose 兩支舊程式都沒用到，不帶進網站 */

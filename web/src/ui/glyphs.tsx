@@ -2,7 +2,7 @@
 // 屬性鍵改用資料值（wind＝木，DESIGN.md「命名對照」）。
 import { cn } from './cn.ts';
 
-export type AttrKey = 'fire' | 'ice' | 'wind' | 'light' | 'dark';
+export type AttrKey = 'fire' | 'ice' | 'wind' | 'light' | 'dark' | 'aether';
 
 /** 屬性 → CSS class（設定 --el-tx 文字色、--el-fill 填色） */
 export const elClass = (attr: string | undefined) => (attr ? `el-${attr}` : 'el-none');
@@ -16,6 +16,7 @@ export function Sigil({ attr, className }: { attr: string; className?: string })
       {attr === 'wind' && <path d="M5 19.5C5 11 10.2 5.2 19.5 4.5c.4 8.8-4.8 14.6-12.6 14.6M5 19.5l9.2-9.4M9.8 14.7l.1-3.9M12.4 12.2l3.6-.2" />}
       {attr === 'light' && <path d="M12 7.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8zM12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9" />}
       {attr === 'dark' && <path d="M15.8 3.4A8.8 8.8 0 1 0 20.6 15 7 7 0 0 1 15.8 3.4zM18.2 4.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" />}
+      {attr === 'aether' && <path d="M12 12a1.6 1.6 0 1 1 1.6 1.6c-2.4 0-4-1.8-4-4a4 4 0 0 1 4-4c3.5 0 6 2.7 6 6.4 0 4.3-3.3 7.6-7.6 7.6C7.3 19.6 4 16.5 4 12.4 4 7.3 7.9 3.4 13 3.4" />}
     </svg>
   );
 }

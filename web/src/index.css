@@ -59,8 +59,8 @@
   --star-core: #fff5d8; /* 實心星點的亮芯 */
   --hover-bg: #141c40; --control-bg: #10173a; --rail-ink: #dfe3f7;
   --ok: #7fd49a; --ok-bg: rgba(127, 212, 154, 0.14); --miss: #ffb08a; --miss-bg: rgba(255, 176, 138, 0.13);
-  --fire-tx: #ff9078; --ice-tx: #84bcff; --wind-tx: #86d894; --light-tx: #f4d677; --dark-tx: #c9a8ff;
-  --fire: #e0533b; --ice: #3e86e8; --wind: #3fa154; --light: #e9b92f; --dark: #9461e0;
+  --fire-tx: #ff9078; --ice-tx: #84bcff; --wind-tx: #86d894; --light-tx: #f4d677; --dark-tx: #c9a8ff; --aether-tx: #d3d9e8;
+  --fire: #e0533b; --ice: #3e86e8; --wind: #3fa154; --light: #e9b92f; --dark: #9461e0; --aether: #8590a8;
   --scrim: rgba(4, 7, 20, 0.66);
   --lack-op: 0.45;
   color-scheme: dark;
@@ -73,6 +73,7 @@
 .el-wind { --el-tx: var(--wind-tx); --el-fill: var(--wind); }
 .el-light { --el-tx: var(--light-tx); --el-fill: var(--light); }
 .el-dark { --el-tx: var(--dark-tx); --el-fill: var(--dark); }
+.el-aether { --el-tx: var(--aether-tx); --el-fill: var(--aether); }
 
 /* ---------- 基底 ---------- */
 /* 中文沒有斜體：瀏覽器預設會斜的元素全部扶正 */

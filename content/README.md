@@ -18,7 +18,7 @@
 | `raw.json` | 805 段作者原文：`id`、`body`、`url`、`where`，留言多一個 `context`（被回覆的那句話，搜尋時接在 `body` 前面，`build/content/app.js:101`），都是【文字】 | `data.json` 的 `raw` |
 | `sources.json` | 兩篇原文的出處（頁尾用） | `data.json` 的 `sources` |
 | `aliases.json` | 別名：D5 的七處合成一檔 | 見「別名」 |
-| `heroes.json` | 官方英雄清單（394 隻，原樣） | `build/content/official/heroes.json` |
+| `heroes.json` | 官方英雄清單（396 隻；賽姬、倪爾是 12/22 手動補的） | `build/content/official/heroes.json` |
 | `derived.json` | 衍生表格要用、但不屬於其他檔的設定 | 見「衍生資料」 |
 | `mine/teams.json` | 7 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
 | `mine/gear.json` | 9 隻角色的配裝與主屬性來源 | `build/gear_data.py` 的 `GEAR`（`MAINS` 已併入） |
@@ -354,7 +354,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 - `refs`、`webrefs`、速查列的 `entry` 指到 `entries.json` 的 `id`。
 - `rawQuotes.ids` 指到 `raw.json` 的 `id`。
 - `members`、`code`、`nicknames[].code`、`nameCodes[].code` 指到 `heroes.json` 的 `code`。
-- 角色勾選牆用的英雄是 `heroes.json` 去掉 `c0` 開頭的兩筆（劇情用的玫勒賽德絲，和 `c1005` 重複），共 392 隻（`build/content/build.py:222-237`）。
+- 角色勾選牆用的英雄是 `heroes.json` 去掉 `c0` 開頭的兩筆（劇情用的玫勒賽德絲，和 `c1005` 重複），共 394 隻（`build/content/build.py:222-237`）。
 
 ## `legacy.json`
 

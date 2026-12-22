@@ -229,7 +229,7 @@ function stageDoc(c: Ctx, row: StageRow): CorpusDoc {
 
 // ---------------------------------------------------------------- 我的陣容、角色配裝（build/render.js）
 
-const ATTR_NAME: Record<string, string> = { fire: '火', ice: '水', wind: '木', light: '光', dark: '暗' };
+const ATTR_NAME: Record<string, string> = { fire: '火', ice: '水', wind: '木', light: '光', dark: '暗', aether: '以太' };
 /** render.js:19-20：名字 4 字以內直接用名字，太長才用暱稱 */
 const nickOf = (x: SiteHero) => (x.name.length <= 4 || !x.nick ? x.name : x.nick.split('、')[0]!);
 const otherOf = (x: SiteHero) => (nickOf(x) === x.name ? (x.nick ? '又叫' + x.nick.split('、')[0] : '') : x.name);

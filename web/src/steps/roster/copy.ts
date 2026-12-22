@@ -5,7 +5,7 @@ import { buildWall, copyText as format, parseCopy as parse, type Parsed, type Wa
 
 export { GRADES, type Parsed, type WallHero } from './copyFormat.ts';
 
-/** 勾選牆的 392 隻英雄，照舊頁的順序 */
+/** 勾選牆的 394 隻英雄，照舊頁的順序 */
 export const WALL: readonly WallHero[] = buildWall(HEROES, ATTRS);
 
 /** 複製的文字。mine：勾了的英雄（WALL 的順序）；now：取當地日期 */

@@ -7,7 +7,7 @@ import type {
 } from './schema.ts';
 import { statMembers, type StageNames } from './stage.ts';
 
-export const ATTRS = ['fire', 'ice', 'wind', 'light', 'dark'] as const;
+export const ATTRS = ['fire', 'ice', 'wind', 'light', 'dark', 'aether'] as const;
 
 /** 角色勾選牆的英雄：去掉 c0 開頭的兩筆劇情用玫勒賽德絲（build/content/build.py:223-224） */
 export const rosterHeroes = (h: Heroes): Hero[] => h.heroes.filter(x => !x.code.startsWith('c0'));

@@ -1,5 +1,5 @@
 {
-  "source": "STOVE 第七史詩攻略圖鑑 wearing-status/hero-list（world_asia），2026-12-02 抓取",
+  "source": "STOVE 第七史詩攻略圖鑑 wearing-status/hero-list（world_asia），2026-12-02 抓取；賽姬、倪爾 2026-12-22 補",
   "heroes": [
     {
       "code": "c5089",
@@ -3546,6 +3546,24 @@
       "grade": 3,
       "attr": "fire",
       "job": "mage"
+    },
+    {
+      "code": "c2188",
+      "name": "賽姬",
+      "en": "Psyche",
+      "ja": "プシュケー",
+      "grade": 5,
+      "attr": "aether",
+      "job": "knight"
+    },
+    {
+      "code": "c1189",
+      "name": "倪爾",
+      "en": "Nil",
+      "ja": "ニル",
+      "grade": 5,
+      "attr": "wind",
+      "job": "manauser"
     }
   ]
 }

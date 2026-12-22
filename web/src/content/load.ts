@@ -36,7 +36,7 @@ export const CHAPTERS: readonly Chapter[] = data.chapters;
 export const CHAPTER = new Map(data.chapters.map(c => [c.id, c]));
 export const ENTRY = new Map<string, SiteEntry>(data.entries.map(e => [e.id, e]));
 export const RAW = new Map(data.raw.map(r => [r.id, r]));
-/** 勾選牆的 392 隻英雄，照 heroes.json 的順序 */
+/** 勾選牆的 394 隻英雄，照 heroes.json 的順序 */
 export const HEROES: readonly SiteHero[] = data.heroes;
 export const HERO = new Map(data.heroes.map(h => [h.code, h]));
 /** 有配裝段落（#gear-<代碼>）的角色：只有這些角色可點（DESIGN.md「可點／不可點」） */
@@ -44,7 +44,7 @@ export const GEAR_CODES: ReadonlySet<string> = new Set(data.gear.gear.map(g => g
 const SMALL_AV = new Set(data.avatars.small);
 const BIG_AV = new Set(data.avatars.big);
 
-export const ATTR_NAME: Record<string, string> = { fire: '火', ice: '水', wind: '木', light: '光', dark: '暗' };
+export const ATTR_NAME: Record<string, string> = { fire: '火', ice: '水', wind: '木', light: '光', dark: '暗', aether: '以太' };
 
 /** 圖示資料夾（web/public/assets/icons/）裡的檔案網址；D6：一律從 BASE_URL 組 */
 export const icon = (rel: string) => `${import.meta.env.BASE_URL}assets/icons/${rel}`;
