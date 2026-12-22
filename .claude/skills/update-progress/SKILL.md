@@ -17,7 +17,8 @@ description: 從遊戲畫面更新攻略站的進度快照（content/mine/snapsh
 
 ## 2. 讀圖寫快照
 
-- 以截圖上的標題名字為準，不信檔名；名字對代碼用 `content/heroes.json`。
+- 以截圖上的標題名字為準，不信檔名（`-Detail` 偶爾點到旁邊那隻，錯的換座標重拍）；名字對代碼用 `content/heroes.json`。
+- grid 上有 `heroes.json` 查不到的名字＝新角色，不能跳過（12/20 就漏過倪爾）：從官方 `wearing-status/hero-list?world_code=world_asia&lang_code=zh-TW&current_page=N` 抓代碼，`lang_code=en`／`ja` 取英日文名，大頭像抓 `static-pubcomm.onstove.com/event/live/epic7/guide/images/hero/<代碼>_s.png` 轉 `w112`、`webp`（64px）。新屬性要一併補 `ATTRS`、`ATTR_NAME`、紋章、色票（參考 `75a2e7b`）。
 - 三態：看到有＝true、看到空＝false、沒拍到＝不寫那欄。讀不清的數字寫 `null`，不要猜。
 - 主線 `now`：最後一個有「準備戰鬥」可按、還沒全打完的章（`EP4 第 6 章`）。深淵 `now`：「進行狀況 第 N 層」。里程碑：已領的最後一階。
 - 這次沒看的模式保留舊的 `now` 和 `date`；有看的 `date` 改成今天，快照的 `date` 也改今天。
