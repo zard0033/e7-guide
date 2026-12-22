@@ -78,6 +78,12 @@
           "at": "101 層",
           "text": "難度明顯提升，第四格常換人：卡蜜拉（115–119）、木飛盾（107、111、114）、毒弓等",
           "src": "abyss-general"
+        },
+        {
+          "k": "109 層",
+          "at": "109 層",
+          "text": "送大量神秘召喚",
+          "src": "abyss-general"
         }
       ]
     },
@@ -170,6 +176,12 @@
           "k": "第 64 組",
           "at": "第 64 組",
           "text": "5★月光召喚券（任務是深淵 100 層、寵物 4★）",
+          "src": "https://epic7tools.dev/trackers/orbis-guide/"
+        },
+        {
+          "k": "第 65 組",
+          "at": "第 65 組",
+          "text": "最後一組，改成重複任務：登入 30 次，主線與支線、精靈祭壇、討伐、競技場各 100 次",
           "src": "https://epic7tools.dev/trackers/orbis-guide/"
         }
       ]

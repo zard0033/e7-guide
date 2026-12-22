@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "progress": {
     "主線": {
-      "now": "EP5 第 8 章",
-      "date": "2026-12-20"
+      "now": "EP5 第 9 章",
+      "date": "2026-12-22"
     },
     "深淵": {
-      "now": "98 層",
-      "date": "2026-12-20"
+      "now": "101 層",
+      "date": "2026-12-22"
     },
     "雙足飛龍": {
       "now": "異界",
-      "date": "2026-12-20"
+      "date": "2026-12-22"
     },
     "魔像、報喪妖": {
       "now": "異界",
-      "date": "2026-12-20"
+      "date": "2026-12-22"
     },
     "光輝的里程碑": {
-      "now": "第 53 階",
-      "date": "2026-12-20"
+      "now": "第 54 階",
+      "date": "2026-12-22"
     },
     "繼承者之路": {
-      "now": "第 62 組",
-      "date": "2026-12-20"
+      "now": "第 64 組",
+      "date": "2026-12-22"
     }
   },
   "heroes": {
@@ -39,8 +39,8 @@
           "ring": true,
           "boots": false
         },
-        "artifact": true,
-        "spd": 145,
+        "artifact": false,
+        "spd": 146,
         "sets": [
           "暴擊"
         ]
@@ -68,7 +68,7 @@
     },
     "c6024": {
       "lv": "Max",
-      "plus": 8,
+      "plus": 11,
       "gear": {
         "slots": {
           "weapon": true,
@@ -79,10 +79,10 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 139,
+        "spd": 136,
         "sets": [
-          "免疫",
-          "反擊"
+          "反擊",
+          "免疫"
         ]
       }
     },
@@ -98,11 +98,11 @@
           "ring": true,
           "boots": true
         },
-        "artifact": false,
-        "spd": 144,
+        "artifact": true,
+        "spd": 143,
         "sets": [
-          "破滅",
-          "貫穿"
+          "貫穿",
+          "破滅"
         ]
       }
     },
@@ -162,7 +162,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 229,
+        "spd": 234,
         "sets": [
           "速度",
           "生命力"
@@ -175,18 +175,15 @@
       "gear": {
         "slots": {
           "weapon": true,
-          "helmet": true,
-          "armor": true,
+          "helmet": false,
+          "armor": false,
           "neck": true,
-          "ring": true,
-          "boots": true
+          "ring": false,
+          "boots": false
         },
         "artifact": true,
-        "spd": 264,
-        "sets": [
-          "追擊",
-          "速度"
-        ]
+        "spd": 138,
+        "sets": []
       }
     },
     "c1170": {
@@ -204,8 +201,8 @@
         "artifact": true,
         "spd": 187,
         "sets": [
-          "破滅",
-          "貫穿"
+          "貫穿",
+          "破滅"
         ]
       }
     },
@@ -246,10 +243,10 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 256,
+        "spd": 225,
         "sets": [
-          "免疫",
-          "速度"
+          "速度",
+          "免疫"
         ]
       }
     },
@@ -268,8 +265,8 @@
         "artifact": true,
         "spd": 146,
         "sets": [
-          "破滅",
-          "貫穿"
+          "貫穿",
+          "破滅"
         ]
       }
     },
@@ -285,11 +282,11 @@
           "ring": true,
           "boots": true
         },
-        "artifact": false,
+        "artifact": true,
         "spd": 177,
         "sets": [
-          "破滅",
-          "貫穿"
+          "貫穿",
+          "破滅"
         ]
       }
     },
@@ -303,17 +300,16 @@
       "gear": {
         "slots": {
           "weapon": true,
-          "helmet": true,
+          "helmet": false,
           "armor": true,
           "neck": true,
           "ring": true,
           "boots": true
         },
         "artifact": true,
-        "spd": 214,
+        "spd": 179,
         "sets": [
-          "生命力",
-          "速度"
+          "生命力"
         ]
       }
     },
@@ -403,8 +399,8 @@
         "artifact": true,
         "spd": 199,
         "sets": [
-          "破滅",
-          "貫穿"
+          "貫穿",
+          "破滅"
         ]
       }
     },
@@ -565,7 +561,7 @@
       "plus": 0
     },
     "c1127": {
-      "lv": "1",
+      "lv": "5",
       "plus": 0
     },
     "c1049": {
@@ -665,19 +661,22 @@
     },
     "c1168": {
       "lv": "Max",
-      "plus": 0,
+      "plus": 10,
       "gear": {
         "slots": {
-          "weapon": false,
-          "helmet": false,
-          "armor": false,
-          "neck": false,
-          "ring": false,
-          "boots": false
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
         },
         "artifact": true,
-        "spd": 129,
-        "sets": []
+        "spd": 291,
+        "sets": [
+          "速度",
+          "追擊"
+        ]
       }
     },
     "c4144": {
@@ -733,6 +732,43 @@
         "spd": 106,
         "sets": []
       }
+    },
+    "c2188": {
+      "lv": "Max",
+      "plus": 15,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
+        },
+        "artifact": false,
+        "spd": 95,
+        "sets": []
+      }
+    },
+    "c1112": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c7016": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1108": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c1189": {
+      "lv": "5",
+      "plus": 0
+    },
+    "c2022": {
+      "lv": "1",
+      "plus": 0
     }
   }
 }
