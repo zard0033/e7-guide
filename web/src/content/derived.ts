@@ -156,20 +156,21 @@ const trimZero = (v: string) => v.replace(/\.0(?=%?$)/, '');
 
 /**
  * 效果說明：連續 k 個 @ 換成 levels 第 k 組的「1 級～滿級」數值（兩者相同只寫一個，去掉 .0）；字面的 \n（兩個字元）換成換行。
- * 官方 269 件全照這條規則（@ 對第 1 組、@@ 對第 2 組…）。
+ * 官方 269 件全照這條規則（@ 對第 1 組、@@ 對第 2 組…）。另有 3 件寫成 {ps_refer2}，也對第 2 組（三件的第 2 組都剛好是那個數值）。
  */
 export function artEffect(info: string | undefined, levels: readonly { lv01: string; lv_max: string }[] | undefined): string | null {
   if (!info) return null;
   let bad = false;
-  const t = info.replace(/\\n/g, '\n').replace(/@+/g, run => {
-    const l = levels?.[run.length - 1];
+  const fill = (raw: string, n: number) => {
+    const l = levels?.[n - 1];
     if (!l) {
       bad = true;
-      return run;
+      return raw;
     }
     const [a, b] = [trimZero(l.lv01), trimZero(l.lv_max)];
     return a === b ? b : `${a}～${b}`;
-  });
+  };
+  const t = info.replace(/\\n/g, '\n').replace(/@+/g, run => fill(run, run.length)).replace(/\{ps_refer(\d)\}/g, (raw, n: string) => fill(raw, Number(n)));
   return bad || /[@{}]/.test(t) ? null : t;
 }
 

@@ -17,10 +17,14 @@ describe('artEffect：@ 換成數值', () => {
   test('字面的 \n 換成換行', () => {
     expect(artEffect('迴避增加20%。\n迴避時，以@的機率反擊。', [L('25.0%', '50.0%')])).toBe('迴避增加20%。\n迴避時，以25%～50%的機率反擊。');
   });
+  test('{ps_referN} 也對第 N 組（惡夢的童話、迷惑羽翼、EXIF Detective 三件）', () => {
+    expect(artEffect('以@的機率解除，並造成{ps_refer2}的追加傷害。', [L('40.0%', '80.0%'), L('1000', '2000')])).toBe('以40%～80%的機率解除，並造成1000～2000的追加傷害。');
+  });
   test('讀不乾淨就不顯示效果：沒有說明、數值組不夠、有沒代換的 {…}', () => {
     expect(artEffect(undefined, [])).toBeNull();
     expect(artEffect('增加@@', [L('1', '2')])).toBeNull();
     expect(artEffect('依{ps_refer2}增加@', [L('1', '2')])).toBeNull();
+    expect(artEffect('依{level}增加@', [L('1', '2')])).toBeNull();
   });
 });
 
