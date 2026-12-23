@@ -7,7 +7,7 @@
     {
       "id": "story-general",
       "kind": "article",
-      "title": "通用打法：一隊打到底，要求水屬才換人",
+      "title": "通用打法",
       "refs": [
         "story-general"
       ],
@@ -23,27 +23,40 @@
             {
               "type": "ul",
               "items": [
-                "沒要求水屬的關卡：<span class=\"team\"><span>暗槍</span><span>拉斯</span><span>暗刺</span><span>木刺</span></span>，全穿里程送的 +15 裝備。",
-                "要求放水屬（3-2、3-6、3-8-7 等）：把暗槍換成斐妮，打完再換回來。",
-                "Episode 5 起布里克常上場；速查表沒列的關卡，作者都是 auto 一次過或手動一次過。"
+                "<strong>基本隊</strong>：<span class=\"team\"><span>暗槍</span><span>拉斯</span><span>暗刺</span><span>木刺</span></span>。",
+                "<strong>關卡要求水屬</strong>：暗槍換斐妮，打完再換回來。",
+                "<strong>Episode 5 起</strong>常加布里克。",
+                "<strong>速查表沒列的關卡</strong>：auto 或手動一次就過。"
               ]
             }
           ]
         },
         {
-          "type": "ul",
+          "type": "h4",
+          "html": "手動關怎麼收王"
+        },
+        {
+          "type": "ol",
           "items": [
-            "進第三世界之前，先幫拉斯轉職：用委託戰鬥打火、暗精靈祭壇的地獄級湊素材。技能樹先簡單點。",
-            "作者的四人面板（速度、暴擊）整理在<a href=\"#author-panels\">作者的面板</a>，深淵 90 層以後也照這套。",
-            "第三世界開始，注意畫面中下方交易所左邊的紅點。有些章節要先點開，裡面的條件才會開始計算（大約到 3-5、3-6 都是這樣）。",
-            "第三世界打完會跳到第四世界。記得回 3-10，會多出 3-10-11，打了拿神器。",
-            "3-4 前後暗槍的轉職任務（打 1500 隻怪）差不多解完，先去轉職。",
-            "Episode 6 後半（12/10 開放）作者說大多可以 auto 過，手動的幾關看<a href=\"#stages-ep6\">Episode 6 速查</a>；6-4-6、6-8-2、6-9-3、6-9-5 都用到木飛盾或偶像。12/11 時有活動：打完 Episode 6 送 20 個金光傳承石（任務「神之啟示」）。"
+            "拉斯燒魂放 2 技破防。",
+            "暗槍燒魂放大招收尾。"
           ]
         },
         {
           "type": "p",
-          "html": "手動關常見的動作是「燒魂」：消耗戰鬥中累積的靈魂，強化技能效果。作者打王常用的流程是拉斯燒魂放二技破防，再讓暗槍燒魂開大收尾。"
+          "html": "「燒魂」是消耗戰鬥中累積的靈魂，強化那一招。"
+        },
+        {
+          "type": "h4",
+          "html": "別漏掉"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "<strong>畫面中下方、交易所左邊的紅點</strong>：有些章節要先點開，裡面的條件才開始計算。",
+            "<strong>3-10-11</strong>：第三世界打完後才會出現，回 3-10 打，拿神器。",
+            "<strong>Episode 6 通關獎勵</strong>：12/11 時有活動，打完送 20 個金光傳承石（任務「神之啟示」）。"
+          ]
         }
       ]
     },
@@ -61,12 +74,11 @@
       ],
       "body": [
         {
-          "type": "ul",
+          "type": "ol",
           "items": [
-            "大部分副本下方都有「<strong>攻掠情報</strong>」，找一隊自己有的角色照抄，打一遍就知道要幹嘛。",
-            "手動燒魂，用拉斯二技破防夾攻。",
-            "借好友或系統支援的 60 等角色。作者通常直接點第一個支援（多半是系統給的）。",
-            "討伐的難度已經下修，現在很好打。"
+            "看關卡下方的「<strong>攻掠情報</strong>」，照抄一隊你有的角色。",
+            "改手動，用拉斯燒魂 2 技破防。",
+            "借好友或系統支援的 60 等角色，通常點第一個就好。"
           ]
         }
       ]
@@ -166,8 +178,12 @@
       "title": "Episode 6 卡關速查",
       "lead": [
         {
-          "type": "lead",
-          "html": "Episode 6 後半 12/10 才開放。作者說後半大多可以用<span class=\"team\"><span>布里克</span><span>暗刺</span><span>木刺</span><span>暗槍</span></span>（暗槍也可換斐妮）auto，下面是要手動的關。<br>6-4-6 作者的隊伍是<span class=\"team\"><span>木飛盾</span><span>布里克</span><span>斐妮</span><span>暗槍</span></span>，支援借暗刺。<br>6-9-3 要兩隊共 8 隻：<span class=\"team\"><span>暗刺</span><span>傳道者卡麥蘿茲</span><span>伊賽麗亞</span><span>斐妮</span></span>和<span class=\"team\"><span>暗槍</span><span>木飛盾</span><span>拉斯</span><span>偶像</span></span>。卡麥蘿茲是三星轉職角，作者只轉職、沒點技能樹，放進成長的庇護借用。"
+          "type": "ul",
+          "items": [
+            "<strong>後半大多可以 auto</strong>：<span class=\"team\"><span>布里克</span><span>暗刺</span><span>木刺</span><span>暗槍</span></span>，暗槍可換斐妮。下面是要手動的關。",
+            "<strong>6-4-6</strong>：<span class=\"team\"><span>木飛盾</span><span>布里克</span><span>斐妮</span><span>暗槍</span></span>，支援借暗刺。",
+            "<strong>6-9-3 要兩隊</strong>：<span class=\"team\"><span>暗刺</span><span>傳道者卡麥蘿茲</span><span>伊賽麗亞</span><span>斐妮</span></span>和<span class=\"team\"><span>暗槍</span><span>木飛盾</span><span>拉斯</span><span>偶像</span></span>。卡麥蘿茲只要轉職，放成長的庇護借。"
+          ]
         }
       ],
       "stages": [

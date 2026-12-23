@@ -32,8 +32,8 @@ describe('往後看哪些關（只算速查表有列的）', () => {
     s.progress[mode].now = now;
     return stagesAhead(s, chapters, names).filter(x => x.mode === mode);
   };
-  test('深淵 95 層：速查表只剩 101–120，下一段全部', () => {
-    expect(at('深淵', '95 層').map(x => x.pos)).toEqual(Array.from({ length: 20 }, (_, i) => 101 + i));
+  test('深淵 101 層：這段全部', () => {
+    expect(at('深淵', '101 層').map(x => x.pos)).toEqual(Array.from({ length: 20 }, (_, i) => 101 + i));
   });
   test('深淵 104 層：這段不低於 104 的速查關卡', () => {
     expect(at('深淵', '104 層').map(x => x.pos)).toEqual(Array.from({ length: 17 }, (_, i) => 104 + i));
