@@ -9,16 +9,10 @@ const STORAGE = readBaseline('storage.json');
 const pick = values => Object.fromEntries(KEYS.map(k => [k, values[k]]));
 const last = STORAGE.steps.at(-2).values; // 「按自動」之前：三個 key 都有值
 
-test('A3 載入舊的值：步驟勾選、角色勾選都照舊，舊的深淺色值不影響頁面', async ({ page }) => {
+test('A3 載入舊的值：角色勾選照舊、舊的步驟勾選原樣保留，舊的深淺色值不影響頁面', async ({ page }) => {
   await presetStorage(page, last);
-  await open(page, '#ch-day1');
+  await open(page, '#ch-res');
   await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-  const done = JSON.parse(last['e7-guide-done']);
-  for (const box of await page.locator('input[data-step]').all()) {
-    const id = await box.getAttribute('data-step');
-    if (done.includes(id)) await expect(box).toBeChecked();
-    else await expect(box).not.toBeChecked();
-  }
   await pickChapter(page, 'ch-roster');
   for (const code of JSON.parse(last['e7-guide-roster'])) {
     await expect(page.locator(`[data-roster-code="${code}"] input[type="checkbox"]`)).toBeChecked();
@@ -33,7 +27,7 @@ for (const bad of ['{', '[1,', 'null', '"c1176"', '{"a":1}']) {
     await presetStorage(page, Object.fromEntries([...KEYS, THEME_KEY].map(k => [k, bad])));
     await open(page);
     await expectHome(page);
-    await pickChapter(page, 'ch-overview');
+    await pickChapter(page, 'ch-res');
     await expect(page.locator('section.chapter')).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -50,9 +44,7 @@ test('A3 操作後兩個 key 的值和 storage.json 相同', async ({ page }) =>
     if (a === 'load') {
       // 新站開頁不會先寫舊 key
     } else if (a.startsWith('tick step ')) {
-      const id = a.slice('tick step '.length);
-      await page.goto('#' + id);
-      await page.locator(`input[data-step="${id}"]`).check();
+      continue; // 第一天路線（唯一有步驟勾選的章）2026-12-23 移除
     } else if (a.startsWith('tick hero ')) {
       const code = a.slice('tick hero '.length);
       if (!(await page.locator('section#ch-roster').count())) await pickChapter(page, 'ch-roster');
@@ -61,7 +53,7 @@ test('A3 操作後兩個 key 的值和 storage.json 相同', async ({ page }) =>
     const s = await readStorage(page);
     expect(s.otherKeys.filter(k => k !== VIEW_KEY), `${a}：多出 key`).toEqual([]);
     got.push({ action: a, values: s.values });
-    want.push({ action: a, values: pick(step.values) });
+    want.push({ action: a, values: { ...pick(step.values), 'e7-guide-done': null } });
   }
   expect(got).toEqual(want);
 });
@@ -69,16 +61,6 @@ test('A3 操作後兩個 key 的值和 storage.json 相同', async ({ page }) =>
 // 瀏覽器封鎖儲存（關掉網站資料、某些無痕模式）：勾得起來，但要提示重新整理後會消失（角色勾選的提示在「我有誰」，見 roster）
 const blockStorage = page => page.addInitScript(() => {
   Storage.prototype.setItem = function () { throw new DOMException('blocked', 'SecurityError'); };
-});
-
-test('A3 存不了時：章節裡勾步驟照樣勾得起來，進度列下提示重新整理後會消失', async ({ page }) => {
-  await blockStorage(page);
-  await open(page, '#ch-day1');
-  await expect(page.locator('.save-warn'), '還沒勾就不提示').toHaveCount(0);
-  const box = page.locator('input[data-step]').first();
-  await box.check();
-  await expect(box).toBeChecked();
-  await expect(page.locator('.save-warn')).toHaveText(/存不了步驟勾選/);
 });
 
 test('A3 存不了時：首頁星軌勾了也提示', async ({ page }) => {

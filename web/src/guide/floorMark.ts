@@ -45,6 +45,6 @@ export interface TrackDef {
 
 /** 有進度的章：章 id → 怎麼對到 plan.progress 與速查群組 */
 export const TRACK_DEFS: Readonly<Record<string, TrackDef>> = {
-  'ch-story': { mode: '主線', now: storyPos, pos: stagePos, groups: ['stages-ep3', 'stages-ep4', 'stages-ep5', 'stages-ep6'] },
-  'ch-abyss': { mode: '深淵', now: floorNumber, pos: floorNumber, groups: ['stages-abyss', 'stages-abyss2'] },
+  'ch-story': { mode: '主線', now: storyPos, pos: stagePos, groups: ['stages-ep5', 'stages-ep6'] },
+  'ch-abyss': { mode: '深淵', now: floorNumber, pos: floorNumber, groups: ['stages-abyss2'] },
 };

@@ -55,7 +55,7 @@
 
 ## 章節：`chapters/<id>.json`
 
-`site.json` 的 `chapters` 決定順序。網站有 18 章（含名詞對照）；`build/source.html` 有 15 章，順序在 `legacy.json`。
+`site.json` 的 `chapters` 決定順序。網站有 14 章（含名詞對照）；`build/source.html` 有 15 章，順序在 `legacy.json`。
 
 | 欄位 | 型別 | 說明 |
 | --- | --- | --- |
@@ -70,7 +70,6 @@
 | `intro` | 區塊陣列，選填 | 章節開頭說明 |
 | `items` | 條目陣列 | |
 
-- 有任何 `step` 條目的章節，舊頁面會在條目前放進度條（`<div class="progress" data-chapter="…">`）。這是由資料算的，JSON 不存。
 - 名詞對照：舊頁面只列 `from` 是 `build/content/data.json` 和 `build/content/content.py` 的 62 組。`build/build.py` 加的 2 組（木飛盾、柯柯）只進搜尋，不上表。新網站顯示全部的組，這是計畫第 2 節的刻意不同 7。
 
 ## 條目（item）
@@ -82,7 +81,6 @@
 | 欄位 | 型別 | 說明 |
 | --- | --- | --- |
 | `id` | 字串 | 條目 id，深連結 `#id` 用它 |
-| `step` | `true`，選填 | 第一天路線的勾選步驟（localStorage `e7-guide-done` 存的就是這些 id） |
 | `label` | 【文字】，選填 | 搜尋結果與本頁目錄改用的名字（舊頁面的 `data-label`，目前只有 `my-teams`） |
 | `title` | 【文字】 | 條目標題 |
 | `refs` | 原條目 id 陣列，選填 | 指向 `entries.json`。條目底部的「原文出處」從這裡組；搜尋用的問題與標籤也併入這些原條目的 `questions`、`tags` |
@@ -236,7 +234,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 
 ## 原條目：`entries.json`
 
-`{"dropped": {...}, "entries": [...]}`。`dropped` 是刻意刪除清單（`content.py` 的 `OVERRIDE_DROPPED`，目前是空的；舊程式只看鍵，`build/content/build.py:27`）。每個原條目都要被某個條目的 `refs` 或某列速查的 `entry` 用到，不然就要列在 `dropped`，這是 2.3 的檢查（`build/content/build.py:19-32`）。
+`{"dropped": {...}, "entries": [...]}`。`dropped` 是刻意刪除清單（值寫刪除日期與原因；舊程式只看鍵，`build/content/build.py:27`）。每個原條目都要被某個條目的 `refs` 或某列速查的 `entry` 用到，不然就要列在 `dropped`，這是 2.3 的檢查（`build/content/build.py:19-32`）。
 
 原條目欄位（鍵的順序照原檔，關卡條目多一個 `stage`，而且 `quotes` 的位置不同）：
 

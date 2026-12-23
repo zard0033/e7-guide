@@ -128,8 +128,6 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .h-group { margin-top: 20px; }
 .h-group-h { margin: 0 0 6px; padding: 0 10px; font-size: 13px; font-weight: 700; color: var(--rail-mute); letter-spacing: 0.08em; }
 .r-label { flex: 1; min-width: 0; }
-.toc-p { font: 700 14px/1 var(--num); color: var(--muted); }
-.toc-p.is-done { color: var(--ok); }
 .toc-entries { list-style: none; display: grid; gap: 0; margin: 4px 0 8px; padding: 0 0 0 10px; }
 .toc-entries a {
   display: block; padding: 4px 10px; border-radius: 6px; font-size: 13px; line-height: 1.45; color: var(--muted); text-decoration: none;
@@ -242,22 +240,12 @@ a.cast-in .cast-name { text-decoration: underline 1px; text-underline-offset: 4p
   background: var(--gold-tint-2); color: var(--gold-ink); box-shadow: 0 0 12px var(--glow-soft); white-space: nowrap;
 }
 .intro { color: var(--ink-2); margin-bottom: 18px; }
-.progress { display: flex; align-items: center; gap: 4px; margin: 0 0 18px; font-size: 14px; color: var(--muted); }
-.progress .bar { flex: 0 1 220px; height: 6px; margin-right: 10px; border-radius: 999px; background: var(--panel-3); overflow: hidden; }
-.progress .bar i { display: block; height: 100%; background: var(--gold); border-radius: inherit; transition: width 200ms var(--ease-out); }
-.progress b { color: var(--ink); font-size: 17px; }
-/* 瀏覽器存不了勾選（步驟章節的進度列下、星軌下）；同「我有誰」的 .who-msg.is-warn */
+/* 瀏覽器存不了勾選（星軌下）；同「我有誰」的 .who-msg.is-warn */
 .save-warn { margin: -10px 0 18px; font-size: 14px; line-height: 1.5; color: var(--miss); font-weight: 700; }
 
 /* 條目 */
 .entry { margin: 0 0 36px; }
 .entry > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 21px; font-weight: 800; line-height: 1.4; }
-.entry > h3 input {
-  appearance: none; flex: none; width: 22px; height: 22px; margin: 0; cursor: pointer;
-  background: var(--ground); border: 1.5px solid var(--gold); border-radius: 50%; transition: background-color 200ms ease;
-}
-.entry > h3 input:checked { background: var(--gold) radial-gradient(circle, var(--star-core) 0 22%, transparent 24%); }
-.entry.done > h3 span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-2); }
 .body, .intro { color: var(--ink-2); }
 .body > p, .intro p { margin: 0 0 12px; }
 .body ul, .body ol, .intro ul, .intro ol { margin: 0 0 12px; padding-left: 1.3em; }

@@ -2,11 +2,9 @@
 // ≥1100 是左欄；<1100 放在抽屜裡（Frame.tsx）。全站只畫一份。目前頁 aria-current="page"、章節 data-toc、首頁 data-nav="now"。
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { CHAPTER } from '@/content/load.ts';
-import { cn } from '@/ui/cn.ts';
 import { HOME_VIEW } from './locate.ts';
 import { RAIL_GROUPS } from './pageWords.ts';
 import { useNav } from './nav.tsx';
-import { useChapterProgress } from './progress.ts';
 
 const GROUPS = RAIL_GROUPS.map(g => ({ label: g.label, chapters: g.ids.map(id => CHAPTER.get(id)!) }));
 
@@ -38,12 +36,6 @@ function useScrollSpy(ids: readonly string[]): string | null {
     };
   }, [ids]);
   return cur;
-}
-
-function ProgressTag({ id }: { id: string }) {
-  const p = useChapterProgress(id);
-  if (!p) return null;
-  return <span className={cn('toc-p', p.n === p.total && 'is-done')} aria-label={`已完成 ${p.n} / ${p.total} 步`}>{p.n}/{p.total}</span>;
 }
 
 /** go：點了要去哪裡。抽屜傳自己的版本（先關抽屜再前往） */
@@ -89,7 +81,7 @@ export function Rail({ go }: { go?: (id: string) => void }) {
             {g.chapters.map(c => (
               <li key={c.id}>
                 <a className="r-item" data-toc={c.id} aria-current={c.id === nav.view ? 'page' : undefined} title={c.title} {...link(c.id)}>
-                  <span className="r-label">{c.short}</span><ProgressTag id={c.id} />
+                  <span className="r-label">{c.short}</span>
                 </a>
                 {c.id === nav.view && entries.length > 1 && (
                   <ol className="toc-entries" aria-label="本章條目">

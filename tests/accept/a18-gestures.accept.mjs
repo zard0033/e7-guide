@@ -9,7 +9,7 @@ import { drag, open } from './helpers.mjs';
 test.use({ viewport: { width: 440, height: 860 }, hasTouch: true, isMobile: true });
 
 async function openDrawer(page) {
-  await open(page, '#ch-overview');
+  await open(page, '#ch-res');
   await page.locator('[data-rail-open]').click();
   await expect(page.locator('.drawer .h-rail')).toBeVisible();
   await page.waitForTimeout(400); // 進場結束
@@ -20,7 +20,7 @@ test.describe('A18 抽屜滑動', () => {
     await openDrawer(page);
     await drag(page, [260, 500], [20, 505]);
     await expect(page.locator('.drawer')).toHaveCount(0);
-    await expect(page.locator('html')).toHaveAttribute('data-view', 'ch-overview');
+    await expect(page.locator('html')).toHaveAttribute('data-view', 'ch-res');
   });
 
   test('A18 只拖一點點放開會彈回，抽屜還開著', async ({ page }) => {
@@ -93,17 +93,4 @@ test('A18 貼上框有焦點時（鍵盤開著、貼到一半）滑動不切章'
   await page.waitForTimeout(400);
   expect(await page.locator('html').getAttribute('data-view')).toBe('ch-roster');
   await expect(page.locator('[data-roster-restore] textarea')).toHaveValue('貼到一半');
-});
-
-test('A18 勾完步驟（勾選框留著焦點）照樣能滑動切章', async ({ page }) => {
-  await open(page, '#ch-day1');
-  const box = page.locator('main input[data-step]').first();
-  await expect(box, '前提：第一天這章有步驟勾選框').toBeAttached();
-  await box.click();
-  await expect(box).toBeFocused();
-  await page.locator('main .page-head').scrollIntoViewIfNeeded();
-  const b = await page.locator('main .page-head').boundingBox();
-  const y = b.y + b.height / 2;
-  await drag(page, [b.x + b.width / 2 + 70, y], [b.x + b.width / 2 - 70, y]);
-  await expect.poll(() => page.locator('html').getAttribute('data-view')).toBe('ch-guide');
 });

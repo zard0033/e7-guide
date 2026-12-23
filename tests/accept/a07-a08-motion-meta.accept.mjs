@@ -10,11 +10,11 @@ test.describe('A7 減少動態', () => {
   // reducedMotion 不是 Playwright Test 的選項（寫在 test.use 會被靜默忽略），要放進 contextOptions 才生效
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
   test('A7 前提：頁面真的收到「減少動態」', async ({ page }) => {
-    await open(page, '#ch-overview');
+    await open(page, '#ch-res');
     expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   });
   test('A7 切章節後沒有動畫', async ({ page }) => {
-    await open(page, '#ch-overview');
+    await open(page, '#ch-res');
     await pickChapter(page, 'ch-abyss');
     await expect(page.locator('html[data-ready="1"]')).toBeAttached();
     expect(await noAnimations(page)).toEqual([]);

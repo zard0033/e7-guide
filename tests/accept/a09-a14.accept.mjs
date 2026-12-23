@@ -22,11 +22,11 @@ for (const width of [1280, 440]) {
     test.use({ viewport: { width, height: 900 } });
 
     test(`A10 先後開兩章，上一頁回到前一章（${width}）`, async ({ page }) => {
-      await open(page, '#ch-overview');
+      await open(page, '#ch-res');
       await pickChapter(page, 'ch-abyss');
-      await expect(page.locator('section#ch-overview')).toHaveCount(0);
+      await expect(page.locator('section#ch-res')).toHaveCount(0);
       await page.goBack();
-      await expect(page.locator('section#ch-overview')).toBeVisible();
+      await expect(page.locator('section#ch-res')).toBeVisible();
       await expect(page.locator('section#ch-abyss')).toHaveCount(0);
       await page.goForward();
       await expect(page.locator('section#ch-abyss')).toBeVisible();

@@ -7,12 +7,12 @@
   },
   "searchPlaceholder": "直接問，例如：雪花穿什麼套",
   "examples": [
-    "前期要練誰",
     "討伐用誰",
-    "寵物券要留幾張",
-    "沒有斐妮怎麼辦",
+    "雪花穿什麼套",
     "體力太多怎麼存",
-    "深淵92怎麼打"
+    "深淵101怎麼打",
+    "速度要堆多少",
+    "暗槍是誰"
   ],
   "footer": {
     "sourcesBefore": "正文以巴哈姆特第七史詩哈啦板兩篇新手文為底：",
@@ -23,11 +23,7 @@
     ]
   },
   "chapters": [
-    "ch-overview",
-    "ch-start",
     "core-team",
-    "ch-day1",
-    "ch-guide",
     "ch-story",
     "ch-abyss",
     "ch-modes",

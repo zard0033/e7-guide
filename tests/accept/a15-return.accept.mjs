@@ -71,7 +71,7 @@ test.describe('A15 跨頁返回', () => {
   });
 
   test('A15 收合區開了之後上一頁→下一頁，仍開著', async ({ page }) => {
-    await open(page, '#ch-overview');
+    await open(page, '#ch-res');
     await pickChapter(page, 'ch-abyss');
     const group = page.locator('details.group:not([open])').first();
     const id = await group.getAttribute('id');
@@ -79,7 +79,7 @@ test.describe('A15 跨頁返回', () => {
     await group.locator('summary').click();
     await expect(page.locator(`[id="${id}"]`)).toHaveAttribute('open', '');
     await page.goBack();
-    await expect.poll(() => view(page)).toBe('ch-overview');
+    await expect.poll(() => view(page)).toBe('ch-res');
     await page.goForward();
     await expect.poll(() => view(page)).toBe('ch-abyss');
     await expect(page.locator(`[id="${id}"]`)).toHaveAttribute('open', '');
@@ -88,7 +88,7 @@ test.describe('A15 跨頁返回', () => {
   // 開合原本是 toggle 事件加 rAF、等下一個畫格才記，上一頁搶在那之前就漏記。這裡在同一段腳本裡點開、馬上上一頁，
   // 讓 popstate 一定比下一個畫格早到（舊寫法 40/40 失敗）。上一個測試的偶發失敗是不是這個原因沒能重現確認。
   test('A15 收合區點開後馬上上一頁（不等下一個畫格），下一頁回來仍開著', async ({ page }) => {
-    await open(page, '#ch-overview');
+    await open(page, '#ch-res');
     await pickChapter(page, 'ch-abyss');
     // 換頁的捲動做完（nav.tsx 的 finish）才寫出帶 open 的快照；在那之前的開合本來就交給 finish 記
     await page.waitForFunction(() => Array.isArray(history.state?.open));
@@ -98,7 +98,7 @@ test.describe('A15 跨頁返回', () => {
       document.querySelector(sel).querySelector('summary').click();
       history.back();
     }, `[id="${id}"]`);
-    await expect.poll(() => view(page)).toBe('ch-overview');
+    await expect.poll(() => view(page)).toBe('ch-res');
     await page.goForward();
     await expect.poll(() => view(page)).toBe('ch-abyss');
     await expect(page.locator(`[id="${id}"]`)).toHaveAttribute('open', '');

@@ -72,7 +72,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     lines: z.array(text),
   });
   const Article = obj({
-    id, kind: z.literal('article'), step: z.literal(true).optional(), label: text.optional(), title: text,
+    id, kind: z.literal('article'), label: text.optional(), title: text,
     refs: z.array(id).optional(), webrefs: z.array(id).optional(), q: z.array(text).optional(), tags: text.optional(),
     body: z.array(Block), web: z.array(obj(WebBody)).optional(),
   });

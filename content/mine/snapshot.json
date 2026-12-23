@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "progress": {
     "主線": {
       "now": "EP5 第 9 章",
-      "date": "2026-12-22"
+      "date": "2026-12-23"
     },
     "深淵": {
       "now": "101 層",
-      "date": "2026-12-22"
+      "date": "2026-12-23"
     },
     "雙足飛龍": {
       "now": "異界",
-      "date": "2026-12-22"
+      "date": "2026-12-23"
     },
     "魔像、報喪妖": {
       "now": "異界",
-      "date": "2026-12-22"
+      "date": "2026-12-23"
     },
     "光輝的里程碑": {
-      "now": "第 54 階",
-      "date": "2026-12-22"
+      "now": "第 55 階",
+      "date": "2026-12-23"
     },
     "繼承者之路": {
       "now": "第 64 組",
-      "date": "2026-12-22"
+      "date": "2026-12-23"
     }
   },
   "heroes": {
@@ -377,8 +377,21 @@
       "plus": 15
     },
     "c1073": {
-      "lv": "Max",
-      "plus": 0
+      "lv": "50",
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
+        },
+        "artifact": false,
+        "spd": 115,
+        "sets": []
+      }
     },
     "c1102": {
       "lv": "Max",
@@ -738,16 +751,19 @@
       "plus": 15,
       "gear": {
         "slots": {
-          "weapon": false,
-          "helmet": false,
-          "armor": false,
-          "neck": false,
-          "ring": false,
-          "boots": false
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
         },
-        "artifact": false,
-        "spd": 95,
-        "sets": []
+        "artifact": true,
+        "spd": 143,
+        "sets": [
+          "反擊",
+          "免疫"
+        ]
       }
     },
     "c1112": {
@@ -767,6 +783,10 @@
       "plus": 0
     },
     "c2022": {
+      "lv": "1",
+      "plus": 0
+    },
+    "c1104": {
       "lv": "1",
       "plus": 0
     }

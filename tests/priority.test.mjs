@@ -17,26 +17,32 @@ const chapters = Object.values(input.chapters);
 const rank = snapshot => priority({ snapshot, plan: input.plan, teams: input.teams, gear: input.gear, chapters, names });
 
 const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'snapshot-a.json'), 'utf8'));
-/** fixture B：A 推到深淵 92 層、斐妮補上鞋子和神器 */
+// 速查表只留還沒打的關卡（EP5 第 9 章、深淵 101 層起），進度換到看得到關卡的位置
+A.progress['深淵'].now = '101 層';
+A.progress['主線'].now = 'EP5 第 9 章';
+/** fixture B：A 推到深淵 108 層、斐妮補上鞋子和神器 */
 const B = structuredClone(A);
-B.progress['深淵'].now = '92 層';
+B.progress['深淵'].now = '108 層';
 B.heroes.c1170.gear.slots.boots = true;
 B.heroes.c1170.gear.artifact = true;
 
 describe('往後看哪些關（只算速查表有列的）', () => {
-  test('深淵 84 層：67–90 這段不低於 84 的速查關卡＋91–100 全部', () => {
-    const floors = stagesAhead(A, chapters, names).filter(s => s.mode === '深淵').map(s => s.pos);
-    expect(floors).toEqual([85, 86, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
+  const at = (mode, now) => {
+    const s = structuredClone(A);
+    s.progress[mode].now = now;
+    return stagesAhead(s, chapters, names).filter(x => x.mode === mode);
+  };
+  test('深淵 95 層：速查表只剩 101–120，下一段全部', () => {
+    expect(at('深淵', '95 層').map(x => x.pos)).toEqual(Array.from({ length: 20 }, (_, i) => 101 + i));
   });
-  test('主線 EP4 第 6 章：EP4 不低於第 6 章的速查關卡＋EP5 全部', () => {
-    const keys = stagesAhead(A, chapters, names).filter(s => s.mode === '主線').map(s => s.key);
-    expect(keys).toEqual(['4-6-9', '4-7-5', '4-7-10', '4-8-4', '4-8-10', '4-9-6', '4-10-5', '4-10-8', '4-10-10', '5-4-8', '5-7-7', '5-9-3', '5-10-8']);
+  test('深淵 104 層：這段不低於 104 的速查關卡', () => {
+    expect(at('深淵', '104 層').map(x => x.pos)).toEqual(Array.from({ length: 17 }, (_, i) => 104 + i));
   });
-  test('深淵 92 層：91–100 從 92 起＋101–120 全部', () => {
-    const floors = stagesAhead(B, chapters, names).filter(s => s.mode === '深淵').map(s => s.pos);
-    expect(floors[0]).toBe(92);
-    expect(floors.at(-1)).toBe(120);
-    expect(floors).toHaveLength(9 + 20);
+  test('主線 EP5 第 10 章：EP5 不低於第 10 章的速查關卡＋EP6 全部', () => {
+    const keys = at('主線', 'EP5 第 10 章').map(x => x.key);
+    expect(keys[0]).toBe('5-10-8');
+    expect(keys.slice(1).every(k => k.startsWith('6-'))).toBe(true);
+    expect(keys).toHaveLength(1 + input.chapters['ch-story'].items.find(i => i.id === 'stages-ep6').stages.length);
   });
 });
 
@@ -57,10 +63,11 @@ describe('先搞誰', () => {
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
     expect(reasons(rows[0])).toEqual([
-      '關卡：深淵 86、90–96、98–100 層；主線 4-6-9、4-7-5、4-10-5、4-10-10、5-4-8、5-7-7',
+      '關卡：深淵 101、104–110、112–114、116、118–120 層；主線 6-2-8、6-3-8、6-8-2、6-9-5',
       '空的：鞋子、神器；速度 140',
     ]);
     expect(reasons(rows[2])).toEqual([
+      '關卡：深淵 102 層',
       '隊伍：騎士團防守二、競技場防守、競技場進攻三',
       '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 113，目標 120–170',
     ]);
