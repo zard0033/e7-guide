@@ -20,7 +20,7 @@
 | `aliases.json` | 別名：D5 的七處合成一檔 | 見「別名」 |
 | `heroes.json` | 官方英雄清單（396 隻；賽姬、倪爾是 12/22 手動補的） | `build/content/official/heroes.json` |
 | `derived.json` | 衍生表格要用、但不屬於其他檔的設定 | 見「衍生資料」 |
-| `mine/teams.json` | 10 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
+| `mine/teams.json` | 8 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
 | `mine/gear.json` | 16 隻角色的配裝與主屬性來源 | `build/gear_data.py` 的 `GEAR`（`MAINS` 已併入） |
 | `mine/plan.json` | 養成順序頁的資料 | `build/plan_data.py` |
 | `mine/snapshot.json` | 進度快照：在遊戲裡看到的進度、等級、裝備 | 見「進度快照」 |
