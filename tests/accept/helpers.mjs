@@ -11,7 +11,6 @@
 //   [data-search-open]                   開搜尋面板的鈕
 //   .home                                首頁「現在」；第一次開（沒存過、沒有 #id）開這頁
 //   只有深色，沒有深淺色選單；舊頁的 e7-guide-theme 不讀不寫
-//   input[data-step="<條目 id>"]         步驟勾選框
 //   section#<章節 id>                    一次只掛目前這頁；三步各是 section#ch-roster／#ch-teams／#ch-wardrobe
 //   b.hn[title=官方名][data-hero=代碼]    內文角色名（web/src/ui/hero.tsx 的 NameTag）
 //   .team > [data-hero=代碼]             隊伍晶片（TeamChip），認不得的晶片沒有 data-hero
