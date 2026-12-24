@@ -381,15 +381,15 @@
       "plus": 0,
       "gear": {
         "slots": {
-          "weapon": false,
-          "helmet": false,
-          "armor": false,
-          "neck": false,
-          "ring": false,
-          "boots": false
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
         },
-        "artifact": false,
-        "spd": 115,
+        "artifact": true,
+        "spd": null,
         "sets": []
       }
     },
@@ -789,6 +789,23 @@
     "c1104": {
       "lv": "1",
       "plus": 0
+    },
+    "c2181": {
+      "lv": null,
+      "plus": null,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
+        },
+        "artifact": false,
+        "spd": null,
+        "sets": []
+      }
     }
   }
 }
