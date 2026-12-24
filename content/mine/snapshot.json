@@ -791,8 +791,8 @@
       "plus": 0
     },
     "c2181": {
-      "lv": null,
-      "plus": null,
+      "lv": "Max",
+      "plus": 1,
       "gear": {
         "slots": {
           "weapon": false,
