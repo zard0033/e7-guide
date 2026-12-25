@@ -113,13 +113,14 @@
           "weapon": true,
           "helmet": true,
           "armor": true,
-          "neck": false,
-          "ring": false,
-          "boots": false
+          "neck": true,
+          "ring": true,
+          "boots": true
         },
         "artifact": true,
-        "spd": 134,
+        "spd": 208,
         "sets": [
+          "速度",
           "生命力"
         ]
       }
@@ -381,16 +382,17 @@
       "plus": 5,
       "gear": {
         "slots": {
-          "weapon": false,
+          "weapon": true,
           "helmet": true,
-          "armor": false,
+          "armor": true,
           "neck": true,
           "ring": true,
-          "boots": false
+          "boots": true
         },
         "artifact": true,
-        "spd": 153,
+        "spd": 233,
         "sets": [
+          "速度",
           "激流"
         ]
       }
@@ -651,14 +653,15 @@
           "weapon": true,
           "helmet": true,
           "armor": true,
-          "neck": false,
+          "neck": true,
           "ring": true,
           "boots": true
         },
         "artifact": true,
-        "spd": 226,
+        "spd": 229,
         "sets": [
-          "速度"
+          "速度",
+          "免疫"
         ]
       }
     },
