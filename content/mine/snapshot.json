@@ -191,15 +191,18 @@
       "gear": {
         "slots": {
           "weapon": true,
-          "helmet": false,
+          "helmet": true,
           "armor": true,
-          "neck": false,
+          "neck": true,
           "ring": true,
           "boots": true
         },
         "artifact": true,
-        "spd": 171,
-        "sets": []
+        "spd": 180,
+        "sets": [
+          "破滅",
+          "貫穿"
+        ]
       }
     },
     "c1183": {
@@ -251,16 +254,19 @@
       "plus": 8,
       "gear": {
         "slots": {
-          "weapon": false,
+          "weapon": true,
           "helmet": true,
-          "armor": false,
+          "armor": true,
           "neck": true,
-          "ring": false,
+          "ring": true,
           "boots": true
         },
         "artifact": true,
-        "spd": 127,
-        "sets": []
+        "spd": 150,
+        "sets": [
+          "破滅",
+          "貫穿"
+        ]
       }
     },
     "c4035": {
@@ -270,15 +276,16 @@
         "slots": {
           "weapon": true,
           "helmet": true,
-          "armor": false,
+          "armor": true,
           "neck": true,
           "ring": true,
           "boots": true
         },
         "artifact": true,
-        "spd": 170,
+        "spd": 177,
         "sets": [
-          "貫穿"
+          "貫穿",
+          "破滅"
         ]
       }
     },
@@ -375,15 +382,17 @@
       "gear": {
         "slots": {
           "weapon": false,
-          "helmet": false,
+          "helmet": true,
           "armor": false,
-          "neck": false,
-          "ring": false,
+          "neck": true,
+          "ring": true,
           "boots": false
         },
         "artifact": true,
-        "spd": 121,
-        "sets": []
+        "spd": 153,
+        "sets": [
+          "激流"
+        ]
       }
     },
     "c1102": {
@@ -751,14 +760,15 @@
         "slots": {
           "weapon": true,
           "helmet": true,
-          "armor": false,
+          "armor": true,
           "neck": true,
           "ring": true,
           "boots": true
         },
         "artifact": true,
-        "spd": 139,
+        "spd": 156,
         "sets": [
+          "反擊",
           "免疫"
         ]
       }
