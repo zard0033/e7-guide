@@ -55,10 +55,10 @@ describe('先搞誰', () => {
     expect(rows.find(r => r.code === 'c5001').stages.length).toBeGreaterThan(0);
     expect(rows.find(r => r.code === 'c4035').stages.length).toBeGreaterThan(0);
   });
-  test('fixture A：斐妮 → 偶像 → 雪花（3 隊、缺 6）→ 暗伊賽麗亞（2 隊、缺 1）→ 旁觀者和英（1 隊、缺 6）', () => {
+  test('fixture A：斐妮 → 偶像 → 雪花（3 隊、缺 6）→ 旁觀者和英（1 隊、缺 6）→ 暗伊賽麗亞（1 隊、缺 1）', () => {
     const { rows } = rank(A);
-    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2024', 'c2128']);
-    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 2], [0, 3], [3, 6], [2, 1], [1, 6]]);
+    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2128', 'c2024']);
+    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 2], [0, 3], [3, 6], [1, 6], [1, 1]]);
   });
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
@@ -71,22 +71,22 @@ describe('先搞誰', () => {
       '隊伍：騎士團防守二、競技場防守、競技場進攻三',
       '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 113，目標 120–170',
     ]);
-    expect(reasons(rows[3])).toEqual(['隊伍：騎士團進攻一、競技場進攻一', '還沒 Max（5 等）；裝備沒看過']);
-    expect(reasons(rows[4])).toEqual([
+    expect(reasons(rows[3])).toEqual([
       '隊伍：競技場防守',
       '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 102，目標 150',
     ]);
+    expect(reasons(rows[4])).toEqual(['隊伍：競技場進攻一', '還沒 Max（5 等）；裝備沒看過']);
   });
   test('fixture B：只改快照，斐妮補齊就不再出現，偶像第一', () => {
     const { rows } = rank(B);
-    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1176', 'c2024', 'c2128']);
+    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1176', 'c2128', 'c2024']);
   });
   test('fixture B 換進 content/ 也過得了檢查（不用改其他檔）', () => {
     expect(validateContent({ ...input, snapshot: B }, iconAssets).problems).toEqual([]);
   });
   test('沒看過裝備又沒有已知缺口的不進排序，另外列出；Max 但裝備沒看的也一樣', () => {
     const { rows, unseen } = rank(A);
-    expect(unseen).toEqual(['c5110', 'c1087', 'c1079', 'c2188', 'c1073', 'c2181', 'c6037', 'c1153', 'c2185', 'c2165', 'c2126', 'c1168', 'c3124']);
+    expect(unseen).toEqual(['c2080', 'c2019', 'c5110', 'c1087', 'c1079', 'c2188', 'c1073', 'c2181', 'c6037', 'c1153', 'c2062', 'c2103', 'c2185', 'c2165', 'c2126', 'c1168', 'c3124']);
     expect(rows.some(r => unseen.includes(r.code))).toBe(false);
     const noGear = structuredClone(A);
     delete noGear.heroes.c1176.gear;
