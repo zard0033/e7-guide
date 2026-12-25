@@ -32,16 +32,17 @@
       "plus": 7,
       "gear": {
         "slots": {
-          "weapon": false,
+          "weapon": true,
           "helmet": true,
           "armor": true,
           "neck": true,
           "ring": true,
-          "boots": false
+          "boots": true
         },
-        "artifact": false,
-        "spd": 135,
+        "artifact": true,
+        "spd": 230,
         "sets": [
+          "速度",
           "暴擊"
         ]
       }
@@ -822,11 +823,43 @@
     },
     "c2062": {
       "lv": "Max",
-      "plus": 1
+      "plus": 1,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 233,
+        "sets": [
+          "速度",
+          "免疫"
+        ]
+      }
     },
     "c2080": {
-      "lv": "10",
-      "plus": 0
+      "lv": "Max",
+      "plus": 10,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 200,
+        "sets": [
+          "破滅",
+          "暴擊"
+        ]
+      }
     },
     "c2091": {
       "lv": "5",
