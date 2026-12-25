@@ -390,10 +390,10 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 233,
+        "spd": 228,
         "sets": [
           "速度",
-          "激流"
+          "暴擊"
         ]
       }
     },
