@@ -118,7 +118,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 208,
+        "spd": 214,
         "sets": [
           "速度",
           "生命力"
@@ -162,7 +162,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 221,
+        "spd": 227,
         "sets": [
           "生命力",
           "速度"
@@ -243,7 +243,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 232,
+        "spd": 244,
         "sets": [
           "速度",
           "免疫"
@@ -252,7 +252,7 @@
     },
     "c2128": {
       "lv": "Max",
-      "plus": 8,
+      "plus": 9,
       "gear": {
         "slots": {
           "weapon": true,
@@ -263,7 +263,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 150,
+        "spd": 151,
         "sets": [
           "破滅",
           "貫穿"
@@ -283,7 +283,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 177,
+        "spd": 180,
         "sets": [
           "貫穿",
           "破滅"
@@ -307,7 +307,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 223,
+        "spd": 226,
         "sets": [
           "速度",
           "生命力"
@@ -379,7 +379,7 @@
     },
     "c1073": {
       "lv": "Max",
-      "plus": 5,
+      "plus": 12,
       "gear": {
         "slots": {
           "weapon": true,
@@ -390,7 +390,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 228,
+        "spd": 257,
         "sets": [
           "速度",
           "暴擊"
@@ -647,7 +647,7 @@
     },
     "c6037": {
       "lv": "Max",
-      "plus": 0,
+      "plus": 8,
       "gear": {
         "slots": {
           "weapon": true,
@@ -658,10 +658,10 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 229,
+        "spd": 238,
         "sets": [
           "速度",
-          "免疫"
+          "抵抗"
         ]
       }
     },
@@ -802,7 +802,7 @@
     },
     "c2181": {
       "lv": "Max",
-      "plus": 1,
+      "plus": 6,
       "gear": {
         "slots": {
           "weapon": true,
@@ -813,7 +813,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 163,
+        "spd": 171,
         "sets": [
           "開戰",
           "免疫"
