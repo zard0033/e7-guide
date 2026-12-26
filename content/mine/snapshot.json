@@ -220,7 +220,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 196,
+        "spd": 156,
         "sets": [
           "反擊",
           "生命力"
@@ -244,7 +244,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 244,
+        "spd": 248,
         "sets": [
           "速度",
           "免疫"
@@ -770,7 +770,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 156,
+        "spd": 144,
         "sets": [
           "反擊",
           "免疫"
