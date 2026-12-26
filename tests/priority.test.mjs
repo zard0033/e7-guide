@@ -55,14 +55,14 @@ describe('先搞誰', () => {
     expect(rows.find(r => r.code === 'c5001').stages.length).toBeGreaterThan(0);
     expect(rows.find(r => r.code === 'c4035').stages.length).toBeGreaterThan(0);
   });
-  test('fixture A：斐妮 → 偶像 → 雪花（3 隊、缺 6）→ 旁觀者和英（1 隊、缺 6）→ 暗伊賽麗亞（1 隊、缺 1）', () => {
+  test('fixture A（PVE 主力在前）：偶像 → 斐妮 → 雪花（3 隊、缺 6）→ 旁觀者和英（1 隊、缺 6）→ 暗伊賽麗亞（1 隊、缺 1）', () => {
     const { rows } = rank(A);
-    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2128', 'c2024']);
-    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 2], [0, 3], [3, 6], [1, 6], [1, 1]]);
+    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1170', 'c1176', 'c2128', 'c2024']);
+    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 3], [0, 2], [3, 6], [1, 6], [1, 1]]);
   });
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
-    expect(reasons(rows[0])).toEqual([
+    expect(reasons(rows[1])).toEqual([
       '關卡：深淵 101、104–110、112–114、116、118–120 層；主線 6-2-8、6-3-8、6-8-2、6-9-5',
       '空的：鞋子、神器；速度 140',
     ]);
@@ -86,7 +86,7 @@ describe('先搞誰', () => {
   });
   test('沒看過裝備又沒有已知缺口的不進排序，另外列出；Max 但裝備沒看的也一樣', () => {
     const { rows, unseen } = rank(A);
-    expect(unseen).toEqual(['c2080', 'c2019', 'c5110', 'c1087', 'c1079', 'c2188', 'c1073', 'c2181', 'c6037', 'c1153', 'c2062', 'c2103', 'c2185', 'c2165', 'c2126', 'c1168', 'c3124']);
+    expect(unseen).toEqual(['c5110', 'c1087', 'c1079', 'c2080', 'c2019', 'c2188', 'c1073', 'c2181', 'c6037', 'c1153', 'c2062', 'c2103', 'c2185', 'c2165', 'c2126', 'c1168', 'c3124']);
     expect(rows.some(r => unseen.includes(r.code))).toBe(false);
     const noGear = structuredClone(A);
     delete noGear.heroes.c1176.gear;
@@ -99,7 +99,7 @@ describe('先搞誰', () => {
     s.heroes.c2024.lv = null;
     s.heroes.c1141.gear = { slots: { weapon: false, helmet: false, armor: false, neck: false, ring: false, boots: false }, artifact: false, spd: null, sets: [] };
     const { rows, unseen } = rank(s);
-    expect(rows.map(r => r.code)).toEqual(['c1170', 'c1067', 'c1176', 'c2128']);
+    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1170', 'c1176', 'c2128']);
     expect(unseen).toContain('c2024');
   });
 });
