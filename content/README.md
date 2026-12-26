@@ -280,7 +280,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
   - `plan_data.py` 的對照：`progress`=`PROGRESS`、`plan`=`PLAN`、`modes`=`MATRIX_MODES`、`matrix`=`MATRIX`、`resources`=`RESOURCES`、`farm`=`FARM`、`pveSets`=`PVE_SETS`、`notShown`=`NOT_SHOWN`、`steps`=`NEXT_STEPS`。`STATUS_DATE`、`STATUS` 和每個模式的 `now` 搬到 `snapshot.json` 了。
   - 字串都是【文字】。
   - `src` 類欄位是條目 id（站內跳轉）或 `http` 開頭的網址（`build/plan.js:7-9`）。
-  - `progress` 每個模式 `{mode, next}`；目前進度在 `snapshot.json`。`next` 每條 `{k, at?, text, src}`。`at` 是「進度到這裡就算已到」，寫法同快照裡該模式的 `now`（`第 40 階`、`81 層`、`EP3 第 10 章`）；只有 `web/src/content/progress.ts` 的 `SCALES` 列的模式能寫。網站用 `now` 算「已到」或「再 N 階」，所以 `text` 不寫「再 11 階」「你已經過了」這類相對說法，推進時只改快照。「打贏 80 層才開放」這種寫 `81 層`。有刻度的模式至少要留一條寫了 `at` 還沒到的，全部到了建置會失敗，提醒補新節點。
+  - `progress` 每個模式 `{mode, next}`；目前進度在 `snapshot.json`。`next` 每條 `{k, at?, text, src}`。`at` 是「進度到這裡就算已到」，寫法同快照裡該模式的 `now`（`第 40 階`、`81 層`、`EP3 第 10 章`）；只有 `web/src/content/progress.ts` 的 `SCALES` 列的模式能寫。網站用 `now` 算「已到」或「再 N 階」，所以 `text` 不寫「再 11 階」「你已經過了」這類相對說法，推進時只改快照。「打贏 80 層才開放」這種寫 `81 層`。有刻度的模式至少要留一條寫了 `at` 還沒到的，全部到了建置會失敗，提醒補新節點；後面真的沒有了，就在快照該模式標 `done`。
   - `steps`、`plan` 的說明文字不寫現況（等級、裝備、進度數字）：那些在快照裡，首頁的「先搞誰」和進度卡會自己算。
 
 ## 進度快照：`mine/snapshot.json`
@@ -308,6 +308,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 
 - `date`：這次截圖的日期（`YYYY-MM-DD`）。首頁頁首寫「進度照你 … 截圖」。
 - `progress`：`plan.json` 的每個模式都要有，也不能多；`now` 寫法見上面 `progress`，有刻度的模式要讀得出數字。`date` 是讀到這個值的日期，這次沒看的模式留舊值和舊日期；早於 `date` 時首頁進度卡標「M/D 的資料」。
+  - `done`【文字】選填：寫了 `at` 的節點全到、後面也沒有新節點時才寫，值是畫面上顯示的字（`已通關`、`最後一組`）。標了以後不再要求補節點，速查關卡全算打過，「先搞誰」也不再算這個模式的關卡。還有節點沒到就標 `done`，建置會失敗；之後出了新內容，補節點時一起拿掉。
 - `heroes`：角色代碼（要在 `heroes.json`）→ 現況，只列看過的角色。
   - `lv`：`"Max"`、`"5"`、`"1"`…；讀不清楚寫 `null`。`plus`：清單上的 +N；讀不清楚寫 `null`。
   - `gear`：有開角色詳情頁才寫。`slots` 六格（武器、頭盔、鎧甲、項鍊、戒指、鞋子）有穿 `true`、空的 `false`；`artifact` 有沒有帶神器；`spd` 速度（讀不清楚 `null`）；`sets` 看到的套裝名。

@@ -44,6 +44,13 @@ describe('往後看哪些關（只算速查表有列的）', () => {
     expect(keys.slice(1).every(k => k.startsWith('6-'))).toBe(true);
     expect(keys).toHaveLength(1 + input.chapters['ch-story'].items.find(i => i.id === 'stages-ep6').stages.length);
   });
+  test('主線標了 done（已通關）：主線一關都不列，深淵照舊', () => {
+    const s = structuredClone(A);
+    s.progress['主線'] = { now: 'EP6 第 9 章', date: '2026-12-26', done: '已通關' };
+    const got = stagesAhead(s, chapters, names);
+    expect(got.filter(x => x.mode === '主線')).toEqual([]);
+    expect(got.filter(x => x.mode === '深淵').length).toBeGreaterThan(0);
+  });
 });
 
 describe('先搞誰', () => {

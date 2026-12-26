@@ -48,12 +48,19 @@ const planted = found => found.filter(f => f.includes('測試句'));
 
 describe('progress 規則抓得到錯', () => {
   test('有刻度的模式，寫了 at 的都到了就要補，前面有沒寫 at 的附註也一樣（繼承者之路的「獎勵」）', () => {
-    const found = problemsAfter('progress', ({ snapshot }) => { snapshot.progress['繼承者之路'].now = '第 70 組'; });
-    expect(found).toEqual(['mine/plan.json progress 繼承者之路：寫了 at 的節點都已經到了（進度 第 70 組），補上新的節點']);
+    const found = problemsAfter('progress', ({ snapshot }) => { snapshot.progress['繼承者之路'] = { now: '第 70 組', date: '2026-12-09' }; });
+    expect(found).toEqual(['mine/plan.json progress 繼承者之路：寫了 at 的節點都已經到了（進度 第 70 組），補上新的節點；後面沒有了就在 snapshot.json 標 done']);
   });
   test('進度推過所有有 at 的節點，又沒有不寫 at 的：要補新節點', () => {
     const found = problemsAfter('progress', ({ snapshot }) => { snapshot.progress['深淵'].now = '120 層'; });
-    expect(found).toEqual(['mine/plan.json progress 深淵：寫了 at 的節點都已經到了（進度 120 層），補上新的節點']);
+    expect(found).toEqual(['mine/plan.json progress 深淵：寫了 at 的節點都已經到了（進度 120 層），補上新的節點；後面沒有了就在 snapshot.json 標 done']);
+  });
+  test('節點全到了、快照標 done：不用補節點', () => {
+    expect(problemsAfter('progress', ({ snapshot }) => { snapshot.progress['深淵'] = { now: '120 層', date: '2026-12-09', done: '已完成' }; })).toEqual([]);
+  });
+  test('還有節點沒到就標 done：擋下', () => {
+    const found = problemsAfter('progress', ({ snapshot }) => { snapshot.progress['深淵'] = { now: '101 層', date: '2026-12-09', done: '已完成' }; });
+    expect(found).toEqual(['mine/snapshot.json progress 深淵：標了 done「已完成」，但還有 1 個節點沒到（進度 101 層）：拿掉 done 或更新 now']);
   });
   test('at 讀不出數字、沒刻度的模式寫了 at', () => {
     const found = problemsAfter('progress', ({ plan, snapshot }) => {

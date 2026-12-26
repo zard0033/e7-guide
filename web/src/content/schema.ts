@@ -164,7 +164,8 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const has = z.boolean();
   const Snapshot = obj({
     date,
-    progress: z.record(text, obj({ now: text, date })),
+    // done：這個模式的節點全到、後面沒有新節點；值是畫面上顯示的字（已通關）
+    progress: z.record(text, obj({ now: text, date, done: z.string().min(1).optional() })),
     heroes: z.record(code, obj({
       lv: text.nullable(), plus: z.number().int().nullable(),
       gear: obj({

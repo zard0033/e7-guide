@@ -62,6 +62,7 @@ function abyssBands(ch: Chapter | undefined): string[] {
  * 往後看哪些關（只算速查表有列的；沒列的樓層是預設隊）。
  * 深淵：分段總表裡含目前層的那一段，不低於目前層的速查關卡＋下一段全部。
  * 主線：目前 Episode 的速查群組裡不低於目前進度的關卡＋下一個 Episode 的群組全部。
+ * 快照標了 done 的模式後面沒有關卡，不列。
  */
 export function stagesAhead(snapshot: Snapshot, chapters: readonly Chapter[], names: Pick<NameIndex, 'chipCode'>): AheadStage[] {
   const out: AheadStage[] = [];
@@ -69,7 +70,8 @@ export function stagesAhead(snapshot: Snapshot, chapters: readonly Chapter[], na
   const take = (mode: string, row: StageRow, pos: number) => out.push({ mode, key: row.key, pos, codes: teamCodes(row, names) });
 
   const abyss = TRACK_DEFS['ch-abyss']!;
-  const floor = abyss.now(snapshot.progress[abyss.mode]?.now ?? '');
+  const at = (mode: string) => (snapshot.progress[mode]?.done === undefined ? snapshot.progress[mode]?.now ?? '' : '');
+  const floor = abyss.now(at(abyss.mode));
   if (floor !== null) {
     const bands = abyssBands(chapter('ch-abyss'));
     const i = bands.findIndex(b => bandContains(b, floor));
@@ -84,7 +86,7 @@ export function stagesAhead(snapshot: Snapshot, chapters: readonly Chapter[], na
   }
 
   const story = TRACK_DEFS['ch-story']!;
-  const now = story.now(snapshot.progress[story.mode]?.now ?? '');
+  const now = story.now(at(story.mode));
   if (now !== null) {
     const ep = Math.floor(now / 100);
     let nextEp: number | null = null;

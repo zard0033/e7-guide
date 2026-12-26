@@ -353,7 +353,7 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
   for (const m of Object.keys(S.progress)) if (!modes.has(m)) add('snapshot', `mine/snapshot.json progress ${m}`, `plan.json 的 progress 沒有「${m}」`);
   for (const m of modes) if (!Object.hasOwn(S.progress, m)) add('snapshot', 'mine/snapshot.json progress', `少了「${m}」的進度（這次沒看就留上次的值和日期）`);
 
-  // ---- progress：每個 at 都讀得懂，而且有刻度的模式還有一條寫了 at 的沒到（全到了＝該補新節點了；沒寫 at 的是附註，不算）
+  // ---- progress：每個 at 都讀得懂，而且有刻度的模式還有一條寫了 at 的沒到（全到了＝該補新節點，或後面真的沒有了就在快照標 done；沒寫 at 的是附註，不算）
   for (const p of P.progress) {
     const where = `mine/plan.json progress ${p.mode}`;
     const pnow = S.progress[p.mode]?.now;
@@ -375,7 +375,9 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
       if (r === null) add('progress', `${where}「${x.k}」`, `at「${x.at}」讀不出數字`);
       else if (!r) pending++;
     }
-    if (!pending) add('progress', where, `寫了 at 的節點都已經到了（進度 ${pnow}），補上新的節點`);
+    const done = S.progress[p.mode]?.done;
+    if (!pending && done === undefined) add('progress', where, `寫了 at 的節點都已經到了（進度 ${pnow}），補上新的節點；後面沒有了就在 snapshot.json 標 done`);
+    if (pending && done !== undefined) add('progress', `mine/snapshot.json progress ${p.mode}`, `標了 done「${done}」，但還有 ${pending} 個節點沒到（進度 ${pnow}）：拿掉 done 或更新 now`);
   }
 
   // ---- expires：句子還在、條件沒成立

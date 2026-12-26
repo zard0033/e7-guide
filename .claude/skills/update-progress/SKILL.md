@@ -25,6 +25,6 @@ description: 從遊戲畫面更新攻略站的進度快照（content/mine/snapsh
 
 ## 3. 驗證與回報
 
-- `npm test`、`npm run typecheck`、`npm run build`（PowerShell）。progress 規則若報「寫了 at 的節點都已經到了」，是進度推過所有節點：照攻略原文補下一個節點，不要改 at 遷就。
+- `npm test`、`npm run typecheck`、`npm run build`（PowerShell）。progress 規則若報「寫了 at 的節點都已經到了」，是進度推過所有節點：照攻略原文補下一個節點，不要改 at 遷就；遊戲裡後面真的沒有了（EP6 通關）才在快照該模式加 `done`。
 - 回報：跟上次比變了什麼（進度、等級、裝備），首頁「先搞誰」前五名。只做本機 commit；push 照 `rules/git-push.md`。
 - 截圖用完列清單問要不要刪。

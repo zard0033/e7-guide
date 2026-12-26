@@ -17,16 +17,19 @@ export const MODE_CHAPTER: Readonly<Record<string, string>> = Object.fromEntries
 interface Track { now: number; meta: ReactNode }
 
 const NOW = new Map<string, number>();
+/** 標了 done 的章 → 顯示的字（已通關）；速查關卡全部算打過 */
+const DONE = new Map<string, string>();
 for (const [id, d] of Object.entries(TRACK_DEFS)) {
   const p = DATA.snapshot.progress[d.mode];
   const n = p ? d.now(p.now) : null;
   if (n !== null) NOW.set(id, n);
+  if (p?.done) DONE.set(id, p.done);
 }
 
 /** 章節頁首旁的「你在 …」；這章沒有進度回傳 undefined */
 export function trackOf(chapterId: string): Track | undefined {
   const n = NOW.get(chapterId);
-  return n === undefined ? undefined : { now: n, meta: <Chrome>{META[chapterId]?.(n)}</Chrome> };
+  return n === undefined ? undefined : { now: n, meta: <Chrome>{META[chapterId]?.(n)}{DONE.has(chapterId) && <>，{DONE.get(chapterId)}</>}</Chrome> };
 }
 
 /** 速查群組 id → 每一關的星軌標示（整章一起算，只有一個下一關） */
@@ -35,7 +38,7 @@ export const GROUP_MARKS: ReadonlyMap<string, FloorMark[]> = new Map(
     const d = TRACK_DEFS[id]!;
     const items = CHAPTER.get(id)?.items ?? [];
     const groups = d.groups.flatMap(g => items.flatMap(it => (it.kind === 'stages' && it.id === g ? [it] : [])));
-    const marks = trackMarks(groups.map(g => g.stages.map(r => d.pos(r.key))), now);
+    const marks = trackMarks(groups.map(g => g.stages.map(r => d.pos(r.key))), DONE.has(id) ? Infinity : now);
     return groups.map((g, i) => [g.id, marks[i]!] as const);
   }),
 );

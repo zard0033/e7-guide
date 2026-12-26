@@ -44,13 +44,14 @@ function Modes() {
       <ul className="h-mode-list">
         {PLAN.progress.map(p => {
           const ch = MODE_CHAPTER[p.mode];
-          const { now, date } = SNAP.progress[p.mode]!;
+          const { now, date, done } = SNAP.progress[p.mode]!;
           const first = firstPending(p.mode, now, p.next); // 已到的節點不再當「下一步」
           const left = first && nextState(p.mode, now, first.at).left;
           return (
             <li key={p.mode} className={cn('h-mode', ch && 'is-link')}>
               <span className="h-mode-name">{p.mode}</span>
               <span className="h-mode-now">{now}</span>
+              {done && <span className="h-mode-done">{done}</span>}
               {date < SNAP.date && <span className="h-mode-date">{monthDay(date)} 的資料</span>}
               {first && <p className="h-mode-next"><b>{first.k}</b>{left && <span className="h-mode-left">{left}</span>}<Emph on><HeroText text={first.text} /></Emph></p>}
               {first && <SrcLink id={first.src} />}{/* 在三行截斷的外面，才不會被切掉 */}

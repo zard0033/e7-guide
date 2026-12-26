@@ -111,11 +111,11 @@ function Progress() {
     <Entry id="plan-progress" h3="你的進度：下一個節點在哪">
       <div className="prog-grid">
         {P.progress.map((p, i) => {
-          const now = SNAP.progress[p.mode]!.now;
+          const { now, done } = SNAP.progress[p.mode]!;
           return (
             <section className="prog" key={i}>
               <p className="prog-mode"><HeroText text={p.mode} /></p>
-              <p className="prog-now">{now}</p>
+              <p className="prog-now">{now}{done && <Chrome className="prog-tag">{done}</Chrome>}</p>
               <ul>
                 {p.next.map((x, j) => {
                   const st = nextState(p.mode, now, x.at);
