@@ -10,7 +10,7 @@ export const isStep = (id: string): id is StepId => (STEP_IDS as readonly string
 export const HOME_VIEW = 'now';
 
 /** build/plan.js 執行時產生的元素 id（同 web/src/content/validate.ts 的 PLAN_IDS；那邊會帶進 zod，網站不 import 它） */
-export const PLAN_IDS = ['plan-steps', 'plan-progress', 'plan-now', 'plan-next', 'plan-later', 'plan-matrix', 'plan-resources', 'plan-farm'];
+export const PLAN_IDS = ['plan-steps', 'plan-progress', 'plan-now', 'plan-next', 'plan-later', 'plan-done', 'plan-matrix', 'plan-resources', 'plan-farm'];
 
 export function buildLocator(chapters: readonly Chapter[], teams: Teams, gear: Gear, extra: Record<string, string> = {}): Map<string, string> {
   const at = new Map<string, string>();

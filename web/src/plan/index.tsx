@@ -25,9 +25,10 @@ const FARM = farm(P, DATA.gear, DATA.derived.farm);
 type Tier = Plan['plan'][number]['tier'];
 /** plan.js:2-6 */
 const TIER_INFO: Record<Tier, readonly [string, string, string]> = {
-  now: ['NOW', 'PVE 主力', '照作者的路線，推主線、深淵、挑戰深淵都靠這幾隻；暗刺是唯一 PVE 和 PvP 都重的。依你的截圖，這幾隻都已經練到 Max。'],
-  next: ['NEXT', '深淵後段與討伐', '深淵 80–100、挑戰深淵、討伐異界會用到的。'],
-  later: ['LATER', '之後', '只在 PvP 用、或深淵很後段才用的。橘雪莉的原則是指南沒要求就先不打競技場，例外是衝 2000 分換完整版暗刺。'],
+  now: ['NOW', '先補裝', '競技場、騎士團最常上場、裝備還沒到目標的，照順序補。PVE 主力已經夠用，新裝備先給他們。'],
+  next: ['NEXT', '再補', '在你的隊伍裡，現在的裝備可以先上場。'],
+  later: ['LATER', '之後', '現在沒有隊伍用、還沒練，或深淵很後段才用的。'],
+  done: ['DONE', 'PVE 主力：夠用了', '六種討伐異界和主線 Episode 6 都靠他們打過，裝備先停在這裡，卡關才回頭補。'],
 };
 
 const hero = (code: string) => {
@@ -135,7 +136,7 @@ function Progress() {
   );
 }
 
-/** 三段優先序（plan.js:45-60） */
+/** 四段優先序（前三段原為 plan.js:45-60） */
 function TierEntry({ tier }: { tier: Tier }) {
   const [en, zh, lead] = TIER_INFO[tier];
   return (
@@ -156,6 +157,7 @@ function TierEntry({ tier }: { tier: Tier }) {
                 </p>
               </div>
               <dl>
+                {r.need && <><dt>先補到</dt><dd><HeroText text={r.need} /></dd></>}
                 <dt>為什麼</dt><dd><HeroText text={r.why} /></dd>
                 <dt>養到多少</dt><dd><HeroText text={r.target} /></dd>
                 <dt>套裝</dt><dd><HeroText text={r.gear} /></dd>
@@ -216,7 +218,7 @@ function Resources() {
 function Farm() {
   return (
     <Entry id="plan-farm" h3="裝備去哪刷">
-      <p><HeroText text="先專心刷雙足飛龍：速度套最通用（作者）。下表把各討伐掉的套裝，對到你的角色需要的套裝。" /></p>
+      <p><HeroText text="六種討伐異界都開了，看缺哪套就去刷哪隻。速度套最通用（作者）。下表把各討伐掉的套裝，對到你的角色需要的套裝。" /></p>
       <div className="tw">
         <table className="t ftab">
           <thead>
@@ -240,7 +242,7 @@ function Farm() {
                       ? f.who.map(c => {
                           const h = hero(c);
                           return (
-                            <a key={c} className={cn('farm-hero', elClass(h.attr))} href={`#${GEAR_CODES.has(c) ? 'gear-' + c : 'plan-now'}`} title={h.name}>
+                            <a key={c} className={cn('farm-hero', elClass(h.attr))} href={`#${GEAR_CODES.has(c) ? 'gear-' + c : 'plan-' + P.plan.find(r => r.code === c)?.tier}`} title={h.name}>
                               <Av code={c} size={24} />{heroLabel(P, h)}
                             </a>
                           );
@@ -265,6 +267,7 @@ function PlanChapter() {
       <TierEntry tier="now" />
       <TierEntry tier="next" />
       <TierEntry tier="later" />
+      <TierEntry tier="done" />
       <Matrix />
       <Resources />
       <Farm />

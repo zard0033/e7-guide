@@ -149,7 +149,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
     // 目前進度 now 在 mine/snapshot.json
     progress: z.array(obj({ mode: text, next: z.array(obj({ k: text, text, src: text, at: text.optional() })).min(1) })),
     plan: z.array(obj({
-      tier: z.enum(['now', 'next', 'later']), code, alias: text, transit: z.boolean().optional(), why: text, target: text, gear: text, src: id,
+      tier: z.enum(['now', 'next', 'later', 'done']), code, alias: text, transit: z.boolean().optional(), why: text, target: text, gear: text, need: text.optional(), src: id,
     })),
     modes: z.array(id).min(1),
     matrix: z.record(code, z.record(id, text)),

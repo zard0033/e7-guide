@@ -10,13 +10,10 @@
       "now": "101 層",
       "date": "2026-12-25"
     },
-    "雙足飛龍": {
+    "討伐": {
       "now": "異界",
-      "date": "2026-12-25"
-    },
-    "魔像、報喪妖": {
-      "now": "異界",
-      "date": "2026-12-25"
+      "date": "2026-12-26",
+      "done": "六種全過"
     },
     "光輝的里程碑": {
       "now": "第 59 階",
@@ -61,7 +58,7 @@
           "ring": true,
           "boots": true
         },
-        "artifact": false,
+        "artifact": true,
         "spd": 238,
         "sets": [
           "速度",
@@ -99,11 +96,12 @@
           "armor": true,
           "neck": true,
           "ring": true,
-          "boots": false
+          "boots": true
         },
         "artifact": false,
-        "spd": 135,
+        "spd": 180,
         "sets": [
+          "破滅",
           "貫穿"
         ]
       }
@@ -222,7 +220,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 183,
+        "spd": 196,
         "sets": [
           "反擊",
           "生命力"
@@ -286,7 +284,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 180,
+        "spd": 182,
         "sets": [
           "貫穿",
           "破滅"
@@ -310,7 +308,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 226,
+        "spd": 234,
         "sets": [
           "速度",
           "生命力"

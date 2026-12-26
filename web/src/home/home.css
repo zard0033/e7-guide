@@ -24,7 +24,7 @@
 
 .h-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
 
-/* 左欄：先搞誰、下一步 */
+/* 左欄：誰還有空格、下一步 */
 .h-main { display: grid; gap: 40px; min-width: 0; }
 .h-pri-lead, .h-pri-none, .h-pri-unseen { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .h-pri-lead { margin: -6px 0 12px; }
@@ -39,7 +39,7 @@
 .h-pri-code { white-space: nowrap; }
 .h-pri .h-av { margin-top: 2px; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
 
-/* 右欄：這階段練誰、我的陣容 */
+/* 右欄：先補誰的裝備、我的陣容 */
 .h-side { display: grid; gap: 40px; }
 .h-train, .h-teams { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); }
 .h-train li + li, .h-teams li + li { border-top: 1px solid var(--line); }

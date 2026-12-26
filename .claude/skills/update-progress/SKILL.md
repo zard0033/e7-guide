@@ -1,6 +1,6 @@
 ---
 name: update-progress
-description: 從遊戲畫面更新攻略站的進度快照（content/mine/snapshot.json）。觸發語「更新進度」「看一下我的遊戲進度」「我推進了」。只改快照，首頁的先搞誰、進度卡會自己算。
+description: 從遊戲畫面更新攻略站的進度快照（content/mine/snapshot.json）。觸發語「更新進度」「看一下我的遊戲進度」「我推進了」。只改快照，首頁的誰還有空格、進度卡會自己算。
 ---
 
 # 更新進度
@@ -26,5 +26,5 @@ description: 從遊戲畫面更新攻略站的進度快照（content/mine/snapsh
 ## 3. 驗證與回報
 
 - `npm test`、`npm run typecheck`、`npm run build`（PowerShell）。progress 規則若報「寫了 at 的節點都已經到了」，是進度推過所有節點：照攻略原文補下一個節點，不要改 at 遷就；遊戲裡後面真的沒有了（EP6 通關）才在快照該模式加 `done`。
-- 回報：跟上次比變了什麼（進度、等級、裝備），首頁「先搞誰」前五名。只做本機 commit；push 照 `rules/git-push.md`。
+- 回報：跟上次比變了什麼（進度、等級、裝備），首頁「誰還有空格」前五名。只做本機 commit；push 照 `rules/git-push.md`。
 - 截圖用完列清單問要不要刪。

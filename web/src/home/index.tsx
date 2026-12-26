@@ -1,5 +1,5 @@
 // 首頁「現在」（2026-12-03 重做，方向 F；合約在 .impeccable/surfaces/web-src-app-tsx.md）：第一屏回答「現在該做什麼」。
-// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（snapshot.json 的進度）、先搞誰（content/priority.ts）、下一步（plan.steps，可勾）、這階段練誰（plan tier now）、我的陣容。
+// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（snapshot.json 的進度）、誰還有空格（content/priority.ts）、下一步（plan.steps，可勾）、先補誰的裝備（plan tier now，寫 need）、我的陣容。
 // 和養成順序章 ch-plan 用同一份資料，但是獨立的一頁（view「now」），不沿用 plan-* 的元素 id，深連結與搜尋照舊落在 ch-plan。
 // 下一步是星軌（ui/StarSteps.tsx），勾選存在 e7-guide-done，key 是「now:標題」（plan.steps 沒有 id；用標題不用順序，改順序也不會勾錯）。
 import { Fragment } from 'react';
@@ -73,8 +73,8 @@ function Priority() {
   const { rows, unseen } = PRIORITY;
   return (
     <section className="h-pri" aria-labelledby="h-pri-h">
-      <h2 id="h-pri-h" className="h-h2">先搞誰</h2>
-      <p className="h-pri-lead">照攻略的階段、有沒有缺、往後用到幾次排；只算速查表有列的關卡。</p>
+      <h2 id="h-pri-h" className="h-h2">誰還有空格</h2>
+      <p className="h-pri-lead">裝備格空著或還沒練滿的角色，照養成順序和用到幾次排。</p>
       {rows.length ? (
         <ol className="h-pri-list">
           {rows.slice(0, 5).map(r => (
@@ -87,7 +87,7 @@ function Priority() {
             </li>
           ))}
         </ol>
-      ) : <p className="h-pri-none">看過的角色都沒有缺。</p>}
+      ) : <p className="h-pri-none">看過的角色裝備都穿滿了，照右邊的數值補。</p>}
       {unseen.length > 0 && <p className="h-pri-unseen">沒看過裝備：{unseen.map((c, i) => <Fragment key={c}>{i > 0 && '、'}{nameOf(c)}</Fragment>)}</p>}
     </section>
   );
@@ -108,14 +108,14 @@ function Side() {
   return (
     <aside className="h-side">
       <section aria-labelledby="h-train-h">
-        <h2 id="h-train-h" className="h-h2">這階段練誰</h2>
+        <h2 id="h-train-h" className="h-h2">先補誰的裝備</h2>
         <ul className="h-train">
           {train.map(t => (
             <li key={t.code}>
               <Av code={t.code} size={44} big />
               <span className="h-train-tx">
                 <span className={cn('h-train-name', elClass(HERO.get(t.code)?.attr))}>{t.alias}</span>
-                <span className="h-train-gear">{t.gear}</span>
+                <span className="h-train-gear">{t.need ?? t.gear}</span>
               </span>
             </li>
           ))}

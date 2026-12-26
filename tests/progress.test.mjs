@@ -17,7 +17,7 @@ describe('節點到了沒', () => {
     expect(nextState('主線', 'EP4 第 1 章', 'EP3 第 10 章')).toEqual({ reached: true, left: null });
   });
   test('沒有 at 的節點永遠算還沒到', () => {
-    expect(nextState('雙足飛龍', '異界', undefined)).toEqual({ reached: false, left: null });
+    expect(nextState('討伐', '異界', undefined)).toEqual({ reached: false, left: null });
   });
   test('首頁顯示第一條寫了 at 且還沒到的；放在前面的附註（沒寫 at）不會卡住卡片', () => {
     const next = [{ k: '附註' }, { k: 'a', at: '第 7 階' }, { k: 'b', at: '第 40 階' }];
@@ -25,7 +25,7 @@ describe('節點到了沒', () => {
     expect(firstPending('光輝的里程碑', '第 40 階', next)).toBeUndefined();
   });
   test('沒刻度的模式（討伐）顯示第一條', () => {
-    expect(firstPending('雙足飛龍', '異界', [{ k: '現在' }, { k: '之後' }])?.k).toBe('現在');
+    expect(firstPending('討伐', '異界', [{ k: '現在' }, { k: '之後' }])?.k).toBe('現在');
   });
 });
 
@@ -66,11 +66,11 @@ describe('progress 規則抓得到錯', () => {
     const found = problemsAfter('progress', ({ plan, snapshot }) => {
       snapshot.progress['深淵'].now = '84 層';
       mode(plan, '深淵').next[1].at = '八十層';
-      mode(plan, '雙足飛龍').next[0].at = '異界';
+      mode(plan, '討伐').next[0].at = '異界';
     });
     expect(found).toHaveLength(2);
     expect(found[0]).toMatch(/at「八十層」讀不出數字/);
-    expect(found[1]).toMatch(/「雙足飛龍」沒有刻度/);
+    expect(found[1]).toMatch(/「討伐」沒有刻度/);
   });
   test('快照的 now 讀不出數字', () => {
     const found = problemsAfter('progress', ({ snapshot }) => { snapshot.progress['深淵'].now = '八十四層'; });

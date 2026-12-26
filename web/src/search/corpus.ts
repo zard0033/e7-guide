@@ -369,9 +369,10 @@ function gearDoc(c: Ctx, g: GearRow): CorpusDoc {
 // ---------------------------------------------------------------- 養成順序（build/plan.js）
 
 const TIER_INFO = {
-  now: ['PVE 主力', '照作者的路線，推主線、深淵、挑戰深淵都靠這幾隻；暗刺是唯一 PVE 和 PvP 都重的。依你的截圖，這幾隻都已經練到 Max。'],
-  next: ['深淵後段與討伐', '深淵 80–100、挑戰深淵、討伐異界會用到的。'],
-  later: ['之後', '只在 PvP 用、或深淵很後段才用的。橘雪莉的原則是指南沒要求就先不打競技場，例外是衝 2000 分換完整版暗刺。'],
+  now: ['先補裝', '競技場、騎士團最常上場、裝備還沒到目標的，照順序補。PVE 主力已經夠用，新裝備先給他們。'],
+  next: ['再補', '在你的隊伍裡，現在的裝備可以先上場。'],
+  later: ['之後', '現在沒有隊伍用、還沒練，或深淵很後段才用的。'],
+  done: ['PVE 主力：夠用了', '六種討伐異界和主線 Episode 6 都靠他們打過，裝備先停在這裡，卡關才回頭補。'],
 } as const;
 
 /** plan.js:7-9 */
@@ -417,7 +418,7 @@ function planDocs(c: Ctx): CorpusDoc[] {
   out.push(doc('plan-progress', '你的進度', '進度 下一步 深淵 主線 討伐 里程碑',
     h('div', 'prog-grid', P.progress.map(p => h('section', 'prog', h('p', 'prog-mode', p.mode), h('p', 'prog-now', S.progress[p.mode]!.now, S.progress[p.mode]!.done && ` ${S.progress[p.mode]!.done}`),
       h('ul', '', p.next.map(x => h('li', '', h('b', '', x.k), `${x.text} `, srcLink(x.src)))))))));
-  for (const tier of ['now', 'next', 'later'] as const) {
+  for (const tier of ['now', 'next', 'later', 'done'] as const) {
     const [zh, lead] = TIER_INFO[tier];
     const rows = P.plan.filter(r => r.tier === tier).map(r => {
       const x = hero(r.code);
@@ -425,7 +426,7 @@ function planDocs(c: Ctx): CorpusDoc[] {
       return h('section', 'prow',
         h('div', 'plan-id', h('p', '', h('b', '', r.alias), h('small', '', x.name), lvBadge(r.code),
           r.transit && h('em', 'tag', '過渡，別多投'), modes > 0 && h('span', 'modes', `用在 ${modes} 種模式`))),
-        h('dl', '', h('dt', '', '為什麼'), h('dd', '', r.why), h('dt', '', '養到多少'), h('dd', '', r.target), h('dt', '', '套裝'), h('dd', '', r.gear)),
+        h('dl', '', r.need && [h('dt', '', '先補到'), h('dd', '', r.need)], h('dt', '', '為什麼'), h('dd', '', r.why), h('dt', '', '養到多少'), h('dd', '', r.target), h('dt', '', '套裝'), h('dd', '', r.gear)),
         h('p', 'prow-src', srcLink(r.src), gearCodes.has(r.code) && [' ', srcLink('gear-' + r.code, '完整配裝')]));
     });
     out.push(doc(`plan-${tier}`, zh, `${zh} 先練誰 養成順序 優先`, h('p', 'tier-lead', lead), h('div', 'prows', rows)));
@@ -445,7 +446,7 @@ function planDocs(c: Ctx): CorpusDoc[] {
   // 裝備去哪刷（plan.js:78-84）
   const label = (code: string) => P.plan.find(r => r.code === code)?.alias || hero(code).name;
   out.push(doc('plan-farm', '裝備去哪刷', '刷裝備 去哪刷 套裝 討伐 掉什麼',
-    h('p', '', '先專心刷雙足飛龍：速度套最通用（作者）。下表把各討伐掉的套裝，對到你的角色需要的套裝。'),
+    h('p', '', '六種討伐異界都開了，看缺哪套就去刷哪隻。速度套最通用（作者）。下表把各討伐掉的套裝，對到你的角色需要的套裝。'),
     h('div', 'tw', h('table', 't ftab',
       h('thead', '', h('tr', '', h('th', '', '去哪刷'), h('th', '', '掉的套裝'), h('th', '', '你哪些角色要（第一套配裝或作者的 PVE 穿法）'))),
       h('tbody', '', farm(P, c.data.gear, c.data.derived.farm).map(f => h('tr', '',

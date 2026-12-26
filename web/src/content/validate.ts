@@ -58,7 +58,7 @@ export interface Content {
 }
 
 /** 執行時由 build/plan.js 產生的元素 id（plan.js:36-82 的 planEntry），不在 content/ 裡 */
-export const PLAN_IDS = ['plan-steps', 'plan-progress', 'plan-now', 'plan-next', 'plan-later', 'plan-matrix', 'plan-resources', 'plan-farm'];
+export const PLAN_IDS = ['plan-steps', 'plan-progress', 'plan-now', 'plan-next', 'plan-later', 'plan-done', 'plan-matrix', 'plan-resources', 'plan-farm'];
 const PNG = [0x89, 0x50, 0x4e, 0x47];
 const ALL_WS = new RegExp(`${WS}+`, 'g');
 const NON_ASCII_DIGIT = /(?![0-9])\p{Nd}/u;

@@ -21,11 +21,11 @@ export const PAGE_WORD: Readonly<Record<string, string>> = {
   glossary: 'GLOSSARY',
 };
 
-/** 左側導覽的分組：「我的」在前（就是 content 裡 group: 'me' 的章），章節依推進／日常與資源／對戰／查閱 */
+/** 左側導覽的分組：「我的」在前（就是 content 裡 group: 'me' 的章），章節依對戰／推進／日常與資源／查閱（2026-12-26 主線通關後調整，正在推的在前） */
 export const RAIL_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
   { label: '我的', ids: ['ch-teams', 'ch-roster', 'ch-wardrobe', 'ch-plan'] },
-  { label: '推進', ids: ['core-team', 'ch-story', 'ch-abyss', 'ch-modes'] },
-  { label: '日常與資源', ids: ['ch-daily', 'ch-res', 'ch-gear'] },
   { label: '對戰', ids: ['ch-pvp'] },
+  { label: '推進', ids: ['ch-abyss', 'ch-modes', 'ch-story', 'core-team'] },
+  { label: '日常與資源', ids: ['ch-daily', 'ch-res', 'ch-gear'] },
   { label: '查閱', ids: ['ch-faq', 'glossary'] },
 ];

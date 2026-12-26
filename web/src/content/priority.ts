@@ -1,4 +1,4 @@
-// 首頁「先搞誰」：依進度快照（content/mine/snapshot.json）排出該先補裝備或等級的角色。純函式（tests/priority.test.mjs），資料接線在 home/index.tsx。
+// 首頁「誰還有空格」：依進度快照（content/mine/snapshot.json）排出該先補裝備或等級的角色。純函式（tests/priority.test.mjs），資料接線在 home/index.tsx。
 // 逐鍵比、不打分數：攻略給的階段（plan tier）→ 有缺的在前 → 往後用到的次數多的在前 → 缺得多的在前。
 // 三態：gear 欄沒有＝裝備沒看，不能當成全空也不能當成沒缺；lv 是 null＝等級看不清，不算缺。
 import { TRACK_DEFS, bandContains } from '../guide/floorMark.ts';
@@ -7,7 +7,8 @@ import type { Chapter, Gear, Plan, Snapshot, StageRow, Teams } from './schema.ts
 
 export const SLOT_NAMES = { weapon: '武器', helmet: '頭盔', armor: '鎧甲', neck: '項鍊', ring: '戒指', boots: '鞋子' } as const;
 const TEAM_MODE: Record<string, string> = { gvg: '騎士團', arena: '競技場' };
-const TIERS = ['now', 'next', 'later'];
+/** done（裝備夠用了）排最前：會進排序代表又空了格子，先補回來 */
+const TIERS = ['done', 'now', 'next', 'later'];
 
 /** 往後看的一關：模式名、速查的關卡名、刻度上的位置、隊伍裡認得的角色 */
 export interface AheadStage { mode: string; key: string; pos: number; codes: string[] }
