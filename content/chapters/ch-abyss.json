@@ -24,8 +24,10 @@
             {
               "type": "ul",
               "items": [
-                "<strong>每層的隊伍和打法</strong>看下面的速查表。",
-                "<strong>神獸用杰翁</strong>，消白盾、躲機制都靠牠。"
+                "<strong>多數樓層用同一隊</strong>，只換一兩隻。",
+                "<strong>只用一兩層的角色用借的</strong>：毒弓、火芙蘭、卡蜜拉放成長的庇護。",
+                "<strong>神獸用杰翁</strong>，消白盾、躲機制都靠牠。",
+                "<strong>每層怎麼打</strong>看<a href=\"#stages-abyss2\">101–120 層速查</a>。"
               ]
             }
           ]
@@ -81,6 +83,19 @@
         },
         {
           "type": "h4",
+          "html": "好幾層都用得到的打法"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "<strong>第一關別急著收</strong>：等大招都好了、拉斯 2 技留著，再進第二關。",
+            "<strong>王掉到一半血左右常會變身</strong>或觸發機制，杰翁留到那時候用。",
+            "<strong>輸出不夠</strong>就讓拉斯一直燒魂打王，108、109、113 層都是這樣過的。",
+            "<strong>開場沒破防、沒暈到小怪就重開</strong>，不用硬打完。"
+          ]
+        },
+        {
+          "type": "h4",
           "html": "成長的庇護：借兩隻角色上場"
         },
         {
@@ -105,53 +120,13 @@
       ]
     },
     {
-      "id": "challenge-general",
-      "kind": "article",
-      "title": "挑戰深淵：怎麼補星",
-      "refs": [
-        "challenge-author"
-      ],
-      "q": [
-        "挑戰深淵",
-        "挑戰深淵怎麼補星"
-      ],
-      "body": [
-        {
-          "type": "tldr",
-          "k": "重點",
-          "body": [
-            {
-              "type": "ul",
-              "items": [
-                "<strong>基本隊</strong>：<span class=\"team\"><span>暗槍</span><span>拉斯</span><span>暗刺</span><span>斐妮</span></span>，再看星級條件換人。",
-                "<strong>三個條件可以分次達成</strong>：打贏過的關卡，補星不用體力。",
-                "<strong>奇數關都送神秘召喚</strong>，星星任務另外送神秘獎牌。"
-              ]
-            }
-          ]
-        },
-        {
-          "type": "ul",
-          "items": [
-            "共 20 關，每關 30 體力。",
-            "<strong>湊條件用</strong>：三星的暗槍、拉斯；四星的暗水奶（罪戾的安潔莉卡）、水城主（依截圖是尤貝烏斯）。",
-            "作者隊裡的暗水奶、卡威利多半只是湊條件，換別隻也可以。"
-          ]
-        },
-        {
-          "type": "p",
-          "html": "速查表括號裡寫的，是作者那隊沒達成的條件。有對應角色再回來補。"
-        }
-      ]
-    },
-    {
       "id": "stages-abyss2",
       "kind": "stages",
       "title": "深淵 101–120 層速查",
       "lead": [
         {
           "type": "lead",
-          "html": "難度明顯提升，作者有幾關也重打了好幾次。"
+          "html": "<strong>最花時間</strong>：103、115 層。<br><strong>開場沒達成條件就重開</strong>：110、116、117 層。<br><strong>最單純</strong>：104、108、113 層。"
         }
       ],
       "stages": [
@@ -980,6 +955,42 @@
           },
           "lines": [
             "第一關auto先打倒小怪，王慢慢打存靈魂CD，第二關不能連續非攻擊(變身後要先普攻)，王有buff時都先打小怪(只用布里克大招或偶像變身普攻消除後才打)拉斯打王或有負面狀態時看小怪血少時都燒魂，布里克和偶像可以適當燒魂"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "challenge-general",
+      "kind": "article",
+      "title": "挑戰深淵：怎麼補星",
+      "refs": [
+        "challenge-author"
+      ],
+      "q": [
+        "挑戰深淵",
+        "挑戰深淵怎麼補星"
+      ],
+      "body": [
+        {
+          "type": "tldr",
+          "k": "重點",
+          "body": [
+            {
+              "type": "ul",
+              "items": [
+                "<strong>基本隊</strong>：<span class=\"team\"><span>暗槍</span><span>拉斯</span><span>暗刺</span><span>斐妮</span></span>，再看星級條件換人。",
+                "<strong>三個條件可以分次達成</strong>：打贏過的關卡，補星不用體力。",
+                "<strong>奇數關都送神秘召喚</strong>，星星任務另外送神秘獎牌。"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "共 20 關，每關 30 體力。",
+            "<strong>湊條件用</strong>：三星的暗槍、拉斯；四星的暗水奶（罪戾的安潔莉卡）、水城主（尤貝烏斯）。",
+            "作者隊裡的暗水奶、卡威利多半只是湊條件，換別隻也可以。"
           ]
         }
       ]
@@ -1868,6 +1879,12 @@
           "lines": [
             "照著原本9層的打法一樣過了"
           ]
+        }
+      ],
+      "lead": [
+        {
+          "type": "lead",
+          "html": "<strong>整關 auto 就過</strong>：2、10、13、19。<br><strong>「作者沒達成的條件」</strong>是他那隊沒拿到的星，有對應角色再回來補。"
         }
       ]
     }

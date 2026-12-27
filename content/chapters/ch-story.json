@@ -54,8 +54,7 @@
           "type": "ul",
           "items": [
             "<strong>畫面中下方、交易所左邊的紅點</strong>：有些章節要先點開，裡面的條件才開始計算。",
-            "<strong>3-10-11</strong>：第三世界打完後才會出現，回 3-10 打，拿神器。",
-            "<strong>Episode 6 通關獎勵</strong>：12/11 時有活動，打完送 20 個金光傳承石（任務「神之啟示」）。"
+            "<strong>3-10-11</strong>：第三世界打完後才會出現，回 3-10 打，拿神器。"
           ]
         }
       ]
@@ -75,11 +74,17 @@
       ],
       "body": [
         {
-          "type": "ol",
-          "items": [
-            "看關卡下方的「<strong>攻掠情報</strong>」，照抄一隊你有的角色。",
-            "改手動，用拉斯燒魂 2 技破防。",
-            "借好友或系統支援的 60 等角色，通常點第一個就好。"
+          "type": "tldr",
+          "k": "重點",
+          "body": [
+            {
+              "type": "ul",
+              "items": [
+                "<strong>先抄隊伍</strong>：看關卡下方的「攻掠情報」，照抄一隊你有的角色。",
+                "<strong>再改手動</strong>：用拉斯燒魂 2 技破防。",
+                "<strong>還是不行就借人</strong>：借好友或系統支援的 60 等角色，通常點第一個就好。"
+              ]
+            }
           ]
         },
         {
@@ -192,6 +197,12 @@
             "auto，是借好友暗刺很輕鬆auto不用管機制，拉斯放最前方讓對面變身"
           ]
         }
+      ],
+      "lead": [
+        {
+          "type": "lead",
+          "html": "兩關都可以 auto。"
+        }
       ]
     },
     {
@@ -200,12 +211,8 @@
       "title": "Episode 6 卡關速查",
       "lead": [
         {
-          "type": "ul",
-          "items": [
-            "<strong>後半大多可以 auto</strong>：<span class=\"team\"><span>布里克</span><span>暗刺</span><span>木刺</span><span>暗槍</span></span>，暗槍可換斐妮。下面是要手動的關。",
-            "<strong>6-4-6</strong>：<span class=\"team\"><span>木飛盾</span><span>布里克</span><span>斐妮</span><span>暗槍</span></span>，支援借暗刺。",
-            "<strong>6-9-3 要兩隊</strong>：<span class=\"team\"><span>暗刺</span><span>傳道者卡麥蘿茲</span><span>伊賽麗亞</span><span>斐妮</span></span>和<span class=\"team\"><span>暗槍</span><span>木飛盾</span><span>拉斯</span><span>偶像</span></span>。卡麥蘿茲只要轉職，放成長的庇護借。"
-          ]
+          "type": "lead",
+          "html": "<strong>後半大多可以 auto</strong>：<span class=\"team\"><span>布里克</span><span>暗刺</span><span>木刺</span><span>暗槍</span></span>，暗槍可換斐妮。下面是要手動的關。<br><strong>6-4-6</strong>：<span class=\"team\"><span>木飛盾</span><span>布里克</span><span>斐妮</span><span>暗槍</span></span>，支援借暗刺。<br><strong>6-9-3 要兩隊</strong>：<span class=\"team\"><span>暗刺</span><span>傳道者卡麥蘿茲</span><span>伊賽麗亞</span><span>斐妮</span></span>和<span class=\"team\"><span>暗槍</span><span>木飛盾</span><span>拉斯</span><span>偶像</span></span>。卡麥蘿茲只要轉職，放成長的庇護借。"
         }
       ],
       "stages": [
