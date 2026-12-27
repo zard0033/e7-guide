@@ -62,10 +62,10 @@ describe('誰還有空格', () => {
     expect(rows.find(r => r.code === 'c5001').stages.length).toBeGreaterThan(0);
     expect(rows.find(r => r.code === 'c4035').stages.length).toBeGreaterThan(0);
   });
-  test('fixture A（PVE 主力在前）：偶像 → 斐妮 → 雪花（2 隊、缺 6）→ 旁觀者和英（1 隊、缺 6）→ 暗伊賽麗亞（1 隊、缺 1）', () => {
+  test('fixture A（PVE 主力在前）：偶像 → 斐妮 → 雪花（1 隊＋1 關、缺 6）→ 旁觀者和英（2 隊、缺 6）→ 暗伊賽麗亞（0 隊、缺 1）', () => {
     const { rows } = rank(A);
     expect(rows.map(r => r.code)).toEqual(['c1067', 'c1170', 'c1176', 'c2128', 'c2024']);
-    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 3], [0, 2], [2, 6], [1, 6], [1, 1]]);
+    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 3], [0, 2], [1, 6], [2, 6], [0, 1]]);
   });
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
@@ -73,20 +73,20 @@ describe('誰還有空格', () => {
       '關卡：深淵 101、104–110、112–114、116、118–120 層；主線 6-2-8、6-3-8、6-8-2、6-9-5',
       '空的：鞋子、神器；速度 140',
     ]);
-    expect(reasons(rows[2])).toEqual([
-      '關卡：深淵 102 層',
-      '隊伍：競技場防守、競技場進攻二',
-      '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 113，目標 120–170',
-    ]);
     expect(reasons(rows[3])).toEqual([
-      '隊伍：競技場防守',
+      '隊伍：競技場防守、競技場中速天秤',
       '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 102，目標 150',
     ]);
-    expect(reasons(rows[4])).toEqual(['隊伍：競技場進攻三', '還沒 Max（5 等）；裝備沒看過']);
+    expect(reasons(rows[2])).toEqual([
+      '關卡：深淵 102 層',
+      '隊伍：競技場防守',
+      '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 113，目標 120–170',
+    ]);
+    expect(reasons(rows[4])).toEqual(['還沒 Max（5 等）；裝備沒看過']);
   });
   test('fixture B：只改快照，斐妮補齊就不再出現，偶像第一', () => {
     const { rows } = rank(B);
-    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1176', 'c2128', 'c2024']);
+    expect(rows.map(r => r.code)).toEqual(['c1067', 'c2128', 'c1176', 'c2024']);
   });
   test('fixture B 換進 content/ 也過得了檢查（不用改其他檔）', () => {
     expect(validateContent({ ...input, snapshot: B }, iconAssets).problems).toEqual([]);

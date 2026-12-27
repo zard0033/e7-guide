@@ -782,8 +782,23 @@
       "plus": 0
     },
     "c7016": {
-      "lv": "5",
-      "plus": 0
+      "lv": "Max",
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 233,
+        "sets": [
+          "速度"
+        ]
+      }
     },
     "c1108": {
       "lv": "5",
@@ -798,8 +813,23 @@
       "plus": 0
     },
     "c1104": {
-      "lv": "1",
-      "plus": 0
+      "lv": "Max",
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 180,
+        "sets": [
+          "生命力"
+        ]
+      }
     },
     "c2181": {
       "lv": "Max",
