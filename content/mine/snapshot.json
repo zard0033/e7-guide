@@ -79,7 +79,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 139,
+        "spd": 136,
         "sets": [
           "反擊",
           "免疫"
@@ -244,7 +244,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 248,
+        "spd": 259,
         "sets": [
           "速度",
           "免疫"
@@ -693,7 +693,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 291,
+        "spd": 283,
         "sets": [
           "速度",
           "追擊"
@@ -791,7 +791,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 233,
+        "spd": 216,
         "sets": [
           "速度"
         ]
@@ -824,7 +824,8 @@
         "artifact": true,
         "spd": 180,
         "sets": [
-          "生命力"
+          "生命力",
+          "免疫"
         ]
       }
     },
@@ -841,7 +842,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 171,
+        "spd": 182,
         "sets": [
           "開戰",
           "免疫"

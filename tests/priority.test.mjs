@@ -62,10 +62,10 @@ describe('誰還有空格', () => {
     expect(rows.find(r => r.code === 'c5001').stages.length).toBeGreaterThan(0);
     expect(rows.find(r => r.code === 'c4035').stages.length).toBeGreaterThan(0);
   });
-  test('fixture A（PVE 主力在前）：偶像 → 斐妮 → 雪花（1 隊＋1 關、缺 6）→ 旁觀者和英（2 隊、缺 6）→ 暗伊賽麗亞（0 隊、缺 1）', () => {
+  test('fixture A（PVE 主力在前）：偶像 → 斐妮 → 雪花（1 隊＋1 關、缺 6）→ 旁觀者和英（1 隊、缺 6）→ 暗伊賽麗亞（0 隊、缺 1）', () => {
     const { rows } = rank(A);
     expect(rows.map(r => r.code)).toEqual(['c1067', 'c1170', 'c1176', 'c2128', 'c2024']);
-    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 3], [0, 2], [1, 6], [2, 6], [0, 1]]);
+    expect(rows.map(r => [r.teams.length, r.gaps])).toEqual([[0, 3], [0, 2], [1, 6], [1, 6], [0, 1]]);
   });
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
@@ -74,7 +74,7 @@ describe('誰還有空格', () => {
       '空的：鞋子、神器；速度 140',
     ]);
     expect(reasons(rows[3])).toEqual([
-      '隊伍：競技場防守、競技場中速天秤',
+      '隊伍：競技場防守',
       '空的：武器、頭盔、鎧甲、項鍊、戒指、鞋子；速度 102，目標 150',
     ]);
     expect(reasons(rows[2])).toEqual([
@@ -86,14 +86,14 @@ describe('誰還有空格', () => {
   });
   test('fixture B：只改快照，斐妮補齊就不再出現，偶像第一', () => {
     const { rows } = rank(B);
-    expect(rows.map(r => r.code)).toEqual(['c1067', 'c2128', 'c1176', 'c2024']);
+    expect(rows.map(r => r.code)).toEqual(['c1067', 'c1176', 'c2128', 'c2024']);
   });
   test('fixture B 換進 content/ 也過得了檢查（不用改其他檔）', () => {
     expect(validateContent({ ...input, snapshot: B }, iconAssets).problems).toEqual([]);
   });
   test('沒看過裝備又沒有已知缺口的不進排序，另外列出；Max 但裝備沒看的也一樣', () => {
     const { rows, unseen } = rank(A);
-    expect(unseen).toEqual(['c2185', 'c2080', 'c2181', 'c2188', 'c1073', 'c6037', 'c2062', 'c1168', 'c2019', 'c1153', 'c2103', 'c2165', 'c2126', 'c3124', 'c5110', 'c1087', 'c1079']);
+    expect(unseen).toEqual(['c2185', 'c2080', 'c2181', 'c1104', 'c2188', 'c6037', 'c1073', 'c1168', 'c2062', 'c2019', 'c1153', 'c2103', 'c2165', 'c2126', 'c3124', 'c5110', 'c1087', 'c1079']);
     expect(rows.some(r => unseen.includes(r.code))).toBe(false);
     const noGear = structuredClone(A);
     delete noGear.heroes.c1176.gear;
