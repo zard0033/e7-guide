@@ -264,7 +264,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 151,
+        "spd": 144,
         "sets": [
           "破滅",
           "貫穿"
@@ -507,7 +507,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 244,
+        "spd": 247,
         "sets": [
           "速度",
           "命中"
