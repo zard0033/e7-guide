@@ -11,11 +11,11 @@
 
 ### 誰先挑（12/28 查，建議，等 Eason 決定）
 
-玩家的主流做法是照優先順序一隻隻配（[巴哈](https://forum.gamer.com.tw/C.php?bsn=34880&snA=8800)）。純照順序會讓第一名拿走用不到的數值，所以加三條：
+1. 先排隊伍，再排隊裡的角色，前面的先拿好裝備（[巴哈](https://forum.gamer.com.tw/C.php?bsn=34880&snA=8800)；魔靈召喚的 [swlens](https://www.swlens.io/guides/rta-wizard) 也分核心、輔助、備用三層）。
+2. 會互搶的是同一種套裝，按套裝排順位（[Maid Cecilia](https://e7rtabot.com/blog/epic-seven-gear-optimizer-vs-fribbels)）。核爆隊的里安娜路西艾拉、執行官維德瑞、維德瑞都穿速度 4，要排先後；帕貝爾穿破滅，另外排。
+3. 每隻先定目標數值，達到就好，不必拘泥套裝（[韓國攻略](https://agubird.blogspot.com/2019/06/blog-post_71.html)，2020 年更新）。速度到線就不多花（[swlens](https://www.swlens.io/guides/arena-builder)，魔靈召喚）。
 
-1. 先排隊伍，再排隊裡的角色。
-2. 會互搶的是同一種套裝，按套裝排順位（[Maid Cecilia](https://e7rtabot.com/blog/epic-seven-gear-optimizer-vs-fribbels) 的做法）。核爆隊的里安娜路西艾拉、執行官維德瑞、維德瑞都穿速度 4，要排先後；帕貝爾穿破滅，另外排。
-3. 每隻到夠用線就停，剩的往下給；全隊過線後再往上加。
+沒有根據、不採用：「全隊過線後再從第一名往上加」「進步 5% 以上才換」。
 
 工具：E7-optimizer 的 Multi-Optimizer 一次配 2–4 隻，選定一隻後，其他人的清單會排除那幾件。
 
