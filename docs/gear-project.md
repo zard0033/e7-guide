@@ -13,7 +13,11 @@
 
 1. 先排隊伍，再排隊裡的角色，前面的先拿好裝備（[巴哈](https://forum.gamer.com.tw/C.php?bsn=34880&snA=8800)；魔靈召喚的 [swlens](https://www.swlens.io/guides/rta-wizard) 也分核心、輔助、備用三層）。
 2. 會互搶的是同一種套裝，按套裝排順位（[Maid Cecilia](https://e7rtabot.com/blog/epic-seven-gear-optimizer-vs-fribbels)）。核爆隊的里安娜路西艾拉、執行官維德瑞、維德瑞都穿速度 4，要排先後；帕貝爾穿破滅，另外排。
-3. 每隻先定目標數值，達到就好，不必拘泥套裝（[韓國攻略](https://agubird.blogspot.com/2019/06/blog-post_71.html)，2020 年更新）。速度到線就不多花（[swlens](https://www.swlens.io/guides/arena-builder)，魔靈召喚）。
+3. 每隻先定目標數值，達到就好，不必拘泥套裝（[韓國攻略](https://agubird.blogspot.com/2019/06/blog-post_71.html)，2020 年更新）。
+4. 速度要不要追，看角色（Eason 12/28 提出，實戰速度出自 [e7rtabot](https://e7rtabot.com/stats/rhianna-and-luciella)）：
+   - 越快越好：里安娜路西艾拉，速度會轉成命中和暴傷（[epic7tools](https://epic7tools.dev/heroes/rhianna-and-luciella/)），玩家中位 313。
+   - 不要求：司令官帕貝爾，隊友暴擊會幫忙拉行動條（[epic7tools](https://epic7tools.dev/heroes/commander-pavel/)），[玩家中位 144](https://e7rtabot.com/stats/commander-pavel)。
+   - 其他角色逐隻查過再歸類，不套同一條規則。
 
 沒有根據、不採用：「全隊過線後再從第一名往上加」「進步 5% 以上才換」。
 
