@@ -5,7 +5,7 @@ description: 代操第七史詩（Steam 版）：練角、換裝、刷關、領�
 
 # 代操第七史詩
 
-工具在 `D:\Personal\Games\E7-bot`（沒有 git，只在桌機）。座標、已存流程、樣板看同資料夾的 `coords.md`。帳號資源與養成名單看 `docs/gear-project.md`。
+工具在 `D:\Personal\Games\E7-bot`（私人 repo `zard0033/e7-bot`；`runtime/` 的截圖不進 git）。座標、已存流程、樣板看同資料夾的 `coords.md`。帳號資源與養成名單看 `docs/gear-project.md`。
 
 ## 動手前
 
