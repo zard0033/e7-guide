@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "progress": {
     "主線": {
       "now": "EP6 第 9 章",
@@ -914,16 +914,29 @@
       "plus": 0
     },
     "c1162": {
-      "lv": null,
-      "plus": null
+      "lv": "Max",
+      "plus": 4
     },
     "c2127": {
       "lv": null,
       "plus": null
     },
     "c2012": {
-      "lv": null,
-      "plus": null
+      "lv": "Max",
+      "plus": 4,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": false,
+        "spd": 153,
+        "sets": ["速度", "生命力"]
+      }
     },
     "c2001": {
       "lv": "Max",
