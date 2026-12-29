@@ -915,7 +915,20 @@
     },
     "c1162": {
       "lv": "Max",
-      "plus": 4
+      "plus": 4,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": false,
+        "spd": 212,
+        "sets": ["速度", "免疫"]
+      }
     },
     "c2127": {
       "lv": null,
