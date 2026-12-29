@@ -925,7 +925,7 @@
           "ring": true,
           "boots": true
         },
-        "artifact": false,
+        "artifact": true,
         "spd": 212,
         "sets": ["速度", "免疫"]
       }
