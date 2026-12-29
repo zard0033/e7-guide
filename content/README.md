@@ -55,7 +55,7 @@
 
 ## 章節：`chapters/<id>.json`
 
-`site.json` 的 `chapters` 決定順序。網站有 14 章（含名詞對照）；`build/source.html` 有 15 章，順序在 `legacy.json`。
+`site.json` 的 `chapters` 決定順序。網站有 15 章（含名詞對照）；`build/source.html` 有 15 章，順序在 `legacy.json`。
 
 | 欄位 | 型別 | 說明 |
 | --- | --- | --- |

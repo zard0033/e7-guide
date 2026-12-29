@@ -12,6 +12,7 @@
 // 做法：把舊的 HTML 樣板（tools/e7blocks.py 的 Renderer、build/render.js、build/plan.js）照抄成一棵小節點樹，
 // 再用一支 textLines 照 app.js:69-74 的規則走一遍。只有影響文字與換行的部分要對：標籤、class、文字；圖片沒有文字，省略。
 import { farm, matrixRows, modeMatrix, officialTop } from '../content/derived.ts';
+import { srcName } from '../content/srcName.ts';
 import { parseTree, type Node as InlineNode } from '../content/inline.ts';
 import { strip } from '../content/py.ts';
 import type { Article, Block, Cell, Chapter, Entry, StageRow, StagesItem } from '../content/schema.ts';
@@ -376,7 +377,7 @@ const TIER_INFO = {
 } as const;
 
 /** plan.js:7-9 */
-const srcLink = (id: string, label = '出處') => h('a', 'src-link', /^https?:/.test(id) ? 'epic7tools' : label);
+const srcLink = (id: string, label = '出處') => h('a', 'src-link', /^https?:/.test(id) ? srcName(id) : label);
 
 function planDocs(c: Ctx): CorpusDoc[] {
   const P = c.data.plan;
