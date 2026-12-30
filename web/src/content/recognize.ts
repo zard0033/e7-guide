@@ -1,13 +1,13 @@
 // 從遊戲截圖認出圓形頭像是哪些角色（ch-matchup 的「貼截圖」），純函式，有單元測試（tests/recognize.test.mjs）。
 // 做法：遊戲的隊伍頭像下緣都有同一排覺醒六星，先用那排星星找頭像的位置和半徑，再拿站上的小頭像比對是誰。
 // 截圖大小、裁切範圍都不固定，所以半徑也要一起找；同一張截圖的隊伍頭像一樣大。
-import type { Mode } from './matchup.ts';
+import { FOES, type Mode } from './matchup.ts';
 
 export interface Pixels { data: ArrayLike<number>; width: number; height: number }
 /** code 空白＝有這個頭像但認不出是誰 */
 export interface Face { code: string; score: number; x: number; y: number; r: number }
 /** 一隊；mode：菱形站位三隻是騎士團戰，排成一列四隻是競技場 */
-export interface Team { mode: Mode; codes: string[]; /** 有頭像但認不出來的有幾隻 */ unknown: number }
+export interface Team { mode: Mode; codes: string[]; /** 這隊還缺幾隻：認不出來、被裁掉或被遮住的 */ unknown: number }
 
 const FINE = 24;
 /** 認人的門檻：實測認對的在 0.9 以上；認錯過的最高 0.86，寧可說認不出來 */
@@ -255,15 +255,19 @@ export function teamsOf(faces: readonly Face[]): Team[] {
     const flat = Math.max(...g.map(a => a.y)) - Math.min(...g.map(a => a.y)) < g[0]!.r;
     const half = Math.ceil(g.length / 2);
     return (g.length > 4 ? [g.slice(0, half), g.slice(half)] : [g]).map(t => ({ t, flat, x: mean(t.map(a => a.x)), y: mean(t.map(a => a.y)), r: g[0]!.r }));
-  }).filter(g => g.t.length > 1 && g.t.some(f => f.code));
+  });
+  // 騎士團戰的隊少掉一隻時，剩兩隻可能剛好一樣高；同一張圖有別隊是菱形，就整張當騎士團戰
+  const gvg = rows.some(g => !g.flat && g.t.length > 1);
   return rows
     // 配置攻擊隊的畫面左邊是自己的隊、右邊是對手，相隔約 10 個半徑；據點頁的兩回合只隔 7 個
-    .filter(g => g.flat || !rows.some(o => !o.flat && Math.abs(o.y - g.y) < g.r * 2 && o.x - g.x > g.r * 8.5))
+    .filter(g => g.flat || !rows.some(o => Math.abs(o.y - g.y) < g.r * 2 && o.x - g.x > g.r * 8.5))
+    .filter(g => g.t.length > 1 && g.t.some(f => f.code)) // 要在排除自己的隊之後：對手整隊認不出時，不能改拿自己的隊
     .sort((a, b) => (Math.abs(a.y - b.y) > a.r ? a.y - b.y : a.x - b.x))
     .map(({ t, flat }) => {
+      const mode: Mode = flat && !gvg ? 'arena' : 'gvg';
       const codes = [...new Set(t.map(f => f.code).filter(Boolean))];
       // 一排頭像相鄰約 2.2 個半徑，用頭尾距離算這排有幾格
       const size = flat ? Math.max(t.length, Math.round((t.at(-1)!.x - t[0]!.x) / (t[0]!.r * 2.2)) + 1) : t.length;
-      return { mode: flat ? 'arena' : 'gvg', codes, unknown: size - codes.length };
+      return { mode, codes, unknown: Math.max(size, FOES[mode]) - codes.length };
     });
 }

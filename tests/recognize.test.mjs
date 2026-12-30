@@ -23,6 +23,14 @@ describe('分隊', () => {
     expect(teamsOf([...diamond(0, 20, 'A', 'B', 'C'), ...diamond(68, 20, 'D', 'E', 'F')])).toHaveLength(2);
     expect(teamsOf([...diamond(0, 20, 'A', 'B', 'C'), ...diamond(100, 20, 'D', 'E', 'F')]).map(t => t.codes)).toEqual([['D', 'F', 'E']]);
   });
+  test('少掉頭尾或最上面那隻，也算出缺幾隻，模式不變', () => {
+    expect(teamsOf([at('A', 0, 0), at('B', 22, 0), at('C', 44, 0)])).toEqual([{ mode: 'arena', codes: ['A', 'B', 'C'], unknown: 1 }]);
+    const two = [at('A', 0, 20), at('B', 23, 20)];
+    expect(teamsOf([...two, ...diamond(0, 90, 'D', 'E', 'F')])[0]).toEqual({ mode: 'gvg', codes: ['A', 'B'], unknown: 1 });
+  });
+  test('對手整隊認不出來時，不會改拿左邊自己的隊', () => {
+    expect(teamsOf([...diamond(0, 20, 'A', 'B', 'C'), ...diamond(100, 20, '', '', '')])).toEqual([]);
+  });
   test('單獨一個頭像、或整排都認不出來，不算一隊', () => {
     expect(teamsOf([at('A', 0, 0)])).toEqual([]);
     expect(teamsOf(diamond(0, 0, '', '', ''))).toEqual([]);

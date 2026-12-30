@@ -30,6 +30,25 @@ test('A19 Ctrl+V 貼上競技場截圖：切到競技場、四隻都選好', asy
   expect(await picked(page)).toEqual(['組長亞露嘉', '雪花', '賽姬', '光之瑞兒']);
 });
 
+test('A19 缺的那隻有提示，補選後提示消失', async ({ page }) => {
+  await ready(page);
+  // 把第一排最左邊的頭像蓋掉
+  const b64 = fs.readFileSync(shot('shot-arena.webp')).toString('base64');
+  const png = await page.evaluate(async src => {
+    const img = await createImageBitmap(await (await fetch(`data:image/webp;base64,${src}`)).blob());
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0); x.fillRect(0, 0, 68, 75);
+    return c.toDataURL('image/png').split(',')[1];
+  }, b64);
+  await page.setInputFiles('[data-matchup-shot]', { name: 'a.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  await expect(page.locator('.mu-shot [role=status]')).toContainText('有 1 隻認不出來', { timeout: 20_000 });
+  await page.fill('.mu > .mu-picker .mu-q', '組長亞露嘉');
+  await page.locator('.mu > .mu-picker .mu-tile').first().click();
+  await expect(page.locator('.mu-shot [role=status]')).not.toContainText('認不出來');
+});
+
 test('A19 圖裡沒有隊伍頭像時說明要截哪個畫面，原本選的不動', async ({ page }) => {
   await ready(page);
   await page.locator('.mu > .mu-picker .mu-tile').first().click();

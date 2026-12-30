@@ -235,10 +235,10 @@ function Picker({ label, common, max, on, onPick, children }: {
   );
 }
 
-const SHOT_FAIL = '這張圖找不到對手的圓形頭像。騎士團戰截「配置攻擊隊」或據點頁，競技場截「交戰對手」或「戰鬥紀錄」。';
+const SHOT_FAIL = '這張圖找不到對手的圓形頭像。騎士團戰截「配置攻擊隊」或據點頁，競技場截「交戰對手」或「戰鬥紀錄」，只截遊戲畫面。';
 
 /** 貼截圖選對手：Ctrl+V 或選圖片。圖片只在瀏覽器裡處理，不會上傳 */
-function Shot({ onTeam }: { onTeam(t: Team): void }) {
+function Shot({ mode, foes, onTeam }: { mode: Mode; foes: readonly string[]; onTeam(t: Team): void }) {
   const [state, setState] = useState<{ busy?: boolean; error?: string; teams?: readonly Team[]; at?: number }>({});
   const file = useRef<HTMLInputElement>(null);
   const turn = useRef(0);
@@ -259,6 +259,8 @@ function Shot({ onTeam }: { onTeam(t: Team): void }) {
   latest.current = read;
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
+      // 在輸入框貼文字（剪貼簿可能同時帶圖）照常貼上
+      if (e.target instanceof HTMLInputElement && e.clipboardData?.getData('text/plain')) return;
       const img = [...(e.clipboardData?.files ?? [])].find(f => f.type.startsWith('image/'));
       if (img) { e.preventDefault(); void latest.current(img); }
     };
@@ -266,7 +268,9 @@ function Shot({ onTeam }: { onTeam(t: Team): void }) {
     return () => { turn.current++; document.removeEventListener('paste', onPaste); };
   }, []);
   const { teams, at = 0 } = state;
-  const missing = teams?.[at]?.unknown ?? 0;
+  const now = teams?.[at];
+  // 補選之後跟著變少；重選或換模式就不再提
+  const missing = now?.mode === mode && foes.length ? Math.min(now.unknown, FOES[mode] - foes.length) : 0;
   return (
     <div className="mu-shot">
       <button type="button" className="mu-btn" disabled={state.busy} onClick={() => file.current?.click()}><ImagePlus aria-hidden="true" />{state.busy ? '辨識中' : '用截圖選對手'}</button>
@@ -305,7 +309,7 @@ function Matchup() {
         {MODES.map(([m, label]) => <button key={m} type="button" className="mu-btn" aria-pressed={mode === m} data-matchup-mode={m} onClick={() => put({ mode: m })}>{label}</button>)}
       </div>
 
-      <Shot onTeam={t => put({ mode: t.mode, foes: { ...kept.foes, [t.mode]: t.codes.slice(0, FOES[t.mode]) } })} />
+      <Shot mode={mode} foes={foes} onTeam={t => put({ mode: t.mode, foes: { ...kept.foes, [t.mode]: t.codes.slice(0, FOES[t.mode]) } })} />
 
       <div className="mu-foes">
         <ol aria-label="對面的角色">
