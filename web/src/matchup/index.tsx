@@ -1,12 +1,14 @@
 // 選對手配陣容（ch-matchup）：選對面的角色，給你現在排得出來的隊和每隻對手的處理方式。
 // 規則在 content/matchup.ts（純函式）；這裡只管選人和畫面。練沒練好看進度快照，有沒有再加上「我的角色」的勾選。
 // 選好的人留在模組變數：換頁看配裝再回來還在，重新整理就清空（不寫 localStorage）。
-import { X } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
-import { DATA, HERO, bigAvatarSrc } from '@/content/load.ts';
+import { ImagePlus, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ATTRS } from '@/content/derived.ts';
+import { ATTR_NAME, DATA, HERO, bigAvatarSrc } from '@/content/load.ts';
 import {
   FOES, arenaPick, commonAnswers, commonFoes, gvgPick, readyHeroes, type ArenaRule, type Attack, type Mode, type Readiness,
 } from '@/content/matchup.ts';
+import type { Team } from '@/content/recognize.ts';
 import type { Teams } from '@/content/schema.ts';
 import { Html } from '@/blocks/Html.tsx';
 import type { MountModule } from '@/shell/mounts.ts';
@@ -15,6 +17,7 @@ import { WALL } from '@/steps/roster/copy.ts';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Avatar, Emph, HeroLink, NameTag } from '@/ui/hero.tsx';
+import { readTeams } from './shot.ts';
 import './matchup.css';
 
 const M = DATA.matchups;
@@ -210,16 +213,76 @@ function Picker({ label, common, max, on, onPick, children }: {
   label: string; common: readonly string[]; max: number; on: readonly string[]; onPick(code: string): void; children?: ReactNode;
 }) {
   const [q, setQ] = useState('');
+  const [attr, setAttr] = useState('');
   const key = q.trim().toLowerCase();
-  const found = key ? WALL.filter(h => h.key.includes(key)).map(h => h.code) : common;
+  const found = key ? WALL.filter(h => h.key.includes(key)).map(h => h.code)
+    : attr ? WALL.filter(h => HERO.get(h.code)?.attr === attr).map(h => h.code)
+    : common;
   return (
     <div className="mu-picker">
       <input className="mu-q" type="search" value={q} placeholder="找角色，名字或暱稱都可以" aria-label={label} autoComplete="off" spellCheck={false}
         onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQ(''); }} />
       {children}
+      {!key && (
+        <div className="mu-seg" role="group" aria-label="列出哪些角色">
+          {['', ...ATTRS].map(a => <button key={a} type="button" className="mu-btn" aria-pressed={attr === a} data-matchup-attr={a || 'common'} onClick={() => setAttr(a)}>{a ? ATTR_NAME[a] : '常見'}</button>)}
+        </div>
+      )}
       {found.length
-        ? <Grid codes={found.slice(0, 40)} on={new Set(on)} disabled={on.length >= max} onPick={c => { onPick(c); setQ(''); }} />
+        ? <Grid codes={found} on={new Set(on)} disabled={on.length >= max} onPick={c => { onPick(c); setQ(''); }} />
         : <p className="mu-basis">找不到符合的角色。</p>}
+    </div>
+  );
+}
+
+const SHOT_FAIL = '這張圖找不到對手的圓形頭像。騎士團戰截「配置攻擊隊」或據點頁，競技場截「交戰對手」或「戰鬥紀錄」。';
+
+/** 貼截圖選對手：Ctrl+V 或選圖片。圖片只在瀏覽器裡處理，不會上傳 */
+function Shot({ onTeam }: { onTeam(t: Team): void }) {
+  const [state, setState] = useState<{ busy?: boolean; error?: string; teams?: readonly Team[]; at?: number }>({});
+  const file = useRef<HTMLInputElement>(null);
+  const turn = useRef(0);
+  const pick = (teams: readonly Team[], at: number) => { setState({ teams, at }); onTeam(teams[at]!); };
+  const read = async (img: Blob) => {
+    const mine = ++turn.current;
+    setState({ busy: true });
+    try {
+      const teams = await readTeams(img);
+      if (mine !== turn.current) return;
+      if (teams.length) pick(teams, 0); else setState({ error: SHOT_FAIL });
+    } catch (e) {
+      console.error(e);
+      if (mine === turn.current) setState({ error: '這張圖讀不進來，換一張或重新整理再試。' });
+    }
+  };
+  const latest = useRef(read);
+  latest.current = read;
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const img = [...(e.clipboardData?.files ?? [])].find(f => f.type.startsWith('image/'));
+      if (img) { e.preventDefault(); void latest.current(img); }
+    };
+    document.addEventListener('paste', onPaste);
+    return () => { turn.current++; document.removeEventListener('paste', onPaste); };
+  }, []);
+  const { teams, at = 0 } = state;
+  const missing = teams?.[at]?.unknown ?? 0;
+  return (
+    <div className="mu-shot">
+      <button type="button" className="mu-btn" disabled={state.busy} onClick={() => file.current?.click()}><ImagePlus aria-hidden="true" />{state.busy ? '辨識中' : '用截圖選對手'}</button>
+      <input ref={file} type="file" accept="image/*" hidden data-matchup-shot="" onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void read(f); }} />
+      <p className="mu-basis" role="status">
+        {state.error ?? (missing ? `有 ${missing} 隻認不出來，請在下面補選。` : teams ? '' : '也可以直接按 Ctrl+V 貼上截圖。')}
+      </p>
+      {teams && teams.length > 1 && (
+        <div className="mu-shot-teams" role="group" aria-label="截圖裡的隊伍">
+          {teams.map((t, i) => (
+            <button key={i} type="button" className="mu-btn" aria-pressed={i === at} aria-label={names(t.codes)} data-matchup-team="" onClick={() => pick(teams, i)}>
+              {t.codes.map(c => <Avatar key={c} code={c} size={32} />)}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -227,7 +290,7 @@ function Picker({ label, common, max, on, onPick, children }: {
 function Matchup() {
   const [s, setS] = useState(kept);
   const { owned } = useRoster();
-  const put = (p: Partial<Picked>) => { kept = { ...s, ...p }; setS(kept); };
+  const put = (p: Partial<Picked>) => { kept = { ...kept, ...p }; setS(kept); };
   const { mode, out } = s;
   const foes = s.foes[mode];
   const max = FOES[mode];
@@ -241,6 +304,8 @@ function Matchup() {
       <div className="mu-seg" role="group" aria-label="模式">
         {MODES.map(([m, label]) => <button key={m} type="button" className="mu-btn" aria-pressed={mode === m} data-matchup-mode={m} onClick={() => put({ mode: m })}>{label}</button>)}
       </div>
+
+      <Shot onTeam={t => put({ mode: t.mode, foes: { ...kept.foes, [t.mode]: t.codes.slice(0, FOES[t.mode]) } })} />
 
       <div className="mu-foes">
         <ol aria-label="對面的角色">

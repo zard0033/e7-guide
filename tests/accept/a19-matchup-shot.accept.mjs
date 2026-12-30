@@ -1,0 +1,48 @@
+// A19 選對手配陣容：貼截圖自動選對手（web/src/matchup/、web/src/content/recognize.ts）
+import fs from 'node:fs';
+import path from 'node:path';
+import { expect, test } from '@playwright/test';
+import { ROOT, open } from './helpers.mjs';
+
+const shot = n => path.join(ROOT, 'tests', 'fixtures', n);
+const picked = page => page.locator('.mu-foes button.mu-foe .mu-tile-name').allInnerTexts();
+const ready = async page => { await open(page, '#ch-matchup'); await page.locator('.mu-shot').waitFor(); };
+
+test('A19 騎士團戰截圖：選好第一隊，點另一隊會換', async ({ page }) => {
+  await ready(page);
+  await page.setInputFiles('[data-matchup-shot]', shot('shot-gvg.webp'));
+  await expect(page.locator('[data-matchup-team]')).toHaveCount(2, { timeout: 20_000 });
+  expect((await picked(page)).sort()).toEqual(['保健室老師律荷', '執行官維德瑞', '艾絲黛'].sort());
+  await page.locator('[data-matchup-team]').nth(1).click();
+  expect((await picked(page)).sort()).toEqual(['天秤之主', '卡威利', '鎮魂的羅安納'].sort());
+  await expect(page.locator('.mu-result')).toBeVisible();
+});
+
+test('A19 Ctrl+V 貼上競技場截圖：切到競技場、四隻都選好', async ({ page }) => {
+  await ready(page);
+  await page.evaluate(b64 => {
+    const d = new DataTransfer();
+    d.items.add(new File([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], 'a.webp', { type: 'image/webp' }));
+    document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true }));
+  }, fs.readFileSync(shot('shot-arena.webp')).toString('base64'));
+  await expect(page.locator('[data-matchup-team]')).toHaveCount(3, { timeout: 20_000 });
+  await expect(page.locator('[data-matchup-mode=arena]')).toHaveAttribute('aria-pressed', 'true');
+  expect(await picked(page)).toEqual(['組長亞露嘉', '雪花', '賽姬', '光之瑞兒']);
+});
+
+test('A19 圖裡沒有隊伍頭像時說明要截哪個畫面，原本選的不動', async ({ page }) => {
+  await ready(page);
+  await page.locator('.mu > .mu-picker .mu-tile').first().click();
+  const before = await picked(page);
+  await page.setInputFiles('[data-matchup-shot]', path.join(ROOT, 'web/public/assets/icons/w112/c1007.webp'));
+  await expect(page.locator('.mu-shot [role=status]')).toContainText('配置攻擊隊', { timeout: 20_000 });
+  expect(await picked(page)).toEqual(before);
+});
+
+test('A19 不打字也能照屬性列出全部角色', async ({ page }) => {
+  await ready(page);
+  await page.locator('.mu > .mu-picker [data-matchup-attr=aether]').click();
+  await expect(page.locator('.mu > .mu-picker .mu-tile', { hasText: '賽姬' })).toBeVisible();
+  await page.locator('.mu > .mu-picker [data-matchup-attr=fire]').click();
+  expect(await page.locator('.mu > .mu-picker .mu-tile').count()).toBeGreaterThan(40);
+});

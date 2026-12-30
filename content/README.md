@@ -358,6 +358,7 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 - 下面這些圖不在 `icons.json`，由規則找檔：
   - 神器：`arts/<artifact_code>.webp`，名字用 `official/artlist_zh-TW.json` 對（`build/build.py:198-206`）。
   - 小頭像：`webp/<角色代碼>.webp`。
+  - 截圖辨識的補充頭像：`face/<角色代碼>.webp`，從遊戲截圖裁的，只有辨識用，不顯示。
   - 大頭像：`w112/<角色代碼>.webp`，陣容成員和配裝角色都要有（`build/build.py:72-76`）。
 
 ## id 與連結

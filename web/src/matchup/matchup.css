@@ -5,13 +5,20 @@
 .mu h3 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; color: var(--ink); }
 .mu h4 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
 
-.mu-seg { display: flex; gap: 8px; }
+.mu-seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .mu-btn {
   justify-self: start; height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--control-bg); color: var(--ink);
   cursor: pointer; font-size: 15px; font-weight: 700; white-space: nowrap;
 }
 .mu-btn[aria-pressed="true"] { background: var(--gold-tint); color: var(--gold-ink); border-color: var(--gold-edge); }
 .mu-btn:active, .mu-tile:active .mu-tile-av, .mu-foe:active .mu-tile-av { scale: 0.97; }
+
+.mu-shot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.mu-shot > .mu-btn { display: inline-flex; align-items: center; gap: 8px; }
+.mu-shot svg { width: 18px; height: 18px; }
+.mu-shot-teams { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.mu-shot-teams .mu-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; }
+.mu-shot-teams .av { width: 32px; height: 32px; border-radius: 50%; }
 
 /* 對手格位 */
 .mu-foes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
