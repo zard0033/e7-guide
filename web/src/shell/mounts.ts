@@ -22,7 +22,7 @@ export interface MountModule {
    * 包含那一章的條目（例如 my-teams、roster；可以用 web/src/guide 的 <Article>）與 #team-…、#gear-… 這些元素。
    */
   steps?: Partial<Record<StepId, ComponentType>>;
-  /** 攻略模式的章節內容。殼畫章節標題與開頭說明，元件畫在後面（養成順序 ch-plan 的 plan-* 條目） */
+  /** 攻略模式的章節內容。殼畫章節標題與開頭說明，元件畫在開頭說明後面、條目前面（養成順序 ch-plan、選對手 ch-matchup） */
   chapters?: Record<string, ComponentType>;
   /** 搜尋面板。殼負責頂列的搜尋鈕與「/」快捷鍵（輸入中不搶鍵），面板開關由殼管 */
   search?: ComponentType<SearchMountProps>;
@@ -32,7 +32,7 @@ export interface MountModule {
   home?: ComponentType;
 }
 
-const found = import.meta.glob<MountModule>(['../steps/*/index.tsx', '../plan/index.tsx', '../search/index.tsx', '../home/index.tsx'], { eager: true, import: 'mount' });
+const found = import.meta.glob<MountModule>(['../steps/*/index.tsx', '../plan/index.tsx', '../matchup/index.tsx', '../search/index.tsx', '../home/index.tsx'], { eager: true, import: 'mount' });
 
 const mods = Object.values(found);
 const searches = mods.flatMap(m => (m.search ? [m.search] : []));

@@ -22,6 +22,8 @@ export function loadContent() {
     derived: readJson('derived.json'),
     icons: readJson('icons.json'),
     teams: readJson('mine/teams.json'),
+    matchups: readJson('matchups.json'),
+    counters: readJson('mine/counters.json'),
     gear: readJson('mine/gear.json'),
     plan: readJson('mine/plan.json'),
     snapshot: readJson('mine/snapshot.json'),

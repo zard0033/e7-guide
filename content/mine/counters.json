@@ -1,0 +1,267 @@
+{
+  "arena": {
+    "rules": [
+      {
+        "foes": ["c2071"],
+        "why": "先換對手，還沒找到打得贏的隊。不要用全體攻擊，會幫她累積鬥志，用核爆隊打輸過。"
+      },
+      {
+        "foes": ["c2188"],
+        "team": "team-arena-a3",
+        "why": "她被打就反擊，魔勒在場時雙方都不能反擊。核爆隊固定的三隻都是光、暗，被她剋。",
+        "guess": true
+      },
+      {
+        "foes": ["c5002"],
+        "team": "team-arena-a2",
+        "swap": ["c6024", "c2188"],
+        "why": "賽姬在場時雙方拉條都無效，擋掉她的拉條。",
+        "guess": true
+      },
+      {
+        "foes": ["c2186"],
+        "team": "team-arena-a2",
+        "swap": ["c6024", "c2062"],
+        "why": "罪戾的安潔莉卡讓敵人不能復活。"
+      },
+      {
+        "foes": ["c6005"],
+        "team": "team-arena-a1",
+        "why": "里安娜路西艾拉的大招無視傷害分攤。"
+      },
+      {
+        "foes": ["c2181"],
+        "team": "team-arena-a1",
+        "swap": ["c1007", "c1073"],
+        "why": "卡威利延長他的大招冷卻。"
+      },
+      {
+        "foes": ["c6024", "c1183"],
+        "team": "team-arena-a1",
+        "swap": ["c2007", "c1104"],
+        "why": "魔勒在場時她們不能反擊。這隊沒有人靠反擊，不會連累自己。"
+      },
+      {
+        "foes": ["c1104"],
+        "team": "team-arena-a1",
+        "why": "他在場時反擊隊會失效。"
+      },
+      {
+        "foes": [],
+        "team": "team-arena-a2",
+        "why": "對面沒有要特別處理的角色，用平常這隊。"
+      }
+    ],
+    "records": [
+      {
+        "foes": ["c1183", "c2181", "c6005", "c6024"],
+        "mine": ["c2185", "c2080", "c1007", "c1104"],
+        "note": "一場打贏的紀錄"
+      },
+      {
+        "foes": ["c6005", "c2188", "c2185", "c5069"],
+        "mine": ["c6037", "c1176", "c1168", "c2188"],
+        "note": "一場打贏的紀錄"
+      }
+    ]
+  },
+  "notes": [
+    {
+      "code": "c2181",
+      "does": "開大招變身 3 回合：能力翻倍、補滿血，全場的強化和弱化都上不去。沒變身時，拉條、推條對他無效。",
+      "answer": "趁他變身前打倒，或延長他的大招冷卻。變身期間別指望上弱化。",
+      "use": ["c1073"],
+      "src": "https://epic7tools.dev/heroes/notos/"
+    },
+    {
+      "code": "c2185",
+      "does": "速度很快，換位時會多動一回合。大招打全體、無視傷害分攤，還解掉 2 個強化。",
+      "answer": "替隊友擋第一輪，再趁她出完手反打。分攤傷害的騎士擋不住她的大招。",
+      "use": ["c2001"],
+      "src": "https://epic7tools.dev/heroes/rhianna-and-luciella/"
+    },
+    {
+      "code": "c2186",
+      "does": "開場免疫弱化。隊友倒下時，她讓隊友復活 2 回合，這段時間打不到也上不了狀態。",
+      "answer": "帶禁止復活的，或打死就不能復活的，再處理她本人。",
+      "use": ["c2062", "c2012", "c2128"],
+      "src": "https://epic7tools.dev/heroes/lisette/",
+      "guess": true
+    },
+    {
+      "code": "c1168",
+      "does": "解掉單體全部強化、壓低行動條，再多動一回合。打全體貫穿防禦，放完自己暈 1 回合。",
+      "answer": "別把關鍵強化全壓在一隻身上。她放完全體攻擊那回合是反打的時機。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/rinak/",
+      "guess": true
+    },
+    {
+      "code": "c2007",
+      "does": "打全體。倒下會復活，復活後馬上能再放一次大招，閃避還多 70%。",
+      "answer": "帶禁止復活的，讓他站不起來。",
+      "use": ["c2024", "c2062"],
+      "src": "https://epic7tools.dev/heroes/arbiter-vildred/"
+    },
+    {
+      "code": "c5069",
+      "does": "隊伍靈魂滿 10 就一直拉條。大招解掉全體 2 個強化，還可能封鎖、沉默，再追加全體傷害。",
+      "answer": "搶在他前面行動。騎士團戰有現成的進攻四。",
+      "use": ["c1153", "c2012", "c2001"],
+      "src": "https://epic7tools.dev/heroes/aubade-ludwig/"
+    },
+    {
+      "code": "c1183",
+      "does": "替隊友分攤傷害。隊友一次掉 20% 以上生命，她就解掉自己的弱化並反擊。",
+      "answer": "禁止反擊，或用無視傷害分攤的攻擊。",
+      "use": ["c1104", "c2185", "c2080"],
+      "src": "https://epic7tools.dev/heroes/estelle/"
+    },
+    {
+      "code": "c6005",
+      "does": "隊友受到的傷害有 70% 轉給最前排，最前排第一次被打死會撐住。你拉條，她跟著拿一半。",
+      "answer": "用無視傷害分攤的攻擊。少帶靠拉條接力的隊。",
+      "use": ["c2185", "c2080", "c2012"],
+      "src": "https://epic7tools.dev/heroes/lady-of-the-scales/"
+    },
+    {
+      "code": "c2001",
+      "does": "開場 5 回合上不了弱化，倒下會滿血復活。封印單體，並把目標的最大生命砍半。",
+      "answer": "帶禁止復活的，或打死就不能復活的。",
+      "use": ["c2062", "c2128", "c2012"],
+      "src": "https://epic7tools.dev/heroes/genesis-ras/"
+    },
+    {
+      "code": "c1176",
+      "does": "全隊閃避多 30%，隊友閃掉攻擊她就反擊。大招解掉你全隊強化、降命中。",
+      "answer": "禁止反擊。閃避高，靠單發大招容易落空。",
+      "use": ["c1104"],
+      "src": "https://epic7tools.dev/heroes/setsuka/",
+      "guess": true
+    },
+    {
+      "code": "c1172",
+      "does": "有 4 點靈魂就花掉，擋下一次技能傷害。被打會拉全隊行動條，大招解掉你全體強化。",
+      "answer": "多段、多人出手，先把她的靈魂耗掉，再放大招。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/frieren/",
+      "guess": true
+    },
+    {
+      "code": "c6024",
+      "does": "自己的反擊機率加倍，反擊時最前排會一起打。",
+      "answer": "禁止反擊，她就少掉大半輸出。",
+      "use": ["c1104"],
+      "src": "https://epic7tools.dev/heroes/monarch-of-the-sword-iseria/"
+    },
+    {
+      "code": "c2131",
+      "does": "每個隊友回合開始解 1 個弱化並補血。大招復活隊友，再給生命和速度翻倍 3 回合。",
+      "answer": "優先打倒她，或帶禁止復活的。",
+      "use": ["c2062", "c2024"],
+      "src": "https://epic7tools.dev/heroes/school-nurse-yulha/",
+      "guess": true
+    },
+    {
+      "code": "c5147",
+      "does": "把你最前排的角色拘留 3 回合，效果抗性擋不住。自己有護盾和隱身 2 回合。",
+      "answer": "最前排別放整隊都靠他的角色。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/eye-of-the-abyss-fumyr/",
+      "guess": true
+    },
+    {
+      "code": "c1153",
+      "does": "其他人的速度最高只到她的 90%。會讓你不能上強化、不能反擊。",
+      "answer": "別靠搶先手，帶不吃速度的隊。靠反擊的隊也會被她關掉。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/harsetti/",
+      "guess": true
+    },
+    {
+      "code": "c7016",
+      "does": "攻擊貫穿防禦。有隊友倒下後，會用同樣的方式打對方全體，還能解 2 個弱化。",
+      "answer": "先打倒她，再清其他人，免得她開始打全體。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/bunny-girl-mafia-yufine/",
+      "guess": true
+    },
+    {
+      "code": "c1133",
+      "does": "開場就拉條 30%。單體攻擊貫穿全部防禦、解 2 個強化，還會沉默。",
+      "answer": "別把輸出全壓在一隻身上。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/zio/",
+      "guess": true
+    },
+    {
+      "code": "c1073",
+      "does": "被打時花資源抵掉技能傷害。解掉單體 2 個強化後，把技能冷卻加到滿。",
+      "answer": "先用小技能和多段攻擊耗掉他的抵擋，再放大招。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/kawerik/",
+      "guess": true
+    },
+    {
+      "code": "c2188",
+      "does": "雙方都不能拉條。大招解掉你全體強化、補滿自己的血，變身 4 回合，被打就反擊。",
+      "answer": "變身前打倒她，或帶魔勒讓她不能反擊。做法見<a href=\"#vs-psyche\">打賽姬防守</a>。",
+      "use": ["c1104"],
+      "src": "https://epic7tools.dev/heroes/psyche/"
+    },
+    {
+      "code": "c2148",
+      "does": "封印一隻，再詛咒其他人；被詛咒的會分到隊友所受傷害的 60%。",
+      "answer": "優先打倒她。她倒下時，對面全隊下一擊會多 4,000 傷害，接著要撐一輪。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/tidal-rift-elvira/",
+      "guess": true
+    },
+    {
+      "code": "c5089",
+      "does": "單次受到的傷害不超過最大生命的 35%。打生命比她高的目標會貫穿防禦，還無視分攤。",
+      "answer": "用多段攻擊慢慢打，別指望一擊打倒。血厚的坦克反而吃虧。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/midnight-gala-lilias/",
+      "guess": true
+    },
+    {
+      "code": "c5002",
+      "does": "隊友掉血會幫她累積鬥志，累積夠就自己拉條；滿了還解弱化、重置冷卻。大招推掉你全體行動條。",
+      "answer": "帶賽姬，雙方拉條都無效。",
+      "use": ["c2188"],
+      "src": "https://epic7tools.dev/heroes/bunny-girl-maid-cecilia/",
+      "guess": true
+    },
+    {
+      "code": "c1104",
+      "does": "他在場時，其他人都不能反擊。大招讓全體恐懼 2 回合。",
+      "answer": "別用反擊隊。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/mort/"
+    },
+    {
+      "code": "c2071",
+      "does": "每次有人被打就累積鬥志，滿了打全體並拉條。活著的隊友越多，閃避越高。",
+      "answer": "不要用全體攻擊。競技場先換對手，還沒找到打得贏的隊。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/lone-crescent-bellona/"
+    },
+    {
+      "code": "c2066",
+      "does": "解掉你全體強化，再封住被動、2 回合不能上強化。第一個打到她的技能效果無效。",
+      "answer": "先用小技能破掉她的第一次免疫。別用整隊靠被動或強化的隊。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/new-moon-luna/",
+      "guess": true
+    },
+    {
+      "code": "c2128",
+      "does": "強化、弱化都不吃。隊友一次掉 40% 以上生命，她會反打一次，最多每 3 回合一次；被她打死的不能復活。",
+      "answer": "控制單發傷害，或直接先打倒她。上弱化沒有用。",
+      "use": [],
+      "src": "https://epic7tools.dev/heroes/bystander-hwayoung/",
+      "guess": true
+    }
+  ]
+}

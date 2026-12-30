@@ -1,0 +1,68 @@
+/* 選對手配陣容（class 一律 mu- 開頭）。色彩、圓角、按鈕照 DESIGN.md；頭像框同「我的角色」 */
+.mu { display: grid; gap: 16px; margin-bottom: 36px; }
+.mu > *, .mu-result > * { min-width: 0; }
+.mu p { margin: 0; line-height: 1.75; color: var(--ink-2); }
+.mu h3 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.mu h4 { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+
+.mu-seg { display: flex; gap: 8px; }
+.mu-btn {
+  justify-self: start; height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--control-bg); color: var(--ink);
+  cursor: pointer; font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.mu-btn[aria-pressed="true"] { background: var(--gold-tint); color: var(--gold-ink); border-color: var(--gold-edge); }
+.mu-btn:active, .mu-tile:active .mu-tile-av, .mu-foe:active .mu-tile-av { scale: 0.97; }
+
+/* 對手格位 */
+.mu-foes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
+.mu-foes ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.mu-foe, .mu-tile { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 4px 0; border: 0; background: none; color: inherit; text-align: center; }
+.mu-foe { width: 76px; }
+.mu-tile { width: 100%; }
+button.mu-foe, .mu-tile { cursor: pointer; }
+.mu-tile-av { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--panel-3); box-shadow: 0 0 0 2px var(--el-fill, var(--line-2)); }
+.mu-foe .mu-tile-av { width: 56px; height: 56px; }
+.mu-tile-av .av { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.mu-foe.is-empty .mu-tile-av { background: none; box-shadow: none; border: 1.5px dashed var(--muted); }
+.mu-foe.is-empty .mu-tile-name { color: var(--muted); }
+.mu-x { position: absolute; right: -4px; top: -4px; width: 18px; height: 18px; padding: 3px; border-radius: 999px; background: var(--ink); color: var(--ground); stroke-width: 3.5; }
+.mu-tile-name { font-size: 12px; line-height: 1.3; color: var(--ink-2); overflow-wrap: anywhere; }
+
+.mu-picker { display: grid; gap: 12px; }
+.mu-q { width: 100%; max-width: 420px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--control-bg); color: var(--ink); font-size: 16px; }
+.mu-q::placeholder { color: var(--muted); }
+.mu-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px 6px; }
+.mu-tile.is-on .mu-tile-av { box-shadow: 0 0 0 3px var(--gold); }
+.mu-tile:disabled { cursor: default; opacity: 0.5; }
+.mu-out > summary, .mu-play > summary { cursor: pointer; padding: 10px 0; color: var(--muted); font-size: 14px; }
+.mu-out[open] > summary { margin-bottom: 6px; }
+
+/* 結果 */
+.mu-result { display: grid; gap: 28px; margin-top: 8px; padding-top: 24px; border-top: 2px solid var(--gold); }
+.mu-sec { display: grid; gap: 12px; }
+.mu-sum { font-weight: 700; }
+.mu-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.mu-card { display: grid; align-content: start; gap: 8px; padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
+.mu-team { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.mu-m { flex: 1 1 0; min-width: 0; max-width: 104px; }
+.mu-m-in { display: grid; justify-items: center; gap: 4px; padding: 4px 2px; border-radius: 10px; text-align: center; text-decoration: none; color: var(--ink); }
+.mu-m-av { width: 56px; height: 56px; padding: 3px; border-radius: 50%; background: var(--el-fill, var(--panel-3)); }
+.mu-m-av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--panel-3); }
+.mu-m-name { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--el-tx, var(--ink)); overflow-wrap: anywhere; }
+.mu-m.is-off .mu-m-av { background: none; outline: 1.5px dashed var(--muted); outline-offset: -1.5px; }
+.mu-m.is-off .mu-m-av img { filter: grayscale(1); opacity: var(--lack-op); }
+.mu-m-tag, .mu-guess { padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.6; background: var(--miss-bg); color: var(--miss); white-space: nowrap; }
+.mu-m-tag.is-new { background: var(--gold-tint-2); color: var(--gold-ink); }
+.mu-guess { margin-left: 6px; background: var(--panel-3); color: var(--ink-2); }
+.mu-num { display: flex; align-items: baseline; gap: 8px; }
+.mu-num b { font-size: 26px; line-height: 1; color: var(--ink); }
+.mu-num span, .mu .mu-basis { font-size: 14px; color: var(--muted); }
+.mu .mu-warn { font-size: 14px; color: var(--miss); }
+.mu-ul { margin: 0; padding-left: 1.2em; line-height: 1.75; color: var(--ink-2); }
+.mu-notes { list-style: none; margin: 0; padding: 0; display: grid; }
+.mu-note { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+.mu-k { display: inline-block; min-width: 4em; margin-right: 8px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.mu-use { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.mu-use .mu-k { margin-right: -4px; }
+@media (hover: hover) and (pointer: fine) { a.mu-m-in:hover { background: var(--panel-3); } }
+@media (max-width: 480px) { .mu-foes { padding: 12px 8px; } .mu-foes ol { gap: 4px; width: 100%; justify-content: space-between; } }

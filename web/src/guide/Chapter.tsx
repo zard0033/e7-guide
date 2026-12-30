@@ -38,10 +38,10 @@ export function Chapter({ ch, afterHead }: { ch: ChapterData; afterHead?: ReactN
       {ch.intro && <div className="intro"><Emph on><Blocks blocks={ch.intro} /></Emph></div>}
       {ch.kind === 'glossary' ? <Glossary /> : (
         <>
+          {Mount && <Mount />}
           <RowMarkCtx.Provider value={ch.id === 'ch-abyss' ? abyssRowMark : null}>
             {ch.items.map(it => (it.kind === 'article' ? <Article key={it.id} it={it} /> : <Stages key={it.id} it={it} />))}
           </RowMarkCtx.Provider>
-          {Mount && <Mount />}
         </>
       )}
     </section>

@@ -54,6 +54,8 @@ export function readContent(contentDir: string): { input: ContentInput; files: s
     derived: read('derived.json'),
     icons: read('icons.json'),
     teams: read('mine/teams.json'),
+    matchups: read('matchups.json'),
+    counters: read('mine/counters.json'),
     gear: read('mine/gear.json'),
     plan: read('mine/plan.json'),
     snapshot: read('mine/snapshot.json'),

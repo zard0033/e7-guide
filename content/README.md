@@ -23,6 +23,8 @@
 | `mine/teams.json` | 10 隊陣容，含隊名、副標、打法、出處 | `build/gear_data.py` 的 `TEAMS` ＋陣容卡 |
 | `mine/gear.json` | 17 隻角色的配裝與主屬性來源 | `build/gear_data.py` 的 `GEAR`（`MAINS` 已併入） |
 | `mine/plan.json` | 養成順序頁的資料 | `build/plan_data.py` |
+| `matchups.json` | E7GW 的騎士團戰防守與常用解法，工具產生、不手改 | 見「選對手配陣容」 |
+| `mine/counters.json` | 競技場選隊規則、每隻對手的處理方式 | 見「選對手配陣容」 |
 | `mine/snapshot.json` | 進度快照：在遊戲裡看到的進度、等級、裝備 | 見「進度快照」 |
 | `mine/expires.json` | 會隨進度變錯的句子與過期條件 | 見「會過期的句子」 |
 | `icons.json` | 套裝、部位名稱 → 圖檔路徑 | `build/build.py:186-197` 的 `SET_FILES` 與部位對照，見「圖示」 |
@@ -322,6 +324,18 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 4. 缺得多的在前：`false` 格數＋沒神器＋沒 Max。
 
 沒有已知的缺、裝備又沒看的角色不排，另列「沒看過裝備」；沒缺的不列。每列寫理由不寫分數：哪幾關／哪幾隊用到、哪幾格空的、速度（`gear.json` 該角色第一套 `tgt` 有速度目標才寫目標）。
+
+## 選對手配陣容：`matchups.json`、`mine/counters.json`
+
+`ch-matchup` 那頁用的資料，查詢規則在 `web/src/content/matchup.ts`。
+
+- `matchups.json`：`python -I -X utf8 tools/fetch_e7gw.py <空資料夾>` 重抓（約 5 分鐘）。`d` 是三隻防守，`n` 總場數，`hold` 守住的百分比（只有前 50 名有），`at` 那頁紀錄的日期，`a` 每列是三隻進攻角色、場數、勝場。每種防守只有最常用的十隊；E7GW 標未驗證的列不收。
+- `mine/counters.json`
+  - `arena.rules`：由上往下第一條符合的決定用哪隊（`team` 是 `mine/teams.json` 的 id，沒寫＝先換對手），`swap` 是［換下, 換上］。最後一條 `foes` 是空的。和 `ch-pvp` 的 `arena-pick` 選隊表要一致，改一邊另一邊也要改，`npm test` 會比。
+  - `arena.records`：有打贏紀錄的四對四。
+  - `notes`：每隻對手的特點（`does`）、對策（`answer`）、可用的角色（`use`）、技能出處（`src`）。
+  - `guess: true`：照技能說明推的，沒有對戰紀錄，畫面標「推論」。
+- 練好＝`mine/snapshot.json` 裡滿等、裝備至少五件，所以練好新角色要更新快照，這頁才會推薦他。
 
 ## 會過期的句子：`mine/expires.json`
 

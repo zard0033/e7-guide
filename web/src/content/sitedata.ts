@@ -3,7 +3,7 @@
 // 官方 API 原始檔很大（artlist 150 KB、ar_*.json 各 17 KB），只取網站用得到的部分：亞服統計、神器圖示對照。
 import { artifactInfo, artifactNames, asia, asiaPeriod, heroNicknames, rosterHeroes, teamStatsTable, type ArtInfo, type AsiaStats, type TableBlock } from './derived.ts';
 import type {
-  Aliases, Chapter, DerivedConfig, Entry, Gear, Hero, Icons, Plan, Raw, Site, Snapshot, Sources, Stats, Teams,
+  Aliases, Chapter, Counters, DerivedConfig, Entry, Gear, Hero, Icons, Matchups, Plan, Raw, Site, Snapshot, Sources, Stats, Teams,
 } from './schema.ts';
 import { stageNames } from './stage.ts';
 import type { Assets, Content } from './validate.ts';
@@ -26,6 +26,8 @@ export interface SiteData {
   derived: DerivedConfig;
   icons: Icons;
   teams: Teams;
+  matchups: Matchups;
+  counters: Counters;
   gear: Gear;
   plan: Plan;
   snapshot: Snapshot;
@@ -73,6 +75,8 @@ export function buildSiteData(c: Content, assets: Assets): SiteData {
     derived: c.derived,
     icons: c.icons,
     teams: c.teams,
+    matchups: c.matchups,
+    counters: c.counters,
     gear: c.gear,
     plan: c.plan,
     snapshot: c.snapshot,

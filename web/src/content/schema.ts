@@ -127,6 +127,24 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
 
   const triple = z.tuple([text, text, text]);
   const Teams = z.array(obj({ id, mode: z.enum(['gvg', 'arena']), members: z.array(code).min(1), short: text, sub: text, play: html(), src: html() }));
+  // E7GW 的騎士團戰防守與解法（tools/fetch_e7gw.py 產生）：hold 是守住的百分比，只有前 50 名的防守有；at 是那頁紀錄的日期；a 每列是三隻進攻角色、場數、勝場
+  const Matchups = obj({
+    source: z.url(), report: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
+    defenses: z.array(obj({
+      d: z.tuple([code, code, code]), n: z.number().int().positive(), hold: z.number().nonnegative().max(100).optional(),
+      at: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
+      a: z.array(z.tuple([code, code, code, z.number().int().positive(), z.number().int().nonnegative()])).min(1),
+    })).min(1),
+  });
+  // 選對手配陣容的手寫部分（content/README.md「選對手配陣容」）。guess：推論，沒有紀錄
+  const guess = z.literal(true).optional();
+  const Counters = obj({
+    arena: obj({
+      rules: z.array(obj({ foes: z.array(code), team: id.optional(), swap: z.tuple([code, code]).optional(), why: html(), guess })).min(1),
+      records: z.array(obj({ foes: z.array(code).length(4), mine: z.array(code).length(4), note: text })),
+    }),
+    notes: z.array(obj({ code, does: html(), answer: html(), use: z.array(code), src: z.url(), guess })),
+  });
   const Gear = obj({
     g8Date: text,
     gear: z.array(obj({
@@ -204,7 +222,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const LastUpdate = loose({ value: loose({ week_start_date: text, week_end_date: text }) });
 
   return {
-    Block, StageRow, Item, Chapter, Entry, Entries, Raw, Sources, Aliases, TeamNames, Heroes, Derived, Icons, Teams, Gear, Plan, Snapshot, Expires, Site, Legacy,
+    Block, StageRow, Item, Chapter, Entry, Entries, Raw, Sources, Aliases, TeamNames, Heroes, Derived, Icons, Teams, Matchups, Counters, Gear, Plan, Snapshot, Expires, Site, Legacy,
     Stats, EquipStats, ArtifactStats, ArtifactList, LastUpdate,
   };
 }
@@ -226,6 +244,8 @@ export type Hero = Heroes['heroes'][number];
 export type DerivedConfig = z.infer<S['Derived']>;
 export type Icons = z.infer<S['Icons']>;
 export type Teams = z.infer<S['Teams']>;
+export type Matchups = z.infer<S['Matchups']>;
+export type Counters = z.infer<S['Counters']>;
 export type Gear = z.infer<S['Gear']>;
 export type Plan = z.infer<S['Plan']>;
 export type Snapshot = z.infer<S['Snapshot']>;

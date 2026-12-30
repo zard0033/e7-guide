@@ -8,7 +8,7 @@ import { SCALES, reached } from './progress.ts';
 import { WS } from './py.ts';
 import {
   makeSchemas, type Aliases, type ArtifactList, type ArtifactStats, type Block, type Chapter, type DerivedConfig, type Entries,
-  type EquipStats, type Expires, type Gear, type Heroes, type Icons, type LastUpdate, type Legacy, type Plan, type Raw, type Site, type Snapshot,
+  type Counters, type EquipStats, type Expires, type Gear, type Heroes, type Icons, type LastUpdate, type Legacy, type Matchups, type Plan, type Raw, type Site, type Snapshot,
   type Sources, type Stats, type Teams,
 } from './schema.ts';
 import { STAGE_DUP, parseStage, stageNames } from './stage.ts';
@@ -28,6 +28,7 @@ export const RULES = {
   'id-ref': '所有參照都對得到：站內連結、refs、webrefs、速查列 entry、rawQuotes、plan.json 的 src、角色代碼、官方資料'
     + '（refs 找不到原條目是 build/content/build.py:24-25；其他是舊程式執行時才會壞，例如 build/plan.js:50 的 throw）',
   'stage-parse': '凍結的速查列和用 aliases.json 的 teamNames 重拆的結果相同（D4，build/content/build.py:112-133）',
+  matchup: '選對手配陣容的資料說得通：防守不重複、勝場不多於場數、競技場規則的隊伍與換下的人都在 teams.json、最後一條是都不符合時用的',
   snapshot: 'mine/snapshot.json 的模式和 plan.json 的 progress 一一對應（content/README.md「進度快照」）',
   progress: 'snapshot.json 的進度讀得懂：有刻度的模式 now 與 next 的 at 讀得出數字、沒刻度的模式不寫 at、有刻度的模式至少留一條寫了 at 且還沒到的節點（web/src/content/progress.ts）',
   expires: 'mine/expires.json 列的句子還在 content/ 裡，而且條件（比的是 snapshot.json）都還沒成立；成立就是那句話過時了，要重寫（content/README.md「會過期的句子」）',
@@ -47,13 +48,13 @@ export interface Assets {
 /** 從 content/ 讀進來、還沒驗證的 JSON。chapters 以檔名（不含 .json）為鍵，official 以檔名為鍵。 */
 export interface ContentInput {
   site: unknown; chapters: Record<string, unknown>; entries: unknown; raw: unknown; sources: unknown; aliases: unknown;
-  heroes: unknown; derived: unknown; icons: unknown; teams: unknown; gear: unknown; plan: unknown; snapshot: unknown; expires: unknown; legacy: unknown;
+  heroes: unknown; derived: unknown; icons: unknown; teams: unknown; matchups: unknown; counters: unknown; gear: unknown; plan: unknown; snapshot: unknown; expires: unknown; legacy: unknown;
   official: Record<string, unknown>;
 }
 
 export interface Content {
   site: Site; chapters: Chapter[]; entries: Entries; raw: Raw; sources: Sources; aliases: Aliases; heroes: Heroes;
-  derived: DerivedConfig; icons: Icons; teams: Teams; gear: Gear; plan: Plan; snapshot: Snapshot; expires: Expires; legacy: Legacy;
+  derived: DerivedConfig; icons: Icons; teams: Teams; matchups: Matchups; counters: Counters; gear: Gear; plan: Plan; snapshot: Snapshot; expires: Expires; legacy: Legacy;
   official: { stats: Stats; eq: Record<string, EquipStats>; ar: Record<string, ArtifactStats>; artlist: ArtifactList; lastUpdate: LastUpdate };
 }
 
@@ -122,6 +123,7 @@ function parseAll(input: ContentInput, ids?: ReadonlySet<string>): Parsed {
     sources: one('sources.json', s.Sources, input.sources), aliases: one('aliases.json', s.Aliases, input.aliases),
     heroes: one('heroes.json', s.Heroes, input.heroes), derived: one('derived.json', s.Derived, input.derived),
     icons: one('icons.json', s.Icons, input.icons), teams: one('mine/teams.json', s.Teams, input.teams),
+    matchups: one('matchups.json', s.Matchups, input.matchups), counters: one('mine/counters.json', s.Counters, input.counters),
     gear: one('mine/gear.json', s.Gear, input.gear), plan: one('mine/plan.json', s.Plan, input.plan),
     snapshot: one('mine/snapshot.json', s.Snapshot, input.snapshot),
     expires: one('mine/expires.json', s.Expires, input.expires), legacy: one('legacy.json', s.Legacy, input.legacy),
@@ -313,6 +315,11 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
   const heroRefs: [string, string][] = [
     ...c.teams.flatMap(t => t.members.map(m => [`mine/teams.json ${t.id}`, m] as [string, string])),
     ...c.gear.gear.map(g => ['mine/gear.json', g.code] as [string, string]),
+    ...c.matchups.defenses.flatMap(d => [...d.d, ...d.a.flatMap(a => a.slice(0, 3) as string[])].map(m => ['matchups.json', m] as [string, string])),
+    ...[
+      ...c.counters.arena.rules.flatMap(r => [...r.foes, ...(r.swap ?? [])]), ...c.counters.arena.records.flatMap(r => [...r.foes, ...r.mine]),
+      ...c.counters.notes.flatMap(n => [n.code, ...n.use]),
+    ].map(m => ['mine/counters.json', m] as [string, string]),
     ...P.plan.map(r => ['mine/plan.json plan', r.code] as [string, string]),
     ...[P.matrix, P.pveSets].flatMap((o, i) => Object.keys(o).map(k => [`mine/plan.json ${['matrix', 'pveSets'][i]}`, k] as [string, string])),
     ...Object.keys(c.snapshot.heroes).map(k => ['mine/snapshot.json heroes', k] as [string, string]),
@@ -328,6 +335,23 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
       if (!c.official[p][g.code]) add('id-ref', `mine/gear.json ${g.code}`, `缺官方亞服統計 official/${p}_${g.code}.json（build/build.py:85-86）`);
     }
   }
+
+  // ---- matchup：選對手配陣容
+  const seenD = new Set<string>();
+  for (const { d, a } of c.matchups.defenses) {
+    const k = [...d].sort().join();
+    if (new Set(d).size !== 3 || seenD.has(k)) add('matchup', `matchups.json ${d.join('／')}`, '防守的角色重複，或同一種防守出現兩次');
+    seenD.add(k);
+    if (a.some(x => x[4] > x[3])) add('matchup', `matchups.json ${d.join('／')}`, '勝場比場數多');
+  }
+  const arena = new Map(c.teams.filter(t => t.mode === 'arena').map(t => [t.id, t]));
+  c.counters.arena.rules.forEach((r, i, all) => {
+    const where = `mine/counters.json arena.rules[${i}]`;
+    if (!r.foes.length !== (i === all.length - 1)) add('matchup', where, '只有最後一條的 foes 是空的（都不符合時用）');
+    if (r.team && !arena.has(r.team)) add('matchup', where, `teams.json 沒有競技場隊伍 ${r.team}`);
+    if (r.swap && !(r.team && arena.get(r.team)?.members.includes(r.swap[0]))) add('matchup', where, `要換下的 ${r.swap[0]} 不在 ${r.team ?? '（沒寫隊伍）'} 裡`);
+  });
+  if (new Set(c.counters.notes.map(n => n.code)).size !== c.counters.notes.length) add('matchup', 'mine/counters.json notes', '同一隻角色寫了兩次');
 
   // ---- stage-parse：凍結的速查列要和重拆的結果相同；拆解用 [0-9]，所以關卡標題與引文不能有非半形數字
   for (const e of c.entries.entries) {

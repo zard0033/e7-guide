@@ -1,0 +1,287 @@
+// 選對手配陣容（ch-matchup）：選對面的角色，給你現在排得出來的隊和每隻對手的處理方式。
+// 規則在 content/matchup.ts（純函式）；這裡只管選人和畫面。練沒練好看進度快照，有沒有再加上「我的角色」的勾選。
+// 選好的人留在模組變數：換頁看配裝再回來還在，重新整理就清空（不寫 localStorage）。
+import { X } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { DATA, HERO, bigAvatarSrc } from '@/content/load.ts';
+import {
+  FOES, arenaPick, commonAnswers, commonFoes, gvgPick, readyHeroes, type ArenaRule, type Attack, type Mode, type Readiness,
+} from '@/content/matchup.ts';
+import type { Teams } from '@/content/schema.ts';
+import { Html } from '@/blocks/Html.tsx';
+import type { MountModule } from '@/shell/mounts.ts';
+import { useRoster } from '@/shell/roster.ts';
+import { WALL } from '@/steps/roster/copy.ts';
+import { cn } from '@/ui/cn.ts';
+import { elClass } from '@/ui/glyphs.tsx';
+import { Avatar, Emph, HeroLink, NameTag } from '@/ui/hero.tsx';
+import './matchup.css';
+
+const M = DATA.matchups;
+const C = DATA.counters;
+const READY = readyHeroes(DATA.snapshot);
+const NOTE = new Map(C.notes.map(n => [n.code, n]));
+const MODES: readonly (readonly [Mode, string])[] = [['gvg', '騎士團戰'], ['arena', '競技場']];
+/** 沒打字時先列出來的角色：騎士團戰照出現在防守裡的場數；競技場是有寫處理方式的 */
+const COMMON: Record<Mode, readonly string[]> = { gvg: commonFoes(M).slice(0, 24), arena: C.notes.map(n => n.code) };
+const SHOW = 4;
+
+const nameOf = (c: string) => HERO.get(c)?.name ?? c;
+const pct = (w: number, n: number) => `${Math.round((w / n) * 1000) / 10}%`;
+const n = (x: number) => x.toLocaleString('en-US');
+const names = (cs: readonly string[]) => cs.map(nameOf).join('、');
+
+interface Picked { mode: Mode; foes: Record<Mode, readonly string[]>; out: readonly string[] }
+let kept: Picked = { mode: 'gvg', foes: { gvg: [], arena: [] }, out: [] };
+
+type StateOf = (code: string) => Readiness;
+const STATE: Record<Readiness, string> = { ready: '', train: '沒練好', none: '沒有' };
+
+function Member({ code, state, isNew }: { code: string; state: Readiness; isNew?: boolean }) {
+  const h = HERO.get(code);
+  const src = bigAvatarSrc(code);
+  return (
+    <li className={cn('mu-m', elClass(h?.attr), state !== 'ready' && 'is-off')}>
+      <HeroLink code={code} className="mu-m-in">
+        <span className="mu-m-av">{src && <img src={src} width={56} height={56} alt="" loading="lazy" decoding="async" draggable={false} />}</span>
+        <span className="mu-m-name">{nameOf(code)}</span>
+        {state !== 'ready' && <span className="mu-m-tag">{STATE[state]}</span>}
+        {isNew && <span className="mu-m-tag is-new">換上</span>}
+      </HeroLink>
+    </li>
+  );
+}
+
+const sameTeam = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every(c => b.includes(c));
+
+function Play({ t }: { t: Teams[number] }) {
+  return (
+    <details className="mu-play">
+      <summary>你的「{t.short}」打法</summary>
+      <Emph on prefer={t.members}><p><Html html={t.play} /></p></Emph>
+    </details>
+  );
+}
+
+function AttackCard({ x, foes, stateOf }: { x: Attack; foes: readonly string[]; stateOf: StateOf }) {
+  const mine = DATA.teams.find(t => t.mode === 'gvg' && sameTeam(t.members, x.team));
+  const rest = x.against.map(d => d.d.filter(c => !foes.includes(c)));
+  const exact = rest.every(r => !r.length);
+  const unseen = foes.filter(c => !x.against.some(d => d.d.includes(c)));
+  return (
+    <article className="mu-card">
+      <ol className="mu-team">{x.team.map(c => <Member key={c} code={c} state={stateOf(c)} />)}</ol>
+      <p className="mu-num"><b className="num">{pct(x.wins, x.battles)}</b><span>{n(x.battles)} 場贏 {n(x.wins)} 場</span></p>
+      {!exact && (
+        <p className="mu-basis">
+          打的是{x.against.length > 1 ? ` ${x.against.length} 種` : ''}相近的防守，例如{names(x.against[0]!.d)}
+        </p>
+      )}
+      {unseen.length > 0 && <p className="mu-warn">這些紀錄沒碰過{names(unseen)}，出隊前先看下面怎麼處理。</p>}
+      {mine && <Play t={mine} />}
+    </article>
+  );
+}
+
+function Cards({ list, foes, stateOf }: { list: readonly Attack[]; foes: readonly string[]; stateOf: StateOf }) {
+  const [all, setAll] = useState(false);
+  return (
+    <>
+      <div className="mu-cards">{(all ? list : list.slice(0, SHOW)).map(x => <AttackCard key={x.team.join()} x={x} foes={foes} stateOf={stateOf} />)}</div>
+      {list.length > SHOW && <button type="button" className="mu-btn" onClick={() => setAll(a => !a)}>{all ? '只看前幾隊' : `再看 ${list.length - SHOW} 隊`}</button>}
+    </>
+  );
+}
+
+function Gvg({ foes, out, stateOf }: { foes: readonly string[]; out: ReadonlySet<string>; stateOf: StateOf }) {
+  const r = useMemo(() => gvgPick(M, foes, stateOf, out), [foes, out, stateOf]);
+  const full = foes.length === FOES.gvg;
+  const same = r.ready.same;
+  const head = !full && same === foes.length ? `有${names(foes)}的防守，你能出的隊`
+    : same === FOES.gvg ? '打這組防守，你能出的隊'
+    : `沒有完全相同的紀錄可用，參考有 ${same} 隻相同的防守`;
+  return (
+    <>
+      {full && (
+        <p className="mu-sum">
+          {r.exact ? <>E7GW 看到這組防守 {n(r.exact.n)} 場{r.exact.hold !== undefined && `，守住 ${r.exact.hold}%`}（紀錄到 {r.exact.at}）。</> : <>E7GW 沒有這組防守的紀錄。</>}
+        </p>
+      )}
+      <section className="mu-sec" data-matchup="ready">
+        <h3>{r.ready.teams.length ? head : '現在沒有能出的隊'}</h3>
+        {r.ready.teams.length
+          ? <Cards key={foes.join()} list={r.ready.teams} foes={foes} stateOf={stateOf} />
+          : <p>相近防守的常用隊伍裡，沒有三隻都練好、又還能上場的。先看下面每隻怎麼處理。</p>}
+      </section>
+      {r.train.length > 0 && (
+        <section className="mu-sec" data-matchup="train">
+          <h3>練好就能用</h3>
+          <Cards key={foes.join()} list={r.train} foes={foes} stateOf={stateOf} />
+        </section>
+      )}
+      {r.lacking > 0 && <p className="mu-basis">另外 {r.lacking} 種隊伍要用到你沒有的角色，沒列出來。</p>}
+    </>
+  );
+}
+
+const Guess = () => <span className="mu-guess">推論</span>;
+
+function Swap({ r }: { r: ArenaRule }) {
+  return <>{nameOf(r.swap![0])}換{nameOf(r.swap![1])}：<Html html={r.why} />{r.guess && <Guess />}</>;
+}
+
+function Arena({ foes, stateOf }: { foes: readonly string[]; stateOf: StateOf }) {
+  const r = useMemo(() => arenaPick(C.arena, DATA.teams, foes), [foes]);
+  const by = r.rule.foes.filter(c => foes.includes(c));
+  return (
+    <>
+      {r.record && (
+        <section className="mu-sec" data-matchup="record">
+          <h3>這四隻有{r.record.note}</h3>
+          <article className="mu-card"><ol className="mu-team">{r.record.mine.map(c => <Member key={c} code={c} state={stateOf(c)} />)}</ol></article>
+        </section>
+      )}
+      <section className="mu-sec" data-matchup="arena">
+        <h3>{r.team ? `${r.record ? '選隊表建議：' : '用'}${r.team.short}` : '先換對手'}</h3>
+        {r.team && (
+          <article className="mu-card">
+            <ol className="mu-team">{r.members.map(c => <Member key={c} code={c} state={stateOf(c)} isNew={c === r.swap?.[1]} />)}</ol>
+            <p>
+              {by.length > 0 && <>對面有{names(by)}：</>}<Html html={r.rule.why} />{r.rule.guess && <Guess />}
+            </p>
+            {/* 決定用哪隊的那條沒有換人，換人來自後面的規則 */}
+            {r.swap && !r.rule.swap && <p>{(x => x && <Swap r={x} />)(C.arena.rules.find(x => x.team === r.team!.id && x.swap?.[1] === r.swap![1]))}</p>}
+            <Play t={r.team} />
+          </article>
+        )}
+        {!r.team && <p><Html html={r.rule.why} /></p>}
+        {r.others.length > 0 && (
+          <>
+            <h4>也可以改換這個人</h4>
+            <ul className="mu-ul">{r.others.map(x => <li key={x.swap!.join()}><Swap r={x} /></li>)}</ul>
+          </>
+        )}
+      </section>
+    </>
+  );
+}
+
+function FoeNote({ code, mode }: { code: string; mode: Mode }) {
+  const x = NOTE.get(code);
+  const often = useMemo(() => (mode === 'gvg' ? commonAnswers(M, code, READY) : []), [code, mode]);
+  return (
+    <li className="mu-note">
+      <h4><NameTag code={code} text={nameOf(code)} /></h4>
+      {x ? (
+        <>
+          <p><span className="mu-k">特點</span><Html html={x.does} /></p>
+          <p><span className="mu-k">對策</span><Html html={x.answer} />{x.guess && <Guess />}</p>
+          {x.use.length > 0 && <p className="mu-use"><span className="mu-k">可用</span>{x.use.map(c => <NameTag key={c} code={c} text={nameOf(c)} />)}</p>}
+        </>
+      ) : <p className="mu-basis">還沒整理這隻的處理方式。</p>}
+      {often.length > 0 && (
+        <p className="mu-basis">
+          對面有這隻、進攻方打贏的場次裡，你練好的角色最常出現的是{often.map(o => `${nameOf(o.code)} ${Math.round(o.share * 100)}%`).join('、')}。
+        </p>
+      )}
+      {x && <p className="mu-basis"><a href={x.src} target="_blank" rel="noopener">技能出處</a></p>}
+    </li>
+  );
+}
+
+/** 選人格子。on：已選的；用鍵盤也能操作（一般按鈕） */
+function Grid({ codes, on, onPick, disabled }: { codes: readonly string[]; on: ReadonlySet<string>; onPick(code: string): void; disabled: boolean }) {
+  return (
+    <ul className="mu-grid">
+      {codes.map(c => (
+        <li key={c}>
+          <button type="button" className={cn('mu-tile', elClass(HERO.get(c)?.attr), on.has(c) && 'is-on')} aria-pressed={on.has(c)}
+            disabled={disabled && !on.has(c)} data-matchup-code={c} onClick={() => onPick(c)}>
+            <span className="mu-tile-av"><Avatar code={c} size={48} /></span>
+            <span className="mu-tile-name">{nameOf(c)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Picker({ label, common, max, on, onPick, children }: {
+  label: string; common: readonly string[]; max: number; on: readonly string[]; onPick(code: string): void; children?: ReactNode;
+}) {
+  const [q, setQ] = useState('');
+  const key = q.trim().toLowerCase();
+  const found = key ? WALL.filter(h => h.key.includes(key)).map(h => h.code) : common;
+  return (
+    <div className="mu-picker">
+      <input className="mu-q" type="search" value={q} placeholder="找角色，名字或暱稱都可以" aria-label={label} autoComplete="off" spellCheck={false}
+        onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQ(''); }} />
+      {children}
+      {found.length
+        ? <Grid codes={found.slice(0, 40)} on={new Set(on)} disabled={on.length >= max} onPick={c => { onPick(c); setQ(''); }} />
+        : <p className="mu-basis">找不到符合的角色。</p>}
+    </div>
+  );
+}
+
+function Matchup() {
+  const [s, setS] = useState(kept);
+  const { owned } = useRoster();
+  const put = (p: Partial<Picked>) => { kept = { ...s, ...p }; setS(kept); };
+  const { mode, out } = s;
+  const foes = s.foes[mode];
+  const max = FOES[mode];
+  const flip = (list: readonly string[], c: string) => (list.includes(c) ? list.filter(x => x !== c) : [...list, c]);
+  const setFoes = (list: readonly string[]) => put({ foes: { ...s.foes, [mode]: list } });
+  const outSet = useMemo(() => new Set(out), [out]);
+  const stateOf = useMemo<StateOf>(() => c => (READY.has(c) ? 'ready' : owned.has(c) || Object.hasOwn(DATA.snapshot.heroes, c) ? 'train' : 'none'), [owned]);
+  const readyList = useMemo(() => WALL.filter(h => READY.has(h.code)).map(h => h.code), []);
+  return (
+    <div className="mu" data-chrome="">
+      <div className="mu-seg" role="group" aria-label="模式">
+        {MODES.map(([m, label]) => <button key={m} type="button" className="mu-btn" aria-pressed={mode === m} data-matchup-mode={m} onClick={() => put({ mode: m })}>{label}</button>)}
+      </div>
+
+      <div className="mu-foes">
+        <ol aria-label="對面的角色">
+          {Array.from({ length: max }, (_, i) => foes[i]).map((c, i) => (
+            <li key={i}>
+              {c ? (
+                <button type="button" className={cn('mu-foe', elClass(HERO.get(c)?.attr))} aria-label={`拿掉${nameOf(c)}`} onClick={() => setFoes(flip(foes, c))}>
+                  <span className="mu-tile-av"><Avatar code={c} size={56} /><X className="mu-x" aria-hidden="true" /></span>
+                  <span className="mu-tile-name">{nameOf(c)}</span>
+                </button>
+              ) : <span className="mu-foe is-empty"><span className="mu-tile-av" /><span className="mu-tile-name">對手 {i + 1}</span></span>}
+            </li>
+          ))}
+        </ol>
+        {foes.length > 0 && <button type="button" className="mu-btn" data-matchup-clear="" onClick={() => setFoes([])}>重選</button>}
+      </div>
+
+      {foes.length < max && (
+        <Picker key={mode} label="找對面的角色" common={COMMON[mode]} max={max} on={foes} onPick={c => setFoes(flip(foes, c))} />
+      )}
+
+      {mode === 'gvg' && (
+        <details className="mu-out">
+          <summary>{out.length ? `已倒下、不能再上場：${names(out)}` : '有角色倒下了？標起來，建議會避開'}</summary>
+          <Picker label="找倒下的角色" common={readyList} max={Infinity} on={out} onPick={c => put({ out: flip(out, c) })}>
+            {out.length > 0 && <button type="button" className="mu-btn" onClick={() => put({ out: [] })}>全部清掉</button>}
+          </Picker>
+        </details>
+      )}
+
+      {foes.length > 0 && (
+        <div className="mu-result" aria-live="polite">
+          {mode === 'gvg' ? <Gvg foes={foes} out={outSet} stateOf={stateOf} /> : <Arena foes={foes} stateOf={stateOf} />}
+          <section className="mu-sec" data-matchup="notes">
+            <h3>對面每隻怎麼處理</h3>
+            <ul className="mu-notes">{foes.map(c => <FoeNote key={c} code={c} mode={mode} />)}</ul>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export const mount: MountModule = { chapters: { 'ch-matchup': Matchup } };
