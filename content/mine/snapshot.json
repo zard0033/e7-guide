@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "progress": {
     "主線": {
       "now": "EP6 第 9 章",
@@ -79,7 +79,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 136,
+        "spd": 141,
         "sets": [
           "反擊",
           "免疫"
@@ -99,7 +99,7 @@
           "boots": true
         },
         "artifact": false,
-        "spd": 180,
+        "spd": 177,
         "sets": [
           "破滅",
           "貫穿"
@@ -220,7 +220,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 156,
+        "spd": 149,
         "sets": [
           "反擊",
           "生命力"
@@ -229,7 +229,23 @@
     },
     "c1088": {
       "lv": "Max",
-      "plus": 0
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 219,
+        "sets": [
+          "速度",
+          "暴擊"
+        ]
+      }
     },
     "c6005": {
       "lv": "Max",
@@ -244,7 +260,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 259,
+        "spd": 269,
         "sets": [
           "速度",
           "免疫"
@@ -372,7 +388,22 @@
     },
     "c1024": {
       "lv": "Max",
-      "plus": 5
+      "plus": 5,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 200,
+        "sets": [
+          "生命力"
+        ]
+      }
     },
     "c3026": {
       "lv": "Max",
@@ -484,7 +515,22 @@
     },
     "c5002": {
       "lv": "Max",
-      "plus": 4
+      "plus": 4,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 204,
+        "sets": [
+          "速度"
+        ]
+      }
     },
     "c2046": {
       "lv": "5",
@@ -702,7 +748,23 @@
     },
     "c4144": {
       "lv": "Max",
-      "plus": 0
+      "plus": 0,
+      "gear": {
+        "slots": {
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
+        },
+        "artifact": true,
+        "spd": 159,
+        "sets": [
+          "破滅",
+          "貫穿"
+        ]
+      }
     },
     "c1169": {
       "lv": "5",
@@ -791,7 +853,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 216,
+        "spd": 233,
         "sets": [
           "速度"
         ]
@@ -822,7 +884,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 180,
+        "spd": 194,
         "sets": [
           "生命力",
           "免疫"
@@ -862,7 +924,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 233,
+        "spd": 243,
         "sets": [
           "速度",
           "免疫"
@@ -927,7 +989,10 @@
         },
         "artifact": true,
         "spd": 212,
-        "sets": ["速度", "免疫"]
+        "sets": [
+          "速度",
+          "免疫"
+        ]
       }
     },
     "c2127": {
@@ -946,9 +1011,12 @@
           "ring": true,
           "boots": true
         },
-        "artifact": false,
+        "artifact": true,
         "spd": 153,
-        "sets": ["速度", "生命力"]
+        "sets": [
+          "速度",
+          "生命力"
+        ]
       }
     },
     "c2001": {

@@ -1,6 +1,6 @@
 ---
 name: e7-play
-description: 代操第七史詩（Steam 版）：練角、換裝、刷關、領東西。觸發語「你可以用遊戲了」「遊戲可以操作了」「幫我練 X」「代操」「幫我打」「幫我換裝」。只讀進度走 update-progress。
+description: 代操第七史詩（Steam 版或 MuMu）：練角、換裝、刷關、領東西。觸發語「你可以用遊戲了」「遊戲可以操作了」「幫我練 X」「代操」「幫我打」「幫我換裝」。只讀進度走 update-progress。
 ---
 
 # 代操第七史詩
@@ -34,9 +34,11 @@ description: 代操第七史詩（Steam 版）：練角、換裝、刷關、領�
 - 他中途問問題：先答，再繼續。他說要接手：先停手。
 - 打到一個階段就換別的獎勵，不一直重打同一關。打頭目關前先在 `content/entries.json` 搜關卡編號，站上有打法就照打。
 - 賽季內容（考驗殿堂、龜裂）先看「歐勒畢斯指南 → 繼承之旅」，一頁領完翻頁才開始計下一頁。
-- 收工：回大廳；視窗被最小化過就跑 `cu.ps1 -Action show`（不跑他會點不出遊戲）；改 `content/mine/snapshot.json` 和 `docs/gear-project.md` 的現況。
+- 收工：回大廳；Steam 版視窗被最小化過就跑 `cu.ps1 -Action show`（不跑他會點不出遊戲；MuMu 不用）；改 `content/mine/snapshot.json` 和 `docs/gear-project.md` 的現況。
 
 ## go.ps1
+
+Steam 版和 MuMu 都能用，會自己判斷；兩邊都開著時先設 `$env:E7_TARGET = 'mumu'` 或 `'steam'`。MuMu 走 adb，不搶滑鼠；沒有 `key`、`fgclick`，返回用點的。
 
 用 PowerShell 工具跑。一次呼叫給一串步驟，座標一律是 943×530 的換算座標（腳本照視窗實際大小換算）。
 
@@ -75,4 +77,5 @@ description: 代操第七史詩（Steam 版）：練角、換裝、刷關、領�
 - 從需求排，不照評等表：先看沒通關的 PVE 關卡要誰（深淵逐層隊伍、官方通關統計），再看競技場、騎士團實際用到誰。
 - 角色評價多方並排：E7GW、epic7tools、epic7rtastats、官方穿戴統計、巴哈作者原文；不只看 Game8。
 - 騎士團查 E7GW（e7gw.xyz）：`/attackers`、`/defenses`、`/counters?d1=&d2=&d3=`、`/hero/<slug>`。只留三隻他都有的隊；每個防守頁只列前 10 隊，榜外的防守要另外查角色頁，場數寫「查到的」不寫總數。
+- 衝裝、賣裝、替角色挑裝備的判斷看 e7-gear skill（同一層資料夾），這裡只管怎麼點。
 - 順序：定養成名單 → 列每隻要的裝備 → 再分配選擇箱。
