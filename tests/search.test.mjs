@@ -1,5 +1,5 @@
 // 搜尋結果對不對（舊頁基準在階段 4 退役後，A5 只測鍵盤）。期望值都從 content/ 推，改內容不必重錄。
-// 同義詞「同一組搜出來一樣」沒有放進來：試過的寫法都會讓一般的名字搜尋變差，見 docs/roadmap.md「搜尋排序」。
+// 同義詞「同一組搜出來一樣」沒有放進來：試過的寫法都會讓一般的名字搜尋變差。
 import { describe, expect, test } from 'vitest';
 import { buildSiteData } from '../web/src/content/sitedata.ts';
 import { validateContent } from '../web/src/content/validate.ts';
