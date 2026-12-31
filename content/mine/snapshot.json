@@ -12,16 +12,16 @@
     },
     "討伐": {
       "now": "異界",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "done": "六種全過"
     },
     "光輝的里程碑": {
-      "now": "第 86 階",
-      "date": "2026-12-31"
+      "now": "第 87 階",
+      "date": "2027-01-01"
     },
     "繼承者之路": {
       "now": "第 65 組",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "done": "最後一組"
     }
   },
@@ -91,16 +91,19 @@
       "plus": 1,
       "gear": {
         "slots": {
-          "weapon": false,
-          "helmet": false,
-          "armor": false,
-          "neck": false,
-          "ring": false,
-          "boots": false
+          "weapon": true,
+          "helmet": true,
+          "armor": true,
+          "neck": true,
+          "ring": true,
+          "boots": true
         },
-        "artifact": false,
-        "spd": 105,
-        "sets": []
+        "artifact": true,
+        "spd": 141,
+        "sets": [
+          "貫穿",
+          "破滅"
+        ]
       }
     },
     "c5001": {
@@ -116,7 +119,7 @@
           "boots": true
         },
         "artifact": true,
-        "spd": 214,
+        "spd": 217,
         "sets": [
           "速度",
           "生命力"
@@ -343,7 +346,7 @@
           "ring": true,
           "boots": true
         },
-        "artifact": true,
+        "artifact": false,
         "spd": 234,
         "sets": [
           "速度",
@@ -857,19 +860,19 @@
       "plus": 0
     },
     "c3124": {
-      "lv": "5",
-      "plus": 0,
+      "lv": "Max",
+      "plus": 15,
       "gear": {
         "slots": {
-          "weapon": false,
+          "weapon": true,
           "helmet": false,
-          "armor": false,
+          "armor": true,
           "neck": false,
           "ring": false,
-          "boots": false
+          "boots": true
         },
-        "artifact": false,
-        "spd": 106,
+        "artifact": true,
+        "spd": 174,
         "sets": []
       }
     },
@@ -980,7 +983,7 @@
           "ring": true,
           "boots": true
         },
-        "artifact": true,
+        "artifact": false,
         "spd": 243,
         "sets": [
           "速度",
@@ -1153,7 +1156,7 @@
           "ring": false,
           "boots": false
         },
-        "artifact": false,
+        "artifact": true,
         "spd": 95,
         "sets": []
       }
