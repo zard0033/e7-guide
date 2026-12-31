@@ -732,15 +732,18 @@
       "gear": {
         "slots": {
           "weapon": true,
-          "helmet": false,
-          "armor": false,
+          "helmet": true,
+          "armor": true,
           "neck": true,
-          "ring": false,
-          "boots": false
+          "ring": true,
+          "boots": true
         },
         "artifact": true,
-        "spd": 135,
-        "sets": []
+        "spd": 143,
+        "sets": [
+          "生命力",
+          "免疫"
+        ]
       }
     },
     "c6037": {
