@@ -489,7 +489,7 @@
     },
     "c5110": {
       "lv": "Max",
-      "plus": 12,
+      "plus": 13,
       "gear": {
         "slots": {
           "weapon": true,
@@ -1140,6 +1140,23 @@
     "c2074": {
       "lv": "1",
       "plus": 0
+    },
+    "c4123": {
+      "lv": "Max",
+      "plus": 6,
+      "gear": {
+        "slots": {
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
+        },
+        "artifact": false,
+        "spd": 95,
+        "sets": []
+      }
     }
   }
 }
