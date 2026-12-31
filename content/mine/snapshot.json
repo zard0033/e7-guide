@@ -91,19 +91,16 @@
       "plus": 1,
       "gear": {
         "slots": {
-          "weapon": true,
-          "helmet": true,
-          "armor": true,
-          "neck": true,
-          "ring": true,
-          "boots": true
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
         },
         "artifact": false,
-        "spd": 177,
-        "sets": [
-          "破滅",
-          "貫穿"
-        ]
+        "spd": 105,
+        "sets": []
       }
     },
     "c5001": {
@@ -245,19 +242,16 @@
       "plus": 0,
       "gear": {
         "slots": {
-          "weapon": true,
-          "helmet": true,
-          "armor": true,
-          "neck": true,
-          "ring": true,
-          "boots": true
+          "weapon": false,
+          "helmet": false,
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
         },
-        "artifact": true,
-        "spd": 219,
-        "sets": [
-          "速度",
-          "暴擊"
-        ]
+        "artifact": false,
+        "spd": 119,
+        "sets": []
       }
     },
     "c6005": {
@@ -396,18 +390,16 @@
       "plus": 10,
       "gear": {
         "slots": {
-          "weapon": true,
+          "weapon": false,
           "helmet": false,
-          "armor": true,
-          "neck": true,
-          "ring": true,
-          "boots": true
+          "armor": false,
+          "neck": false,
+          "ring": false,
+          "boots": false
         },
-        "artifact": true,
-        "spd": 178,
-        "sets": [
-          "暴擊"
-        ]
+        "artifact": false,
+        "spd": 108,
+        "sets": []
       }
     },
     "c5070": {
