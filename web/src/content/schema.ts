@@ -141,6 +141,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const Counters = obj({
     arena: obj({
       rules: z.array(obj({ foes: z.array(code), team: id.optional(), swap: z.tuple([code, code]).optional(), why: html(), guess })).min(1),
+      clash: z.array(obj({ who: z.array(code).min(1), hurts: z.array(code).min(1), foeOnly: z.literal(true).optional(), why: text })),
       records: z.array(obj({ foes: z.array(code).length(4), mine: z.array(code).length(4), note: text })),
     }),
     notes: z.array(obj({ code, does: html(), answer: html(), use: z.array(code), src: z.url(), guess })),

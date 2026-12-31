@@ -30,6 +30,27 @@ test('A19 Ctrl+V 貼上競技場截圖：切到競技場、四隻都選好', asy
   expect(await picked(page)).toEqual(['組長亞露嘉', '雪花', '賽姬', '光之瑞兒']);
 });
 
+test('A19 金色底的競技場截圖也認得出四隻', async ({ page }) => {
+  await ready(page);
+  await page.setInputFiles('[data-matchup-shot]', shot('shot-arena-gold.webp'));
+  await expect(page.locator('[data-matchup-mode=arena]')).toHaveAttribute('aria-pressed', 'true', { timeout: 20_000 });
+  expect(await picked(page)).toEqual(['天秤之主', '午時戲水芙蘭', '雪花', '未知的開拓者佛里蒂絲']);
+});
+
+test('A19 競技場：打贏過的隊在最前面，三隻相同也列，再列照對策排的隊', async ({ page }) => {
+  await ready(page);
+  await page.locator('[data-matchup-mode=arena]').click();
+  const add = async who => { await page.fill('.mu > .mu-picker .mu-q', who); await page.locator('.mu > .mu-picker .mu-tile').first().click(); };
+  const has = s => page.locator(`[data-matchup=${s}]`);
+  for (const who of ['起源拉斯', '保健室老師律荷', '天秤之主']) await add(who);
+  await expect(has('near')).toContainText('那場對面有旁觀者和英');
+  await add('旁觀者和英');
+  await expect(has('near')).toHaveCount(0);
+  await expect(has('record')).toContainText('罪戾的安潔莉卡');
+  await expect(has('arena').locator('.mu-card').first()).toContainText('起源拉斯：用');
+  await expect(has('arena').locator('.mu-card').first().locator('.mu-m')).toHaveCount(4);
+});
+
 test('A19 缺的那隻有提示，補選後提示消失', async ({ page }) => {
   await ready(page);
   // 把第一排最左邊的頭像蓋掉

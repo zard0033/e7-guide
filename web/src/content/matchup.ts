@@ -1,6 +1,6 @@
 // 選對手配陣容（ch-matchup）的查詢規則，純函式，有單元測試（tests/matchup.test.mjs）。
-// 騎士團戰查 content/matchups.json（E7GW 的防守與解法），競技場查 content/mine/counters.json 的選隊規則。
-// 兩邊分開：E7GW 只有三打三的紀錄，勝場不能拿到競技場用。
+// 騎士團戰查 content/matchups.json（E7GW 的防守與解法），競技場先找打贏過的紀錄，再照 content/mine/counters.json 每隻的對策排隊。
+// E7GW 只有三打三的紀錄，在競技場只拿來排先後，不當勝率。
 import type { Counters, Matchups, Snapshot, Teams } from './schema.ts';
 
 export type Defense = Matchups['defenses'][number];
@@ -113,10 +113,16 @@ export interface ArenaResult {
   record: ArenaRecord | undefined;
 }
 
-/** 由上往下第一條符合的規則決定隊伍；同一隊只換一個人 */
+/** 對面有這幾隻時會被妨礙的角色 */
+const hurtBy = (a: Counters['arena'], foes: readonly string[]): Set<string> =>
+  new Set(a.clash.filter(x => x.who.some(w => foes.includes(w))).flatMap(x => x.hurts));
+
+/** 由上往下第一條符合的規則決定隊伍，隊裡有人會被對面妨礙就看下一條；同一隊只換一個人 */
 export function arenaPick(a: Counters['arena'], teams: Teams, foes: readonly string[]): ArenaResult {
   const hit = a.rules.filter(r => !r.foes.length || r.foes.some(c => foes.includes(c)));
-  const rule = hit[0]!; // 最後一條 foes 是空的，一定符合（validate.ts 的 matchup 規則）
+  const hurt = hurtBy(a, foes);
+  const fine = (r: ArenaRule) => !r.team || !teams.find(t => t.id === r.team)?.members.some(c => hurt.has(c) && c !== r.swap?.[0]);
+  const rule = hit.find(fine) ?? hit[0]!; // 最後一條 foes 是空的，一定符合（validate.ts 的 matchup 規則）
   const team = teams.find(t => t.id === rule.team);
   const swaps = team ? hit.filter(r => r.team === rule.team && r.swap) : [];
   const swap = swaps[0]?.swap;
@@ -126,4 +132,76 @@ export function arenaPick(a: Counters['arena'], teams: Teams, foes: readonly str
     others: swaps.slice(1).filter(r => r.swap![1] !== swap![1]),
     record: a.records.find(r => r.foes.length === foes.length && r.foes.every(c => foes.includes(c))),
   };
+}
+
+export interface NearRecord { record: ArenaRecord; /** 對面不一樣的那隻：紀錄裡是 was，這場是 now（還沒選滿時沒有） */ was: string; now: string | undefined }
+/** 打贏過、對面剛好三隻相同的紀錄 */
+export function nearRecords(records: readonly ArenaRecord[], foes: readonly string[]): NearRecord[] {
+  return records.flatMap(record => {
+    const other = record.foes.filter(c => !foes.includes(c));
+    return other.length === 1 ? [{ record, was: other[0]!, now: foes.find(c => !record.foes.includes(c)) }] : [];
+  });
+}
+
+/** 三隻一起打贏過對面某幾隻的騎士團戰紀錄 */
+export interface Trio { team: string[]; battles: number; wins: number; foes: string[] }
+export interface ArenaTeam {
+  members: string[];
+  /** 對面每一隻由誰處理；by 空白＝沒有人專門處理 */
+  cover: { foe: string; by: string[] }[];
+  /** 這隊裡勝率最高的一組三隻 */
+  trio: Trio | undefined;
+}
+
+/**
+ * 對面四隻的對策一起看，從練好的角色裡排四隻：先比處理得到幾隻，同分再比隊裡的三隻組合在騎士團戰打贏這些對手的勝率，再同分選和自己排好的隊最像的。
+ * 會互相妨礙的（clash）不排在一起，對面有人會妨礙的也不排。對面沒有一隻有對策可用時回傳空的，改用 arenaPick。
+ */
+export function arenaTeams(c: Counters, m: Matchups, teams: Teams, ready: ReadonlySet<string>, foes: readonly string[], top = 3): ArenaTeam[] {
+  const use = new Map(c.notes.map(x => [x.code, x.use]));
+  const { clash } = c.arena;
+  const banned = hurtBy(c.arena, foes);
+  const ok = (x: string) => ready.has(x) && !banned.has(x);
+
+  const trios = new Map<string, Trio>();
+  for (const d of m.defenses) {
+    const hit = d.d.filter(x => foes.includes(x));
+    if (!hit.length) continue;
+    for (const [a, b, e, battles, wins] of d.a) {
+      if (![a, b, e].every(ok)) continue;
+      const team = [a, b, e].sort();
+      const t = trios.get(team.join()) ?? { team, battles: 0, wins: 0, foes: [] };
+      t.battles += battles;
+      t.wins += wins;
+      t.foes = foes.filter(x => t.foes.includes(x) || hit.includes(x));
+      trios.set(team.join(), t);
+    }
+  }
+
+  const answers = foes.map(f => (use.get(f) ?? []).filter(ok));
+  const mine = [...teams.filter(t => t.mode === 'arena').map(t => t.members), ...c.arena.records.map(r => r.mine)];
+  const like = (team: readonly string[]) => Math.max(0, ...mine.map(t => t.filter(x => team.includes(x)).length));
+  const pool = [...new Set([...answers.flat(), ...[...trios.values()].flatMap(t => t.team), ...mine.flat().filter(ok)])].sort();
+  const fights = (a: string, b: string) => clash.some(x => !x.foeOnly && ((x.who.includes(a) && x.hurts.includes(b)) || (x.who.includes(b) && x.hurts.includes(a))));
+  const rate = (t: Trio) => safeRate(t.wins, t.battles);
+
+  const all: { t: ArenaTeam; hit: number; sum: number; like: number }[] = [];
+  const grow = (team: string[], from: number) => {
+    if (team.length === FOES.arena) {
+      const own = team.flatMap((_, i) => trios.get(team.filter((__, j) => j !== i).join()) ?? []).sort((x, y) => rate(y) - rate(x));
+      const cover = foes.map((foe, i) => ({ foe, by: answers[i]!.filter(x => team.includes(x)) }));
+      all.push({ t: { members: team, cover, trio: own[0] }, hit: cover.filter(x => x.by.length).length, sum: own.reduce((s, t) => s + rate(t), 0), like: like(team) });
+      return;
+    }
+    for (let i = from; i < pool.length; i++) if (!team.some(x => fights(x, pool[i]!))) grow([...team, pool[i]!], i + 1);
+  };
+  grow([], 0);
+  all.sort((x, y) => y.hit - x.hit || y.sum - x.sum || y.like - x.like);
+  // 其他選擇要和前面的至少差兩隻，不然只是換一個補位的
+  const out: ArenaTeam[] = [];
+  for (const { t, hit } of all) {
+    if (!hit || out.length === top) break;
+    if (out.every(o => o.members.filter(x => t.members.includes(x)).length <= 2)) out.push(t);
+  }
+  return out;
 }

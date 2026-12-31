@@ -85,6 +85,19 @@ const running = page => page.evaluate(() => new Promise(r => requestAnimationFra
   document.getAnimations().filter(a => a.playState === 'running' && a.effect?.target?.closest?.('.sp-panel, .sp-scrim'))
     .map(a => `${a.transitionProperty ?? a.animationName}@${a.effect.target.className}`)))));
 
+/** 動畫很短，電腦忙時取樣前就播完了：先掛監聽再點，回傳啟動過的動畫 */
+const started = async (page, act) => {
+  await page.evaluate(() => {
+    window.ran = [];
+    document.addEventListener('transitionrun', e => {
+      if (e.target.closest?.('.sp-panel, .sp-scrim')) window.ran.push(`${e.propertyName}@${e.target.className}`);
+    }, { capture: true });
+  });
+  await act();
+  await page.waitForFunction(() => window.ran.length > 0, null, { timeout: 3000 }).catch(() => {});
+  return page.evaluate(() => window.ran);
+};
+
 test('A5 面板：Ctrl+K 也開；用鍵盤開關沒有動畫、用滑鼠開有展開動畫；寬螢幕輸入框疊在頂列搜尋框原位', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, '#ch-abyss');
@@ -100,13 +113,11 @@ test('A5 面板：Ctrl+K 也開；用鍵盤開關沒有動畫、用滑鼠開有�
   // 對照組：滑鼠點開要看得到展開動畫，否則上面的空陣列沒有意義
   const trigger = page.locator('[data-search-open]');
   const t = await trigger.boundingBox();
-  await trigger.click();
-  expect(await running(page), '滑鼠打開').toContainEqual(expect.stringMatching(/^clip-path@.*sp-panel/));
+  expect(await started(page, () => trigger.click()), '滑鼠打開').toContainEqual(expect.stringMatching(/^clip-path@.*sp-panel/));
   const i = await input.boundingBox();
   expect(Math.abs(i.x - t.x), `輸入框 x ${i.x} 對頂列搜尋框 x ${t.x}`).toBeLessThanOrEqual(2);
   expect(Math.abs(i.y - t.y), `輸入框 y ${i.y} 對頂列搜尋框 y ${t.y}`).toBeLessThanOrEqual(2);
   // 對照組：滑鼠按「關閉」要看得到收起動畫，否則上面「Esc 關掉」的空陣列沒有意義
   await page.waitForTimeout(300);
-  await page.getByRole('button', { name: '關閉' }).click();
-  expect(await running(page), '滑鼠關掉').not.toEqual([]);
+  expect(await started(page, () => page.getByRole('button', { name: '關閉' }).click()), '滑鼠關掉').not.toEqual([]);
 });

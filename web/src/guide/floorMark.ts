@@ -45,6 +45,7 @@ export interface TrackDef {
 
 /** 有進度的章：章 id → 怎麼對到 plan.progress 與速查群組 */
 export const TRACK_DEFS: Readonly<Record<string, TrackDef>> = {
-  'ch-story': { mode: '主線', now: storyPos, pos: stagePos, groups: ['stages-ep5', 'stages-ep6'] },
+  // 主線已通關、EP5–6 速查 2026-12-31 移除；出新 Episode 加了速查群組再填
+  'ch-story': { mode: '主線', now: storyPos, pos: stagePos, groups: [] },
   'ch-abyss': { mode: '深淵', now: floorNumber, pos: floorNumber, groups: ['stages-abyss2'] },
 };

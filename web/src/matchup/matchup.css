@@ -59,7 +59,6 @@ button.mu-foe, .mu-tile { cursor: pointer; }
 .mu-m.is-off .mu-m-av { background: none; outline: 1.5px dashed var(--muted); outline-offset: -1.5px; }
 .mu-m.is-off .mu-m-av img { filter: grayscale(1); opacity: var(--lack-op); }
 .mu-m-tag, .mu-guess { padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.6; background: var(--miss-bg); color: var(--miss); white-space: nowrap; }
-.mu-m-tag.is-new { background: var(--gold-tint-2); color: var(--gold-ink); }
 .mu-guess { margin-left: 6px; background: var(--panel-3); color: var(--ink-2); }
 .mu-num { display: flex; align-items: baseline; gap: 8px; }
 .mu-num b { font-size: 26px; line-height: 1; color: var(--ink); }

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ATTRS } from '@/content/derived.ts';
 import { ATTR_NAME, DATA, HERO, bigAvatarSrc } from '@/content/load.ts';
 import {
-  FOES, arenaPick, commonAnswers, commonFoes, gvgPick, readyHeroes, type ArenaRule, type Attack, type Mode, type Readiness,
+  FOES, arenaPick, arenaTeams, commonAnswers, commonFoes, gvgPick, nearRecords, readyHeroes, type ArenaTeam, type Attack, type Mode, type Readiness,
 } from '@/content/matchup.ts';
 import type { Team } from '@/content/recognize.ts';
 import type { Teams } from '@/content/schema.ts';
@@ -40,7 +40,7 @@ let kept: Picked = { mode: 'gvg', foes: { gvg: [], arena: [] }, out: [] };
 type StateOf = (code: string) => Readiness;
 const STATE: Record<Readiness, string> = { ready: '', train: '沒練好', none: '沒有' };
 
-function Member({ code, state, isNew }: { code: string; state: Readiness; isNew?: boolean }) {
+function Member({ code, state }: { code: string; state: Readiness }) {
   const h = HERO.get(code);
   const src = bigAvatarSrc(code);
   return (
@@ -49,7 +49,6 @@ function Member({ code, state, isNew }: { code: string; state: Readiness; isNew?
         <span className="mu-m-av">{src && <img src={src} width={56} height={56} alt="" loading="lazy" decoding="async" draggable={false} />}</span>
         <span className="mu-m-name">{nameOf(code)}</span>
         {state !== 'ready' && <span className="mu-m-tag">{STATE[state]}</span>}
-        {isNew && <span className="mu-m-tag is-new">換上</span>}
       </HeroLink>
     </li>
   );
@@ -129,41 +128,66 @@ function Gvg({ foes, out, stateOf }: { foes: readonly string[]; out: ReadonlySet
 
 const Guess = () => <span className="mu-guess">推論</span>;
 
-function Swap({ r }: { r: ArenaRule }) {
-  return <>{nameOf(r.swap![0])}換{nameOf(r.swap![1])}：<Html html={r.why} />{r.guess && <Guess />}</>;
+const Roster = ({ codes, stateOf }: { codes: readonly string[]; stateOf: StateOf }) => (
+  <ol className="mu-team">{codes.map(c => <Member key={c} code={c} state={stateOf(c)} />)}</ol>
+);
+
+function ArenaCard({ t, stateOf }: { t: ArenaTeam; stateOf: StateOf }) {
+  const mine = DATA.teams.find(x => x.mode === 'arena' && sameTeam(x.members, t.members));
+  const open = t.cover.filter(x => !x.by.length).map(x => x.foe);
+  return (
+    <article className="mu-card">
+      <Roster codes={t.members} stateOf={stateOf} />
+      <ul className="mu-ul">{t.cover.filter(x => x.by.length).map(x => <li key={x.foe}>{nameOf(x.foe)}：用{names(x.by)}</li>)}</ul>
+      {open.length > 0 && <p className="mu-warn">沒人專門處理{names(open)}，先看下面的對策。</p>}
+      <p className="mu-basis">
+        {t.trio ? `${names(t.trio.team)}在騎士團戰打有${names(t.trio.foes)}的防守，${n(t.trio.battles)} 場贏 ${n(t.trio.wins)} 場。` : '這幾隻沒有一起打這些對手的紀錄。'}
+      </p>
+      {mine && <Play t={mine} />}
+    </article>
+  );
 }
 
 function Arena({ foes, stateOf }: { foes: readonly string[]; stateOf: StateOf }) {
   const r = useMemo(() => arenaPick(C.arena, DATA.teams, foes), [foes]);
-  const by = r.rule.foes.filter(c => foes.includes(c));
+  const near = useMemo(() => nearRecords(C.arena.records, foes), [foes]);
+  const made = useMemo(() => (r.team ? arenaTeams(C, M, DATA.teams, READY, foes) : []), [r, foes]);
   return (
     <>
       {r.record && (
         <section className="mu-sec" data-matchup="record">
-          <h3>這四隻有{r.record.note}</h3>
-          <article className="mu-card"><ol className="mu-team">{r.record.mine.map(c => <Member key={c} code={c} state={stateOf(c)} />)}</ol></article>
+          <h3>打贏過這四隻的隊</h3>
+          <article className="mu-card"><Roster codes={r.record.mine} stateOf={stateOf} /><p className="mu-basis">{r.record.note}</p></article>
+        </section>
+      )}
+      {near.length > 0 && (
+        <section className="mu-sec" data-matchup="near">
+          <h3>打贏過三隻相同的隊</h3>
+          <div className="mu-cards">
+            {near.map(x => (
+              <article key={x.record.foes.join()} className="mu-card">
+                <Roster codes={x.record.mine} stateOf={stateOf} />
+                <p>那場對面有{nameOf(x.was)}{x.now ? `，這場換成${nameOf(x.now)}` : ''}。</p>
+                <p className="mu-basis">{x.record.note}</p>
+              </article>
+            ))}
+          </div>
         </section>
       )}
       <section className="mu-sec" data-matchup="arena">
-        <h3>{r.team ? `${r.record ? '選隊表建議：' : '用'}${r.team.short}` : '先換對手'}</h3>
-        {r.team && (
-          <article className="mu-card">
-            <ol className="mu-team">{r.members.map(c => <Member key={c} code={c} state={stateOf(c)} isNew={c === r.swap?.[1]} />)}</ol>
-            <p>
-              {by.length > 0 && <>對面有{names(by)}：</>}<Html html={r.rule.why} />{r.rule.guess && <Guess />}
-            </p>
-            {/* 決定用哪隊的那條沒有換人，換人來自後面的規則 */}
-            {r.swap && !r.rule.swap && <p>{(x => x && <Swap r={x} />)(C.arena.rules.find(x => x.team === r.team!.id && x.swap?.[1] === r.swap![1]))}</p>}
-            <Play t={r.team} />
-          </article>
-        )}
-        {!r.team && <p><Html html={r.rule.why} /></p>}
-        {r.others.length > 0 && (
-          <>
-            <h4>也可以改換這個人</h4>
-            <ul className="mu-ul">{r.others.map(x => <li key={x.swap!.join()}><Swap r={x} /></li>)}</ul>
-          </>
-        )}
+        {!r.team ? <><h3>先換對手</h3><p><Html html={r.rule.why} /></p></>
+          : made.length ? (
+            <>
+              <h3>{foes.length > 1 ? `照這 ${foes.length} 隻的對策排的隊` : '照對策排的隊'}<Guess /></h3>
+              <div className="mu-cards">{made.map(t => <ArenaCard key={t.members.join()} t={t} stateOf={stateOf} />)}</div>
+              <p className="mu-basis">最前面的最推薦。騎士團戰是三打三，競技場勝率不會一樣；站位沒有資料，要自己排。</p>
+            </>
+          ) : (
+            <>
+              <h3>用{r.team.short}</h3>
+              <article className="mu-card"><Roster codes={r.members} stateOf={stateOf} /><p>你練好的角色裡，沒有專門處理這幾隻的。{r.rule.foes.length ? <Html html={r.rule.why} /> : '先用平常這隊。'}</p><Play t={r.team} /></article>
+            </>
+          )}
       </section>
     </>
   );
@@ -235,7 +259,7 @@ function Picker({ label, common, max, on, onPick, children }: {
   );
 }
 
-const SHOT_FAIL = '這張圖找不到對手的圓形頭像。騎士團戰截「配置攻擊隊」或據點頁，競技場截「交戰對手」或「戰鬥紀錄」，只截遊戲畫面。';
+const SHOT_FAIL = '這張圖找不到對手的圓形頭像。騎士團戰截「配置攻擊隊」或據點頁，競技場截「交戰對手」或「戰鬥紀錄」，只截遊戲畫面。角色全身站在場上的那頁認不出來。';
 
 /** 貼截圖選對手：Ctrl+V 或選圖片。圖片只在瀏覽器裡處理，不會上傳 */
 function Shot({ mode, foes, onTeam }: { mode: Mode; foes: readonly string[]; onTeam(t: Team): void }) {

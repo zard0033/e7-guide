@@ -1,6 +1,6 @@
 // 選對手配陣容的查詢規則（web/src/content/matchup.ts）與手寫資料（content/mine/counters.json）
 import { describe, expect, test } from 'vitest';
-import { arenaPick, commonAnswers, gvgPick, readyHeroes, safeRate } from '../web/src/content/matchup.ts';
+import { arenaPick, arenaTeams, commonAnswers, gvgPick, nearRecords, readyHeroes, safeRate } from '../web/src/content/matchup.ts';
 import { loadContent } from './content-load.mjs';
 
 const c = loadContent();
@@ -75,6 +75,10 @@ describe('競技場', () => {
     expect(r.members).toContain(code('執行官維德瑞'));
     expect(r.others.map(x => x.swap)).toEqual([codes('執行官維德瑞', '魔勒')]);
   });
+  test('照規則選到的隊會被對面妨礙時，看下一條', () => {
+    expect(pick('魔勒', '兔女郎女僕賽西莉亞').team.id).toBe('team-arena-a1');
+    expect(pick('兔女郎女僕賽西莉亞').team.id).toBe('team-arena-a2');
+  });
   test('要先換對手的', () => {
     const r = pick('一輪孤月維爾蘿娜', '賽姬');
     expect([r.team, r.members]).toEqual([undefined, []]);
@@ -97,6 +101,54 @@ describe('競技場', () => {
       if (r.swap) expect(how).toContain(`${name(r.swap[0])}換${name(r.swap[1])}`);
       else expect(how).not.toMatch(/換(上|成|[^對，]{2,}，)/);
     });
+  });
+});
+
+describe('競技場：四隻對策一起看', () => {
+  const C = {
+    notes: [['F', ['a']], ['G', ['b']], ['H', ['c', 'k']], ['I', []]].map(([code, use]) => ({ code, use })),
+    arena: { clash: [{ who: ['k'], hurts: ['a'] }, { who: ['I'], hurts: ['e'] }, { who: ['b'], hurts: ['d'], foeOnly: true }], records: [], rules: [] },
+  };
+  const m = { defenses: [{ d: ['F', 'G', 'Z'], n: 9, a: [['a', 'b', 'd', 100, 97], ['a', 'b', 'e', 200, 200]] }, { d: ['X', 'Y', 'Z'], n: 9, a: [['a', 'b', 'x', 500, 500]] }] };
+  const mine = [{ mode: 'arena', members: ['a', 'b', 'c', 'y'] }];
+  const run = (foes, ready = 'abcdekxy') => arenaTeams(C, m, mine, new Set(ready), foes);
+  test('先比處理得到幾隻，同分用騎士團戰紀錄選補位', () => {
+    const [t] = run(['F', 'G', 'H']);
+    expect(t.members).toEqual(['a', 'b', 'c', 'e']);
+    expect(t.cover).toEqual([{ foe: 'F', by: ['a'] }, { foe: 'G', by: ['b'] }, { foe: 'H', by: ['c'] }]);
+    expect(t.trio).toEqual({ team: ['a', 'b', 'e'], battles: 200, wins: 200, foes: ['F', 'G'] });
+  });
+  test('對面有人會妨礙的不排；沒人處理的那隻 by 是空的', () => {
+    const [t] = run(['F', 'G', 'H', 'I']);
+    expect(t.members).toEqual(['a', 'b', 'c', 'd']);
+    expect(t.cover[3]).toEqual({ foe: 'I', by: [] });
+  });
+  test('互相妨礙的不同隊，沒練好的不排', () => {
+    for (const x of run(['F', 'G', 'H'])) expect(x.members.includes('a') && x.members.includes('k')).toBe(false);
+    expect(run(['F', 'G', 'H'], 'abdey')[0].members).not.toContain('c');
+  });
+  test('沒有對策可用、或湊不滿四隻，回傳空的', () => {
+    expect(run(['I'])).toEqual([]);
+    expect(run(['F'], 'ab')).toEqual([]);
+  });
+  test('真資料：每隊四隻、都練好、不互相妨礙', () => {
+    const ready = readyHeroes(c.snapshot);
+    const all = arenaTeams(c.counters, c.matchups, c.teams, ready, codes('賽姬', '組長亞露嘉', '雪花', '光之瑞兒'));
+    expect(all.length).toBeGreaterThan(0);
+    for (const { members } of all) {
+      expect(new Set(members).size).toBe(4);
+      expect(members.every(x => ready.has(x))).toBe(true);
+      expect(members).not.toContain(code('里安娜路西艾拉'));
+      if (members.includes(code('魔勒'))) expect(members).not.toContain(code('艾絲黛'));
+      if (members.includes(code('賽姬'))) expect(members).not.toContain(code('司令官帕貝爾'));
+    }
+  });
+  test('三隻相同的紀錄，指出不一樣的那隻', () => {
+    const rec = { foes: ['A', 'B', 'C', 'D'], mine: [], note: '' };
+    expect(nearRecords([rec], ['A', 'B', 'C', 'E'])).toEqual([{ record: rec, was: 'D', now: 'E' }]);
+    expect(nearRecords([rec], ['A', 'B', 'C'])).toEqual([{ record: rec, was: 'D', now: undefined }]);
+    expect(nearRecords([rec], ['A', 'B', 'C', 'D'])).toEqual([]);
+    expect(nearRecords([rec], ['A', 'B', 'E', 'F'])).toEqual([]);
   });
 });
 

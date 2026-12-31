@@ -331,7 +331,9 @@ D5 列的七處合成一檔。每筆都用 `from` 記出處，因為舊流程在
 
 - `matchups.json`：`python -I -X utf8 tools/fetch_e7gw.py <空資料夾>` 重抓（約 5 分鐘）。`d` 是三隻防守，`n` 總場數，`hold` 守住的百分比（只有前 50 名有），`at` 那頁紀錄的日期，`a` 每列是三隻進攻角色、場數、勝場。每種防守只有最常用的十隊；E7GW 標未驗證的列不收。
 - `mine/counters.json`
-  - `arena.rules`：由上往下第一條符合的決定用哪隊（`team` 是 `mine/teams.json` 的 id，沒寫＝先換對手），`swap` 是［換下, 換上］。最後一條 `foes` 是空的。和 `ch-pvp` 的 `arena-pick` 選隊表要一致，改一邊另一邊也要改，`npm test` 會比。
+  - `arena.rules`：由上往下第一條符合的決定用哪隊，隊裡有人會被對面妨礙（`clash`）就看下一條（`team` 是 `mine/teams.json` 的 id，沒寫＝先換對手），`swap` 是［換下, 換上］。最後一條 `foes` 是空的。和 `ch-pvp` 的 `arena-pick` 選隊表要一致，改一邊另一邊也要改，`npm test` 會比。
+  - 頁面的順序：四隻全同的 `records` → 三隻相同的 `records` → `arenaTeams` 用四隻的 `notes.use` 一起排。`rules` 只剩兩個用途：沒寫 `team` 的（先換對手）會擋下排隊，四隻都沒有對策可用時照它選隊。
+  - `arena.clash`：不能排在一起的。`who` 在場會妨礙 `hurts`，對面有 `who` 時也不排 `hurts`；`foeOnly` 是只有 `who` 在對面時才算。
   - `arena.records`：有打贏紀錄的四對四。
   - `notes`：每隻對手的特點（`does`）、對策（`answer`）、可用的角色（`use`）、技能出處（`src`）。
   - `guess: true`：照技能說明推的，沒有對戰紀錄，畫面標「推論」。

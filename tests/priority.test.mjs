@@ -14,12 +14,14 @@ const roster = rosterHeroes(input.heroes);
 const { nicks } = heroNicknames(roster, input.aliases);
 const names = nameIndex(roster.map(h => ({ ...h, nick: nicks.get(h.code) ?? '' })), input.aliases);
 const chapters = Object.values(input.chapters);
-const rank = snapshot => priority({ snapshot, plan: input.plan, teams: input.teams, gear: input.gear, chapters, names });
+// 競技場防守固定成 12/31 換隊前的四隻，之後換隊不影響這裡的隊伍數
+const teams = input.teams.map(t => (t.id === 'team-arena-d' ? { ...t, members: ['c6005', 'c1176', 'c2128', 'c2181'] } : t));
+const rank = snapshot => priority({ snapshot, plan: input.plan, teams, gear: input.gear, chapters, names });
 
 const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'snapshot-a.json'), 'utf8'));
-// 速查表只留還沒打的關卡（EP5 第 9 章、深淵 101 層起），進度換到看得到關卡的位置
+// 速查表只留還沒打的關卡（深淵 101 層起；主線的速查 2026-12-31 移除），進度換到看得到關卡的位置
 A.progress['深淵'].now = '101 層';
-A.progress['主線'].now = 'EP5 第 9 章';
+A.progress['主線'] = { now: 'EP6 第 9 章', date: '2026-12-26', done: '已通關' };
 /** fixture B：A 推到深淵 108 層、斐妮補上鞋子和神器 */
 const B = structuredClone(A);
 B.progress['深淵'].now = '108 層';
@@ -37,12 +39,6 @@ describe('往後看哪些關（只算速查表有列的）', () => {
   });
   test('深淵 104 層：這段不低於 104 的速查關卡', () => {
     expect(at('深淵', '104 層').map(x => x.pos)).toEqual(Array.from({ length: 17 }, (_, i) => 104 + i));
-  });
-  test('主線 EP5 第 10 章：EP5 不低於第 10 章的速查關卡＋EP6 全部', () => {
-    const keys = at('主線', 'EP5 第 10 章').map(x => x.key);
-    expect(keys[0]).toBe('5-10-8');
-    expect(keys.slice(1).every(k => k.startsWith('6-'))).toBe(true);
-    expect(keys).toHaveLength(1 + input.chapters['ch-story'].items.find(i => i.id === 'stages-ep6').stages.length);
   });
   test('主線標了 done（已通關）：主線一關都不列，深淵照舊', () => {
     const s = structuredClone(A);
@@ -70,7 +66,7 @@ describe('誰還有空格', () => {
   test('每一列寫理由、不寫分數：用到的關卡與隊伍、空的格子、速度（有速度目標才寫目標）', () => {
     const { rows } = rank(A);
     expect(reasons(rows[1])).toEqual([
-      '關卡：深淵 101、104–110、112–114、116、118–120 層；主線 6-2-8、6-3-8、6-8-2、6-9-5',
+      '關卡：深淵 101、104–110、112–114、116、118–120 層',
       '空的：鞋子、神器；速度 140',
     ]);
     expect(reasons(rows[3])).toEqual([

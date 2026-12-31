@@ -19,8 +19,8 @@ const STAR_W = 28;
 const STAR_H = 6;
 const STAR_Y = 22;
 const STAR = 'h7rQmMPQ9Af3z/D64f0P9BMf4f0I9RIj+RYn+BUe/hoq/BQoDyU4GDA0P1FbP01YSlxqFy40Jz5LPVFgLkVPDi03ITtGHDZK7gYNIzUhsNjfg7fOiLvRhrnNstXa7QH1y+z4JSrgGxXj+BUo4P4LPjXYCBcLCyY5/hUTTTbS+AgWDB0tGykINifbGzhHIT1NNzv0HiD6KERU+BMgRzfR0uregbPIiLzRiLvRh7vRiLnKAg3RLTDTNSLBLwrFFRvcNznaOx2+IQ7TISjkR0PXOBC8EArUIyngPjTNNgzAGh/kNDvnPCjELAzKHCPlODnXPxu9J/LU1dX0kL/XiLzRh7vRiLrNJAnCMgPFyMTC/Oj3YSrQEPDEz8XHEwH8aifI4dbB3svXLxfvZiHH1c7B79nsTybbNwbGysXDBPD6Zi3NFvPE1MbMKw491AEtjsHYiLvQh7vQhrrP0M/UReL4KdIFFiNoHuztNtz5KtcT/ypfTPH1K9b6K+408xc0XO/3KdT9IhJaCv8IRuP5KNIGDiZmHevnO935LNwc4x9ThrnOkcTZir7Th7rQhbjN6uwQ+QxABNIdCQhSEQs3+wo4KOQx/BBGIiBOB/0uMPJJ/Q45GiRVFfguJgpaDAsyAxdHCNcg/whMGQ068gE2Gtox1Ag5odXqs+b8';
-/** 實測：真的星星列 0.73 以上，其他畫面最高 0.64。找的時候格子對不準、分數會低，先用 STAR_MAYBE，對準後以 STAR_MIN 為準 */
-const STAR_MIN = 0.68;
+/** 實測：真的星星列 0.82 以上，其他畫面最高 0.67。找的時候格子對不準、分數會低，先用 STAR_MAYBE，對準後以 STAR_MIN 為準 */
+const STAR_MIN = 0.74;
 const STAR_MAYBE = 0.5;
 
 /** 右上等級牌的底色就是屬性（實測中位數）。先核對屬性再認人，長得像但屬性不同的不會認錯 */
@@ -113,8 +113,12 @@ function stars(half: boolean): Stars {
       for (let c = 0; c < 3; c++) t[(((y / k) | 0) * w + ((x / k) | 0)) * 3 + c]! += raw[(y * STAR_W + x) * 3 + c]!;
     }
   }
-  const q = Math.hypot(...t);
-  return { w, h, y: STAR_Y / k, mask: Array.from({ length: w * h }, (_, i) => i), t: t.map(x => x / q) };
+  // 只比星星本身：左右兩側和最上面兩列是底色和臉，底色換成金色時會把分數拉低
+  const mask = Array.from({ length: w * h }, (_, i) => i)
+    .filter(i => i >= (2 / k) * w && i % w >= 4 / k && i % w < 24 / k);
+  const v = new Float32Array(mask.length * 3);
+  vec({ w, h, d: t }, 0, 0, w, mask, v);
+  return { w, h, y: STAR_Y / k, mask, t: v };
 }
 const HALF = stars(true);
 const FULL = stars(false);

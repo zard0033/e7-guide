@@ -318,6 +318,7 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
     ...c.matchups.defenses.flatMap(d => [...d.d, ...d.a.flatMap(a => a.slice(0, 3) as string[])].map(m => ['matchups.json', m] as [string, string])),
     ...[
       ...c.counters.arena.rules.flatMap(r => [...r.foes, ...(r.swap ?? [])]), ...c.counters.arena.records.flatMap(r => [...r.foes, ...r.mine]),
+      ...c.counters.arena.clash.flatMap(r => [...r.who, ...r.hurts]),
       ...c.counters.notes.flatMap(n => [n.code, ...n.use]),
     ].map(m => ['mine/counters.json', m] as [string, string]),
     ...P.plan.map(r => ['mine/plan.json plan', r.code] as [string, string]),
