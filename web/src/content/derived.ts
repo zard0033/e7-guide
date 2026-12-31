@@ -151,7 +151,7 @@ export const bigAvatarCodes = (teams: Teams, gear: Gear): string[] =>
 export interface ArtInfo { grade: number | null; job: string | null; text: string | null }
 
 /** 官方職業代碼 → 中文；NN（不限職業）不顯示 */
-const JOB: Readonly<Record<string, string>> = { knight: '騎士', warrior: '戰士', assassin: '盜賊', ranger: '射手', mage: '魔導士', manauser: '精靈師' };
+export const JOB: Readonly<Record<string, string>> = { knight: '騎士', warrior: '戰士', assassin: '盜賊', ranger: '射手', mage: '魔導士', manauser: '精靈師' };
 const trimZero = (v: string) => v.replace(/\.0(?=%?$)/, '');
 
 /**

@@ -3,7 +3,7 @@
 // 選好的人留在模組變數：換頁看配裝再回來還在，重新整理就清空（不寫 localStorage）。
 import { ImagePlus, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ATTRS } from '@/content/derived.ts';
+import { ATTRS, JOB } from '@/content/derived.ts';
 import { ATTR_NAME, DATA, HERO, bigAvatarSrc } from '@/content/load.ts';
 import {
   FOES, arenaPick, arenaTeams, commonAnswers, commonFoes, gvgPick, nearRecords, readyHeroes, type ArenaTeam, type Attack, type Mode, type Readiness,
@@ -238,9 +238,13 @@ function Picker({ label, common, max, on, onPick, children }: {
 }) {
   const [q, setQ] = useState('');
   const [attr, setAttr] = useState('');
+  const [job, setJob] = useState('');
   const key = q.trim().toLowerCase();
   const found = key ? WALL.filter(h => h.key.includes(key)).map(h => h.code)
-    : attr ? WALL.filter(h => HERO.get(h.code)?.attr === attr).map(h => h.code)
+    : attr || job ? WALL.filter(({ code }) => {
+      const h = HERO.get(code);
+      return (!attr || h?.attr === attr) && (!job || h?.job === job);
+    }).map(h => h.code)
     : common;
   return (
     <div className="mu-picker">
@@ -248,9 +252,15 @@ function Picker({ label, common, max, on, onPick, children }: {
         onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQ(''); }} />
       {children}
       {!key && (
-        <div className="mu-seg" role="group" aria-label="列出哪些角色">
-          {['', ...ATTRS].map(a => <button key={a} type="button" className="mu-btn" aria-pressed={attr === a} data-matchup-attr={a || 'common'} onClick={() => setAttr(a)}>{a ? ATTR_NAME[a] : '常見'}</button>)}
-        </div>
+        <>
+          <div className="mu-seg" role="group" aria-label="列出哪些角色">
+            <button type="button" className="mu-btn" aria-pressed={!attr && !job} data-matchup-attr="common" onClick={() => { setAttr(''); setJob(''); }}>常見</button>
+            {ATTRS.map(a => <button key={a} type="button" className="mu-btn" aria-pressed={attr === a} data-matchup-attr={a} onClick={() => setAttr(attr === a ? '' : a)}>{ATTR_NAME[a]}</button>)}
+          </div>
+          <div className="mu-seg" role="group" aria-label="職業">
+            {Object.entries(JOB).map(([j, label]) => <button key={j} type="button" className="mu-btn" aria-pressed={job === j} data-matchup-job={j} onClick={() => setJob(job === j ? '' : j)}>{label}</button>)}
+          </div>
+        </>
       )}
       {found.length
         ? <Grid codes={found} on={new Set(on)} disabled={on.length >= max} onPick={c => { onPick(c); setQ(''); }} />
