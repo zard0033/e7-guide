@@ -121,3 +121,19 @@ test('A5 面板：Ctrl+K 也開；用鍵盤開關沒有動畫、用滑鼠開有�
   await page.waitForTimeout(300);
   expect(await started(page, () => page.getByRole('button', { name: '關閉' }).click()), '滑鼠關掉').not.toEqual([]);
 });
+
+test('A5 搜尋跳到配裝段落、養成順序：命中的收合內容要打開', async ({ page }) => {
+  await open(page);
+  for (const [q, id] of [['亞服玩家實際穿什麼', /^gear-c/], ['為什麼 養到多少', /^plan-/]]) {
+    await page.keyboard.press('/');
+    await page.locator('[data-search-input]').fill(q);
+    const hit = page.locator(`[data-search-results][data-search-query="${q}"] [data-search-result]`).first();
+    await expect(hit).toBeAttached();
+    const go = await hit.getAttribute('data-go');
+    expect(go).toMatch(id);
+    await page.keyboard.press('Enter');
+    const folds = page.locator(`[id="${go}"] details.fold`);
+    await expect(folds.first()).toHaveAttribute('open', '');
+    expect(await folds.evaluateAll(els => els.every(e => e.open)), `${go} 裡的收合區都要打開`).toBe(true);
+  }
+});

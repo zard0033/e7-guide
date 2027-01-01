@@ -60,7 +60,9 @@ export function nameIndex(heroes: readonly SiteHero[], aliases: Aliases): NameIn
         const name = m[1];
         if (name) {
           // render.js:111
-          const p = prefer.map(c => byCode.get(c)).find(h => h && h.name !== name && (h.name.includes(name) || h.nick.includes(name)));
+          // 同隊有人的正式名就是這個字（維德瑞和執行官維德瑞同隊）：算本人，不找全名包含它的那隻
+          const near = prefer.flatMap(c => byCode.get(c) ?? []);
+          const p = near.find(h => h.name === name) ?? near.find(h => h.name.includes(name) || h.nick.includes(name));
           out.push({ kind: 'hero', text: m[0], code: p ? p.code : nameCode.get(name)! });
         } else {
           out.push({ kind: 'num', text: m[0] });

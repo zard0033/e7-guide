@@ -33,7 +33,7 @@ export const locate = (id: string): string | undefined => (LOCATOR ??= buildLoca
 interface Anchor { id: string; top: number }
 interface Snap { e7: 1; view: string; y: number; scrolls: Record<string, number>; open?: string[]; anchor?: Anchor; from?: string }
 type Pending =
-  | { kind: 'target'; id: string; flash: boolean }
+  | { kind: 'target'; id: string; flash: boolean; unfold: boolean }
   | { kind: 'top' }
   | { kind: 'restore'; y: number; scrolls: Record<string, number>; open: readonly string[] | undefined; anchor: Anchor | undefined };
 
@@ -85,7 +85,7 @@ function hashId(): string | null {
 }
 
 /** #id 對到的待辦：章節本身捲到頁首，其他元素捲過去並閃一下 */
-const toPending = (id: string, view: string, flash = true): Pending => (id === view ? { kind: 'top' } : { kind: 'target', id, flash });
+const toPending = (id: string, view: string, flash = true, unfold = false): Pending => (id === view ? { kind: 'top' } : { kind: 'target', id, flash, unfold });
 
 function boot(): { view: string; from: string | undefined; pending: Pending } {
   const s: unknown = history.state;
@@ -128,11 +128,13 @@ const viewLabel = (v: string) => (v === HOME_VIEW ? '現在' : CHAPTER.get(v)?.s
 
 const stylesReady = () => [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(l => l.sheet);
 
-/** 展開 el 本身與外層所有 <details>（舊頁 app.js:250 用 closest，目標本身是 details 時也展開） */
-function openOuter(el: Element) {
+/** unfold（搜尋跳過來）：el 裡面的收合區也全部打開，命中的字才看得到。
+ *  展開 el 本身與外層所有 <details>（舊頁 app.js:250 用 closest，目標本身是 details 時也展開） */
+function openOuter(el: Element, unfold: boolean) {
   for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
   const fold = el.matches('article') ? el.querySelector<HTMLDetailsElement>(':scope > details.fold') : null;
   if (fold) fold.open = true;
+  if (unfold) el.querySelectorAll<HTMLDetailsElement>('details.fold').forEach(d => { d.open = true; });
 }
 
 const FLASH = 'e7-flash';
@@ -171,9 +173,10 @@ export interface Nav {
    * 前往任何元素 id（含章節 id）。跨頁 pushState，同頁 replaceState；網址改成 #id。
    * 章節 id 捲到頁首；其他元素展開外層 details、捲過去，flash 預設 true。不認得的 id 回傳 false、什麼都不做。
    * from：跨頁時記出發頁，新頁顯示返回鈕（內文連結、搜尋、首頁按鈕給；導覽、抽屜不給）。
+   * unfold：連目標裡面的收合區一起打開（搜尋給）。
    * anchorEl：出發的元素（要有 id），上一頁回來時讓它回到同一處；只有站內連結的點擊處理會給。
    */
-  go(id: string, opts?: { flash?: boolean; from?: boolean; anchorEl?: Element | null }): boolean;
+  go(id: string, opts?: { flash?: boolean; from?: boolean; unfold?: boolean; anchorEl?: Element | null }): boolean;
   /** 從別頁跳進來（go 的 from）時是出發頁，否則 null。返回鈕按了等於上一頁 */
   back: { view: string; label: string } | null;
   /** ≥1100px：左欄導覽與黏頂搜尋列（以下是精簡列＋抽屜） */
@@ -201,7 +204,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
       const v = locate(id);
       if (!v) return false;
       const cur = viewRef.current;
-      pending.current = toPending(id, v, opts?.flash ?? true);
+      pending.current = toPending(id, v, opts?.flash ?? true, opts?.unfold);
       if (v !== cur) {
         writeSnap(cur, undefined, anchorAt(opts?.anchorEl)); // 先把目前這頁的捲動、開合、錨點記進目前這筆紀錄
         keepClear(); // 新的一頁：開合從預設開始
@@ -263,7 +266,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
           else finish();
           return;
         }
-        openOuter(el);
+        openOuter(el, p.unfold);
         el.scrollIntoView({ block: 'start', behavior: 'instant' });
         if (p.flash && !flashed) {
           flash(el);

@@ -87,14 +87,14 @@ function GearList({ rows }: { rows: readonly { code: string; name: string | unde
 }
 
 function Gear() {
-  const { unseen } = PRIORITY;
+  const unseen = PRIORITY.unseen.filter(c => !NOW.some(t => t.code === c));
   return (
     <section className="h-pri" aria-labelledby="h-pri-h">
       <h2 id="h-pri-h" className="h-h2">先補誰的裝備</h2>
       <GearList rows={FIRST} />
       {REST.length + unseen.length > 0 && (
         <details className="fold">
-          <summary>其他有空格或沒練滿的（{REST.length} 隻）</summary>
+          <summary>其他有空格或沒練滿的（{REST.length + unseen.length} 隻）</summary>
           <GearList rows={REST} />
           {unseen.length > 0 && <p className="h-pri-unseen">沒看過裝備：{unseen.map((c, i) => <Fragment key={c}>{i > 0 && '、'}{nameOf(c)}</Fragment>)}</p>}
         </details>

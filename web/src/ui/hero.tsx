@@ -46,8 +46,8 @@ export function HeroLink({ code, className, title, children }: { code: string | 
   return <span className={className} title={title} data-hero={code}>{children}</span>;
 }
 
-/** 同一隻在這個範圍裡只有第一次出現帶頭像：表格算一格，其他算一條（步驟、說明、條目） */
-const FACE_SCOPE = 'td, th, .star-steps > li, .intro, article, section';
+/** 同一隻在這個範圍裡只有第一次出現帶頭像：表格算一格，其他算一條（步驟、說明、條目、選對手頁的一隻對手） */
+const FACE_SCOPE = 'td, th, .star-steps > li, .mu-note, .intro, article, section';
 
 /** 內文裡的角色名（舊頁的 b.hn，title 是官方名） */
 export function NameTag({ code, text }: { code: string; text: string }) {

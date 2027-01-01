@@ -87,3 +87,16 @@ test('A19 不打字也能照屬性列出全部角色', async ({ page }) => {
   await page.locator('.mu > .mu-picker [data-matchup-attr=fire]').click();
   expect(await page.locator('.mu > .mu-picker .mu-tile').count()).toBeGreaterThan(40);
 });
+
+test('A19 拿掉先選的對手後，留下那隻的標題還有頭像', async ({ page }) => {
+  await ready(page);
+  for (const who of ['諾托斯', '卡威利']) {
+    await page.fill('.mu > .mu-picker .mu-q', who);
+    await page.locator('.mu > .mu-picker .mu-tile').first().click();
+  }
+  const faces = page.locator('.mu-note h4 .hn[data-first] .hn-av');
+  await expect(faces).toHaveCount(2);
+  await page.locator('.mu-foes button.mu-foe').first().click();
+  await expect(faces).toHaveCount(1);
+  await expect(faces).toBeVisible();
+});
