@@ -151,7 +151,9 @@ def go_on(it):
     if it["ps"] >= (.15 if it["e"] < 9 else 1 / 3):
         return True
     stage = it["e"] // 3 * 3
-    return any(it["shown"] >= KEEP[stage] if useful(it, u) == 4 else useful(it, u) == 3 and misses(it, u) <= 1 for u in uses(it))
+    if it["n"] == 4:  # 對任一用途四條有用就只看分數，不拿別的用途當三條有用放行
+        return it["shown"] >= KEEP[stage]
+    return any(useful(it, u) == 3 and misses(it, u) <= 1 for u in uses(it))
 
 
 def judge(it, target=65, speed_goal=15):
