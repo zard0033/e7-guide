@@ -81,6 +81,7 @@ test('A19 圖裡沒有隊伍頭像時說明要截哪個畫面，原本選的不�
 
 test('A19 不打字也能照屬性列出全部角色', async ({ page }) => {
   await ready(page);
+  await page.locator('.mu-filter > summary').first().click();
   await page.locator('.mu > .mu-picker [data-matchup-attr=aether]').click();
   await expect(page.locator('.mu > .mu-picker .mu-tile', { hasText: '賽姬' })).toBeVisible();
   await page.locator('.mu > .mu-picker [data-matchup-attr=fire]').click();

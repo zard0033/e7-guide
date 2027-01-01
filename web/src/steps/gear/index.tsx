@@ -2,11 +2,12 @@
 // 屬性色帶、每套配裝（神器、套裝、主屬性、目標、說明）、各來源的主屬性、亞服穿戴統計、作者的穿法、資料出處。
 // 欄位照舊配裝頁（build/render.js:207-249）；舊頁只畫在陣容卡上的 warn 也放這裡（刻意不同 8：陣容卡不再有配裝）。
 // 名字裝飾的範圍同舊頁：開頭說明、配裝說明、作者的穿法；後兩者以這隻角色優先（render.js:247）。
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { ATTR_NAME, CHAPTER, DATA, HERO, bigAvatarSrc, icon } from '@/content/load.ts';
 import type { Gear } from '@/content/schema.ts';
 import { Blocks } from '@/blocks/Blocks.tsx';
 import { Html } from '@/blocks/Html.tsx';
+import { Fold } from '@/guide/Article.tsx';
 import type { MountModule } from '@/shell/mounts.ts';
 import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
@@ -208,6 +209,7 @@ function GearSection({ g }: { g: GearHero }) {
         {g.warn && <p className="gear-warn"><b>注意</b>{g.warn}</p>}
         {g.builds.map((b, i) => <BuildCard key={i} g={g} b={b} i={i} />)}
         {star && LEGEND?.type === 'p' && <Chrome as="p" className="gear-legend"><Html html={LEGEND.html} /></Chrome>}
+        <Fold label="各來源主屬性、亞服統計、作者穿法">
         {g.mains.length > 0 && <Mains g={g} />}
         <Usage code={g.code} />
         {g.author.length > 0 && (
@@ -224,16 +226,38 @@ function GearSection({ g }: { g: GearHero }) {
           配裝取自 <a href={g.page} target="_blank" rel="noopener">Game8 角色頁</a>（日文，{DATA.gear.g8Date} 查）；名稱照官方中文。亞服統計取自
           <a href="https://epic7.onstove.com/zh-TW/guide/wearingStatus?ptype=eqh&ingame=n" target="_blank" rel="noopener">官方攻略圖鑑</a>。
         </p>
+        </Fold>
       </div>
     </article>
   );
 }
 
+/**
+ * 上面一排頭像選一隻，下面只看那一隻。每隻是一個原生 <details name="gear">：同名的一次只開一個，
+ * 深連結、搜尋、上一頁都由 nav.tsx 打開外層 details，沒開的整個不顯示（gear.css）但仍在 DOM。
+ */
 function GearStep() {
+  const [cur, setCur] = useState(DATA.gear.gear[0]?.code);
   return (
     <div className="gear-step">
-      {INTRO.length > 0 && <div className="intro gear-intro"><Emph on><Blocks blocks={INTRO} /></Emph></div>}
-      {DATA.gear.gear.map(g => <GearSection key={g.code} g={g} />)}
+      <nav className="gear-pick" aria-label="選角色" data-chrome="">
+        {DATA.gear.gear.map(({ code }) => {
+          const h = HERO.get(code)!;
+          return (
+            <a key={code} href={`#gear-${code}`} className={elClass(h.attr)} aria-current={cur === code || undefined}>
+              <img src={bigAvatarSrc(code) ?? undefined} width={52} height={52} alt="" decoding="async" draggable={false} />
+              <span>{h.name}</span>
+            </a>
+          );
+        })}
+      </nav>
+      {DATA.gear.gear.map((g, i) => (
+        <details key={g.code} name="gear" className="gear-one" open={i === 0} onToggle={e => { if (e.target === e.currentTarget && e.currentTarget.open) setCur(g.code); }}>
+          <summary>{HERO.get(g.code)!.name}</summary>
+          <GearSection g={g} />
+        </details>
+      ))}
+      {INTRO.length > 0 && <div className="intro gear-intro"><Fold label="這頁的資料怎麼來"><Emph on><Blocks blocks={INTRO} /></Emph></Fold></div>}
     </div>
   );
 }

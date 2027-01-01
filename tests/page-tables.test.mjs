@@ -17,10 +17,9 @@ describe('章節對照表', () => {
     const listed = RAIL_GROUPS.flatMap(g => g.ids);
     expect([...listed].sort()).toEqual([...chapterIds].sort());
   });
-  test('左側導覽的「我的」就是 content 裡 group: me 的章', () => {
-    const me = chapterIds.filter(id => c.chapters[id].group === 'me');
-    expect([...RAIL_GROUPS[0].ids].sort()).toEqual(me.sort());
-    expect(RAIL_GROUPS[0].label).toBe('我的');
+  test('左側導覽：只有最後一組收起來，外面不超過 10 項', () => {
+    expect(RAIL_GROUPS.map(g => !!g.fold)).toEqual(RAIL_GROUPS.map((_, i) => i === RAIL_GROUPS.length - 1));
+    expect(RAIL_GROUPS.filter(g => !g.fold).flatMap(g => g.ids).length).toBeLessThanOrEqual(10);
   });
   test('英文頁標：首頁加每一章都有', () => {
     expect(Object.keys(PAGE_WORD).sort()).toEqual([HOME_VIEW, ...chapterIds].sort());

@@ -1,5 +1,5 @@
 // 攻略章節（方向 F）：一次一章。章節選單在左側導覽（shell/Rail.tsx），這裡畫頁首＋內文，以及「這章用到誰」：
-//   ≥1280px 右欄（黏在黏頂列底下）；以下在頁首下方橫列；這章沒有隊伍就不畫，也不留欄。
+//   收在頁首下方一行，點開才列出來；這章沒有隊伍就不畫。
 import { useMemo } from 'react';
 import { CHAPTER, HERO } from '@/content/load.ts';
 import { chapterCast } from '@/guide/cast.ts';
@@ -21,8 +21,8 @@ const shortName = (code: string) => {
 function CastPanel({ cast }: { cast: readonly (readonly [string, number])[] }) {
   const { owned } = useRoster();
   return (
-    <aside className="cast" aria-label="這章用到誰" data-chrome="" data-scroll-key="cast">
-      <h2 className="disp">這章用到誰</h2>
+    <details className="cast fold" data-chrome="">
+      <summary>這章用到誰（{cast.length} 隻）</summary>
       <ol>
         {cast.map(([c, n]) => (
           <li key={c} className={cn(elClass(HERO.get(c)!.attr), owned.size > 0 && !owned.has(c) ? 'is-lacking' : 'is-mine')}>
@@ -38,7 +38,7 @@ function CastPanel({ cast }: { cast: readonly (readonly [string, number])[] }) {
         {owned.size > 0 ? '灰色頭像是你還沒有的角色。' : `在「${CHAPTER.get('ch-roster')!.short}」勾選角色後，這裡會標出你還沒有的。`}
         <span className="cast-unit">數字＝在這章的隊伍裡出現幾次</span>
       </p>
-    </aside>
+    </details>
   );
 }
 
@@ -46,14 +46,12 @@ export function GuideView() {
   const nav = useNav();
   const ch = CHAPTER.get(nav.view)!;
   const cast = useMemo(() => chapterCast(ch).filter(([c]) => HERO.has(c)), [ch]);
-  const panel = cast.length > 0 ? <CastPanel key={ch.id} cast={cast} /> : null; // key：換章重掛，右欄跟內文一起淡入
   return (
-    <div className={cn('read', panel && 'has-cast')}>
+    <div className="read">
       <main className="doc">
-        <Chapter key={ch.id} ch={ch} afterHead={nav.rail ? undefined : panel} />
+        <Chapter key={ch.id} ch={ch} afterHead={cast.length > 0 && <CastPanel cast={cast} />} />
         <SiteFooter />
       </main>
-      {nav.rail && panel}
     </div>
   );
 }

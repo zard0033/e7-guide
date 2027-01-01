@@ -131,6 +131,8 @@ const stylesReady = () => [...document.querySelectorAll<HTMLLinkElement>('link[r
 /** 展開 el 本身與外層所有 <details>（舊頁 app.js:250 用 closest，目標本身是 details 時也展開） */
 function openOuter(el: Element) {
   for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
+  const fold = el.matches('article') ? el.querySelector<HTMLDetailsElement>(':scope > details.fold') : null;
+  if (fold) fold.open = true;
 }
 
 const FLASH = 'e7-flash';
@@ -176,8 +178,6 @@ export interface Nav {
   back: { view: string; label: string } | null;
   /** ≥1100px：左欄導覽與黏頂搜尋列（以下是精簡列＋抽屜） */
   wide: boolean;
-  /** ≥1280px：攻略的「這章用到誰」是右欄（以下在頁首下方橫列） */
-  rail: boolean;
 }
 
 const NavCtx = createContext<Nav | null>(null);
@@ -195,7 +195,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
   /** 目前（或剛切過去、還沒畫出來）的頁：每個 setState 換頁的地方同步更新，不在 render 裡寫 */
   const viewRef = useRef(init.view);
   const wide = useMedia('(min-width: 1100px)');
-  const rail = useMedia('(min-width: 1280px)');
 
   const nav = useMemo<Nav>(() => {
     const go: Nav['go'] = (id, opts) => {
@@ -217,8 +216,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       return true;
     };
     const back = state.from ? { view: state.from, label: viewLabel(state.from) } : null;
-    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', go, back, wide, rail };
-  }, [state.view, state.from, wide, rail]);
+    return { view: state.view, mode: state.view === HOME_VIEW ? 'home' : isStep(state.view) ? 'steps' : 'guide', go, back, wide };
+  }, [state.view, state.from, wide]);
 
   // 第一次進來：這筆紀錄標上快照（不新增紀錄），捲動自己管
   useLayoutEffect(() => {
@@ -334,8 +333,8 @@ export function NavProvider({ children }: { children: ReactNode }) {
       }
       if (!locate(id)) return;
       e.preventDefault();
-      // 內文（含右欄「這章用到誰」）的連結記出發頁與錨點；導覽、品牌不記
-      nav.go(id, { from: !!a.closest('main, .cast'), anchorEl: a.closest('main [id]') });
+      // 內文的連結記出發頁與錨點；導覽、品牌不記
+      nav.go(id, { from: !!a.closest('main'), anchorEl: a.closest('main [id]') });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

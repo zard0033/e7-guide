@@ -1,12 +1,12 @@
-// 左側導覽（方向 F）：品牌（回首頁）、「現在」、分組章節；目前這章底下展開本章條目（捲動定位）。
+// 左側導覽（方向 F）：品牌（回首頁）、「現在」、分組章節（最後一組「查資料」收成一行）；目前這章底下展開本章條目（捲動定位）。
 // ≥1100 是左欄；<1100 放在抽屜裡（Frame.tsx）。全站只畫一份。目前頁 aria-current="page"、章節 data-toc、首頁 data-nav="now"。
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { CHAPTER } from '@/content/load.ts';
 import { HOME_VIEW } from './locate.ts';
 import { RAIL_GROUPS } from './pageWords.ts';
 import { useNav } from './nav.tsx';
 
-const GROUPS = RAIL_GROUPS.map(g => ({ label: g.label, chapters: g.ids.map(id => CHAPTER.get(id)!) }));
+const GROUPS = RAIL_GROUPS.map(g => ({ label: g.label, fold: !!g.fold, chapters: g.ids.map(id => CHAPTER.get(id)!) }));
 
 /** 捲動定位：黏頂列底下 40px 那條線以上的最後一個條目（舊頁 app.js:170-182） */
 function useScrollSpy(ids: readonly string[]): string | null {
@@ -55,6 +55,11 @@ export function Rail({ go }: { go?: (id: string) => void }) {
   const ids = useMemo(() => entries.map(e => e.id), [entries]);
   const spy = useScrollSpy(ids);
   const box = useRef<HTMLElement>(null);
+  // 收起的那組：目前頁在裡面就打開，離開就收回去
+  const fold = useRef<HTMLDetailsElement>(null);
+  useLayoutEffect(() => {
+    if (fold.current) fold.current.open = GROUPS.some(g => g.fold && g.chapters.some(c => c.id === nav.view));
+  }, [nav.view]);
   // 目前的條目（沒有就目前這頁）捲進導覽的可見範圍；換頁時也做，下半段的章節才看得到目前項
   useEffect(() => {
     const on = box.current?.querySelector<HTMLElement>('[aria-current="location"]') ?? box.current?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -64,6 +69,26 @@ export function Rail({ go }: { go?: (id: string) => void }) {
     const rr = rail.getBoundingClientRect();
     if (r.top < rr.top || r.bottom > rr.bottom) on.scrollIntoView({ block: 'nearest' });
   }, [spy, nav.view]);
+  const list = (chapters: (typeof GROUPS)[number]['chapters']) => (
+    <ul>
+      {chapters.map(c => (
+        <li key={c.id}>
+          <a className="r-item" data-toc={c.id} aria-current={c.id === nav.view ? 'page' : undefined} title={c.title} {...link(c.id)}>
+            <span className="r-label">{c.short}</span>
+          </a>
+          {c.id === nav.view && entries.length > 1 && (
+            <ol className="toc-entries" aria-label="本章條目">
+              {entries.map(e => (
+                <li key={e.id}>
+                  <a data-toc-item={e.id} aria-current={spy === e.id ? 'location' : undefined} {...link(e.id)}>{e.label}</a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <nav className="h-rail" aria-label="導覽" ref={box} data-scroll-key="rail">
       <a className="brand" data-nav={HOME_VIEW} {...link(HOME_VIEW)} title="回首頁">
@@ -74,29 +99,22 @@ export function Rail({ go }: { go?: (id: string) => void }) {
           <a className="r-item" data-nav={HOME_VIEW} aria-current={nav.view === HOME_VIEW ? 'page' : undefined} {...link(HOME_VIEW)}>現在</a>
         </li>
       </ul>
-      {GROUPS.map(g => (
-        <div className="h-group" key={g.label}>
-          <h2 className="h-group-h">{g.label}</h2>
-          <ul>
-            {g.chapters.map(c => (
-              <li key={c.id}>
-                <a className="r-item" data-toc={c.id} aria-current={c.id === nav.view ? 'page' : undefined} title={c.title} {...link(c.id)}>
-                  <span className="r-label">{c.short}</span>
-                </a>
-                {c.id === nav.view && entries.length > 1 && (
-                  <ol className="toc-entries" aria-label="本章條目">
-                    {entries.map(e => (
-                      <li key={e.id}>
-                        <a data-toc-item={e.id} aria-current={spy === e.id ? 'location' : undefined} {...link(e.id)}>{e.label}</a>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {GROUPS.map(g => g.fold
+        ? (
+          <details className="h-group" key={g.label} ref={fold}>
+            {/* 它在最底下，點開時捲到底，整組才看得到 */}
+            <summary className="h-group-h" onClick={() => requestAnimationFrame(() => {
+              if (fold.current?.open && box.current) box.current.scrollTop = box.current.scrollHeight;
+            })}>{g.label}</summary>
+            {list(g.chapters)}
+          </details>
+        )
+        : (
+          <div className="h-group" key={g.label}>
+            <h2 className="h-group-h">{g.label}</h2>
+            {list(g.chapters)}
+          </div>
+        ))}
     </nav>
   );
 }

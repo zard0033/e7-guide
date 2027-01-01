@@ -312,8 +312,12 @@ export function validateContent(input: ContentInput, assets: Assets): { content?
   for (const [k, s] of srcs) {
     if (!/^https?:/.test(s!) && !ids.has(s!)) add('id-ref', `mine/plan.json ${k}`, `src「${s}」不是網址，也找不到這個元素 id（build/plan.js:7-9）`);
   }
+  for (const t of c.teams) {
+    if (t.back && (t.back === t.members[0] || !t.members.includes(t.back))) add('id-ref', `mine/teams.json ${t.id}`, 'back 要是這隊的成員，而且不是前排');
+    if (t.order && [...t.order].sort().join() !== [...t.members].sort().join()) add('id-ref', `mine/teams.json ${t.id}`, 'order 和 members 要是同一批人');
+  }
   const heroRefs: [string, string][] = [
-    ...c.teams.flatMap(t => t.members.map(m => [`mine/teams.json ${t.id}`, m] as [string, string])),
+    ...c.teams.flatMap(t => [...t.members, ...(t.back ? [t.back] : []), ...(t.order ?? [])].map(m => [`mine/teams.json ${t.id}`, m] as [string, string])),
     ...c.gear.gear.map(g => ['mine/gear.json', g.code] as [string, string]),
     ...c.matchups.defenses.flatMap(d => [...d.d, ...d.a.flatMap(a => a.slice(0, 3) as string[])].map(m => ['matchups.json', m] as [string, string])),
     ...[

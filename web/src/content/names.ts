@@ -1,7 +1,7 @@
 // D3 名字裝飾的比對規則（純 TypeScript）：移植 build/render.js 的 emphasize（:80-132）與 decorateTeamChips（:252-273）。
 // React 元件在 web/src/ui/hero.tsx；這裡只回答「這段字裡哪些是角色名、對到哪隻」。
-// 兩者的對照表不同（照舊程式）：內文名字多了 nameCodes 的強制對照（暗槍→c4035 指揮官蘿里娜），而且只收 2 字以上；
-// 隊伍晶片沒有強制對照，所以晶片上的「暗槍」對到 c1003 蘿里娜。
+// 內文名字只收 2 字以上。兩者都吃 nameCodes 的強制對照（暗槍→指揮官蘿里娜、拉斯→冒險家拉斯）：攻略的簡稱和別隻的正式名撞名時用。
+// 官方統計裡的名字是正式全名，不走這裡（Blocks.tsx 的 OfficialTop）。
 import type { Aliases, StageRow } from './schema.ts';
 import type { SiteHero } from './sitedata.ts';
 
@@ -48,6 +48,7 @@ export function nameIndex(heroes: readonly SiteHero[], aliases: Aliases): NameIn
     const code = g.names.map(w => lookup.get(w)).find(Boolean);
     if (code) for (const w of g.names) if (!lookup.has(w)) lookup.set(w, code);
   }
+  for (const x of aliases.nameCodes) lookup.set(x.name, x.code);
 
   return {
     split(text, prefer = []) {

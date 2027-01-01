@@ -1,10 +1,10 @@
 // 首頁「現在」（2026-12-03 重做，方向 F；合約在 .impeccable/surfaces/web-src-app-tsx.md）：第一屏回答「現在該做什麼」。
-// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（snapshot.json 的進度）、誰還有空格（content/priority.ts）、下一步（plan.steps，可勾）、先補誰的裝備（plan tier now，寫 need）、我的陣容。
+// 左側導覽與搜尋列由外框（shell/Frame.tsx）畫。各模式推到哪（snapshot.json 的進度）、下一步（plan.steps，可勾）、先補誰的裝備（plan tier now 的目標＋content/priority.ts 算出的空格，一隻一列）。
 // 和養成順序章 ch-plan 用同一份資料，但是獨立的一頁（view「now」），不沿用 plan-* 的元素 id，深連結與搜尋照舊落在 ch-plan。
 // 下一步是星軌（ui/StarSteps.tsx），勾選存在 e7-guide-done，key 是「now:標題」（plan.steps 沒有 id；用標題不用順序，改順序也不會勾錯）。
 import { Fragment } from 'react';
 import { DATA, HERO, avatarSrc, bigAvatarSrc } from '@/content/load.ts';
-import { priority, reasons } from '@/content/priority.ts';
+import { gapText, priority } from '@/content/priority.ts';
 import { firstPending, nextState } from '@/content/progress.ts';
 import type { MountModule } from '@/shell/mounts.ts';
 import { SiteFooter } from '@/shell/Footer.tsx';
@@ -24,7 +24,6 @@ const SNAP = DATA.snapshot;
 const PRIORITY = priority({ snapshot: SNAP, plan: PLAN, teams: DATA.teams, gear: DATA.gear, chapters: DATA.chapters, names: NAMES });
 /** 「2026-12-02」→「12/2」 */
 const monthDay = (d: string) => d.slice(5).split('-').map(Number).join('/');
-const MODE_LABEL: Record<string, string> = { gvg: '騎士團戰', arena: '競技場' };
 
 
 function Av({ code, size, big }: { code: string; size: number; big?: boolean }) {
@@ -53,8 +52,7 @@ function Modes() {
               <span className="h-mode-now">{now}</span>
               {done && <span className="h-mode-done">{done}</span>}
               {date < SNAP.date && <span className="h-mode-date">{monthDay(date)} 的資料</span>}
-              {first && <p className="h-mode-next"><b>{first.k}</b>{left && <span className="h-mode-left">{left}</span>}<Emph on><HeroText text={first.text} /></Emph></p>}
-              {first && <SrcLink id={first.src} />}{/* 在三行截斷的外面，才不會被切掉 */}
+              {left && <span className="h-mode-left">{first!.k}，{left}</span>}
               {ch && <button type="button" className="h-mode-go" onClick={() => nav.go(ch, { from: true })}>看{p.mode}怎麼打</button>}
             </li>
           );
@@ -64,31 +62,43 @@ function Modes() {
   );
 }
 
-/** 關卡代碼（4-10-5）不在連字號斷行 */
-const noBreakCodes = (t: string) => t.split(/([0-9]+(?:-[0-9]+)+)/).map((x, i) => (i % 2 ? <span key={i} className="h-pri-code">{x}</span> : x));
+const nameOf = (code: string, text = HERO.get(code)?.name ?? code) => <span className={cn('h-pri-name', elClass(HERO.get(code)?.attr))}>{text}</span>;
 
-const nameOf = (code: string) => <span className={cn('h-pri-name', elClass(HERO.get(code)?.attr))}>{HERO.get(code)?.name ?? code}</span>;
+/** 養成順序「先補裝」的露在外面（寫目標，有空格也寫）；其他裝備有空格或沒練滿的收起來（寫缺什麼）。一隻只出現一次 */
+const GAPS = new Map(PRIORITY.rows.map(r => [r.code, gapText(r)]));
+const NOW = PLAN.plan.filter(p => p.tier === 'now');
+const FIRST = NOW.map(t => ({ code: t.code, name: t.alias, need: [t.need ?? t.gear, GAPS.get(t.code)].filter(Boolean).join('；') }));
+const REST = PRIORITY.rows.filter(r => !NOW.some(t => t.code === r.code)).map(r => ({ code: r.code, name: undefined, need: gapText(r) }));
 
-function Priority() {
-  const { rows, unseen } = PRIORITY;
+function GearList({ rows }: { rows: readonly { code: string; name: string | undefined; need: string }[] }) {
+  return (
+    <ol className="h-pri-list">
+      {rows.map(r => (
+        <li key={r.code}>
+          <Av code={r.code} size={44} big />
+          <span className="h-pri-tx">
+            {nameOf(r.code, r.name)}
+            <span className="h-pri-why">{r.need}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Gear() {
+  const { unseen } = PRIORITY;
   return (
     <section className="h-pri" aria-labelledby="h-pri-h">
-      <h2 id="h-pri-h" className="h-h2">誰還有空格</h2>
-      <p className="h-pri-lead">裝備格空著或還沒練滿的角色，照養成順序和用到幾次排。</p>
-      {rows.length ? (
-        <ol className="h-pri-list">
-          {rows.slice(0, 5).map(r => (
-            <li key={r.code}>
-              <Av code={r.code} size={44} big />
-              <span className="h-pri-tx">
-                {nameOf(r.code)}
-                {reasons(r).map((t, i) => <span key={i} className="h-pri-why">{noBreakCodes(t)}</span>)}
-              </span>
-            </li>
-          ))}
-        </ol>
-      ) : <p className="h-pri-none">看過的角色裝備都穿滿了，照右邊的數值補。</p>}
-      {unseen.length > 0 && <p className="h-pri-unseen">沒看過裝備：{unseen.map((c, i) => <Fragment key={c}>{i > 0 && '、'}{nameOf(c)}</Fragment>)}</p>}
+      <h2 id="h-pri-h" className="h-h2">先補誰的裝備</h2>
+      <GearList rows={FIRST} />
+      {REST.length + unseen.length > 0 && (
+        <details className="fold">
+          <summary>其他有空格或沒練滿的（{REST.length} 隻）</summary>
+          <GearList rows={REST} />
+          {unseen.length > 0 && <p className="h-pri-unseen">沒看過裝備：{unseen.map((c, i) => <Fragment key={c}>{i > 0 && '、'}{nameOf(c)}</Fragment>)}</p>}
+        </details>
+      )}
     </section>
   );
 }
@@ -97,44 +107,9 @@ function NextSteps() {
   return (
     <section className="h-next" aria-labelledby="h-next-h">
       <h2 id="h-next-h" className="h-h2">下一步</h2>
-      <StarSteps steps={PLAN.steps} idBase="h-step" title={t => t} body={b => <Emph on><HeroText text={b} /></Emph>}
+      <StarSteps steps={PLAN.steps} idBase="h-step" title={t => <Emph on><HeroText text={t} /></Emph>} body={b => <Emph on><HeroText text={b} /></Emph>}
         tail={([, , s]) => <>{' '}<SrcLink id={s} /></>} />
     </section>
-  );
-}
-
-function Side() {
-  const train = PLAN.plan.filter(p => p.tier === 'now');
-  return (
-    <aside className="h-side">
-      <section aria-labelledby="h-train-h">
-        <h2 id="h-train-h" className="h-h2">先補誰的裝備</h2>
-        <ul className="h-train">
-          {train.map(t => (
-            <li key={t.code}>
-              <Av code={t.code} size={44} big />
-              <span className="h-train-tx">
-                <span className={cn('h-train-name', elClass(HERO.get(t.code)?.attr))}>{t.alias}</span>
-                <span className="h-train-gear">{t.need ?? t.gear}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="h-teams-h">
-        <h2 id="h-teams-h" className="h-h2">我的陣容</h2>
-        <ul className="h-teams">
-          {DATA.teams.map(t => (
-            <li key={t.id}>
-              <a href={`#${t.id}`} className="h-team">
-                <span className="h-team-name"><span className="h-team-mode">{MODE_LABEL[t.mode]}</span>{t.short}</span>
-                <span className="h-team-avs">{t.members.map(c => <Av key={c} code={c} size={32} />)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </aside>
   );
 }
 
@@ -143,13 +118,8 @@ export function HomeView() {
     <main className="h-page home" id={HOME_VIEW}>
       <PageHead view={HOME_VIEW} as="h1" title="現在該做什麼" meta={`進度照你 ${SNAP.date} 截圖`} />
       <Modes />
-      <div className="h-cols">
-        <div className="h-main">
-          <Priority />
-          <NextSteps />
-        </div>
-        <Side />
-      </div>
+      <NextSteps />
+      <Gear />
       <SiteFooter />
     </main>
   );

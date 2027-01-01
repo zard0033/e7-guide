@@ -284,6 +284,7 @@
     {
       "id": "arena-pick",
       "kind": "article",
+      "show": 3,
       "title": "競技場進攻：看對面有誰選隊，再換第四位",
       "q": [
         "碰到誰用哪隊",
@@ -504,6 +505,7 @@
     {
       "id": "vs-psyche",
       "kind": "article",
+      "show": 2,
       "title": "打賽姬防守：先讓她不能反擊",
       "q": [
         "怎麼打賽姬",
@@ -582,6 +584,7 @@
     {
       "id": "pvp-panels",
       "kind": "article",
+      "show": 0,
       "title": "艾爾的角色面板",
       "refs": [
         "pvp-panels"

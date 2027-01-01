@@ -10,9 +10,6 @@
 .h-mode.is-link { border-color: var(--gold-edge); }
 .h-mode-name { font-size: 14px; font-weight: 700; color: var(--muted); }
 .h-mode-now { font: 800 24px/1.25 var(--num); letter-spacing: 0.01em; color: var(--gold-ink); }
-.h-mode-next { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.h-mode-next b { margin-right: 6px; color: var(--ink); }
-.h-mode > a.src-link { justify-self: start; }
 .h-mode-date { margin-top: -4px; font-size: 12px; color: var(--muted); }
 .h-mode-done { margin-top: -4px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .h-mode-left { margin-right: 6px; font-size: 12px; font-weight: 700; color: var(--gold-ink); }
@@ -22,56 +19,30 @@
 }
 @media (hover: hover) and (pointer: fine) { .h-mode-go:hover { background: var(--gold-tint-2); } }
 
-.h-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+.h-next { margin-bottom: 40px; }
 
-/* 左欄：誰還有空格、下一步 */
-.h-main { display: grid; gap: 40px; min-width: 0; }
-.h-pri-lead, .h-pri-none, .h-pri-unseen { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
-.h-pri-lead { margin: -6px 0 12px; }
-.h-pri-unseen { margin-top: 12px; }
-.h-pri-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); }
-.h-pri-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
-.h-pri-list li + li { border-top: 1px solid var(--line); }
-.h-pri-tx { display: grid; gap: 2px; min-width: 0; }
+/* 先補誰的裝備：一隻一格，照順序由左到右 */
+.h-pri-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 20px; }
+.h-pri-list li { display: flex; align-items: center; gap: 14px; padding: 4px; }
+.h-pri-tx { display: grid; min-width: 0; }
 .h-pri-name { font-weight: 800; color: var(--el-tx, var(--ink)); }
-.h-pri-list .h-pri-name { font-size: 17px; line-height: 1.4; }
-.h-pri-why { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
-.h-pri-code { white-space: nowrap; }
-.h-pri .h-av { margin-top: 2px; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
-
-/* 右欄：先補誰的裝備、我的陣容 */
-.h-side { display: grid; gap: 40px; }
-.h-train, .h-teams { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--gold); }
-.h-train li + li, .h-teams li + li { border-top: 1px solid var(--line); }
-.h-train li { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
-.h-train-tx { display: grid; min-width: 0; }
-.h-train-name { font-weight: 800; color: var(--el-tx, var(--ink)); }
-.h-train-gear { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.h-team { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 4px; color: inherit; text-decoration: none; border-radius: 6px; }
-@media (hover: hover) and (pointer: fine) { .h-team:hover { background: var(--panel); } }
-.h-team-name { font-weight: 800; font-size: 15px; display: grid; line-height: 1.35; }
-.h-team-mode { font-size: 12px; font-weight: 700; color: var(--muted); }
-.h-team-avs { display: flex; gap: 4px; }
+.h-pri-why { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.h-pri-unseen { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.h-pri .h-av { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
 .h-av { display: inline-block; flex: none; overflow: hidden; border-radius: 50%; background: var(--panel-2); }
 .h-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.h-train .h-av { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--el-fill); }
-.h-team-avs .h-av { box-shadow: 0 0 0 1.5px var(--el-fill); }
 
-/* 1100–1279：右欄窄一點 */
-@media (max-width: 1279px) { .h-cols { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; } .h-page { padding-inline: 28px; } }
+@media (max-width: 1279px) { .h-page { padding-inline: 28px; } }
 
 /* <1100：主區單欄（導覽在抽屜裡） */
 @media (max-width: 1099px) {
   .h-page { padding: 24px 16px 72px; }
-  .h-cols { grid-template-columns: minmax(0, 1fr); }
   .h-mode-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* 手機：模式卡只留模式名與進度（下一步的說明在養成順序頁），讓「下一步」進第一屏 */
 @media (max-width: 719px) {
-  .h-modes { margin-bottom: 28px; }
-  .h-main { gap: 28px; }
+  .h-modes, .h-next { margin-bottom: 28px; }
   .h-mode { gap: 4px; padding: 10px 12px 12px; }
-  .h-mode-next, .h-mode > a.src-link { display: none; }
   .h-mode-now { font-size: 21px; }
 }
 

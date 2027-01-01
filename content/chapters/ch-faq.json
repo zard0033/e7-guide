@@ -7,6 +7,7 @@
     {
       "id": "author-names",
       "kind": "article",
+      "show": 0,
       "title": "角色簡稱對照",
       "refs": [
         "author-names"

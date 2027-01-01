@@ -1,12 +1,12 @@
 // 區塊渲染（D2）：content/README.md「區塊」的每一種 type。標籤結構照舊產生器（tools/e7blocks.py 的 Renderer.block），
 // 所以有 id 的元素裡文字的順序和舊頁相同（A2）；外觀由 CSS 換成樣張 C。收合的內容（more、原文出處）用原生 <details>，收起時仍在 DOM。
 import { createContext, useContext, type ReactNode } from 'react';
-import { DATA, RAW } from '@/content/load.ts';
+import { DATA, HEROES, RAW } from '@/content/load.ts';
 import { fixed0 } from '@/content/py.ts';
 import type { Block, Cell, OfficialRef } from '@/content/schema.ts';
 import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
-import { Emph, HeroText } from '@/ui/hero.tsx';
+import { Emph, HeroText, NameTag } from '@/ui/hero.tsx';
 import { Html, HtmlWithLead } from './Html.tsx';
 
 /**
@@ -93,6 +93,13 @@ function BlockView({ b }: { b: Block }) {
 
 const FREE = new Set(DATA.derived.officialTop.free);
 
+/** 官方統計給的是正式全名，直接照全名對（「拉斯」在攻略裡是冒險家拉斯的簡稱，這裡不是） */
+const BY_NAME = new Map(HEROES.map(h => [h.name, h.code]));
+function OfficialName({ n }: { n: string }) {
+  const code = BY_NAME.get(n);
+  return code ? <NameTag code={code} text={n} /> : <>{n}</>;
+}
+
 /** 官方出場比重的格子（e7blocks.py:236-239）：名字（免費的加粗）＋比重，名字之間用「、」 */
 function OfficialTop({ r }: { r: OfficialRef }) {
   const rows = DATA.official.stats[r.mode]?.[r.key]?.top.slice(0, r.k) ?? [];
@@ -101,7 +108,7 @@ function OfficialTop({ r }: { r: OfficialRef }) {
       {rows.map(([n, g], i) => (
         <span key={i}>
           {i > 0 && '、'}
-          {FREE.has(n) ? <><strong><HeroText text={n} /></strong>{' '}</> : <HeroText text={n + ' '} />}
+          {FREE.has(n) ? <><strong><OfficialName n={n} /></strong>{' '}</> : <><OfficialName n={n} />{' '}</>}
           <span className="muted"><HeroText text={`${fixed0(g)}%`} /></span>
         </span>
       ))}
@@ -130,7 +137,7 @@ const plainText = (html: string) => html.replace(/<[^>]*>/g, '');
 /** 表格（e7blocks.py:317-330）：每列第一格是列標題 */
 export function Table({ cls, head, rows }: { cls: string; head: readonly string[]; rows: readonly (readonly Cell[])[] }) {
   const markOf = useContext(RowMarkCtx);
-  // cls 含 plain：內容格不裝飾角色名（神器名常含角色名，例如「紅丸之刀」「雪花石膏瓶」）
+  // cls 含 plain：整張表不裝飾角色名（神器名常含角色名，例如「紅丸之刀」「雪花石膏瓶」）
   const plain = cls.split(' ').includes('plain');
   return (
     <div className="tw">
@@ -145,7 +152,7 @@ export function Table({ cls, head, rows }: { cls: string; head: readonly string[
                 {r.map((c, j) => {
                   const cc = typeof c === 'object' && 'cls' in c ? c.cls : undefined;
                   return j === 0
-                    ? <th key={j} scope="row" className={cn(cc, typeof c === 'string' && NUM_HEAD.test(c) && 'num-h')}><Emph on={false}><CellBody c={c} /></Emph>{mark && <Chrome className="here-tag">{mark}</Chrome>}</th>
+                    ? <th key={j} scope="row" className={cn(cc, typeof c === 'string' && NUM_HEAD.test(c) && 'num-h')}>{plain ? <Emph on={false}><CellBody c={c} /></Emph> : <CellBody c={c} />}{mark && <Chrome className="here-tag">{mark}</Chrome>}</th>
                     : <td key={j} className={cc} data-h={j >= 2 ? plainText(head[j] ?? '') : undefined}>{plain ? <Emph on={false}><CellBody c={c} /></Emph> : <CellBody c={c} />}</td>;
                 })}
               </tr>

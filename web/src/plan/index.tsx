@@ -6,6 +6,7 @@ import { DATA, GEAR_CODES, HERO, avatarSrc, bigAvatarSrc, icon } from '@/content
 import { farm, heroLabel, matrixRows, modeMatrix } from '@/content/derived.ts';
 import { nextState } from '@/content/progress.ts';
 import type { Plan } from '@/content/schema.ts';
+import { Fold, FoldEntry } from '@/guide/Article.tsx';
 import type { MountModule } from '@/shell/mounts.ts';
 import { Chrome } from '@/ui/Chrome.tsx';
 import { cn } from '@/ui/cn.ts';
@@ -58,11 +59,13 @@ function Lv({ code }: { code: string }) {
 }
 
 /** 一個條目（plan.js:10-19）：條目內文在名字裝飾範圍內 */
-function Entry({ id, h3, children }: { id: string; h3: ReactNode; children: ReactNode }) {
+function Entry({ id, h3, fold, children }: { id: string; h3: ReactNode; fold?: boolean; children: ReactNode }) {
+  const body = <div className="body"><Emph on>{children}</Emph></div>;
+  if (fold) return <FoldEntry id={id} title={h3} className="plan">{body}</FoldEntry>;
   return (
     <article className="entry plan" id={id}>
       <h3><span>{h3}</span></h3>
-      <div className="body"><Emph on>{children}</Emph></div>
+      {body}
     </article>
   );
 }
@@ -90,6 +93,7 @@ function Steps() {
       <p className="tier-lead"><HeroText text={`依你 ${SNAP.date} 截圖的英雄清單排。等級照截圖，清單上的 +數字照原樣標。`} /></p>
       <StarSteps steps={P.steps} idBase="plan-step" title={k => <HeroText text={k} />} body={t => <HeroText text={t} />}
         tail={([, , s]) => <>{' '}<SrcLink id={s} /></>} />
+      <Fold label="每隻練到哪">
       <div className="st-wrap">
         {groups.map(([title, cs]) => (
           <div className="st-group" key={title} hidden={!cs.length}>
@@ -102,6 +106,7 @@ function Steps() {
           <div className="st-heroes">{P.notShown.map(c => <StHero key={c} code={c} />)}</div>
         </div>
       </div>
+      </Fold>
     </Entry>
   );
 }
@@ -109,7 +114,7 @@ function Steps() {
 /** 你的進度（plan.js:40-44）。有 at 的節點標「已到」或「再 N 階」，由目前進度算（content/progress.ts），推進時只改 now */
 function Progress() {
   return (
-    <Entry id="plan-progress" h3="你的進度：下一個節點在哪">
+    <Entry fold id="plan-progress" h3="你的進度：下一個節點在哪">
       <div className="prog-grid">
         {P.progress.map((p, i) => {
           const { now, done } = SNAP.progress[p.mode]!;
@@ -140,7 +145,7 @@ function Progress() {
 function TierEntry({ tier }: { tier: Tier }) {
   const [en, zh, lead] = TIER_INFO[tier];
   return (
-    <Entry id={`plan-${tier}`} h3={<><span className="en">{en}</span>{zh}</>}>
+    <Entry fold={tier !== 'now'} id={`plan-${tier}`} h3={<><span className="en">{en}</span>{' '}{zh}</>}>
       <p className="tier-lead"><HeroText text={lead} /></p>
       <div className="prows">
         {P.plan.filter(r => r.tier === tier).map((r, i) => {
@@ -151,17 +156,21 @@ function TierEntry({ tier }: { tier: Tier }) {
               <div className="plan-id">
                 <Av code={r.code} size={56} big />
                 <p>
-                  <b>{r.alias}</b><small>{h.name}</small><Lv code={r.code} />
+                  <b>{r.alias}</b>{r.alias !== h.name && <small>{h.name}</small>}<Lv code={r.code} />
                   {r.transit && <em className="tag">過渡，別多投</em>}
                   {modes > 0 && <span className="modes">用在 {modes} 種模式</span>}
                 </p>
               </div>
+              <div className="prow-main">
+              {r.need && <dl><dt>先補到</dt><dd><HeroText text={r.need} /></dd></dl>}
+              <Fold>
               <dl>
-                {r.need && <><dt>先補到</dt><dd><HeroText text={r.need} /></dd></>}
                 <dt>為什麼</dt><dd><HeroText text={r.why} /></dd>
                 <dt>養到多少</dt><dd><HeroText text={r.target} /></dd>
                 <dt>套裝</dt><dd><HeroText text={r.gear} /></dd>
               </dl>
+              </Fold>
+              </div>
               <p className="prow-src">
                 <SrcLink id={r.src} />
                 {GEAR_CODES.has(r.code) && <>{' '}<SrcLink id={`gear-${r.code}`} label="完整配裝" /></>}
@@ -177,7 +186,7 @@ function TierEntry({ tier }: { tier: Tier }) {
 /** 模式對照表（plan.js:61-72）。格子的說明放 title，畫面上只有點（同舊頁） */
 function Matrix() {
   return (
-    <Entry id="plan-matrix" h3="模式對照表：誰在哪裡派得上用場">
+    <Entry fold id="plan-matrix" h3="模式對照表：誰在哪裡派得上用場">
       <p><HeroText text="用在越多模式的角色，資源投下去回報越大。PVE 欄來自作者的隊伍和官方攻略圖鑑的出場比重；騎士團戰、競技場欄是你的陣容。滑鼠移到點上看細節。" /></p>
       <div className="tw">
         <table className="t ptab">
@@ -204,7 +213,7 @@ function Matrix() {
 /** 資源給誰（plan.js:73-76） */
 function Resources() {
   return (
-    <Entry id="plan-resources" h3="資源給誰">
+    <Entry fold id="plan-resources" h3="資源給誰">
       <dl className="res-list">
         {P.resources.map(([k, t, s], i) => (
           <Fragment key={i}><dt><HeroText text={k} /></dt><dd><HeroText text={t} />{' '}<SrcLink id={s} /></dd></Fragment>
@@ -217,7 +226,7 @@ function Resources() {
 /** 裝備去哪刷（plan.js:77-84） */
 function Farm() {
   return (
-    <Entry id="plan-farm" h3="裝備去哪刷">
+    <Entry fold id="plan-farm" h3="裝備去哪刷">
       <p><HeroText text="六種討伐異界都開了，看缺哪套就去刷哪隻。速度套最通用（作者）。下表把各討伐掉的套裝，對到你的角色需要的套裝。" /></p>
       <div className="tw">
         <table className="t ftab">

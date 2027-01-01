@@ -74,7 +74,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const Article = obj({
     id, kind: z.literal('article'), label: text.optional(), title: text,
     refs: z.array(id).optional(), webrefs: z.array(id).optional(), q: z.array(text).optional(), tags: text.optional(),
-    body: z.array(Block), web: z.array(obj(WebBody)).optional(),
+    show: z.number().int().nonnegative().optional(), body: z.array(Block), web: z.array(obj(WebBody)).optional(),
   });
   const Stages = obj({ id, kind: z.literal('stages'), title: text, lead: z.array(Block).optional(), stages: z.array(StageRow).min(1) });
   const Item = z.discriminatedUnion('kind', [Article, Stages]);
@@ -102,7 +102,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const Aliases = obj({
     synonyms: z.array(obj({ names: z.array(id).min(2), from: FROM })),
     nicknames: z.array(z.union([obj({ name: id, nick: id, from: FROM }), obj({ code, nick: id, from: FROM })])),
-    nameCodes: z.array(obj({ name: id, code, note: text.optional(), from: FROM })),
+    nameCodes: z.array(obj({ name: id, code, note: text.optional(), from: FROM.optional() })),
     teamNames: TeamNames,
   });
   // 欄位值由 validate.ts 的 hero-fields 規則檢查（舊程式只檢查 c0 開頭以外的英雄）
@@ -126,7 +126,7 @@ export function makeSchemas(ids?: ReadonlySet<string>) {
   const Icons = obj({ set: z.record(id, id), slot: z.record(id, id) });
 
   const triple = z.tuple([text, text, text]);
-  const Teams = z.array(obj({ id, mode: z.enum(['gvg', 'arena']), members: z.array(code).min(1), short: text, sub: text, play: html(), src: html() }));
+  const Teams = z.array(obj({ id, mode: z.enum(['gvg', 'arena']), members: z.array(code).min(1), front: z.literal(false).optional(), back: code.optional(), order: z.array(code).optional(), short: text, sub: text, play: html(), src: html() }));
   // E7GW 的騎士團戰防守與解法（tools/fetch_e7gw.py 產生）：hold 是守住的百分比，只有前 50 名的防守有；at 是那頁紀錄的日期；a 每列是三隻進攻角色、場數、勝場
   const Matchups = obj({
     source: z.url(), report: z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),

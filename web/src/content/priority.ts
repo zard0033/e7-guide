@@ -1,4 +1,4 @@
-// 首頁「誰還有空格」：依進度快照（content/mine/snapshot.json）排出該先補裝備或等級的角色。純函式（tests/priority.test.mjs），資料接線在 home/index.tsx。
+// 首頁「先補誰的裝備」裡的空格：依進度快照（content/mine/snapshot.json）排出該先補裝備或等級的角色。純函式（tests/priority.test.mjs），資料接線在 home/index.tsx。
 // 逐鍵比、不打分數：攻略給的階段（plan tier）→ 有缺的在前 → 往後用到的次數多的在前 → 缺得多的在前。
 // 三態：gear 欄沒有＝裝備沒看，不能當成全空也不能當成沒缺；lv 是 null＝等級看不清，不算缺。
 import { TRACK_DEFS, bandContains } from '../guide/floorMark.ts';
@@ -150,6 +150,14 @@ function floorRuns(ns: readonly number[]): string {
     i = j + 1;
   }
   return out.join('、');
+}
+
+/** 缺什麼，一句話（首頁） */
+export function gapText(r: PriorityRow): string {
+  const out: string[] = [];
+  if (r.lowLv !== null) out.push(/^[0-9]+$/.test(r.lowLv) ? `還沒練滿（${r.lowLv} 等）` : '還沒練滿');
+  if (r.empty?.length) out.push(r.empty.length > Object.keys(SLOT_NAMES).length ? '裝備全空' : `缺${r.empty.join('、')}`);
+  return out.join('；');
 }
 
 /** 一列的理由（不顯示分數）：哪幾關、哪幾隊用到，缺什麼，速度 */

@@ -9,6 +9,7 @@
     {
       "id": "prio-order",
       "kind": "article",
+      "show": 3,
       "title": "裝備先給誰",
       "q": [
         "裝備給誰",
@@ -201,6 +202,7 @@
     {
       "id": "prio-drops",
       "kind": "article",
+      "show": 2,
       "title": "打到裝備，先看給誰",
       "q": [
         "打到裝備給誰",

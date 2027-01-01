@@ -7,6 +7,7 @@
     {
       "id": "events",
       "kind": "article",
+      "show": 2,
       "title": "限時活動：先做快到期的",
       "q": [
         "現在有什麼活動",

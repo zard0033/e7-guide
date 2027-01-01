@@ -127,6 +127,11 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .h-primary .r-item { min-height: 42px; font-size: 17px; font-weight: 700; }
 .h-group { margin-top: 20px; }
 .h-group-h { margin: 0 0 6px; padding: 0 10px; font-size: 13px; font-weight: 700; color: var(--rail-mute); letter-spacing: 0.08em; }
+.h-rail summary.h-group-h { min-height: 36px; margin: 0; display: flex; align-items: center; gap: 8px; border-radius: 8px; font-size: 15px; letter-spacing: 0; color: var(--rail-ink); cursor: pointer; list-style: none; }
+.h-rail summary.h-group-h::-webkit-details-marker { display: none; }
+.h-rail summary.h-group-h::after { content: ""; width: 7px; height: 7px; margin-left: auto; border: solid var(--rail-mute); border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.h-rail details[open] > summary.h-group-h::after { transform: translateY(2px) rotate(225deg); }
+@media (hover: hover) and (pointer: fine) { .h-rail summary.h-group-h:hover { background: var(--hover-bg); } }
 .r-label { flex: 1; min-width: 0; }
 .toc-entries { list-style: none; display: grid; gap: 0; margin: 4px 0 8px; padding: 0 0 0 10px; }
 .toc-entries a {
@@ -184,12 +189,12 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .page-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 0 26px; padding-bottom: 14px; }
 .page-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold); transform-origin: left; }
 .page-title { margin: 0; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; min-width: 0; }
-.page-word { font: 800 80px/0.82 var(--num); letter-spacing: -0.01em; color: var(--gold-ink); text-shadow: 0 0 28px var(--glow-soft); }
+.page-word { font: 800 56px/0.82 var(--num); letter-spacing: -0.01em; color: var(--gold-ink); text-shadow: 0 0 28px var(--glow-soft); }
 .page-zh { font-family: var(--disp); font-weight: 900; font-size: 32px; line-height: 1.2; color: var(--ink); }
 .page-meta { margin: 0; padding-bottom: 6px; color: var(--muted); font-size: 15px; white-space: nowrap; }
 .page-meta b { font: 800 30px/1 var(--num); color: var(--gold-ink); margin: 0 2px; }
 @media (max-width: 1099px) {
-  .page-word { font-size: 56px; }
+  .page-word { font-size: 44px; }
   .page-zh { font-size: 24px; }
   .page-head { flex-wrap: wrap; }
 }
@@ -199,21 +204,13 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .is-narrow .single { padding: 24px 16px 72px; }
 
 /* ---------- 攻略章節 ---------- */
-.read { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "doc"; max-width: 1240px; padding: 34px 40px 96px; box-sizing: border-box; }
-.doc { grid-area: doc; min-width: 0; }
-.cast { min-width: 0; margin: 0 0 30px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.read { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1240px; padding: 34px 40px 96px; box-sizing: border-box; }
+.doc { min-width: 0; }
 .is-narrow .read { padding: 24px 16px 72px; }
-@media (min-width: 1280px) {
-  .read.has-cast { grid-template-columns: minmax(0, 1fr) 250px; grid-template-areas: "doc cast"; column-gap: 36px; }
-  .cast {
-    grid-area: cast; position: sticky; top: calc(var(--top-h) + 20px); align-self: start; max-height: calc(100dvh - var(--top-h) - 40px);
-    overflow-y: auto; margin: 0; padding: 0; border-bottom: 0; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
-  }
-}
 
 /* 這章用到誰 */
-.cast h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; }
-.cast ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cast { margin: 0 0 24px; }
+.cast ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
 .cast-in { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; padding: 4px 8px 4px 4px; border-radius: 10px; color: var(--ink); text-decoration: none; }
 .cast-in .av { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 2px var(--el-fill); }
 .cast-name { font-weight: 700; font-size: 15px; color: var(--el-tx); }
@@ -221,16 +218,13 @@ a { color: var(--ink); text-decoration-color: var(--line-2); text-underline-offs
 .cast .is-lacking .av { filter: grayscale(1); opacity: var(--lack-op); box-shadow: 0 0 0 1px var(--line-2); }
 a.cast-in { transition: background-color 150ms ease; }
 @media (hover: hover) and (pointer: fine) { a.cast-in:hover { background: var(--panel-2); } }
-a.cast-in .cast-name { text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--el-tx) 45%, transparent); }
-.cast-key { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.cast-key { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .cast-unit { flex-basis: 100%; }
-@media (max-width: 1279px) {
-  .cast h2 { font-size: 17px; margin-bottom: 8px; }
+@media (max-width: 719px) {
   .cast ol { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 6px; scrollbar-width: none; }
   .cast-in { grid-template-columns: 1fr; justify-items: center; gap: 2px; width: 64px; padding: 4px 0; text-align: center; }
   .cast-name { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62px; }
   .cast-n { font-size: 16px; }
-  .cast-key { margin-top: 6px; }
 }
 
 /* ---------- 章節（方向 F） ---------- */
@@ -264,6 +258,15 @@ a.xref { color: var(--ink); font-weight: 700; text-decoration: underline 1px; te
 .tldr { margin: 0 0 14px; padding: 12px 16px; border-radius: 10px; background: var(--gold-wash); border: 1px solid var(--line-2); }
 .tldr > .k { display: inline-block; margin-bottom: 4px; font-size: 13px; font-weight: 800; color: var(--gold-ink); padding: 0 10px; border-radius: 999px; background: var(--gold-tint); }
 .tldr p, .tldr ul, .tldr ol { margin: 4px 0; }
+/* 條目開頭的重點：下面的細節已經收起來，不再加框和「重點」標籤 */
+.entry > .body > .tldr { margin: 0 0 8px; padding: 0; background: none; border: 0; }
+.entry > .body > .tldr > .k { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+/* 整條收起的條目：標題是開關，連續幾條排成清單 */
+.entry.is-fold { margin: 0; border-top: 1px solid var(--line); }
+.entry.is-fold > details > summary { width: auto; padding: 12px 0; }
+.entry.is-fold h3 { display: inline; margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.entry.is-fold > details[open] { padding-bottom: 20px; }
+.entry.is-fold + .entry:not(.is-fold), details.group + .entry { margin-top: 36px; }
 /* 步驟路線 */
 ol.phase { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; counter-reset: ph; }
 ol.phase > li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 14px; padding: 10px 14px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
@@ -273,7 +276,7 @@ ol.phase > li > b { color: var(--ink); font-weight: 800; }
 .tw { overflow-x: auto; margin: 0 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); }
 table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; }
 .t th, .t td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
-.t thead th { border-top: 0; background: var(--gold); color: var(--ground); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; white-space: nowrap; }
+.t thead th { border-top: 0; background: var(--panel-2); color: var(--gold-ink); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; white-space: nowrap; }
 .t tr.is-here > * { background: var(--gold-wash); }
 .t tr.is-here > th { color: var(--gold-ink); }
 .t tbody th .here-tag { display: block; width: fit-content; }
@@ -286,6 +289,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height
 @media (max-width: 560px) {
   .t.stack, .t.stack thead, .t.stack tbody { display: block; }
   .t.stack tr { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); }
+  .t.stack:has(tbody th .hn-av) tr { grid-template-columns: 11em minmax(0, 1fr); } /* 左欄是帶頭像的角色名 */
+  .t.stack tbody th b.hn { white-space: normal; }
   .t.stack tbody tr { border-top: 1px solid var(--line); }
   .t.stack th, .t.stack td { border-top: 0; }
   .t.stack thead th:nth-child(n+3) { display: none; }
@@ -302,6 +307,11 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height
 .card dt { color: var(--muted); font-size: 13px; padding-top: 2px; }
 .card dd { margin: 0; }
 /* 收合 */
+/* 「細節」：一行字、不加框；全站的條目、這章用到誰、配裝統計共用 */
+details.fold > summary { width: fit-content; min-height: 36px; padding: 6px 0; box-sizing: border-box; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--muted); }
+details.fold[open] > summary { color: var(--ink); }
+details.fold > summary + * { margin-top: 8px; }
+@media (hover: hover) and (pointer: fine) { details.fold > summary:hover { color: var(--ink); } }
 details.more { margin: 0 0 14px; padding: 0 16px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); }
 details.more > summary { padding: 10px 0; cursor: pointer; font-weight: 700; color: var(--ink); }
 details.refs { margin-top: 10px; }
@@ -374,11 +384,13 @@ a.chip .chip-tx { text-decoration: underline 1px; text-underline-offset: 4px; te
 .status.miss { color: var(--miss); background: var(--miss-bg); }
 .status.sm { font-size: 12px; padding: 0 8px; }
 .av { display: block; flex: none; object-fit: cover; user-select: none; background: var(--panel-3); }
-b.hn { display: inline-flex; align-items: center; gap: 3px; vertical-align: -0.2em; white-space: nowrap; margin: 0 1px; font-weight: 700; color: var(--el-tx, inherit); }
-.hn-av { width: 1.25em; height: 1.25em; border-radius: 5px; }
-.hn.is-lacking .hn-av { filter: grayscale(1); opacity: var(--lack-op); }
+b.hn { white-space: nowrap; font-weight: 700; color: var(--el-tx, inherit); }
+b.hn.is-lacking { color: var(--muted); }
+.hn-av { display: none; }
+b.hn[data-first] > .hn-av { display: inline-block; width: 24px; height: 24px; margin: -2px 4px -2px 2px; border-radius: 50%; vertical-align: middle; box-shadow: 0 0 0 1.5px var(--el-fill); }
+b.hn.is-lacking > .hn-av { box-shadow: 0 0 0 1px var(--line-2); } /* 臉保持彩色：對手常是你沒有的，要認得出來 */
 a.hn-link { text-decoration: none; }
-a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+@media (hover: hover) and (pointer: fine) { a.hn-link:hover b.hn { text-decoration: underline 1px; text-underline-offset: 4px; } }
 .stars { display: inline-flex; gap: 1px; line-height: 0; vertical-align: middle; }
 .stars svg { width: 1em; height: 1em; fill: currentColor; }
 .sigil { width: 1em; height: 1em; flex: none; color: var(--el-tx); }
@@ -402,7 +414,7 @@ a.hn-link b.hn { text-decoration: underline 1px; text-underline-offset: 4px; tex
   @keyframes star-ignite { 0% { box-shadow: 0 0 0 0 transparent, 0 0 0 transparent; } 40% { box-shadow: 0 0 0 7px var(--gold-tint-2), 0 0 26px var(--glow); } }
   .page-head::after { animation: rule-draw 480ms var(--ease-out) backwards; }
   .page-word { animation: rise-in 360ms var(--ease-out) backwards; }
-  .chapter > :not(.page-head), .h-page > :not(.page-head), .read > .cast { animation: fade-in 240ms var(--ease-out) 60ms backwards; }
+  .chapter > :not(.page-head), .h-page > :not(.page-head) { animation: fade-in 240ms var(--ease-out) 60ms backwards; }
   /* 星點：章節星軌的下一關（速查組打開的那一刻才開始套用，所以點開時亮；深連結或上一頁還原時打開的組隨頁面進場亮）、
      星軌步驟的目前一步（勾掉一步、目前移到下一步時也會亮） */
   details.group.track[open] .stage.is-next::before { animation: star-ignite 600ms var(--ease-out) 200ms backwards; }

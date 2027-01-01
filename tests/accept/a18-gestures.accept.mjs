@@ -65,6 +65,7 @@ test.describe('A18 左右滑切章', () => {
   });
 
   test('A18 在能橫捲的角色列、斜著捲、貼邊起手、拖太短：都不切', async ({ page }) => {
+    await page.locator('main .cast > summary').click();
     const cast = page.locator('main .cast ol').first();
     expect(await cast.evaluate(el => el.scrollWidth > el.clientWidth), '前提：角色列能橫捲').toBe(true);
     const c = await cast.boundingBox();

@@ -130,7 +130,8 @@ test('A12 「我的」三頁的每個 id 都能用 #id 開到', async ({ page })
 for (const t of readContent('mine/teams.json')) {
   test(`A12 隊伍 ${t.id}：隊名、模式、副標、成員官方名、打法、出處`, async ({ page }) => {
     const text = await textAt(page, t.id);
-    expectAll(text, [t.short, t.sub, MODE[t.mode], ...t.members.map(c => HEROES.get(c).name), htmlText(t.play), htmlText(t.src)], t.id);
+    await expect(page.locator(`section[data-team-mode="${t.mode}"]`, { has: page.locator(`[id="${t.id}"]`) }).locator('h2')).toHaveText(MODE[t.mode]);
+    expectAll(text, [t.short, t.sub, ...t.members.map(c => HEROES.get(c).name), htmlText(t.play), htmlText(t.src)], t.id);
   });
 }
 

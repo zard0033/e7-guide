@@ -717,6 +717,7 @@
     {
       "id": "seasonal",
       "kind": "article",
+      "show": 0,
       "title": "歐多馬頓塔、考驗殿堂、降臨",
       "q": [
         "歐多馬頓塔",

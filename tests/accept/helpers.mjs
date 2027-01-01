@@ -118,15 +118,22 @@ export async function presetStorage(page, values) {
   }, values);
 }
 
+/** 點導覽的一章；收在「查資料」裡的先打開 */
+async function clickToc(page, sel) {
+  const item = page.locator(sel);
+  if (!(await item.isVisible())) await page.locator('.h-rail details > summary').click();
+  await item.click();
+}
+
 /** 從左側導覽前往一頁（章節或三步）：<1100 先打開抽屜。前往後那一頁的 section 要掛上 */
 export async function pickChapter(page, id) {
   const opener = page.locator('[data-rail-open]');
   if (await opener.isVisible()) {
     await opener.click();
-    await page.locator(`.drawer [data-toc="${id}"]`).click();
+    await clickToc(page, `.drawer [data-toc="${id}"]`);
     await expect(page.locator('.drawer')).toHaveCount(0);
   } else {
-    await page.locator(`.h-rail [data-toc="${id}"]`).click();
+    await clickToc(page, `.h-rail [data-toc="${id}"]`);
   }
   await expect(page.locator(`section#${id}`)).toBeAttached();
   await expectCurrentNav(page, id);

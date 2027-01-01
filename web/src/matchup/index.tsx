@@ -14,6 +14,7 @@ import { Html } from '@/blocks/Html.tsx';
 import type { MountModule } from '@/shell/mounts.ts';
 import { useRoster } from '@/shell/roster.ts';
 import { WALL } from '@/steps/roster/copy.ts';
+import { PlayList } from '@/steps/teams/PlayList.tsx';
 import { cn } from '@/ui/cn.ts';
 import { elClass } from '@/ui/glyphs.tsx';
 import { Avatar, Emph, HeroLink, NameTag } from '@/ui/hero.tsx';
@@ -60,7 +61,7 @@ function Play({ t }: { t: Teams[number] }) {
   return (
     <details className="mu-play">
       <summary>你的「{t.short}」打法</summary>
-      <Emph on prefer={t.members}><p><Html html={t.play} /></p></Emph>
+      <Emph on prefer={t.members}><PlayList html={t.play} /></Emph>
     </details>
   );
 }
@@ -252,7 +253,8 @@ function Picker({ label, common, max, on, onPick, children }: {
         onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Escape') setQ(''); }} />
       {children}
       {!key && (
-        <>
+        <details className="fold mu-filter">
+          <summary>依屬性、職業找</summary>
           <div className="mu-seg" role="group" aria-label="列出哪些角色">
             <button type="button" className="mu-btn" aria-pressed={!attr && !job} data-matchup-attr="common" onClick={() => { setAttr(''); setJob(''); }}>常見</button>
             {ATTRS.map(a => <button key={a} type="button" className="mu-btn" aria-pressed={attr === a} data-matchup-attr={a} onClick={() => setAttr(attr === a ? '' : a)}>{ATTR_NAME[a]}</button>)}
@@ -260,7 +262,7 @@ function Picker({ label, common, max, on, onPick, children }: {
           <div className="mu-seg" role="group" aria-label="職業">
             {Object.entries(JOB).map(([j, label]) => <button key={j} type="button" className="mu-btn" aria-pressed={job === j} data-matchup-job={j} onClick={() => setJob(job === j ? '' : j)}>{label}</button>)}
           </div>
-        </>
+        </details>
       )}
       {found.length
         ? <Grid codes={found} on={new Set(on)} disabled={on.length >= max} onPick={c => { onPick(c); setQ(''); }} />

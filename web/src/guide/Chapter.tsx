@@ -27,7 +27,7 @@ function Glossary() {
   );
 }
 
-/** afterHead：頁首正下方要放的東西（<1280 的「這章用到誰」橫列） */
+/** afterHead：頁首正下方要放的東西（「這章用到誰」） */
 export function Chapter({ ch, afterHead }: { ch: ChapterData; afterHead?: ReactNode }) {
   const Mount = CHAPTER_MOUNTS[ch.id];
   const track = trackOf(ch.id);

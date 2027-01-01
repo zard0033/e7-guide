@@ -7,6 +7,7 @@
     {
       "id": "team-answer",
       "kind": "article",
+      "show": 2,
       "title": "結論：主力六隻",
       "refs": [
         "core-team"
@@ -428,6 +429,7 @@
     {
       "id": "team-official",
       "kind": "article",
+      "show": 0,
       "title": "官方統計：大家用誰通關",
       "q": [
         "誰出場最多",
@@ -575,6 +577,7 @@
     {
       "id": "team-stats",
       "kind": "article",
+      "show": 0,
       "title": "作者實際用過誰",
       "q": [
         "作者用誰"

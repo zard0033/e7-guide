@@ -7,6 +7,7 @@
     {
       "id": "abyss-general",
       "kind": "article",
+      "show": 4,
       "title": "深淵 101–120 層：基本隊加一格替換",
       "refs": [
         "abyss-general"

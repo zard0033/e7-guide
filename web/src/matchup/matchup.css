@@ -36,6 +36,7 @@ button.mu-foe, .mu-tile { cursor: pointer; }
 .mu-tile-name { font-size: 12px; line-height: 1.3; color: var(--ink-2); overflow-wrap: anywhere; }
 
 .mu-picker { display: grid; gap: 12px; }
+.mu-filter .mu-seg + .mu-seg { margin-top: 8px; }
 .mu-q { width: 100%; max-width: 420px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--control-bg); color: var(--ink); font-size: 16px; }
 .mu-q::placeholder { color: var(--muted); }
 .mu-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px 6px; }

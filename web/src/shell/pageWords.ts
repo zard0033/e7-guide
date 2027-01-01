@@ -23,11 +23,10 @@ export const PAGE_WORD: Readonly<Record<string, string>> = {
   glossary: 'GLOSSARY',
 };
 
-/** 左側導覽的分組：「我的」在前（就是 content 裡 group: 'me' 的章），章節依對戰／推進／日常與資源／查閱（2026-12-26 主線通關後調整，正在推的在前） */
-export const RAIL_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
-  { label: '我的', ids: ['ch-teams', 'ch-roster', 'ch-wardrobe', 'ch-priority', 'ch-plan'] },
-  { label: '對戰', ids: ['ch-matchup', 'ch-pvp'] },
-  { label: '推進', ids: ['ch-abyss', 'ch-modes', 'ch-story', 'core-team'] },
-  { label: '日常與資源', ids: ['ch-daily', 'ch-res', 'ch-gear'] },
-  { label: '查閱', ids: ['ch-faq', 'glossary'] },
+/** 左側導覽的分組（2027-01-01 精簡）：照什麼時候會打開分，不照內容種類；fold 的那組收成一行，放偶爾才查的 */
+export const RAIL_GROUPS: readonly { label: string; ids: readonly string[]; fold?: true }[] = [
+  { label: '對戰', ids: ['ch-matchup', 'ch-teams', 'ch-pvp'] },
+  { label: '練角配裝', ids: ['ch-plan', 'ch-priority', 'ch-wardrobe'] },
+  { label: '推關與日常', ids: ['ch-abyss', 'ch-modes', 'ch-story', 'ch-daily'] },
+  { label: '查資料', ids: ['ch-roster', 'core-team', 'ch-gear', 'ch-res', 'ch-faq', 'glossary'], fold: true },
 ];

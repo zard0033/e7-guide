@@ -1,13 +1,14 @@
-// D3 名字裝飾的 React 元件（DESIGN.md「頭像的四種狀態」「角色晶片」）：角色名加屬性色與小頭像、數字加粗、隊伍晶片加頭像、
-// 沒有的角色只把頭像變灰。比對規則在 web/src/content/names.ts（移植 build/render.js）。全部只加圖與樣式，不改文字（A2）。
+// D3 名字裝飾的 React 元件（DESIGN.md「頭像的四種狀態」「角色晶片」）：內文角色名加屬性色（表格裡和每段第一次出現時帶小頭像）、沒有的角色改灰字、數字加粗、隊伍晶片加頭像、
+// 晶片與頭像上沒有的角色只把頭像變灰。比對規則在 web/src/content/names.ts（移植 build/render.js）。全部只加圖與樣式，不改文字（A2）。
 //
 // 用法：
 //   <HeroText text="…" />            一段純文字；在 <Emph on> 底下才會裝飾（舊頁 emphasize 的範圍），prefer 由 <Emph> 給
 //   <Emph on prefer={[代碼]}>…</Emph>  開／關裝飾，並指定上下文角色（例如這隊成員）
+//   <Emph on seen={[代碼]}>…</Emph>   旁邊已經有頭像的角色，內文不再放（不寫就用 prefer）
 //   <NameTag code text />            直接畫一個角色名
 //   <TeamChip text note star />       隊伍晶片（.team 的一格）
 //   <Avatar code size />              小頭像
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { GEAR_CODES, HERO, HEROES, DATA, avatarSrc } from '@/content/load.ts';
 import { nameIndex } from '@/content/names.ts';
 import { useRoster } from '@/shell/roster.ts';
@@ -16,13 +17,13 @@ import { elClass } from './glyphs.tsx';
 
 export const NAMES = nameIndex(HEROES, DATA.aliases);
 
-interface EmphState { on: boolean; prefer: readonly string[] }
-const EmphCtx = createContext<EmphState>({ on: false, prefer: [] });
+interface EmphState { on: boolean; prefer: readonly string[]; seen: readonly string[] }
+const EmphCtx = createContext<EmphState>({ on: false, prefer: [], seen: [] });
 
 /** 開關名字裝飾。舊頁只裝飾條目內文、關卡筆記、章節開頭說明，且跳過連結、標題、引文、隊伍、表頭（render.js:81,294-296） */
-export function Emph({ on, prefer, children }: { on: boolean; prefer?: readonly string[]; children: ReactNode }) {
+export function Emph({ on, prefer, seen, children }: { on: boolean; prefer?: readonly string[] | undefined; seen?: readonly string[]; children: ReactNode }) {
   const parent = useContext(EmphCtx);
-  return <EmphCtx.Provider value={{ on, prefer: prefer ?? parent.prefer }}>{children}</EmphCtx.Provider>;
+  return <EmphCtx.Provider value={{ on, prefer: prefer ?? parent.prefer, seen: seen ?? prefer ?? parent.seen }}>{children}</EmphCtx.Provider>;
 }
 
 /** 使用者有勾角色時，沒勾的才算「沒有」；一隻都沒勾時不標（同舊頁 render.js:192） */
@@ -45,13 +46,24 @@ export function HeroLink({ code, className, title, children }: { code: string | 
   return <span className={className} title={title} data-hero={code}>{children}</span>;
 }
 
+/** 同一隻在這個範圍裡只有第一次出現帶頭像：表格算一格，其他算一條（步驟、說明、條目） */
+const FACE_SCOPE = 'td, th, .star-steps > li, .intro, article, section';
+
 /** 內文裡的角色名（舊頁的 b.hn，title 是官方名） */
 export function NameTag({ code, text }: { code: string; text: string }) {
   const h = HERO.get(code);
   const lacking = useLacking(code);
+  const { seen } = useContext(EmphCtx);
+  const ref = useRef<HTMLElement>(null);
+  const face = avatarSrc(code) && !seen.includes(code);
+  // 「第一次」看的是畫面上的先後，元件自己不知道，掛上後再標；沒標的頭像由 CSS 收起（lazy，不會下載）
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    el.toggleAttribute('data-first', el.closest(FACE_SCOPE)?.querySelector(`:is(b.hn, .chip)[data-hero="${code}"]`) === el);
+  }, [code]);
   const tag = (
-    <b className={cn('hn', elClass(h?.attr), lacking && 'is-lacking')} title={h?.name} data-hero={code}>
-      <Avatar code={code} size={20} className="hn-av" />{text}
+    <b ref={ref} className={cn('hn', elClass(h?.attr), lacking && 'is-lacking')} title={h?.name} data-hero={code}>
+      {face && <Avatar code={code} size={24} className="hn-av" />}{text}
     </b>
   );
   return GEAR_CODES.has(code) ? <a href={`#gear-${code}`} className="hn-link">{tag}</a> : tag;

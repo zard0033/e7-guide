@@ -7,6 +7,7 @@
     {
       "id": "matchup-how",
       "kind": "article",
+      "show": 0,
       "title": "建議是怎麼來的",
       "q": [
         "對面這隊怎麼打",

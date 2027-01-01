@@ -415,6 +415,7 @@
     {
       "id": "summon-sources",
       "kind": "article",
+      "show": 0,
       "title": "書籤和神秘召喚從哪來",
       "refs": [
         "secret-shop",
@@ -496,6 +497,7 @@
     {
       "id": "shops",
       "kind": "article",
+      "show": 0,
       "title": "各商店買什麼",
       "refs": [
         "shops",

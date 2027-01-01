@@ -44,7 +44,7 @@ function StageRowView({ row, mark }: { row: StageRow; mark?: FloorMark }) {
           </div>
         )}
         <p>
-          <Emph on>
+          <Emph on seen={codes}>
             {lines.map((l, i) => (
               <Fragment key={i}>
                 {i > 0 && <br />}
