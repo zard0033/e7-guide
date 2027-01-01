@@ -137,3 +137,25 @@ test('A5 搜尋跳到配裝段落、養成順序：命中的收合內容要打�
     expect(await folds.evaluateAll(els => els.every(e => e.open)), `${go} 裡的收合區都要打開`).toBe(true);
   }
 });
+
+test('A5 搜尋跳到「更多」清單、隊伍卡「打法」：自動展開；直接開網址不展開', async ({ page }) => {
+  await open(page, '#team-arena-a1');
+  const card = page.locator('#team-arena-a1');
+  await expect(card.locator('[data-team-toggle]')).toHaveAttribute('aria-expanded', 'false');
+  const jump = async (q, id) => {
+    await page.keyboard.press('/');
+    await page.locator('[data-search-input]').fill(q);
+    await expect(page.locator(`[data-search-results][data-search-query="${q}"] [data-search-result]`).first()).toHaveAttribute('data-go', id);
+    await page.keyboard.press('Enter');
+  };
+  await jump('史寇佩特拉', 'artifacts-keep');
+  const more = page.locator('#artifacts-keep details.more');
+  await expect(more.first()).toHaveAttribute('open', '');
+  expect(await more.evaluateAll(els => els.every(e => e.open)), '每一塊「更多」都要打開').toBe(true);
+
+  await jump('鬥氣 滿了他就打全體', 'team-arena-a1');
+  await expect(card.locator('[data-team-toggle]')).toHaveAttribute('aria-expanded', 'true');
+  await expect(card.locator('.play-list')).toBeVisible();
+  await expect(card).toBeInViewport();
+  await expect(page.locator('[data-team-toggle][aria-expanded="true"]'), '只開命中的那一隊').toHaveCount(1);
+});

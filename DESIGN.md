@@ -160,16 +160,16 @@ components:
     rounded: "{rounded.pill}"
     padding: "1px 10px"
   table-head:
-    backgroundColor: "{colors.gold}"
-    textColor: "{colors.ground}"
+    backgroundColor: "{colors.panel-2}"
+    textColor: "{colors.gold-ink}"
     padding: "8px 12px"
 ---
 
 # Design System: e7-guide 原石鑄界
 
-本檔描述 `deploy-vite` 分支上已經上線的「方向 F」：深藍夜空底、金色只做記號、星軌當招牌。規格從實作推導（`web/src/index.css` 的 `:root` 與各元件 CSS／TSX），方向合約 `.impeccable/surfaces/web-src-app-tsx.md`、`PRODUCT.md` 與樣張 `design/demos`（`?d=f`）只當背景；兩者不同時以實作為準，差異列在文末「和合約不同的地方」。
+本檔描述 `main` 分支上已經上線的「方向 F」：深藍夜空底、金色只做記號、星軌當招牌。規格從實作推導（`web/src/index.css` 的 `:root` 與各元件 CSS／TSX），方向合約 `.impeccable/surfaces/web-src-app-tsx.md`、`PRODUCT.md` 與樣張 `design/demos`（`?d=f`）只當背景；兩者不同時以實作為準，差異列在文末「和合約不同的地方」。
 
-**只有深色。** 2026-12-04 使用者決定：沒有淺色主題、沒有深淺色選單，也不讀舊頁的 `e7-guide-theme`（`web/src/shell/Frame.tsx:3`）。`:root` 只有一套值並宣告 `color-scheme: dark`。改畫面時不要補淺色變體。
+**只有深色。** 2026-12-04 使用者決定：沒有淺色主題、沒有深淺色選單，也不讀舊頁的 `e7-guide-theme`（`web/src/shell/Frame.tsx` 檔頭）。`:root` 只有一套值並宣告 `color-scheme: dark`。改畫面時不要補淺色變體。
 
 ## Overview
 
@@ -193,7 +193,7 @@ components:
 
 ### Primary：金（記號色）
 
-- **金**（`gold`）：2px 分段金線（頁首底線、星軌的頂線、名詞對照頂線）、星軌空心點的框與實心點的填色、星軌編號、章節進度條、文字反白選取的底。對 ground 11.1:1。
+- **金**（`gold`）：2px 分段金線（頁首底線、星軌的頂線、名詞對照頂線）、星軌空心點的框與實心點的填色、星軌編號、文字反白選取的底。對 ground 11.1:1。
 - **亮金字**（`gold-ink`）：頁標英文大字、品牌字「E7 GUIDE」、章號、目前項的字、「你在這」字、首頁模式卡的進度數字、隊伍卡的站位字、進度節點的「再 N 階」、焦點框。對 ground 13.38:1。
 - **金的四段透明度**（同一個色相 `rgba(227,195,123,…)`，由淡到濃）：
   - `gold-wash`（0.08）：最淡的金底。表格「你在這」那一列、速查的「下一關」那一列、配裝提醒。
@@ -216,19 +216,19 @@ components:
 | 暗 | `dark-tx` | `dark` |
 | 以太 | `aether-tx` | `aether` |
 
-- **文字色**：角色名（晶片、內文角色名、這章用到誰、隊伍格位、配裝角色列、配裝方案名、首頁「這階段練誰」）。在 ground／panel／panel-2／panel-3 上 6.01–13.34:1。
+- **文字色**：角色名（晶片、內文角色名、這章用到誰、隊伍格位、配裝角色列、配裝方案名、首頁「先補誰的裝備」）。在 ground／panel／panel-2／panel-3 上 6.01–13.34:1。
 - **填色**：只畫在非文字的地方：頭像外環（1.5–3px）、隊伍格位的 3px 色環、配裝用量條、模式對照表的點。
 
 ### Tertiary：可組／缺
 
-- **可組**（`ok` 字配 `ok-bg` 底）與**缺 N**（`miss` 配 `miss-bg`）：狀態膠囊、「湊得齊」數字、導覽的章節完成數（`toc-p.is-done`）、「還沒有」小標、確認清除鈕。對 panel-3 以上都在 7.4:1 以上。
-- **存不了勾選的警告字**（14px／700 `miss`，無底色）：「我有誰」的 `.who-msg.is-warn`、步驟進度列與星軌下的 `.save-warn`。
+- **可組**（`ok` 字配 `ok-bg` 底）與**缺 N**（`miss` 配 `miss-bg`）：狀態膠囊、「湊得齊」數字、「還沒有」小標、確認清除鈕。對 panel-3 以上都在 7.4:1 以上。
+- **存不了勾選的警告字**（14px／700 `miss`，無底色）：「我的角色」的 `.who-msg.is-warn`、星軌下的 `.save-warn`。
 
 ### Neutral
 
 - **ground**：頁面底與內文區。上面疊五顆 1–1.5px 的金白星點（`body` 的 `radial-gradient`，420px 重複），只是底紋。
 - **rail-bg**：左側導覽底，比 ground 再深一階；**top-bg**：黏頂列，ground 的 92% 不透明。
-- **panel／panel-2／panel-3**：卡片與表格 → 次一層（缺人的隊伍卡、外部資料框、轉換期的優先序）→ 佔位與小膠囊底（頭像佔位、範例詞膠囊、進度條軌道）。
+- **panel／panel-2／panel-3**：卡片與表格 → 次一層（缺人的隊伍卡、外部資料框、轉換期的優先序）→ 佔位與小膠囊底（頭像佔位、範例詞膠囊、配裝用量條軌道）。
 - **hover-bg**：導覽項 hover；**control-bg**：搜尋列與窄螢幕按鈕的底。
 - **line／line-2**：金色 20%／32% 的細線。line 是分隔線與卡片外框，line-2 是輸入框與按鈕外框、未擁有頭像的 1px 環、連結底線。
 - **ink／ink-2／muted**：主文字／內文段落／輔助說明。muted 在 panel-3 上仍有 5.55:1。
@@ -251,7 +251,7 @@ components:
 
 **Character:** 窄長、粗的英文大字給每頁一個金色的頁標，粗黑的中文標題壓在旁邊；內文是平實的系統正黑。數字一律用窄長字型，關數、層數、步驟編號一眼可讀。
 
-Big Shoulders 不用可變字型：它的預設字重是 Thin，Playwright 的 WebKit（Windows）只套字寬不套字形，數字會畫成細線（`web/src/index.css:13-15`）。要 600 的地方（搜尋鈕的 `/`、快捷鍵）照字型比對規則落到 700。
+Big Shoulders 不用可變字型：它的預設字重是 Thin，Playwright 的 WebKit（Windows）只套字寬不套字形，數字會畫成細線（`web/src/index.css` 的 `@font-face` 註解）。要 600 的地方（搜尋鈕的 `/`、快捷鍵）照字型比對規則落到 700。
 
 E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/display-font.test.mjs` 讀字型 cmap 比對。新增用 `.disp` 或 `--disp` 的文字時要跑測試。
 
@@ -261,10 +261,10 @@ E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/di
 - **頁標中文**（E7 Display TC 900，32px，行高 1.2；<1100px 24px）：和英文大字基線對齊、間距 18px；章號用 `gold-ink`。
 - **品牌字**（數字字型 800，34px；窄螢幕黏頂列 26px）：「E7 GUIDE」，`gold-ink`，下面 13px muted 副標（窄螢幕隱藏）。
 - **星軌編號**（數字字型 800，34px，兩位數補零 01、02…）：`gold`。
-- **條目標題**（800，21px，行高 1.4）：章節裡每個條目的 h3，前面是星點勾選框。
+- **條目標題**（800，21px，行高 1.4）：章節裡每個條目的 h3；整條收起的條目（`.entry.is-fold`）是 18px。
 - **小節標題**（800，18px）：首頁「各模式推到哪／下一步／先補誰的裝備」，右邊拉一條 1px line 到底；星軌步驟標題、隊伍名、模式卡同級。
 - **群組標題**（800，17px）：速查群組、卡片小標。
-- **內文**（400，16px，行高 1.75）：全站基準；星軌說明 15px、打法 15px、表格 14.5px、輔助 13–14px，最小 12px（膠囊、頭像名）；「前」字小標 11px。
+- **內文**（400，16px，行高 1.75）：全站基準；星軌說明 15px、打法 15px、表格 14.5px、輔助 13–14px，最小 12px（膠囊、頭像名）。
 - **標籤**（700，13px，字距 0.08em，`rail-mute`）：只用在左側導覽的分組標題（對戰／練角配裝／推關與日常／查資料）。
 - **數字**（數字字型 700）：模式卡進度 24px（手機 21px）、速查關數 22px（手機 17px）、你在 N 層的 N 30px／800、表格列標題數字 17px、數值 16–17px。
 
@@ -272,17 +272,17 @@ E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/di
 
 **頁標只當頁標規則。** 金色英文大字（`.page-word`）每頁一個、只在頁首；不拿來當小節標籤、卡片標頭或分組標題，也不縮小重複使用。
 
-**中文不用斜體。** `i, em, cite, dfn, address, var` 全部扶正（`web/src/index.css:79`）；強調用粗細或顏色。
+**中文不用斜體。** `i, em, cite, dfn, address, var` 全部扶正（`web/src/index.css`「基底」）；強調用粗細或顏色。
 
-**輸入框字級至少 16px。** `max(16px, 1em)`（`web/src/index.css:98`），搜尋面板輸入框 17px，避免 iOS 聚焦放大。
+**輸入框字級至少 16px。** `max(16px, 1em)`（`web/src/index.css`「基底」），搜尋面板輸入框 17px，避免 iOS 聚焦放大。
 
 ## Layout
 
-**斷點**（JS 的 `useMedia` 在 `web/src/shell/nav.tsx:127-128`；外框以 `.is-narrow` class 切換）。手機設計寬度 440px，375px 當保險：
+**斷點**（JS 的 `useMedia` 在 `web/src/shell/nav.tsx`；外框以 `.is-narrow` class 切換）。手機設計寬度 440px，375px 當保險：
 
 - **≥1100px**：左側導覽 244px（`--rail-w`，黏住、整欄高、自己捲動）＋主區頂端黏頂搜尋列（`--top-h` 71px）。
 - **<1100px**：黏頂精簡列（品牌回首頁、搜尋鈕、「目錄」鈕，同樣 71px），目錄開成從左滑出的抽屜，裡面是同一份導覽（`min(320px, 86vw)`）。頁標英文縮到 44px、中文 24px。
-- **≤719px**：速查關卡列、隊伍格位、優先序卡、資源表改緊湊排法；搜尋面板全螢幕；首頁模式卡收掉「下一步」說明，只留模式名與進度，讓「下一步」進第一屏。
+- **≤719px**：速查關卡列、隊伍格位、優先序卡、資源表改緊湊排法；搜尋面板全螢幕；首頁模式卡內距與進度數字縮小，讓「下一步」進第一屏。
 - **≤560px**：三欄以上的表格每列改兩行（見元件「表格」）。
 - **≤400px**：隊伍格位頭像再縮到 58px。
 
@@ -307,7 +307,7 @@ E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/di
 - **頁標柔光**（`text-shadow: 0 0 28px glow-soft`）：頁標英文大字。
 - **目前項細框**（`inset 0 0 0 1px gold-edge`；搜尋選取 1.5px）：用 inset shadow 畫框，不改版面。
 - **側滑面板**（`-30px 0 60px -30px rgba(0,0,0,0.6)`）：搜尋面板左緣。
-- **頭像環**（`0 0 0 Npx el-fill`）：屬性色環，1.5–2px；配裝角色列與首頁練誰清單外面多一圈底色間隔（`0 0 0 3px panel, 0 0 0 5px el-fill`）。
+- **頭像環**（`0 0 0 Npx el-fill`）：屬性色環，1.5–2px；配裝角色列與首頁「先補誰的裝備」多一圈底色間隔（配裝是 `0 0 0 3px panel, 0 0 0 5px el-fill`，首頁是 2px `ground` 加到 4px）。
 - **跳轉閃框**（`inset 0 0 0 3px` 在 1200–1400ms 退成 0）：跳到條目時 ink 閃一下；跳到配裝角色列時改 `gold-ink`。
 
 ### Named Rules
@@ -324,19 +324,19 @@ E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/di
 - **8px**：導覽項、表格外框、步驟路線、章節卡片、收合區、速查群組。
 - **10px**：按鈕（`m-btn`、淡金鈕、我的角色的按鈕）、搜尋列、搜尋面板輸入框與結果項、重點框。
 - **14px**：養成順序頁的卡片（見「已知不一致」）。
-- **全圓（999px）**：狀態膠囊、你在這標籤、「前」字小標、範例詞、標籤、等級膠囊、進度條。
+- **全圓（999px）**：狀態膠囊、你在這標籤、範例詞、標籤、等級膠囊、配裝用量條。
 - **圓形（50%）**：星點（勾選框與星軌點）、隊伍格位頭像、我的角色頭像、配裝角色列頭像、首頁頭像。
 
 缺的角色用 1.5px muted 虛線環代替屬性色環（隊伍格位），或 1px line-2 實線環（其他頭像），形狀不變。
 
-焦點一律 2px `gold-ink` 實線外框、外推 2px（`web/src/index.css:94`）。
+焦點一律 2px `gold-ink` 實線外框、外推 2px（`web/src/index.css` 的 `:focus-visible`）。
 
 ## Components
 
 ### 外框與左側導覽
 
 - **≥1100**：左欄 `rail-bg` 底、右邊 1px line。上方品牌（回首頁），接「現在」（42px、17px／700），再接分組（對戰、練角配裝、推關與日常；分組在 `web/src/shell/pageWords.ts` 的 `RAIL_GROUPS`，照什麼時候會打開分）。最後一組「查資料」是 `<details>`，平常收成一行，目前頁在裡面時自動打開、離開就收回。外面最多 10 項，新頁面先想放不放得進查資料。
-- **項目**：36px 高、圓角 8、15px `rail-ink`；有進度的章右側掛 `n/總數`（數字字型 14px，做完轉 `ok`）。hover 換 `hover-bg`（只在可 hover 的裝置）。
+- **項目**：36px 高、圓角 8、15px `rail-ink`。hover 換 `hover-bg`（只在可 hover 的裝置）。
 - **目前頁**：`gold-tint` 底、`gold-ink` 字、800 粗、1px `gold-edge` inset 框。
 - **本章條目**：目前那章底下展開條目清單（13px muted），捲動定位標成 `aria-current="location"`；目前條目 `gold-tint` 底加 `gold-ink` 字。
 - **黏頂列**：`top-bg` 底、1px line 底線。寬螢幕是搜尋列（最寬 560px、44px 高、`control-bg` 底、line-2 框、放大鏡 + 提示字「問關卡、角色或模式，例如：深淵 101」+ `/` 鍵帽）。
@@ -358,14 +358,13 @@ E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/di
   - **目前**：第一個沒做完的那步發光（`gold-tint-2` 外圈 + `glow`）；速查的下一關整列 `gold-wash` 底、關數 `gold-ink`、底下掛「下一關」標籤。
   - **未到**：空心（ground／panel 底）。
 - **編號**：數字字型 34px／800 `gold`，01 起補零。
-- **一章只有一個下一關**：主線與深淵的幾個速查群組照頁面順序一起算，第一個不低於目前進度的那關才是下一關（`web/src/guide/floorMark.ts:32-43`）。
-- 章節條目的 h3 勾選框用同一種星點（空心 → 實心加亮芯），但不畫線。
+- **一章只有一個下一關**：主線與深淵的幾個速查群組照頁面順序一起算，第一個不低於目前進度的那關才是下一關（`web/src/guide/floorMark.ts`）。
 
 ### 你在這
 
 - **標籤**：全圓膠囊 12px／800，`gold-tint-2` 底、`gold-ink` 字、`glow-soft` 柔光。文字是「你在這」（表格列）或「下一關」（速查）。
 - **表格列**：深淵分段總表裡範圍包含目前層數的那一列，整列 `gold-wash` 底、列標題 `gold-ink`，標籤掛在列標題下。
-- **頁首補充**：主線「你在 EP3 第 8 章」、深淵「你在 70 層」（`web/src/guide/here.tsx:9-12`）。
+- **頁首補充**：主線「你在 EP3 第 8 章」、深淵「你在 70 層」（`web/src/guide/here.tsx` 的 `META`）。
 
 ### 按鈕與目前項
 
@@ -378,12 +377,12 @@ E7 Display TC 是子集，所有用它顯示的字必須在子集內；`tests/di
 
 ### 首頁模式卡
 
-panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted、進度數字 24px `gold-ink`、下一步說明 13px 三行截斷（手機隱藏）。能點進章節的卡外框改 `gold-edge`，底下掛淡金鈕。
+panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted、進度數字 24px `gold-ink`，下面小字是已完成項目、資料日期、離下一個節點還差多少（有才寫）。能點進章節的卡外框改 `gold-edge`，底下掛淡金鈕。
 
 ### 卡片與內容塊
 
 - **卡片**：panel 底、1px line 框；章節卡 8px，隊伍卡與配裝方案 6px。
-- **先結論後細節**：條目先露標題和重點（`.tldr`，不加框、不顯示「重點」標籤），其餘內文、外部資料、原文出處收進「細節」（`details.fold`，15px／700 muted 一行字）。要多露幾塊，在 content 寫 `show`；`show: 0` 整條收起，標題自己是開關，連續幾條排成清單。新內容照這個做，不要把依據攤在第一層。跳到條目（搜尋、站內連結）時自動打開。
+- **先結論後細節**：條目先露標題和重點（`.tldr`，不加框、不顯示「重點」標籤），其餘內文、外部資料、原文出處收進「細節」（`details.fold`，15px／700 muted 一行字）。要多露幾塊，在 content 寫 `show`；`show: 0` 整條收起，標題自己是開關，連續幾條排成清單。新內容照這個做，不要把依據攤在第一層。跳到條目（搜尋、站內連結）時自動打開；從搜尋跳過去時，目標裡的「細節」「更多」（`details.more`）和隊伍卡的「打法」也一起打開，原文出處與外部資料維持收起。
 - **外部資料框**：panel-2 底、1px line、14.5px ink-2。
 - **收合區與速查群組**：panel 底、1px line、圓角 8；打開後 summary 下加 1px line。
 
@@ -391,7 +390,7 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 
 外框 1px line、圓角 8、panel 底，橫向可捲。表頭 panel-2 底、`gold-ink` 字、13px／800、字距 0.04em。列間 1px line。數字欄與數字列標題用數字字型。
 
-**手機兩行**（≤560px，三欄以上的表格加 `.stack`，`web/src/blocks/Blocks.tsx:137`）：每列改成兩行，第一行是列標題 6.5em ＋ 第二欄，第三欄起整寬排在下面，前面用 `data-h` 掛欄名（12.5px／700 muted）；表頭第三欄起隱藏。
+**手機兩行**（≤560px，三欄以上的表格加 `.stack`，`web/src/blocks/Blocks.tsx`）：每列改成兩行，第一行是列標題 6.5em ＋ 第二欄，第三欄起整寬排在下面，前面用 `data-h` 掛欄名（12.5px／700 muted）；表頭第三欄起隱藏。
 
 ### 這章用到誰
 
@@ -440,13 +439,13 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 ### 動態
 
 - **曲線**：全站只用 `--ease-out` = `cubic-bezier(0.23, 1, 0.32, 1)`。
-- **小互動**：hover 底色 150ms；勾選星點 200ms；進度條 200ms；頭像變灰 160ms。
+- **小互動**：hover 底色 150ms；勾選星點 200ms；頭像變灰 160ms。
 - **抽屜**：260ms 側滑、scrim 200ms；拖動中 transition 歸零跟手，放開後抽屜按甩動力道（`--drawer-swipe-strength`）在 200ms 內收掉、scrim 固定 200ms 淡出，離場比進場快。
 - **勾選回饋**：我有誰點一隻時只有那一格的勾從 0.6 倍放大淡入 160ms（Web Animations）；按住頭像縮到 0.95（120ms）。
 - **篩選淡入**：屬性、星等、「只看有」切換時格子區淡入 120ms；打字搜尋不觸發、第一次畫不觸發。
 - **神器說明**：從神器名縮放 0.97 + 淡入 150ms，收 100ms，`transform-origin` 跟著觸發點。
 - **搜尋面板**：從觸發處往下展開 200ms、收 120ms；用鍵盤開關不做動畫（見元件「搜尋面板」）。
-- **刻意保留：隊伍卡的「打法」展開動畫與重排彈簧。** 展開 320ms（`web/src/steps/teams/teams.css:41`）；依缺人數重排用 Motion layout spring（`bounce 0、0.3s`，`web/src/steps/teams/index.tsx:22`）。這兩個原本排在階段 5.1，提前做了，是刻意保留，不是遺留。
+- **刻意保留：隊伍卡的「打法」展開動畫與重排彈簧。** 展開 320ms（`teams.css` 的 `.tcard-more`）；依缺人數重排用 Motion layout spring（`bounce 0、0.3s`，`web/src/steps/teams/index.tsx` 的 `REORDER`）。這兩個原本排在階段 5.1，提前做了，是刻意保留，不是遺留。
 - **換頁進場**：章節、三步、首頁換頁時重播（章節與三步用 `key` 重掛）。頁首 2px 金線由左畫出 480ms（`.page-head::after` 的 `scaleX`），英文大字淡入上移 6px 360ms，內文淡入 240ms、晚 60ms。只動 opacity／transform。
 - **星點亮起**：星軌上目前那顆星亮一次，600ms、峰值在 40%，收尾落回原本的光暈。章節速查的「下一關」在速查組被打開時亮（選擇器帶 `[open]`）；星軌步驟的目前一步在進場和勾掉前一步時亮。光仍然只給目前點。
 - **清單進場**：首頁模式卡、星軌步驟淡入上移 320ms，每項錯開 40ms，最多錯開 200ms。
@@ -479,45 +478,44 @@ panel 底、1px line、圓角 6，內距 12px 14px 14px。模式名 14px muted�
 
 從實作推導時看到、目前還沒收斂的地方。新畫面照上面的規格做，不要把這些當成慣例。
 
-- **目前條目沒有框**：導覽的本章條目目前項只有 `gold-tint` 底、沒有 `gold-edge` 框（`web/src/index.css:136`），和其他目前項不一致。
-- **細框粗細兩種**：搜尋選取 1.5px（`web/src/search/search.css:54`），導覽與篩選 1px（`web/src/index.css:124`、`web/src/steps/roster/roster.css:21`）；主要鈕用 `border` 而不是 inset（`web/src/steps/roster/roster.css:27`）。
-- **卡片外框兩種寫法與兩種圓角**：養成順序頁用 `inset 0 0 0 1px line` 加圓角 14（`web/src/plan/plan.css:9,23,34,65`），其他卡片用 `border: 1px line` 加 6–8（`web/src/home/home.css:9`、`web/src/steps/teams/teams.css:6`、`web/src/index.css:291`）。
-- **hover 底色三種**：導覽 `hover-bg`（`web/src/index.css:125`）、這章用到誰 panel-2（`:209`）、隊伍格位 panel-3（`web/src/steps/teams/teams.css:29`），配裝來源連結拿線色 `line-2` 當底（`web/src/steps/gear/gear.css:31`）。
-- **焦點色兩種**：全站 `gold-ink`（`web/src/index.css:94`），搜尋輸入框改 ink 框（`web/src/search/search.css:28`）、我的角色頭像 ink 外框（`web/src/steps/roster/roster.css:68`）。
-- **頭像形狀混用**：這章用到誰圓角 9（`web/src/index.css:204`）、晶片 7（`:361`）、養成順序 11／14（`web/src/plan/plan.css:13,38`），其他頭像是圓形（`web/src/steps/teams/teams.css:17`、`web/src/steps/roster/roster.css:54`、`web/src/home/home.css:36`）。
+- **目前條目沒有框**：導覽的本章條目目前項只有 `gold-tint` 底、沒有 `gold-edge` 框（`.toc-entries a[aria-current]`），和其他目前項不一致。
+- **細框粗細兩種**：搜尋選取 1.5px（`.sp-item`），導覽與篩選 1px（`.r-item`、`.who-attr`）；主要鈕用 `border` 而不是 inset（`.who-btn.is-main`）。
+- **卡片外框兩種寫法與兩種圓角**：養成順序頁用 `inset 0 0 0 1px line` 加圓角 14（`.st-wrap`、`.prog`、`.prow`、`.res-list`），其他卡片用 `border: 1px line` 加 6–8（`.h-mode`、`.tcard`、`.card`）。
+- **hover 底色三種**：導覽與配裝選角 `hover-bg`（`.r-item`、`.gear-pick a`）、這章用到誰 panel-2（`.cast-in`）、隊伍格位 panel-3（`.slot-in`），配裝的隊伍連結拿線色 `line-2` 當底（`.gear-in a`）。
+- **焦點色兩種**：全站 `gold-ink`（`:focus-visible`），搜尋輸入框改 ink 框（`.command-input`）、我的角色頭像 ink 外框（`.who-av`）。
+- **頭像形狀混用**：這章用到誰與搜尋結果圓角 9（`.cast-in .av`、`.sp-icon .av`）、晶片 7（`.chip-av`）、養成順序 7／11／14（`plan.css` 的 `.pav`），其他頭像是圓形（`.slot-av`、`.who-av`、`.h-av`、`.hn-av`）。
 - **未 token 化的字面值**：搜尋面板陰影 `rgba(0,0,0,0.6)`（`web/src/search/search.css`）。
-- **動畫 width**：章節進度條轉場的是 `width`（`web/src/index.css:231`）。
-- **過期註解**：CSS 檔頭還指向方向 C 的 DESIGN.md 章節（`web/src/index.css:3`、`web/src/plan/plan.css:1`、`web/src/steps/teams/teams.css:1`、`web/src/steps/roster/roster.css:1`、`web/src/steps/gear/gear.css:1`、`web/src/search/search.css:1`）。
+- **過期註解**：CSS 檔頭還寫方向 C 的樣張或已改名的章節（`index.css`、`teams.css`、`roster.css`、`gear.css`）。
 
 ## 和合約不同的地方
 
 合約是 `.impeccable/surfaces/web-src-app-tsx.md`（2026-12-03 定案的方向 F）。以下照實作寫：
 
-- **金色用途比合約多**：合約說金色只用在頁標、分段金線、星軌與目前位置。實作另外用在表頭的字、隊伍卡的站位字（`web/src/steps/teams/teams.css` 的 `.slot-pos`）、配裝星等、進度條與文字選取。本檔把表頭與站位字記為現況。
+- **金色用途比合約多**：合約說金色只用在頁標、分段金線、星軌與目前位置。實作另外用在表頭的字、隊伍卡的站位字（`web/src/steps/teams/teams.css` 的 `.slot-pos`）、配裝星等與文字選取。本檔把表頭與站位字記為現況。
 - **首頁第一屏**：合約寫「深淵卡帶『看深淵怎麼打』」；實作是所有能對到章節的模式卡都帶淡金鈕（主線與深淵兩張）。
 - **導覽分組**：合約寫「現在、陣容；推進／日常與資源／對戰／入門」；實作是「現在」加四組：對戰、練角配裝、推關與日常，和收起的查資料（2027-01-01 精簡）。
 - **頁標大小**：樣張的 NOW 經使用者要求縮小；實作原本是 80px，2027-01-01 整站精簡時再縮到 56px（<1100 44px）。
 - **只有深色**：合約沒提主題；2026-12-04 使用者決定拿掉淺色與深淺色選單。
-- **星軌範圍**：合約只說招牌是星軌；實作擴到養成順序與主線／深淵速查，章節條目勾選也用同一種星點。
+- **星軌範圍**：合約只說招牌是星軌；實作擴到養成順序與主線／深淵速查。
 - **隊伍卡動態**：「打法」展開與重排彈簧不在合約裡，屬原計畫階段 5.1，提前做了並刻意保留。
 
 ## Token 來源
 
 | Token | 來源 |
 | --- | --- |
-| 全部色票、字型堆疊、`--ease-out`、`--top-h`、`--rail-w`、`--lack-op` | `web/src/index.css:43-69` |
-| 屬性 class | `web/src/index.css:71-75` |
-| 字型檔與字重 | `web/src/index.css:6-39` |
-| 外框、導覽、黏頂列、抽屜 | `web/src/index.css:103-168`、`web/src/shell/Frame.tsx`、`web/src/shell/Rail.tsx` |
-| 頁首 | `web/src/index.css:170-181`、`web/src/shell/PageHead.tsx`、`web/src/shell/pageWords.ts` |
-| 章節版面與這章用到誰 | `web/src/index.css:187-220`、`web/src/shell/GuideView.tsx` |
-| 你在這、速查星軌 | `web/src/index.css:224-227,334-345`、`web/src/guide/floorMark.ts`、`web/src/guide/here.tsx`、`web/src/guide/Stages.tsx` |
+| 全部色票、字型堆疊、`--ease-out`、`--top-h`、`--rail-w`、`--lack-op` | `web/src/index.css` 的 `:root` |
+| 屬性 class | `web/src/index.css` 的 `.el-*` |
+| 字型檔與字重 | `web/src/index.css` 的 `@font-face` |
+| 外框、導覽、黏頂列、抽屜 | `web/src/index.css`、`web/src/shell/Frame.tsx`、`web/src/shell/Rail.tsx` |
+| 頁首 | `web/src/index.css`、`web/src/shell/PageHead.tsx`、`web/src/shell/pageWords.ts` |
+| 章節版面與這章用到誰 | `web/src/index.css`、`web/src/shell/GuideView.tsx` |
+| 你在這、速查星軌 | `web/src/index.css`、`web/src/guide/floorMark.ts`、`web/src/guide/here.tsx`、`web/src/guide/Stages.tsx` |
 | 星軌元件 | `web/src/ui/star-steps.css`、`web/src/ui/StarSteps.tsx` |
-| 表格與手機兩行 | `web/src/index.css:266-288`、`web/src/blocks/Blocks.tsx:137-149` |
+| 表格與手機兩行 | `web/src/index.css`、`web/src/blocks/Blocks.tsx` |
 | 首頁 | `web/src/home/home.css`、`web/src/home/index.tsx` |
 | 三步 | `web/src/steps/teams/teams.css`、`web/src/steps/roster/roster.css`、`web/src/steps/gear/gear.css`、`web/src/shell/StepsView.tsx` |
 | 養成順序 | `web/src/plan/plan.css` |
 | 搜尋面板 | `web/src/search/search.css` |
-| 斷點（JS） | `web/src/shell/nav.tsx:107-128` |
-| 減少動態 | `web/src/index.css:392-394`、`web/src/App.tsx:52`、`web/src/steps/teams/index.tsx:21-22` |
+| 斷點（JS） | `web/src/shell/nav.tsx` |
+| 減少動態 | `web/src/index.css`、`web/src/App.tsx`、`web/src/steps/teams/index.tsx` |
 | 對比 | 本檔數字以 WCAG 公式對 token 值重算；圖片上的灰階頭像沒量測 |

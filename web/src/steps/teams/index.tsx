@@ -48,11 +48,12 @@ function Slot({ code, pos, lacking }: { code: string; pos: string | undefined; l
  * 展開的高度與透明度用 CSS 轉場（減少動態時 teams.css 直接開合）。收合區不放 id：A9 用最近的 id 判斷名字出現在哪一隊。
  */
 function TeamCard({ t, owned }: { t: Team; owned: ReadonlySet<string> }) {
-  const [open, setOpen] = useKeepOpen(`team:${t.id}`); // 跳去配裝再上一頁回來時，打法維持展開（nav.tsx）
+  const key = `team:${t.id}`;
+  const [open, setOpen] = useKeepOpen(key); // 跳去配裝再上一頁回來時，打法維持展開（nav.tsx）
   const lacking = (c: string) => owned.size > 0 && !owned.has(c);
   const miss = t.members.filter(lacking).length;
   return (
-    <motion.article layout="position" transition={REORDER} id={t.id} className={cn('tcard', miss > 0 && 'is-miss')}>
+    <motion.article layout="position" transition={REORDER} id={t.id} data-keep={key} className={cn('tcard', miss > 0 && 'is-miss')}>
       <header className="tcard-h">
         <h3 className="tcard-name">{t.short}</h3>
         {miss > 0 && <Chrome className="status miss">{`缺 ${miss}`}</Chrome>}

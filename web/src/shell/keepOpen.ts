@@ -29,6 +29,13 @@ export function keepClear(): void {
   emit();
 }
 
+/** 打開這一個（搜尋跳過來時，nav.tsx） */
+export function keepOpen(key: string): void {
+  if (open.has(key)) return;
+  open = new Set(open).add(key);
+  emit();
+}
+
 /** 有變動時通知（nav.tsx 用來把開合記進目前這筆紀錄） */
 export const keepSubscribe = subscribe;
 

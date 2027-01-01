@@ -11,7 +11,7 @@
 // #id：切到它所在的頁、展開外層 <details>、捲到那裡並閃一下；章節本身的 id 捲到頁首。不合法的值忽略。
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CHAPTER, CHAPTERS, DATA } from '@/content/load.ts';
-import { keepClear, keepRestore, keepSnapshot, keepSubscribe } from './keepOpen.ts';
+import { keepClear, keepOpen, keepRestore, keepSnapshot, keepSubscribe } from './keepOpen.ts';
 import { HOME_VIEW, buildLocator, isStep } from './locate.ts';
 import { EXTRA_IDS } from './mounts.ts';
 import { readKey, writeKey } from './storage.ts';
@@ -128,13 +128,17 @@ const viewLabel = (v: string) => (v === HOME_VIEW ? '現在' : CHAPTER.get(v)?.s
 
 const stylesReady = () => [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every(l => l.sheet);
 
-/** unfold（搜尋跳過來）：el 裡面的收合區也全部打開，命中的字才看得到。
+/** unfold（搜尋跳過來）：el 裡面的「細節」「更多」和隊伍卡的「打法」也打開；原文出處、外部資料不開。
  *  展開 el 本身與外層所有 <details>（舊頁 app.js:250 用 closest，目標本身是 details 時也展開） */
 function openOuter(el: Element, unfold: boolean) {
   for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
   const fold = el.matches('article') ? el.querySelector<HTMLDetailsElement>(':scope > details.fold') : null;
   if (fold) fold.open = true;
-  if (unfold) el.querySelectorAll<HTMLDetailsElement>('details.fold').forEach(d => { d.open = true; });
+  if (unfold) {
+    el.querySelectorAll<HTMLDetailsElement>('details.fold, details.more').forEach(d => { d.open = true; });
+    const key = el.getAttribute('data-keep');
+    if (key) keepOpen(key);
+  }
 }
 
 const FLASH = 'e7-flash';
