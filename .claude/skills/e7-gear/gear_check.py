@@ -1,4 +1,4 @@
-"""逐件判定裝備：衝、續、停、放著、可賣、問賣。規則見同資料夾 SKILL.md。
+"""逐件判定裝備：衝、次衝、續、停、放著、可賣、問賣。規則見同資料夾 SKILL.md。
 
 掃描檔整批：python gear_check.py scan.json [--since 舊scan.json] [--all]
 單件（照遊戲畫面打）：python gear_check.py --one "鎧甲 速度 85 紅 +6 主防 | 生%5 速6/2 傷8/2 暴4"
@@ -129,11 +129,29 @@ def chance(it, valid, target, lines=None):
     return sum(p for v, p in dist.items() if now + v >= target)
 
 
+# 四條都有用時，各階段放心續的遊戲顯示分（咔兔）
+KEEP = {6: 48, 9: 58, 12: 68}
+
+
+def useful(it, u):
+    return sum(t in USE[u][0] for t, _, _ in it["subs"])
+
+
+def misses(it, u):
+    """跳到廢屬性幾次。"""
+    return sum(r - 1 for t, _, r in it["subs"] if t not in USE[u][0])
+
+
 def go_on(it):
-    """續衝門檻。紅裝 +3 一律衝到 +6（只多 42 粉末）；+6 看下一跳便宜（98），門檻放低；+9 起一段比一段貴。"""
+    """續衝。紅裝：四條有用看顯示分，三條有用容許歪一次（咔兔）；另外留一條高速的路。紫裝看機率。"""
+    if it["rank"] != "Epic":
+        return max(it["p"], it["ps"]) >= (.15 if it["e"] < 9 else 1 / 3)
     if it["e"] < 6:
-        return 0 if it["rank"] == "Epic" else .15
-    return .15 if it["e"] < 9 else 1 / 3
+        return True
+    if it["ps"] >= (.15 if it["e"] < 9 else 1 / 3):
+        return True
+    stage = it["e"] // 3 * 3
+    return any(it["shown"] >= KEEP[stage] if useful(it, u) == 4 else useful(it, u) == 3 and misses(it, u) <= 1 for u in uses(it))
 
 
 def judge(it, target=65, speed_goal=15):
@@ -145,7 +163,7 @@ def judge(it, target=65, speed_goal=15):
     best = max(((chance(it, USE[u][0], target), sum(W.get(t, 1) * v for t, v, _ in it["subs"] if t in USE[u][0]), u) for u in uses(it)),
                default=(0, 0, "無"))
     it["p"], it["eff"], it["use"] = best
-    it["n"] = max((sum(t in USE[u][0] for t, _, _ in it["subs"]) for u in uses(it)), default=0)
+    it["n"] = max((useful(it, u) for u in uses(it)), default=0)
     spd = next(((v, r) for t, v, r in it["subs"] if t == S), None)
     it["ps"] = 0
     if spd:
@@ -159,13 +177,15 @@ def judge(it, target=65, speed_goal=15):
     elif it["e"] >= 15:
         v = "已滿"
     elif it["e"] >= 3:
-        v = "續" if p >= go_on(it) else "停"
+        v = "續" if go_on(it) else "停"
+    elif it["rank"] == "Epic" and it["n"] == 4:
+        v = "衝"
+    elif it["rank"] == "Epic" and it["n"] == 3 and it["shown"] >= 28:
+        v = "次衝"
     elif it["rank"] == "Heroic" and it["shown"] < 24:
         v = "可賣"
     elif it["shown"] < 28 and sv < 4 and not (sv == 3 and any(S in USE[u][0] and sum(t in USE[u][0] for t, _, _ in it["subs"]) >= 3 for u in uses(it))):
         v = "可賣"
-    elif p >= .15:
-        v = "衝"
     else:
         v = "放著"
     if v == "可賣" and (it["chaos"] or it["lock"] or it["owner"]):
@@ -249,7 +269,7 @@ def main():
     for i in items:
         groups.setdefault(i["v"], []).append(i)
     print("、".join(f"{k} {len(v)}" for k, v in groups.items()))
-    for v in ("續", "停", "衝", "放著", "列清單") + (("可賣", "問賣", "已滿") if a.all else ()):
+    for v in ("續", "停", "衝", "次衝", "放著", "列清單") + (("可賣", "問賣", "已滿") if a.all else ()):
         for i in sorted(groups.get(v, []), key=lambda i: -max(i["p"], i["ps"])):
             print(show(i))
 
